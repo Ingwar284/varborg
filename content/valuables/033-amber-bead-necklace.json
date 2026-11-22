@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000033",
+  "name": "Amber bead necklace",
+  "type": "gear",
+  "img": "icons/commodities/gems/gem-amber-insect-orange.webp",
+  "system": {
+    "description": "<p>A necklace of amber beads, a gnat caught in the largest.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 45,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 33
+    }
+  }
+}

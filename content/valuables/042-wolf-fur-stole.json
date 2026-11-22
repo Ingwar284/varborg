@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000042",
+  "name": "Wolf-fur stole",
+  "type": "gear",
+  "img": "icons/commodities/cloth/cloth-roll-worn-tan.webp",
+  "system": {
+    "description": "<p>A grey wolf-fur stole from Merriden Fine Furs.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 55,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 42
+    }
+  }
+}

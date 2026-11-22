@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000057",
+  "name": "Pair of duelling gloves",
+  "type": "gear",
+  "img": "icons/containers/bags/case-leather-tan.webp",
+  "system": {
+    "description": "<p>A pair of kid duelling gloves with silver buttons, one stained at the cuff.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 75,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 57
+    }
+  }
+}

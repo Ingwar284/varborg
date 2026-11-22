@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000076",
+  "name": "Emerald chip",
+  "type": "gear",
+  "img": "icons/commodities/gems/gem-cut-square-green.webp",
+  "system": {
+    "description": "<p>An emerald chip the size of a fingernail, prised from a Godstone shrine.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 120,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 76
+    }
+  }
+}

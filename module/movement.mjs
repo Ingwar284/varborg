@@ -5,6 +5,10 @@
  *
  * Rules: 3.7 Movement, 3.13 Prone, Restrained and Encumbered, GAPS 21.
  *
+ * Raised ground (a Region with a top elevation) sets a walking token's
+ * elevation; a step up of 5 ft is free, and no move is blocked
+ * (module/raised-ground.mjs, GAPS 338).
+ *
  * Difficult terrain on the map is Foundry's own Scene Region behaviour
  * "Modify Movement Cost": the Dark Master paints it and sets ×2 for each
  * way of moving it slows (walking, swimming, flying…).
@@ -21,6 +25,7 @@ import VarBorgToken, { registerMovementAnimations } from "./canvas/token.mjs";
 import VarBorgTokenRuler from "./canvas/token-ruler.mjs";
 import { registerReachOverlay } from "./canvas/reach-overlay.mjs";
 import { registerHoverDistance } from "./canvas/hover-distance.mjs";
+import { registerRaisedGround, raisedStepDistance } from "./raised-ground.mjs";
 
 /** The rules' diagonals: every second diagonal step costs double (rules 3.7). */
 const RULES_DIAGONALS = 4; // CONST.GRID_DIAGONALS.ALTERNATING_1
@@ -37,6 +42,7 @@ export function registerMovement() {
   registerReachOverlay();
   registerHoverDistance();
   registerMovementAnimations();
+  registerRaisedGround();
   Hooks.on("preMoveToken", checkMove);
   Hooks.on("moveToken", spendForMove);
   Hooks.once("ready", warnAboutDiagonals);
@@ -112,7 +118,11 @@ function tokenCostFunction(action) {
     const conditions = actor?.statuses ?? new Set();
     if (!canMove(conditions)) return () => Infinity;
     const difficult = alwaysDifficult(action, conditions, carryingStateOf(actor));
-    return (baseCost, from, to, distance) => stepCost(baseCost, distance, difficult);
+    // On raised ground a step up or down is free (GAPS 338).
+    return (baseCost, from, to, distance) => {
+      const stepDistance = raisedStepDistance(token, action, from, to, distance);
+      return Number.isFinite(stepDistance) ? stepCost(baseCost, stepDistance, difficult) : Infinity;
+    };
   };
 }
 

@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000023",
+  "name": "Pouch of peppercorns",
+  "type": "gear",
+  "img": "icons/containers/bags/coinpouch-simple-leather-tan.webp",
+  "system": {
+    "description": "<p>A pouch of black peppercorns from beyond the Sundrinker Plains.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 30,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 23
+    }
+  }
+}

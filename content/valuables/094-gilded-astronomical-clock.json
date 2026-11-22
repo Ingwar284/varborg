@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000094",
+  "name": "Gilded astronomical clock",
+  "type": "gear",
+  "img": "icons/tools/navigation/hourglass-yellow.webp",
+  "system": {
+    "description": "<p>A table clock with a gilded dial showing the phases of Lun, the moon smaller on each turn.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 190,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 94
+    }
+  }
+}

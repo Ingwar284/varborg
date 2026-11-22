@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000071",
+  "name": "Gold-stamped ledger",
+  "type": "gear",
+  "img": "icons/sundries/books/book-embossed-clasp-gold-brown.webp",
+  "system": {
+    "description": "<p>A Countinghouse ledger bound in calfskin, its gold stamping worth more than its sums.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 100,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 71
+    }
+  }
+}

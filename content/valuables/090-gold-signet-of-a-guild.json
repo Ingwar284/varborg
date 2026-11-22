@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000090",
+  "name": "Gold signet of a guild",
+  "type": "gear",
+  "img": "icons/equipment/finger/ring-band-thick-rounded-gold.webp",
+  "system": {
+    "description": "<p>A guildmaster's gold signet of the Pewterers' Guildhall.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 170,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 90
+    }
+  }
+}

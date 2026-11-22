@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000043",
+  "name": "Smoked spectacles",
+  "type": "gear",
+  "img": "icons/commodities/treasure/lense-pipe-bronze.webp",
+  "system": {
+    "description": "<p>A pair of smoked spectacles of the kind the Moon-Watchers wear by day.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 43
+    }
+  }
+}

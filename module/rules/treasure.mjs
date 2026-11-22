@@ -17,6 +17,8 @@
  *   full repair at that lower tier, not as damaged armour.
  * - Halved coin is rounded down.
  * - A spell tome is a scroll item called a tome; learning it is by hand.
+ * - Valuables and trinkets are rolled on d100 lists of 100 each, the
+ *   Valuables and Trinkets compendiums (GAPS 341).
  *
  * Every roll goes through `roll(formula)`, an async function that returns
  * the total, so Foundry can show the dice and tests can load them.
@@ -44,6 +46,10 @@ export const SPOILS = [
   "grenade", "firePot", "poison", "rations", "rope", "lockpicks", "purse", "purse",
   "trinket", "trinket", "valuable", "scroll", "again"
 ];
+
+/** The dice of the Valuables and Trinkets lists (GAPS 341). */
+export const VALUABLE_DIE = "1d100";
+export const TRINKET_DIE = "1d100";
 
 /** Spell scrolls: the d4 spell list. */
 export const SCROLL_LISTS = ["arcane", "divine", "primal", "profane"];
@@ -203,10 +209,10 @@ export async function rollSpoils(roll, { weapons = 0 } = {}, depth = 0) {
       find.silver = await roll("3d10");
       break;
     case "trinket":
-      find.number = await roll("1d20");
+      find.number = await roll(TRINKET_DIE);
       break;
     case "valuable":
-      find.number = await roll("1d12");
+      find.number = await roll(VALUABLE_DIE);
       break;
     case "scroll":
       find.spell = await rollSpell(roll);
@@ -253,9 +259,9 @@ export async function rollTreasure({ size, region = "usual", mighty = false, wea
 
   const other = (kind, details) => finds.push({ source: "other", kind, ...details });
   const trinkets = await count(roll, dungeon.trinkets);
-  for (let i = 0; i < trinkets; i++) other("trinket", { number: await roll("1d20") });
+  for (let i = 0; i < trinkets; i++) other("trinket", { number: await roll(TRINKET_DIE) });
   const valuables = await count(roll, dungeon.valuables);
-  for (let i = 0; i < valuables; i++) other("valuable", { number: await roll("1d12") });
+  for (let i = 0; i < valuables; i++) other("valuable", { number: await roll(VALUABLE_DIE) });
   const scrolls = await count(roll, dungeon.scrolls);
   for (let i = 0; i < scrolls; i++) other("scroll", { spell: await rollSpell(roll) });
   if (dungeon.relic) other("relic", { number: await rollRelic(roll) });

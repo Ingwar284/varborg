@@ -62,6 +62,7 @@ import { aimArea, keepArea } from "../areas.mjs";
 import { deckWeaponOf, deckCount, throwPowerCards, loseFromDeck, suitChoices } from "../cards.mjs";
 import { ARCANA_POWERS } from "../rules/cards.mjs";
 import { cartomancerPower } from "../reading.mjs";
+import { withAnimation } from "../token-animations.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -521,7 +522,7 @@ async function rollPowerTest(actor, power) {
     content: cardContent,
     rolls: [roll, ...rolls],
     sound: CONFIG.sounds.dice,
-    flags: fortuneFlags(data)
+    flags: withAnimation(fortuneFlags(data), "power", { area: aimed.region })
   });
   // Draw for the querent, Read the room, The Thirteenth card (step 69c2).
   if (arcanaPower) await cartomancerPower(actor, arcanaPower, data.state.tier);

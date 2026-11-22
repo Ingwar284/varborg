@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000097",
+  "name": "Gold chalice",
+  "type": "gear",
+  "img": "icons/commodities/treasure/cup-trophy-gold.webp",
+  "system": {
+    "description": "<p>A gold chalice from a looted Divine chapel, engraved with Eres's open book.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 220,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 97
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000021",
+  "name": "Wax finger",
+  "type": "gear",
+  "img": "icons/sundries/lights/candle-unlit-bone-white.webp",
+  "system": {
+    "description": "<p>A finger of white wax, perfectly made, with a real fingernail.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 21
+    }
+  }
+}

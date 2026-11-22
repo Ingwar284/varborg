@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000081",
+  "name": "Ivory fan",
+  "type": "gear",
+  "img": "icons/commodities/treasure/trinket-wing-white.webp",
+  "system": {
+    "description": "<p>An ivory fan from the Theatre Infernalis, painted with dancing devils.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 130,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 81
+    }
+  }
+}

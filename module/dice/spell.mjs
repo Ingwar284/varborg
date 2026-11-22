@@ -53,6 +53,7 @@ import {
 } from "./power.mjs";
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
 import { aimArea, keepArea } from "../areas.mjs";
+import { withAnimation } from "../token-animations.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -341,7 +342,7 @@ export async function castSpell(actor, spell, { prayer = null } = {}) {
     content: cardContent,
     rolls: [...(lifeRoll ? [lifeRoll] : []), roll, ...rolls],
     sound: CONFIG.sounds.dice,
-    flags: fortuneFlags(data)
+    flags: withAnimation(fortuneFlags(data), "spell", { area: aimed.region })
   });
 
   // A Sustained or lasting spell's area stays on the map (lingering areas).

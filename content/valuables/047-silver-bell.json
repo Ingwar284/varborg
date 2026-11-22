@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000047",
+  "name": "Silver bell",
+  "type": "gear",
+  "img": "icons/commodities/treasure/token-silver-gem-cut.webp",
+  "system": {
+    "description": "<p>A small silver bell of the Silent Fraternity, its clapper removed.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 60,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 47
+    }
+  }
+}

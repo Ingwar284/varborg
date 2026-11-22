@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000056",
+  "name": "Gold-leaf icon",
+  "type": "gear",
+  "img": "icons/commodities/treasure/figurine-goddess.webp",
+  "system": {
+    "description": "<p>A small icon of Sol in gold leaf on cedar.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 75,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 56
+    }
+  }
+}

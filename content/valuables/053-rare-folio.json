@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000053",
+  "name": "Rare folio",
+  "type": "gear",
+  "img": "icons/sundries/books/book-embossed-roots-green.webp",
+  "system": {
+    "description": "<p>A folio from Melnor's Scrolls and Folios: a bestiary of the Heartlands, hand-coloured.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 70,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 53
+    }
+  }
+}

@@ -54,6 +54,8 @@ import { useUpNextAttackMarks, giveGloomOutcomes } from "../outcomes.mjs";
 import { featLoweredDamage } from "../rules/item-effects.mjs";
 import { riffledDamage } from "../rules/cards.mjs";
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
+import { withAnimation } from "../token-animations.mjs";
+import { defenceAnimation } from "../canvas/action-pose.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -100,7 +102,7 @@ export async function foeAttack(foe, item) {
     pipNote
   });
 
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: foe }), content });
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: foe }), content, flags: withAnimation({}, "attack", { ranged: item.system.kind !== "melee" }) });
 }
 
 /**
@@ -203,7 +205,7 @@ export async function rollDefence(actor, attack) {
     content,
     rolls: [roll, ...rolls],
     sound: CONFIG.sounds.dice,
-    flags: fortuneFlags(data)
+    flags: withAnimation(fortuneFlags(data), defenceAnimation(data.state.tier), { from: foe })
   });
 }
 
@@ -554,6 +556,7 @@ export async function raiseShield(actor) {
   const name = actor.items.get(shield.id)?.name;
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
+    flags: withAnimation({}, "shield"),
     content: `<div class="var-borg-card"><p>${i18n.format("VARBORG.Defence.Raised", {
       name: actor.name, shield: name, dr: signed(-shieldCover(shield, true))
     })}</p>`

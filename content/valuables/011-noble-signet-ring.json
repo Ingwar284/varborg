@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000011",
+  "name": "Noble signet ring",
+  "type": "gear",
+  "img": "icons/equipment/finger/ring-band-engraved-scrolls-gold.webp",
+  "system": {
+    "description": "<p>A noble house's signet ring (dangerous to sell in Emberglow).</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 150,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 11
+    }
+  }
+}

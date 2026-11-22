@@ -2,17 +2,18 @@
   "_id": "vbTableTrinket00",
   "name": "Trinkets",
   "img": "icons/svg/d20-black.svg",
-  "description": "<p>Rules 5 Treasure: small, strange things with a story attached. Trinkets fetch 1–10 s from a curious buyer.</p>",
-  "formula": "1d20",
+  "description": "<p>Rules 5 Treasure: roll d100. Small, strange things with a story attached. Trinkets fetch 1–10 s from a curious buyer (GAPS 341).</p>",
+  "formula": "1d100",
   "replacement": true,
   "displayRoll": true,
   "results": [
     {
       "_id": "vbTableTrR001000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A candle stub that never burns below halfway.</p>",
+      "type": "document",
+      "name": "Undying candle stub",
+      "img": "icons/sundries/lights/candle-unlit-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000001",
       "weight": 1,
       "range": [
         1,
@@ -22,10 +23,11 @@
     },
     {
       "_id": "vbTableTrR002000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A glass eye that weeps on the day before rain.</p>",
+      "type": "document",
+      "name": "Weeping glass eye",
+      "img": "icons/commodities/biological/eye-simple-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000002",
       "weight": 1,
       "range": [
         2,
@@ -35,10 +37,11 @@
     },
     {
       "_id": "vbTableTrR003000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A key to a door no one has found.</p>",
+      "type": "document",
+      "name": "Key to no door",
+      "img": "icons/sundries/misc/key-ornate-iron-black.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000003",
       "weight": 1,
       "range": [
         3,
@@ -48,10 +51,11 @@
     },
     {
       "_id": "vbTableTrR004000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A child's tin soldier with its face scratched off.</p>",
+      "type": "document",
+      "name": "Faceless tin soldier",
+      "img": "icons/commodities/treasure/figurine-idol.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000004",
       "weight": 1,
       "range": [
         4,
@@ -61,10 +65,11 @@
     },
     {
       "_id": "vbTableTrR005000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A Wickguard badge with a different name on the back.</p>",
+      "type": "document",
+      "name": "Wickguard badge",
+      "img": "icons/sundries/misc/badge-law-sheriff.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000005",
       "weight": 1,
       "range": [
         5,
@@ -74,10 +79,11 @@
     },
     {
       "_id": "vbTableTrR006000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A pressed flower that smells of a summer before the Gloaming.</p>",
+      "type": "document",
+      "name": "Pressed flower",
+      "img": "icons/commodities/flowers/daisy-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000006",
       "weight": 1,
       "range": [
         6,
@@ -87,10 +93,11 @@
     },
     {
       "_id": "vbTableTrR007000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A pocket mirror that shows the room a moment late.</p>",
+      "type": "document",
+      "name": "Late pocket mirror",
+      "img": "icons/sundries/survival/mirror-plain.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000007",
       "weight": 1,
       "range": [
         7,
@@ -100,10 +107,11 @@
     },
     {
       "_id": "vbTableTrR008000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A rosary of knucklebones, one too many.</p>",
+      "type": "document",
+      "name": "Knucklebone rosary",
+      "img": "icons/commodities/bones/bones-hand-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000008",
       "weight": 1,
       "range": [
         8,
@@ -113,10 +121,11 @@
     },
     {
       "_id": "vbTableTrR009000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A brass cog that turns slowly by itself.</p>",
+      "type": "document",
+      "name": "Turning brass cog",
+      "img": "icons/commodities/treasure/token-brass-round.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000009",
       "weight": 1,
       "range": [
         9,
@@ -126,10 +135,11 @@
     },
     {
       "_id": "vbTableTrR010000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A page torn from the Great Archives, written in a hand you know.</p>",
+      "type": "document",
+      "name": "Archive page",
+      "img": "icons/sundries/documents/document-writing-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000010",
       "weight": 1,
       "range": [
         10,
@@ -139,10 +149,11 @@
     },
     {
       "_id": "vbTableTrR011000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A music box that plays three notes and stops.</p>",
+      "type": "document",
+      "name": "Three-note music box",
+      "img": "icons/commodities/treasure/puzzle-cube.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000011",
       "weight": 1,
       "range": [
         11,
@@ -152,10 +163,11 @@
     },
     {
       "_id": "vbTableTrR012000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A pouch of grave soil from Harkin's Last Hall.</p>",
+      "type": "document",
+      "name": "Pouch of grave soil",
+      "img": "icons/containers/bags/coinpouch-simple-leather-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000012",
       "weight": 1,
       "range": [
         12,
@@ -165,10 +177,11 @@
     },
     {
       "_id": "vbTableTrR013000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A coin with two heads, both of them yours.</p>",
+      "type": "document",
+      "name": "Two-headed coin",
+      "img": "icons/commodities/currency/coin-embossed-skull-silver.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000013",
       "weight": 1,
       "range": [
         13,
@@ -178,10 +191,11 @@
     },
     {
       "_id": "vbTableTrR014000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A wax seal of a house that no longer exists.</p>",
+      "type": "document",
+      "name": "Seal of a lost house",
+      "img": "icons/sundries/documents/envelope-sealed-red-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000014",
       "weight": 1,
       "range": [
         14,
@@ -191,10 +205,11 @@
     },
     {
       "_id": "vbTableTrR015000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A soot-black feather that is warm to the touch.</p>",
+      "type": "document",
+      "name": "Warm black feather",
+      "img": "icons/commodities/treasure/trinket-wing-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000015",
       "weight": 1,
       "range": [
         15,
@@ -204,10 +219,11 @@
     },
     {
       "_id": "vbTableTrR016000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A tooth with a tiny map carved into it.</p>",
+      "type": "document",
+      "name": "Map-carved tooth",
+      "img": "icons/commodities/bones/bone-jaw-teeth-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000016",
       "weight": 1,
       "range": [
         16,
@@ -217,10 +233,11 @@
     },
     {
       "_id": "vbTableTrR017000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A ticket to a play at the Seven Visages, for a performance forty years ago.</p>",
+      "type": "document",
+      "name": "Old theatre ticket",
+      "img": "icons/sundries/misc/admission-ticket-grey.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000017",
       "weight": 1,
       "range": [
         17,
@@ -230,10 +247,11 @@
     },
     {
       "_id": "vbTableTrR018000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A vial of Gaslake water that glows when shaken.</p>",
+      "type": "document",
+      "name": "Vial of Gaslake water",
+      "img": "icons/consumables/potions/bottle-conical-corked-cyan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000018",
       "weight": 1,
       "range": [
         18,
@@ -243,10 +261,11 @@
     },
     {
       "_id": "vbTableTrR019000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A lucky charm. Once ever, you may reroll one die; then it crumbles.</p>",
+      "type": "document",
+      "name": "Lucky charm",
+      "img": "icons/commodities/treasure/token-engraved-question-green.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000019",
       "weight": 1,
       "range": [
         19,
@@ -256,14 +275,1135 @@
     },
     {
       "_id": "vbTableTrR020000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A small brass lantern-hook shaped like a hand. Hung on it, a lantern never blows out in wind.</p>",
+      "type": "document",
+      "name": "Brass lantern-hook",
+      "img": "icons/commodities/biological/hand-yellow-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000020",
       "weight": 1,
       "range": [
         20,
         20
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR021000",
+      "type": "document",
+      "name": "Wax finger",
+      "img": "icons/sundries/lights/candle-unlit-bone-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000021",
+      "weight": 1,
+      "range": [
+        21,
+        21
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR022000",
+      "type": "document",
+      "name": "Spent match",
+      "img": "icons/commodities/treasure/case-red-silver.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000022",
+      "weight": 1,
+      "range": [
+        22,
+        22
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR023000",
+      "type": "document",
+      "name": "Child's drawing",
+      "img": "icons/sundries/documents/paper-plain-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000023",
+      "weight": 1,
+      "range": [
+        23,
+        23
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR024000",
+      "type": "document",
+      "name": "Button of the Pale Regent",
+      "img": "icons/commodities/treasure/token-brass-round.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000024",
+      "weight": 1,
+      "range": [
+        24,
+        24
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR025000",
+      "type": "document",
+      "name": "Lantern-maker's sketch",
+      "img": "icons/sundries/documents/blueprint-magical-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000025",
+      "weight": 1,
+      "range": [
+        25,
+        25
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR026000",
+      "type": "document",
+      "name": "Bottled whisper",
+      "img": "icons/consumables/potions/bottle-corked-empty.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000026",
+      "weight": 1,
+      "range": [
+        26,
+        26
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR027000",
+      "type": "document",
+      "name": "Cracked monocle",
+      "img": "icons/commodities/treasure/lense-pipe-bronze.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000027",
+      "weight": 1,
+      "range": [
+        27,
+        27
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR028000",
+      "type": "document",
+      "name": "Gaol tally stick",
+      "img": "icons/commodities/bones/bone-simple-white-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000028",
+      "weight": 1,
+      "range": [
+        28,
+        28
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR029000",
+      "type": "document",
+      "name": "Bent nail",
+      "img": "icons/commodities/metal/fragments-steel-ring.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000029",
+      "weight": 1,
+      "range": [
+        29,
+        29
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR030000",
+      "type": "document",
+      "name": "Doll's shoe",
+      "img": "icons/commodities/cloth/cloth-scraps-plain.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000030",
+      "weight": 1,
+      "range": [
+        30,
+        30
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR031000",
+      "type": "document",
+      "name": "Ash-cult prayer card",
+      "img": "icons/sundries/gaming/rune-card.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000031",
+      "weight": 1,
+      "range": [
+        31,
+        31
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR032000",
+      "type": "document",
+      "name": "Wedding band of tin",
+      "img": "icons/equipment/finger/ring-band-copper.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000032",
+      "weight": 1,
+      "range": [
+        32,
+        32
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR033000",
+      "type": "document",
+      "name": "Pawn ticket",
+      "img": "icons/sundries/misc/admission-ticket-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000033",
+      "weight": 1,
+      "range": [
+        33,
+        33
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR034000",
+      "type": "document",
+      "name": "Scrap of a map",
+      "img": "icons/tools/navigation/map-simple-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000034",
+      "weight": 1,
+      "range": [
+        34,
+        34
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR035000",
+      "type": "document",
+      "name": "Bell without a clapper",
+      "img": "icons/commodities/treasure/token-silver-gem-cut.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000035",
+      "weight": 1,
+      "range": [
+        35,
+        35
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR036000",
+      "type": "document",
+      "name": "Stopped clock hands",
+      "img": "icons/tools/navigation/watch-simple-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000036",
+      "weight": 1,
+      "range": [
+        36,
+        36
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR037000",
+      "type": "document",
+      "name": "Lock of red hair",
+      "img": "icons/sundries/documents/document-letter-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000037",
+      "weight": 1,
+      "range": [
+        37,
+        37
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR038000",
+      "type": "document",
+      "name": "Painted pebble",
+      "img": "icons/commodities/treasure/token-carved-stone-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000038",
+      "weight": 1,
+      "range": [
+        38,
+        38
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR039000",
+      "type": "document",
+      "name": "Rusted spur",
+      "img": "icons/commodities/metal/fragments-steel-barbed.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000039",
+      "weight": 1,
+      "range": [
+        39,
+        39
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR040000",
+      "type": "document",
+      "name": "Gasman's valve",
+      "img": "icons/commodities/metal/hinge-brass.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000040",
+      "weight": 1,
+      "range": [
+        40,
+        40
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR041000",
+      "type": "document",
+      "name": "Inkmite in amber",
+      "img": "icons/commodities/gems/gem-amber-insect-orange.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000041",
+      "weight": 1,
+      "range": [
+        41,
+        41
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR042000",
+      "type": "document",
+      "name": "Pocket almanac",
+      "img": "icons/sundries/books/book-plain-orange.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000042",
+      "weight": 1,
+      "range": [
+        42,
+        42
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR043000",
+      "type": "document",
+      "name": "Smoked spectacles",
+      "img": "icons/commodities/treasure/lense-pipe-bronze.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000043",
+      "weight": 1,
+      "range": [
+        43,
+        43
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR044000",
+      "type": "document",
+      "name": "Wooden horse",
+      "img": "icons/commodities/treasure/figurine-elk.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000044",
+      "weight": 1,
+      "range": [
+        44,
+        44
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR045000",
+      "type": "document",
+      "name": "Mourning brooch",
+      "img": "icons/commodities/treasure/brooch-shield-grey.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000045",
+      "weight": 1,
+      "range": [
+        45,
+        45
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR046000",
+      "type": "document",
+      "name": "Unsent letter",
+      "img": "icons/sundries/documents/envelope-sealed-red-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000046",
+      "weight": 1,
+      "range": [
+        46,
+        46
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR047000",
+      "type": "document",
+      "name": "Cork of a famous bottle",
+      "img": "icons/commodities/treasure/token-carved-stone-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000047",
+      "weight": 1,
+      "range": [
+        47,
+        47
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR048000",
+      "type": "document",
+      "name": "Tiny iron crown",
+      "img": "icons/commodities/treasure/crown-gold-satin-gems-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000048",
+      "weight": 1,
+      "range": [
+        48,
+        48
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR049000",
+      "type": "document",
+      "name": "Bird skull",
+      "img": "icons/commodities/bones/beak-hooked-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000049",
+      "weight": 1,
+      "range": [
+        49,
+        49
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR050000",
+      "type": "document",
+      "name": "Gambler's chip",
+      "img": "icons/sundries/gaming/gaming-set-chips.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000050",
+      "weight": 1,
+      "range": [
+        50,
+        50
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR051000",
+      "type": "document",
+      "name": "Ferry token",
+      "img": "icons/commodities/currency/coin-engraved-waves-copper.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000051",
+      "weight": 1,
+      "range": [
+        51,
+        51
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR052000",
+      "type": "document",
+      "name": "Hollow walnut",
+      "img": "icons/commodities/treasure/egg-ornate-green-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000052",
+      "weight": 1,
+      "range": [
+        52,
+        52
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR053000",
+      "type": "document",
+      "name": "Shard of stained glass",
+      "img": "icons/commodities/gems/gem-fragments-teal.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000053",
+      "weight": 1,
+      "range": [
+        53,
+        53
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR054000",
+      "type": "document",
+      "name": "Recipe card",
+      "img": "icons/sundries/documents/document-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000054",
+      "weight": 1,
+      "range": [
+        54,
+        54
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR055000",
+      "type": "document",
+      "name": "Thimble of salt",
+      "img": "icons/commodities/treasure/token-silver-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000055",
+      "weight": 1,
+      "range": [
+        55,
+        55
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR056000",
+      "type": "document",
+      "name": "Knotted cord",
+      "img": "icons/sundries/survival/rope-coil-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000056",
+      "weight": 1,
+      "range": [
+        56,
+        56
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR057000",
+      "type": "document",
+      "name": "Ship in a bottle",
+      "img": "icons/consumables/potions/bottle-round-corked-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000057",
+      "weight": 1,
+      "range": [
+        57,
+        57
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR058000",
+      "type": "document",
+      "name": "Lantern shutter",
+      "img": "icons/sundries/lights/lantern-bullseye-signal-copper.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000058",
+      "weight": 1,
+      "range": [
+        58,
+        58
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR059000",
+      "type": "document",
+      "name": "Stuffed mouse",
+      "img": "icons/commodities/treasure/figurine-rabbit.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000059",
+      "weight": 1,
+      "range": [
+        59,
+        59
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR060000",
+      "type": "document",
+      "name": "Card from a broken deck",
+      "img": "icons/sundries/gaming/playing-cards-grey.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000060",
+      "weight": 1,
+      "range": [
+        60,
+        60
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR061000",
+      "type": "document",
+      "name": "Rope from a gibbet",
+      "img": "icons/sundries/survival/rope-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000061",
+      "weight": 1,
+      "range": [
+        61,
+        61
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR062000",
+      "type": "document",
+      "name": "Tithe receipt",
+      "img": "icons/sundries/documents/document-official-capital.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000062",
+      "weight": 1,
+      "range": [
+        62,
+        62
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR063000",
+      "type": "document",
+      "name": "Glass marble",
+      "img": "icons/commodities/treasure/glass-cube-teal.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000063",
+      "weight": 1,
+      "range": [
+        63,
+        63
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR064000",
+      "type": "document",
+      "name": "Petrified loaf",
+      "img": "icons/commodities/treasure/tablet-stone-grey-pink.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000064",
+      "weight": 1,
+      "range": [
+        64,
+        64
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR065000",
+      "type": "document",
+      "name": "Fishhook necklace",
+      "img": "icons/equipment/neck/choker-chain-thin-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000065",
+      "weight": 1,
+      "range": [
+        65,
+        65
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR066000",
+      "type": "document",
+      "name": "Orphan's mitten",
+      "img": "icons/commodities/cloth/cloth-patterned-teal.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000066",
+      "weight": 1,
+      "range": [
+        66,
+        66
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR067000",
+      "type": "document",
+      "name": "Coin of a dead city",
+      "img": "icons/commodities/currency/coin-inset-skull-copper.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000067",
+      "weight": 1,
+      "range": [
+        67,
+        67
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR068000",
+      "type": "document",
+      "name": "Miniature coffin",
+      "img": "icons/sundries/misc/tombstone.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000068",
+      "weight": 1,
+      "range": [
+        68,
+        68
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR069000",
+      "type": "document",
+      "name": "Hymn-sheet",
+      "img": "icons/sundries/documents/document-symbol-circle-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000069",
+      "weight": 1,
+      "range": [
+        69,
+        69
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR070000",
+      "type": "document",
+      "name": "Stopper of ember-glass",
+      "img": "icons/commodities/gems/gem-faceted-round-teal.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000070",
+      "weight": 1,
+      "range": [
+        70,
+        70
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR071000",
+      "type": "document",
+      "name": "Burnt-out fuse",
+      "img": "icons/sundries/survival/fire-lighter-torch.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000071",
+      "weight": 1,
+      "range": [
+        71,
+        71
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR072000",
+      "type": "document",
+      "name": "Pipe of bone",
+      "img": "icons/sundries/misc/pipe-bone.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000072",
+      "weight": 1,
+      "range": [
+        72,
+        72
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR073000",
+      "type": "document",
+      "name": "Lost tooth in a box",
+      "img": "icons/commodities/treasure/case-red-silver.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000073",
+      "weight": 1,
+      "range": [
+        73,
+        73
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR074000",
+      "type": "document",
+      "name": "Gear of a stopped clock",
+      "img": "icons/commodities/metal/hinge-brass.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000074",
+      "weight": 1,
+      "range": [
+        74,
+        74
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR075000",
+      "type": "document",
+      "name": "Scrimshaw tooth",
+      "img": "icons/commodities/bones/bone-jaw-teeth-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000075",
+      "weight": 1,
+      "range": [
+        75,
+        75
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR076000",
+      "type": "document",
+      "name": "Prisoner's chess piece",
+      "img": "icons/sundries/gaming/chess-knight-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000076",
+      "weight": 1,
+      "range": [
+        76,
+        76
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR077000",
+      "type": "document",
+      "name": "Blank calling card",
+      "img": "icons/sundries/documents/document-bound-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000077",
+      "weight": 1,
+      "range": [
+        77,
+        77
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR078000",
+      "type": "document",
+      "name": "Owl pellet",
+      "img": "icons/commodities/treasure/figurine-owl.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000078",
+      "weight": 1,
+      "range": [
+        78,
+        78
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR079000",
+      "type": "document",
+      "name": "Splinter of a gallows",
+      "img": "icons/commodities/bones/bone-broken-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000079",
+      "weight": 1,
+      "range": [
+        79,
+        79
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR080000",
+      "type": "document",
+      "name": "Ribbon of the Sword of State",
+      "img": "icons/commodities/treasure/medal-ribbon-gold-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000080",
+      "weight": 1,
+      "range": [
+        80,
+        80
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR081000",
+      "type": "document",
+      "name": "Dried sea-star",
+      "img": "icons/commodities/treasure/pearl-shell.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000081",
+      "weight": 1,
+      "range": [
+        81,
+        81
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR082000",
+      "type": "document",
+      "name": "Hourglass of black sand",
+      "img": "icons/tools/navigation/hourglass.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000082",
+      "weight": 1,
+      "range": [
+        82,
+        82
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR083000",
+      "type": "document",
+      "name": "Candle-snuffer",
+      "img": "icons/sundries/lights/candle-unlit-yellow.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000083",
+      "weight": 1,
+      "range": [
+        83,
+        83
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR084000",
+      "type": "document",
+      "name": "Smudged contract",
+      "img": "icons/sundries/documents/document-sealed-signatures-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000084",
+      "weight": 1,
+      "range": [
+        84,
+        84
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR085000",
+      "type": "document",
+      "name": "Lantern-shepherd's crook-tip",
+      "img": "icons/commodities/metal/arrowhead-steel.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000085",
+      "weight": 1,
+      "range": [
+        85,
+        85
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR086000",
+      "type": "document",
+      "name": "Smiling mask",
+      "img": "icons/commodities/treasure/mask-wood-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000086",
+      "weight": 1,
+      "range": [
+        86,
+        86
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR087000",
+      "type": "document",
+      "name": "Box of dead moths",
+      "img": "icons/commodities/treasure/box-jade-tassel.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000087",
+      "weight": 1,
+      "range": [
+        87,
+        87
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR088000",
+      "type": "document",
+      "name": "Knife-in-the-Dark token",
+      "img": "icons/commodities/currency/coin-inset-one-wood.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000088",
+      "weight": 1,
+      "range": [
+        88,
+        88
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR089000",
+      "type": "document",
+      "name": "Child's tooth necklace",
+      "img": "icons/equipment/neck/choker-carved-bone.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000089",
+      "weight": 1,
+      "range": [
+        89,
+        89
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR090000",
+      "type": "document",
+      "name": "Woven hair bracelet",
+      "img": "icons/commodities/cloth/cloth-roll-worn-green.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000090",
+      "weight": 1,
+      "range": [
+        90,
+        90
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR091000",
+      "type": "document",
+      "name": "Lost glove",
+      "img": "icons/commodities/cloth/cloth-bolt-grey.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000091",
+      "weight": 1,
+      "range": [
+        91,
+        91
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR092000",
+      "type": "document",
+      "name": "Glass eye of a doll",
+      "img": "icons/commodities/biological/eye-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000092",
+      "weight": 1,
+      "range": [
+        92,
+        92
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR093000",
+      "type": "document",
+      "name": "Postcard of Emberglow",
+      "img": "icons/sundries/documents/document-letter-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000093",
+      "weight": 1,
+      "range": [
+        93,
+        93
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR094000",
+      "type": "document",
+      "name": "Iron horseshoe",
+      "img": "icons/sundries/misc/horseshoe-iron.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000094",
+      "weight": 1,
+      "range": [
+        94,
+        94
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR095000",
+      "type": "document",
+      "name": "Sundial",
+      "img": "icons/tools/navigation/compass-worn-copper.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000095",
+      "weight": 1,
+      "range": [
+        95,
+        95
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR096000",
+      "type": "document",
+      "name": "Cut braid",
+      "img": "icons/sundries/survival/rope-braided-yellow.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000096",
+      "weight": 1,
+      "range": [
+        96,
+        96
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR097000",
+      "type": "document",
+      "name": "Dried rose",
+      "img": "icons/commodities/flowers/buds-black-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000097",
+      "weight": 1,
+      "range": [
+        97,
+        97
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR098000",
+      "type": "document",
+      "name": "Rat-catcher's bell",
+      "img": "icons/commodities/treasure/token-brass-round.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000098",
+      "weight": 1,
+      "range": [
+        98,
+        98
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR099000",
+      "type": "document",
+      "name": "Note in a bottle",
+      "img": "icons/consumables/potions/bottle-pear-corked-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000099",
+      "weight": 1,
+      "range": [
+        99,
+        99
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableTrR100000",
+      "type": "document",
+      "name": "Cairn-stone",
+      "img": "icons/commodities/treasure/token-carved-stone-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.trinkets.Item.vbTrinket0000100",
+      "weight": 1,
+      "range": [
+        100,
+        100
       ],
       "drawn": false
     }

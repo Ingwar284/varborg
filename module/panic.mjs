@@ -34,6 +34,7 @@ import { endsAfterHours, hoursLeft, hasEnded } from "./rules/calendar.mjs";
 import { runItemHooks, itemHooks } from "./effects.mjs";
 import { isClaimed, claimOnce } from "./card-once.mjs";
 import { postSmallCard } from "./chat-card.mjs";
+import { withAnimation } from "./token-animations.mjs";
 
 const { renderTemplate } = foundry.applications.handlebars;
 
@@ -460,7 +461,8 @@ async function postResult(actor, id, lines, rolls, rolled = null) {
     flavor: i18n.localize("VARBORG.Panic.Title"),
     content,
     rolls,
-    sound: rolls.length ? CONFIG.sounds.dice : undefined
+    sound: rolls.length ? CONFIG.sounds.dice : undefined,
+    flags: withAnimation({}, "tremble")
   });
 }
 

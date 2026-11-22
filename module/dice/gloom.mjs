@@ -39,6 +39,7 @@ import { useUpNextAttackMarks, outcomeInputs, gloomGivesText } from "../outcomes
 import { featLoweredDamage } from "../rules/item-effects.mjs";
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
 import { aimArea } from "../areas.mjs";
+import { withAnimation } from "../token-animations.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -78,7 +79,8 @@ export async function useGloomAbility(foe, power) {
     return;
   }
   // An area of effect: aim it, and every creature it catches is targeted (playtest feedback).
-  if (!(await aimArea(foe, power)).go) return;
+  const aimed = await aimArea(foe, power);
+  if (!aimed.go) return;
   if (use.gloom) {
     const left = getPools()[POOL.GLOOM];
     if (!canPay(left, use.gloom)) {
@@ -127,7 +129,7 @@ export async function useGloomAbility(foe, power) {
       pipNote
     ].filter(Boolean)
   });
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: foe }), content, rolls: sharedRolls, sound: sharedRolls.length ? CONFIG.sounds.dice : null });
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: foe }), content, rolls: sharedRolls, sound: sharedRolls.length ? CONFIG.sounds.dice : null, flags: withAnimation({}, "power", { area: aimed.region }) });
 }
 
 /**

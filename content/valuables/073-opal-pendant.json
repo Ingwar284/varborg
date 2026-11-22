@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000073",
+  "name": "Opal pendant",
+  "type": "gear",
+  "img": "icons/equipment/neck/amulet-round-gold-green-blue.webp",
+  "system": {
+    "description": "<p>An opal pendant that shows a different colour in lamplight and in daylight.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 110,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 73
+    }
+  }
+}

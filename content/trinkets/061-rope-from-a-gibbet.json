@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000061",
+  "name": "Rope from a gibbet",
+  "type": "gear",
+  "img": "icons/sundries/survival/rope-brown.webp",
+  "system": {
+    "description": "<p>A short length of rope from a gibbet, frayed at both ends.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 61
+    }
+  }
+}

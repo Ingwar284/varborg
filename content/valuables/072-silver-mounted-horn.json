@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000072",
+  "name": "Silver-mounted horn",
+  "type": "gear",
+  "img": "icons/sundries/survival/horn-drinking-corked.webp",
+  "system": {
+    "description": "<p>A drinking horn mounted in silver, from the Golden Horn's own shelf.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 100,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 72
+    }
+  }
+}

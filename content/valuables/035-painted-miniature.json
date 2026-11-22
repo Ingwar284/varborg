@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000035",
+  "name": "Painted miniature",
+  "type": "gear",
+  "img": "icons/commodities/treasure/plaque-wood-leaves.webp",
+  "system": {
+    "description": "<p>A painted miniature of a young woman, framed in gilt, the back inscribed \"Return\".</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 45,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 35
+    }
+  }
+}

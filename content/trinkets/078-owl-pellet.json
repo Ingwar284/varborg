@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000078",
+  "name": "Owl pellet",
+  "type": "gear",
+  "img": "icons/commodities/treasure/figurine-owl.webp",
+  "system": {
+    "description": "<p>An owl pellet with a tiny silver ring inside.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 78
+    }
+  }
+}

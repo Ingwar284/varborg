@@ -11,8 +11,8 @@
  *   makes the move for them, through the system's socket. A Dark Master
  *   must be logged in for that.
  * - A chest's silver (such as rolled treasure) is taken whole with the
- *   Take the silver button, by the player's token standing next to it, or
- *   shared with Split evenly: each player logged in gets the same whole
+ *   Take the silver button, or in part with Take an amount, by the
+ *   player's token standing next to it, or shared with Split evenly: each player logged in gets the same whole
  *   amount on their own character (User Configuration), and what is left
  *   over stays in the chest.
  * - Dragging an item onto the scene puts it in a new chest token there,
@@ -20,9 +20,11 @@
  *   drop items from their own sheets); one from the Items sidebar or a
  *   compendium is copied (Dark Master only). The tokens all come from one
  *   world chest actor, "Dropped items", made the first time it is needed.
+ * - Once a chest has no silver and no items left, its token removes itself.
  */
 
-import { canHold, isNextTo } from "./rules/chests.mjs";
+import { canHold, isEmptyChest, isNextTo, silverTaken } from "./rules/chests.mjs";
+import { VB_DIALOG_CLASSES } from "./dialog.mjs";
 import { splitSilver } from "./rules/treasure.mjs";
 import { movedItemData } from "./vehicles.mjs";
 import { oneAtATime, inOrder } from "./busy.mjs";
@@ -37,6 +39,39 @@ export function registerChests() {
   Hooks.once("ready", () => game.socket.on(SOCKET, onSocketMessage));
   Hooks.on("dropActorSheetData", onDropActorSheetData);
   Hooks.on("dropCanvasData", onDropCanvasData);
+  // An emptied chest's token removes itself.
+  Hooks.on("deleteItem", item => removeIfEmpty(item.parent));
+  Hooks.on("updateActor", (actor, changes) => {
+    if (foundry.utils.hasProperty(changes, "system.silver")) removeIfEmpty(actor);
+  });
+  // A removed chest's sheet closes for everyone who had it open.
+  Hooks.on("deleteToken", token => {
+    if (!isChest(token.actor)) return;
+    const sheet = token.actor.sheet;
+    if (sheet?.rendered) sheet.close();
+  });
+}
+
+/** The chest tokens already being removed, so each is removed once. */
+const removing = new Set();
+
+/**
+ * When a chest has just lost its last item or silver, its token is removed
+ * from the scene (for a chest linked to a world actor: every token of it).
+ * Only the active Dark Master's Foundry does this. Called after an item
+ * leaves a chest or its silver changes, never when a chest is placed.
+ * @param {Actor} actor
+ */
+async function removeIfEmpty(actor) {
+  if (!isChest(actor) || game.user !== game.users.activeGM) return;
+  if (!isEmptyChest(actor.system.silver, actor.items.size)) return;
+  const tokens = actor.isToken ? [actor.token] : actor.getDependentTokens({ linked: true });
+  for (const token of tokens) {
+    if (!token?.parent || removing.has(token.uuid)) continue;
+    removing.add(token.uuid);
+    try { await token.delete(); }
+    finally { removing.delete(token.uuid); }
+  }
 }
 
 /** Is this actor a chest? */
@@ -169,27 +204,64 @@ async function transfer(item, target) {
 }
 
 /**
- * Take all of a chest's silver: it goes to the user's token standing next
- * to the chest (the selected one first). The Dark Master's Foundry makes
- * the change.
+ * The actor that would take a chest's silver: the user's token standing
+ * next to the chest (the selected one first). Warns and returns null if
+ * there is none, or if no Dark Master is logged in to make the change.
  * @param {Actor} chest
+ * @returns {Actor|null}
  */
-export async function takeSilver(chest) {
+function silverTaker(chest) {
   const i18n = game.i18n;
-  if (!(chest.system.silver > 0)) return;
   const chestToken = chest.token ?? chest.getActiveTokens(false, true)[0];
   const taker = chestToken
     ? userTokens(chestToken.parent).find(token => tokensNextTo(token, chestToken))?.actor
     : null;
   if (!taker || typeof taker.system?.silver !== "number") {
     ui.notifications.warn(i18n.format("VARBORG.Chest.NoSilverTaker", { name: chest.name }));
-    return;
+    return null;
   }
   if (!game.users.activeGM) {
     ui.notifications.warn(i18n.localize("VARBORG.Chest.NeedGM"));
-    return;
+    return null;
   }
-  game.socket.emit(SOCKET, { action: "chestSilver", chestUuid: chest.uuid, targetUuid: taker.uuid, userId: game.user.id });
+  return taker;
+}
+
+/**
+ * Take a chest's silver, all of it or an amount: it goes to the user's
+ * token standing next to the chest (the selected one first). The Dark
+ * Master's Foundry makes the change.
+ * @param {Actor} chest
+ * @param {number} [amount]  How much; all of it when left out.
+ */
+export async function takeSilver(chest, amount) {
+  if (!(chest.system.silver > 0)) return;
+  const taker = silverTaker(chest);
+  if (!taker) return;
+  game.socket.emit(SOCKET, { action: "chestSilver", chestUuid: chest.uuid, targetUuid: taker.uuid, amount, userId: game.user.id });
+}
+
+/**
+ * Take an amount of a chest's silver: a dialog asks how much (no more than
+ * the chest holds), then it is taken as with takeSilver.
+ * @param {Actor} chest
+ */
+export async function takeSomeSilver(chest) {
+  const i18n = game.i18n;
+  const silver = chest.system.silver ?? 0;
+  if (!(silver > 0) || !silverTaker(chest)) return;
+  const data = await foundry.applications.api.DialogV2.input({
+    classes: VB_DIALOG_CLASSES,
+    window: { title: i18n.format("VARBORG.Chest.TakeAmountTitle", { name: chest.name }), icon: "fa-solid fa-hand-holding-dollar" },
+    position: { width: 320 },
+    content: `<div class="form-group"><label>${i18n.format("VARBORG.Chest.TakeAmountLabel", { silver })}</label>`
+      + `<input type="number" name="amount" value="${silver}" min="1" max="${silver}" step="1" autofocus></div>`,
+    ok: { label: "VARBORG.Chest.TakeAmountOk", icon: "fa-solid fa-coins" },
+    rejectClose: false
+  });
+  if (!data) return;
+  const amount = silverTaken(chest.system.silver, data.amount);
+  if (amount > 0) await takeSilver(chest, amount);
 }
 
 /**
@@ -254,9 +326,9 @@ async function moveSilver(message) {
   const target = await fromUuid(message.targetUuid);
   if (!user || !isChest(chest) || !(target instanceof foundry.documents.Actor)) return;
   if (!target.testUserPermission(user, "OWNER") || typeof target.system.silver !== "number") return;
-  const silver = chest.system.silver;
+  const silver = silverTaken(chest.system.silver, message.amount);
   if (!(silver > 0)) return;
-  await chest.update({ "system.silver": 0 });
+  await chest.update({ "system.silver": chest.system.silver - silver });
   await target.update({ "system.silver": target.system.silver + silver });
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: target }),

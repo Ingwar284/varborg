@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000039",
+  "name": "Gold tooth",
+  "type": "gear",
+  "img": "icons/commodities/bones/bone-jaw-teeth-beige.webp",
+  "system": {
+    "description": "<p>A gold tooth, pulled with some of the jaw still on it.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 50,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 39
+    }
+  }
+}

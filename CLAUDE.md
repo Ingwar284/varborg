@@ -65,8 +65,8 @@ language. Work in small steps and tell me how to test each one in Foundry.
 - Action symbols: ◈ action, ↻ reaction, ◇ free action, 🟒 ember, ☾ gloom.
 - Damage types (fifteen, GAPS 289): bludgeoning, piercing, slashing; acid,
   cold, electricity, fire, sonic, force, light, dark; spirit, mental,
-  poison, bleed. Bleed is only persistent; persistent types are fire,
-  bleed, acid and poison.
+  poison, bleed. Bleed is only persistent; persistent damage can be of
+  any type (GAPS 336).
 - Conditions: only those listed in rules section 3.13.
 
 ## Working rules

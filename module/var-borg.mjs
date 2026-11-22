@@ -50,6 +50,7 @@ import { registerLasting } from "./lasting.mjs";
 import { registerAreaCleanup, registerAreaQuery } from "./areas.mjs";
 import { registerConditions } from "./conditions.mjs";
 import { registerDarkness } from "./darkness.mjs";
+import { rollSpoilsOnCreate } from "./foe-loot.mjs";
 import { registerPersistentDamage } from "./persistent.mjs";
 import { registerAgony } from "./agony.mjs";
 import { registerDeathsDoor } from "./deaths-door.mjs";
@@ -73,6 +74,16 @@ import { registerCards, registerCardsCleanup } from "./cards.mjs";
 import { registerArcanaCards } from "./arcana-cards.mjs";
 import { registerCardsStrip } from "./cards-strip.mjs";
 import { registerMovement } from "./movement.mjs";
+import { registerTacticsView } from "./canvas/tactics-view.mjs";
+import { registerTacticsTerrain } from "./canvas/tactics-terrain.mjs";
+import { registerTacticsWalls } from "./canvas/tactics-walls.mjs";
+import { registerHeightPainter } from "./canvas/height-painter.mjs";
+import { registerTacticsWeather } from "./canvas/tactics-weather.mjs";
+import { registerTacticsSpotlight } from "./canvas/tactics-spotlight.mjs";
+import { registerTacticsControls } from "./canvas/tactics-controls.mjs";
+import { registerTacticsProps } from "./canvas/tactics-props.mjs";
+import { registerFlatRelief } from "./canvas/flat-relief.mjs";
+import { registerTokenAnimations } from "./token-animations.mjs";
 import { registerChatRolls } from "./chat-rolls.mjs";
 import { registerItemChatHelpers } from "./item-chat.mjs";
 import { registerStage } from "./stage.mjs";
@@ -161,6 +172,8 @@ Hooks.once("init", () => {
   registerPersistentDamage();
   // In Darkness: a marker from the scene's lighting, Bane on all tests (rules 3.15).
   registerDarkness();
+  // A foe put on the scene rolls its spoils (GAPS 337).
+  Hooks.on("createToken", rollSpoilsOnCreate);
   registerMood();
   // Scene weather effects for every weather kind and hazard, and scenes
   // that follow today's weather (step 63).
@@ -201,6 +214,26 @@ Hooks.once("init", () => {
   registerChests();
   // Movement: speeds, movement types and what moves cost (rules 3.7).
   registerMovement();
+  // Token animations: attacks lunge, powers and spells glow, damage shakes.
+  registerTokenAnimations();
+  // The tactics view: a personal tilted, diamond-shaped battlemap (visual only).
+  registerTacticsView();
+  // Raised ground in the tactics view, from Regions with a top elevation.
+  registerTacticsTerrain();
+  // Standing walls and doors in the tactics view, from the scene's walls.
+  registerTacticsWalls();
+  // The height painter in the Regions controls: paint terrain Regions square by square.
+  registerHeightPainter();
+  // Rain and snow fall straight down the screen in the tactics view.
+  registerTacticsWeather();
+  // The turn spotlight in the tactics view: a gold ring and marker on the figure whose turn it is.
+  registerTacticsSpotlight();
+  // The tactics view's fold-out buttons, smooth turning and showcase mode.
+  registerTacticsControls();
+  // Tiles marked to stand up are drawn upright in the tactics view (trees, pillars, statues).
+  registerTacticsProps();
+  // Raised and sunken ground shown on the flat map: hachures, cast shadow and a height tag.
+  registerFlatRelief();
   // Quick roll buttons above the chat message box.
   registerChatRolls();
   registerItemChatHelpers();

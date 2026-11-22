@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000093",
+  "name": "Ruby brooch",
+  "type": "gear",
+  "img": "icons/commodities/treasure/brooch-gold-ruby.webp",
+  "system": {
+    "description": "<p>A ruby brooch in the shape of a flame, the mark of a Lamplighter's widow.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 180,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 93
+    }
+  }
+}

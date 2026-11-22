@@ -1,20 +1,20 @@
 /**
- * The chest sheet (ApplicationV2): the chest's name, a description and the
+ * The chest sheet (ApplicationV2): the chest's name, its silver and the
  * list of what is inside. Players open it by double clicking the chest's
  * token while standing next to it (module/chests.mjs), and drag items out
  * onto their own sheet, or from their sheet into the chest.
  *
- * Only the Dark Master can rename the chest, change its description or
- * silver, edit or delete items in it, or drop new items in from the Items
+ * Only the Dark Master can rename the chest, change its silver, edit or delete items in it, or drop new items in from the Items
  * sidebar or a compendium. The Dark Master also has a gem button in the
  * title bar that rolls treasure into the chest (module/treasure.mjs).
- * Players take the chest's silver with the Take the silver button; anyone
+ * Players take the chest's silver with the Take the silver button, or part
+ * of it with Take an amount; anyone
  * can share it with Split evenly.
  */
 
 import { onPostItem } from "../item-chat.mjs";
 import { canHold } from "../rules/chests.mjs";
-import { splitChestSilver, takeSilver } from "../chests.mjs";
+import { splitChestSilver, takeSilver, takeSomeSilver } from "../chests.mjs";
 import { openTreasureDialog } from "../treasure.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -36,6 +36,7 @@ export default class ChestSheet extends HandlebarsApplicationMixin(ActorSheetV2)
       deleteItem: ChestSheet.#onDeleteItem,
       rollTreasure: ChestSheet.#onRollTreasure,
       takeSilver: ChestSheet.#onTakeSilver,
+      takeSomeSilver: ChestSheet.#onTakeSomeSilver,
       splitSilver: ChestSheet.#onSplitSilver
     }
   };
@@ -129,6 +130,11 @@ export default class ChestSheet extends HandlebarsApplicationMixin(ActorSheetV2)
   /** A player takes the chest's silver. */
   static #onTakeSilver(event, button) {
     takeSilver(this.document);
+  }
+
+  /** A player takes an amount of the chest's silver, asked in a dialog. */
+  static #onTakeSomeSilver(event, button) {
+    takeSomeSilver(this.document);
   }
 
   /** Split evenly: the silver goes to the characters of the players logged in. */

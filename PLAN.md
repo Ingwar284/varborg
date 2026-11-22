@@ -1798,3 +1798,116 @@ item names its GAPS ruling where there is one.
     so Morning starts fully light and Night fully dark. A following scene
     with Foundry's Darkness Lock on is skipped with a warning to the Dark
     Master, once per scene per session (module/scene-darkness.mjs).
+82. **Token animations for attacks, powers, spells and damage** (built, to
+    be tested; player feedback, no rules). When an attack card appears
+    (a character's attack, or a foe's Attack card), the attacker's token
+    draws back and lunges toward its first target, or the way it faces.
+    A power card (and a foe's Gloom ability) makes the user's token swell
+    and glow ember orange with a ring spreading out; a spell does the same
+    in pale blue. A change that lowers an actor's HP shakes its tokens and
+    flashes them red. Every computer plays them; each user can switch them
+    off in the client setting "Attack and damage animations" (on by
+    default, also with reduced motion). Only the picture moves
+    (module/canvas/action-pose.mjs, module/token-animations.mjs,
+    module/canvas/token.mjs).
+83. **More token animations** (built, to be tested; player feedback, no
+    rules). An attack Triumph lunges further with a gold flash; an attack
+    Ruin overshoots and wobbles back. Gaining HP glows green-gold with a
+    ring drawing in. A character, foe or minion that drops to 0 HP sags
+    and fades, and its token stays dimmer while at 0 HP. A defence
+    Success or Triumph sidesteps away from the attacking foe; a defence
+    Ruin stumbles. Raise shield braces with a steel flash. A Panic result
+    and a demoralised foe's Morale card tremble. Same setting as step 82
+    (module/canvas/action-pose.mjs, module/token-animations.mjs).
+84. **Lasting token marks** (built, to be tested; player feedback, no
+    rules). Marks on the ground around a token while a state lasts, seen
+    by everyone: cover (taken on the map or a raised shield, the better of
+    the two) is a still steel-grey half-ring over the token, thin for
+    light and thick for heavy; a power or spell being sustained is a
+    dashed ring turning slowly, ember orange or pale blue; persistent
+    damage is a soft glow at the token's edge (fire red and flickering,
+    bleed dark red, acid yellow-green, poison green). Same setting as
+    steps 82-83, renamed "Token animations and marks"
+    (module/canvas/lasting-marks.mjs, module/canvas/token.mjs,
+    module/token-animations.mjs).
+85. **Persistent damage of any type** (built, to be tested; GAPS 336).
+    Persistent damage can now be any of the fifteen damage types, not
+    only fire, bleed, acid and poison. The token's Persistent damage
+    dialog, item effects, power and spell outcomes and area effects all
+    offer every type (the four from the rules first). Each type has its
+    own token icon and edge glow (module/rules/persistent.mjs,
+    module/persistent.mjs, module/canvas/lasting-marks.mjs).
+85. **Six more token animations** (built, to be tested; player feedback, no
+    rules). A ranged attack (shoot or throw, and a foe's ranged Attack
+    card) no longer lunges: the attacker kicks back and a streak flies to
+    the first target (3 squares ahead with none); a Triumph's streak is
+    gold and wider, a Ruin's falls short. A power or spell cast in an
+    area (and a Gloom ability's area) sends one wave across the area from
+    the caster, in its colour. A change that would drop a character or
+    foe to 0 HP but leaves it up (a wound, or Abandon Shell) shakes hard
+    and dark red instead of the usual hurt. Spending Fortune sends gold
+    motes up from the spender. A loot chest put on the scene falls in and
+    bounces. A Prone token's picture lies turned 80 degrees onto its side.
+    Same setting as steps 82-84 (module/canvas/action-pose.mjs,
+    module/canvas/map-fx.mjs, module/canvas/token.mjs,
+    module/token-animations.mjs).
+86. **Spoils rolled on placing, the button rerolls** (built, to be tested;
+    GAPS 337). A foe token put on the scene rolls its spoils at once on
+    the Dark Master's Foundry, quietly (no chat card). Each unlinked token
+    rolls its own; a linked foe only the first time. The Spoils button on
+    the foe sheet now rerolls: rolled items carry a flag and the rolled
+    silver is remembered, so the last roll is taken away first. Loot added
+    by hand stays (module/foe-loot.mjs, module/var-borg.mjs).
+
+87. **Tactics view** (built, to be tested; designer's request, 21 November
+    2026). A personal switch (cube button in the token controls, or the
+    "Tactics view" setting) shows the battlemap as a tilted, diamond board.
+    Purely visual for the person who turns it on:
+    - Tokens stand upright as standees (token image, or optional Standing
+      art), or lie as raised coins in the token ring's colours (pegs). A
+      world default, and each token's own choice in Token config. Bars and
+      name stand under the feet, status icons above the head; the token
+      menu, selection border, marks, lights and sight follow the figure.
+    - Raised ground: a Region with the Terrain elevation behaviour is drawn
+      as a block of the map with cliff faces, its own grid on top, and
+      Foundry's flat grid hidden under it. "Tactics view height" sets how
+      tall 5 ft looks.
+    - Walls stand up from the scene's walls, with the map's wall art on
+      their faces; doors swing, locked doors show a band, secret doors look
+      like wall to players. Walls hiding a token fade. "Tactics view wall
+      height" and each wall's own height in Wall config.
+    - Arrow-key and screen-edge panning move along the screen.
+    Fog of war is still worked out flat. (module/canvas/tactics-view.mjs,
+    tactics-terrain.mjs, tactics-walls.mjs, module/canvas/token.mjs,
+    module/rules/tactics-view.mjs, module/rules/tactics-walls.mjs.)
+88. **Raised ground sets elevation** (built, to be tested; GAPS 338, 339).
+    With the Terrain elevation behaviour on a Region, a token walking onto
+    it rises to its top and comes down when it walks off; flying tokens
+    keep their own height. A step of 5 ft is free; higher needs a climb
+    speed and is paid at it, else the move is refused. Stepping down is
+    free for now (GAPS 339, Open). World setting "Raised ground sets
+    elevation", on by default, for everyone. The reach overlay does not
+    know about heights yet (module/raised-ground.mjs,
+    module/terrain-elevation.mjs, module/rules/raised-ground.mjs,
+    module/movement.mjs).
+
+89. **Tactics view, later additions** (built, to be tested; designer's
+    requests, 21 November 2026; all visual only). Rain and snow stand up to the screen;
+    raised ground is drawn square by square and sorted with walls and figures;
+    standees face the way they move or attack; a turn spotlight (gold ring,
+    bobbing marker, the view follows the turn); a fold-out beside the view
+    switch with turn buttons and showcase mode; smooth turning; soft shadows
+    at the foot of cliffs and walls; tiles that stand up as props; the
+    height painter (Regions controls) and Terrain elevation on Foundry Levels
+    (module/canvas/tactics-*.mjs, module/canvas/height-painter.mjs).
+
+90. **Valuables and Trinkets compendiums** (built, to be tested; GAPS 341;
+    designer's request, 22 November 2026). Two new Item compendiums of 100
+    gear items each. Entries 1–12 (valuables) and 1–20 (trinkets) are the
+    old rules 5 tables; the rest were drafted for the designer to check.
+    Valuables carry their value as the price; trinkets have no effect.
+    Treasure, Spoils and the Improving trinket roll d100 and add the
+    compendium item; the Valuables and Trinkets roll tables are d100 and
+    link to the items (content/valuables/, content/trinkets/; an item's
+    flags.var-borg.pack puts it in a named pack, tools/packs.mjs;
+    module/treasure.mjs treasureItem).

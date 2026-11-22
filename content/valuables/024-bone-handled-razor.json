@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000024",
+  "name": "Bone-handled razor",
+  "type": "gear",
+  "img": "icons/sundries/survival/razor.webp",
+  "system": {
+    "description": "<p>A bone-handled razor with a Smiths' Hall maker's mark.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 30,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 24
+    }
+  }
+}

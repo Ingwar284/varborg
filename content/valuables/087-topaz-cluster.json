@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000087",
+  "name": "Topaz cluster",
+  "type": "gear",
+  "img": "icons/commodities/gems/gem-faceted-rough-yellow.webp",
+  "system": {
+    "description": "<p>A cluster of rough topaz from the Rift of the Maw.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 150,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 87
+    }
+  }
+}

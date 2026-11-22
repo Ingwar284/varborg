@@ -33,6 +33,7 @@ import {
 import { foeDamageAfterResists } from "../rules/resistance.mjs";
 import { withDamagedBy, isMoraleEffect, moraleEffectCounts, moraleAfterEffects } from "../rules/foe-hooks.mjs";
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
+import { withAnimation } from "../token-animations.mjs";
 
 const { renderTemplate } = foundry.applications.handlebars;
 const { DialogV2 } = foundry.applications.api;
@@ -214,7 +215,8 @@ export async function rollMorale(foe) {
     flavor: i18n.format("VARBORG.MoraleRoll.CardTitle", { name: foe.name }),
     content,
     rolls,
-    sound: CONFIG.sounds.dice
+    sound: CONFIG.sounds.dice,
+    flags: withAnimation({}, result.demoralised ? "tremble" : null)
   });
 }
 

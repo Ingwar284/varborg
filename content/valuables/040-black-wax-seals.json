@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000040",
+  "name": "Black wax seals",
+  "type": "gear",
+  "img": "icons/sundries/documents/envelope-sealed-red-brown.webp",
+  "system": {
+    "description": "<p>A roll of black sealing wax and a brass seal of the Iron Ledger Society.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 50,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 40
+    }
+  }
+}

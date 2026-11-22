@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000021",
+  "name": "Bottle of Danemore red",
+  "type": "gear",
+  "img": "icons/consumables/potions/bottle-corked-red.webp",
+  "system": {
+    "description": "<p>A bottle of Danemore red, its label older than the Gloaming.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 30,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 21
+    }
+  }
+}

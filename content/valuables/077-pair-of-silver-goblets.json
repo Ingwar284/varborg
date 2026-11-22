@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000077",
+  "name": "Pair of silver goblets",
+  "type": "gear",
+  "img": "icons/commodities/treasure/goblet-coins-gold.webp",
+  "system": {
+    "description": "<p>A matched pair of silver goblets engraved with the Brotherhood of the Forge-Heart's hammer.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 120,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 77
+    }
+  }
+}

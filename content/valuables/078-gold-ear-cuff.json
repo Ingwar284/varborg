@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000078",
+  "name": "Gold ear-cuff",
+  "type": "gear",
+  "img": "icons/equipment/finger/ring-band-engraved-spirals-gold.webp",
+  "system": {
+    "description": "<p>A Bright Souk gold ear-cuff shaped like a coiled serpent.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 120,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 78
+    }
+  }
+}

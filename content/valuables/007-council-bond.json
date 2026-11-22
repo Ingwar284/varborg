@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000007",
+  "name": "Council bond",
+  "type": "gear",
+  "img": "icons/sundries/documents/document-sealed-red-tan.webp",
+  "system": {
+    "description": "<p>A wax-sealed Council bond, payable at the Brass Citadel.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 75,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 7
+    }
+  }
+}

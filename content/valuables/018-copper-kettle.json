@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000018",
+  "name": "Copper kettle",
+  "type": "gear",
+  "img": "icons/commodities/metal/ingot-hammered-copper.webp",
+  "system": {
+    "description": "<p>A copper kettle from Kettlewhistle, polished bright under the soot.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 25,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 18
+    }
+  }
+}

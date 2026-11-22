@@ -92,8 +92,11 @@ function makeClasses() {
         float breath = 1.0 - pulse * (0.5 + 0.5 * sin(time * 1.3));
         float amount = clamp((intensity + vignette * edge) * breath, 0.0, 1.0) * mask * alpha;
 
+        // Glow adds light. Otherwise the picture is pulled toward the tint by
+        // painting the tint over it, part see-through (works whether or not
+        // Foundry draws the weather through its roof and suppression filters).
         if ( glow ) gl_FragColor = vec4(tint * amount, 1.0);
-        else gl_FragColor = vec4(mix(vec3(1.0), tint, amount), 1.0);
+        else gl_FragColor = vec4(tint * amount, amount);
       }
       `;
     }

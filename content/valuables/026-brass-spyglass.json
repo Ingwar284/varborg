@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000026",
+  "name": "Brass spyglass",
+  "type": "gear",
+  "img": "icons/tools/navigation/spyglass-telescope-brass.webp",
+  "system": {
+    "description": "<p>A brass spyglass with a cracked lens, still good for twenty yards.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 35,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 26
+    }
+  }
+}

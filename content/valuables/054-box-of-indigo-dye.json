@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000054",
+  "name": "Box of indigo dye",
+  "type": "gear",
+  "img": "icons/commodities/cloth/cloth-roll-violet.webp",
+  "system": {
+    "description": "<p>A sealed box of indigo dye cakes, the colour of a Theatery curtain.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 70,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 54
+    }
+  }
+}

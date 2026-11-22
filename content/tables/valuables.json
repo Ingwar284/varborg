@@ -2,17 +2,18 @@
   "_id": "vbTableValuable0",
   "name": "Valuables",
   "img": "icons/svg/d20-black.svg",
-  "description": "<p>Rules 5 Treasure. Valuables sell for the listed value.</p>",
-  "formula": "1d12",
+  "description": "<p>Rules 5 Treasure: roll d100. Valuables sell for their price (GAPS 341).</p>",
+  "formula": "1d100",
   "replacement": true,
   "displayRoll": true,
   "results": [
     {
       "_id": "vbTableVaR001000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A tarnished silver locket holding a lock of grey hair (20 s)</p>",
+      "type": "document",
+      "name": "Tarnished silver locket",
+      "img": "icons/equipment/neck/amulet-round-silver-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000001",
       "weight": 1,
       "range": [
         1,
@@ -22,10 +23,11 @@
     },
     {
       "_id": "vbTableVaR002000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A jar of saffron, still sealed with Heartlands wax (30 s)</p>",
+      "type": "document",
+      "name": "Jar of saffron",
+      "img": "icons/consumables/potions/bottle-round-corked-yellow.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000002",
       "weight": 1,
       "range": [
         2,
@@ -35,10 +37,11 @@
     },
     {
       "_id": "vbTableVaR003000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A brass pocket watch that runs backwards (40 s)</p>",
+      "type": "document",
+      "name": "Backwards pocket watch",
+      "img": "icons/tools/navigation/watch-simple-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000003",
       "weight": 1,
       "range": [
         3,
@@ -48,10 +51,11 @@
     },
     {
       "_id": "vbTableVaR004000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A bolt of Theatery silk in deep indigo (40 s)</p>",
+      "type": "document",
+      "name": "Bolt of Theatery silk",
+      "img": "icons/commodities/cloth/cloth-bolt-purple.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000004",
       "weight": 1,
       "range": [
         4,
@@ -61,10 +65,11 @@
     },
     {
       "_id": "vbTableVaR005000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A pair of jet earrings from a Gaslake widow (50 s)</p>",
+      "type": "document",
+      "name": "Jet earrings",
+      "img": "icons/commodities/gems/gem-faceted-round-black.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000005",
       "weight": 1,
       "range": [
         5,
@@ -74,10 +79,11 @@
     },
     {
       "_id": "vbTableVaR006000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A brass astrolabe set for stars that no longer shine (60 s)</p>",
+      "type": "document",
+      "name": "Brass astrolabe",
+      "img": "icons/tools/navigation/sextant-brass-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000006",
       "weight": 1,
       "range": [
         6,
@@ -87,10 +93,11 @@
     },
     {
       "_id": "vbTableVaR007000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A wax-sealed Council bond, payable at the Brass Citadel (75 s)</p>",
+      "type": "document",
+      "name": "Council bond",
+      "img": "icons/sundries/documents/document-sealed-red-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000007",
       "weight": 1,
       "range": [
         7,
@@ -100,10 +107,11 @@
     },
     {
       "_id": "vbTableVaR008000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A reliquary of gilded bone, its saint long since stolen (80 s)</p>",
+      "type": "document",
+      "name": "Gilded bone reliquary",
+      "img": "icons/commodities/bones/bones-rib-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000008",
       "weight": 1,
       "range": [
         8,
@@ -113,10 +121,11 @@
     },
     {
       "_id": "vbTableVaR009000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A Fabricators' gear-seal of pure brass (100 s)</p>",
+      "type": "document",
+      "name": "Fabricators' gear-seal",
+      "img": "icons/commodities/treasure/token-brass-round.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000009",
       "weight": 1,
       "range": [
         9,
@@ -126,10 +135,11 @@
     },
     {
       "_id": "vbTableVaR010000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A cut ember-glass gem that glows faintly in the dark (120 s)</p>",
+      "type": "document",
+      "name": "Ember-glass gem",
+      "img": "icons/commodities/gems/gem-faceted-radiant-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000010",
       "weight": 1,
       "range": [
         10,
@@ -139,10 +149,11 @@
     },
     {
       "_id": "vbTableVaR011000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>A noble house's signet ring (dangerous to sell in Emberglow) (150 s)</p>",
+      "type": "document",
+      "name": "Noble signet ring",
+      "img": "icons/equipment/finger/ring-band-engraved-scrolls-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000011",
       "weight": 1,
       "range": [
         11,
@@ -152,14 +163,1247 @@
     },
     {
       "_id": "vbTableVaR012000",
-      "type": "text",
-      "name": "",
-      "img": "icons/svg/d20-black.svg",
-      "description": "<p>An ingot of Council silver, stamped with a mask (250 s)</p>",
+      "type": "document",
+      "name": "Ingot of Council silver",
+      "img": "icons/commodities/metal/ingot-engraved-silver.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000012",
       "weight": 1,
       "range": [
         12,
         12
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR013000",
+      "type": "document",
+      "name": "Pewter candlesticks",
+      "img": "icons/sundries/lights/candle-unlit-grey.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000013",
+      "weight": 1,
+      "range": [
+        13,
+        13
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR014000",
+      "type": "document",
+      "name": "Silver thimble",
+      "img": "icons/commodities/treasure/token-silver-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000014",
+      "weight": 1,
+      "range": [
+        14,
+        14
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR015000",
+      "type": "document",
+      "name": "Tortoiseshell comb",
+      "img": "icons/commodities/treasure/trinket-wing-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000015",
+      "weight": 1,
+      "range": [
+        15,
+        15
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR016000",
+      "type": "document",
+      "name": "Box of tallow candles",
+      "img": "icons/sundries/lights/candle-unlit-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000016",
+      "weight": 1,
+      "range": [
+        16,
+        16
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR017000",
+      "type": "document",
+      "name": "Brass door-knocker",
+      "img": "icons/commodities/treasure/statuette-gargoyle-green-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000017",
+      "weight": 1,
+      "range": [
+        17,
+        17
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR018000",
+      "type": "document",
+      "name": "Copper kettle",
+      "img": "icons/commodities/metal/ingot-hammered-copper.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000018",
+      "weight": 1,
+      "range": [
+        18,
+        18
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR019000",
+      "type": "document",
+      "name": "Ivory dice",
+      "img": "icons/sundries/gaming/dice-pair-white-green.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000019",
+      "weight": 1,
+      "range": [
+        19,
+        19
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR020000",
+      "type": "document",
+      "name": "Lace collar",
+      "img": "icons/commodities/cloth/cloth-bolt-embroidered-pink.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000020",
+      "weight": 1,
+      "range": [
+        20,
+        20
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR021000",
+      "type": "document",
+      "name": "Bottle of Danemore red",
+      "img": "icons/consumables/potions/bottle-corked-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000021",
+      "weight": 1,
+      "range": [
+        21,
+        21
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR022000",
+      "type": "document",
+      "name": "Silver hip flask",
+      "img": "icons/sundries/survival/hip-flask.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000022",
+      "weight": 1,
+      "range": [
+        22,
+        22
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR023000",
+      "type": "document",
+      "name": "Pouch of peppercorns",
+      "img": "icons/containers/bags/coinpouch-simple-leather-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000023",
+      "weight": 1,
+      "range": [
+        23,
+        23
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR024000",
+      "type": "document",
+      "name": "Bone-handled razor",
+      "img": "icons/sundries/survival/razor.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000024",
+      "weight": 1,
+      "range": [
+        24,
+        24
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR025000",
+      "type": "document",
+      "name": "Tin of fine tobacco",
+      "img": "icons/commodities/treasure/case-red-silver.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000025",
+      "weight": 1,
+      "range": [
+        25,
+        25
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR026000",
+      "type": "document",
+      "name": "Brass spyglass",
+      "img": "icons/tools/navigation/spyglass-telescope-brass.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000026",
+      "weight": 1,
+      "range": [
+        26,
+        26
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR027000",
+      "type": "document",
+      "name": "Wickguard medal",
+      "img": "icons/commodities/treasure/medal-ribbon-silver-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000027",
+      "weight": 1,
+      "range": [
+        27,
+        27
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR028000",
+      "type": "document",
+      "name": "Pearl hairpin",
+      "img": "icons/commodities/treasure/pearl-shell.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000028",
+      "weight": 1,
+      "range": [
+        28,
+        28
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR029000",
+      "type": "document",
+      "name": "Book of hours",
+      "img": "icons/sundries/books/book-embossed-gold-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000029",
+      "weight": 1,
+      "range": [
+        29,
+        29
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR030000",
+      "type": "document",
+      "name": "Silver snuffbox",
+      "img": "icons/commodities/treasure/case-red-silver.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000030",
+      "weight": 1,
+      "range": [
+        30,
+        30
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR031000",
+      "type": "document",
+      "name": "Copper ingot",
+      "img": "icons/commodities/metal/ingot-stamped-copper.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000031",
+      "weight": 1,
+      "range": [
+        31,
+        31
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR032000",
+      "type": "document",
+      "name": "Embroidered stole",
+      "img": "icons/commodities/cloth/cloth-roll-worn-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000032",
+      "weight": 1,
+      "range": [
+        32,
+        32
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR033000",
+      "type": "document",
+      "name": "Amber bead necklace",
+      "img": "icons/commodities/gems/gem-amber-insect-orange.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000033",
+      "weight": 1,
+      "range": [
+        33,
+        33
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR034000",
+      "type": "document",
+      "name": "Moonstone brooch",
+      "img": "icons/commodities/treasure/brooch-eye-silver-teal.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000034",
+      "weight": 1,
+      "range": [
+        34,
+        34
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR035000",
+      "type": "document",
+      "name": "Painted miniature",
+      "img": "icons/commodities/treasure/plaque-wood-leaves.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000035",
+      "weight": 1,
+      "range": [
+        35,
+        35
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR036000",
+      "type": "document",
+      "name": "Silver spoons",
+      "img": "icons/commodities/metal/ingot-hammered-silver.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000036",
+      "weight": 1,
+      "range": [
+        36,
+        36
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR037000",
+      "type": "document",
+      "name": "Oyster-shell inlay box",
+      "img": "icons/commodities/treasure/box-jade-tassel.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000037",
+      "weight": 1,
+      "range": [
+        37,
+        37
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR038000",
+      "type": "document",
+      "name": "Brass sextant",
+      "img": "icons/tools/navigation/sextant-complex-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000038",
+      "weight": 1,
+      "range": [
+        38,
+        38
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR039000",
+      "type": "document",
+      "name": "Gold tooth",
+      "img": "icons/commodities/bones/bone-jaw-teeth-beige.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000039",
+      "weight": 1,
+      "range": [
+        39,
+        39
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR040000",
+      "type": "document",
+      "name": "Black wax seals",
+      "img": "icons/sundries/documents/envelope-sealed-red-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000040",
+      "weight": 1,
+      "range": [
+        40,
+        40
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR041000",
+      "type": "document",
+      "name": "Pair of silk slippers",
+      "img": "icons/commodities/cloth/cloth-bolt-pink.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000041",
+      "weight": 1,
+      "range": [
+        41,
+        41
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR042000",
+      "type": "document",
+      "name": "Wolf-fur stole",
+      "img": "icons/commodities/cloth/cloth-roll-worn-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000042",
+      "weight": 1,
+      "range": [
+        42,
+        42
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR043000",
+      "type": "document",
+      "name": "Crystal decanter",
+      "img": "icons/consumables/potions/bottle-bulb-empty-glass.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000043",
+      "weight": 1,
+      "range": [
+        43,
+        43
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR044000",
+      "type": "document",
+      "name": "Lodestone",
+      "img": "icons/commodities/treasure/stone-cracked-lightning-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000044",
+      "weight": 1,
+      "range": [
+        44,
+        44
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR045000",
+      "type": "document",
+      "name": "Coral rosary",
+      "img": "icons/equipment/neck/choker-carved-bone.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000045",
+      "weight": 1,
+      "range": [
+        45,
+        45
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR046000",
+      "type": "document",
+      "name": "Ebony chess set",
+      "img": "icons/sundries/gaming/chess-bishop-gray.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000046",
+      "weight": 1,
+      "range": [
+        46,
+        46
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR047000",
+      "type": "document",
+      "name": "Silver bell",
+      "img": "icons/commodities/treasure/token-silver-gem-cut.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000047",
+      "weight": 1,
+      "range": [
+        47,
+        47
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR048000",
+      "type": "document",
+      "name": "Gold-thread purse",
+      "img": "icons/containers/bags/coinpouch-gold-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000048",
+      "weight": 1,
+      "range": [
+        48,
+        48
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR049000",
+      "type": "document",
+      "name": "Bronze death mask",
+      "img": "icons/commodities/treasure/mask-jeweled-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000049",
+      "weight": 1,
+      "range": [
+        49,
+        49
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR050000",
+      "type": "document",
+      "name": "Garnet ring",
+      "img": "icons/equipment/finger/ring-cabochon-copper-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000050",
+      "weight": 1,
+      "range": [
+        50,
+        50
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR051000",
+      "type": "document",
+      "name": "Engraved powder horn",
+      "img": "icons/commodities/treasure/horn-carved-banded.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000051",
+      "weight": 1,
+      "range": [
+        51,
+        51
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR052000",
+      "type": "document",
+      "name": "Silver hand mirror",
+      "img": "icons/sundries/survival/mirror-plain.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000052",
+      "weight": 1,
+      "range": [
+        52,
+        52
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR053000",
+      "type": "document",
+      "name": "Rare folio",
+      "img": "icons/sundries/books/book-embossed-roots-green.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000053",
+      "weight": 1,
+      "range": [
+        53,
+        53
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR054000",
+      "type": "document",
+      "name": "Box of indigo dye",
+      "img": "icons/commodities/cloth/cloth-roll-violet.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000054",
+      "weight": 1,
+      "range": [
+        54,
+        54
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR055000",
+      "type": "document",
+      "name": "Furled lace parasol",
+      "img": "icons/commodities/cloth/cloth-bolt-glow-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000055",
+      "weight": 1,
+      "range": [
+        55,
+        55
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR056000",
+      "type": "document",
+      "name": "Gold-leaf icon",
+      "img": "icons/commodities/treasure/figurine-goddess.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000056",
+      "weight": 1,
+      "range": [
+        56,
+        56
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR057000",
+      "type": "document",
+      "name": "Pair of duelling gloves",
+      "img": "icons/containers/bags/case-leather-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000057",
+      "weight": 1,
+      "range": [
+        57,
+        57
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR058000",
+      "type": "document",
+      "name": "Silver chain",
+      "img": "icons/commodities/metal/chain-silver.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000058",
+      "weight": 1,
+      "range": [
+        58,
+        58
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR059000",
+      "type": "document",
+      "name": "Jade figurine",
+      "img": "icons/commodities/treasure/figurine-owl.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000059",
+      "weight": 1,
+      "range": [
+        59,
+        59
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR060000",
+      "type": "document",
+      "name": "Masked ball invitation",
+      "img": "icons/sundries/documents/document-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000060",
+      "weight": 1,
+      "range": [
+        60,
+        60
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR061000",
+      "type": "document",
+      "name": "Ember-glass lamp chimney",
+      "img": "icons/sundries/lights/lantern-iron-yellow.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000061",
+      "weight": 1,
+      "range": [
+        61,
+        61
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR062000",
+      "type": "document",
+      "name": "Ruby-eyed cufflinks",
+      "img": "icons/commodities/gems/gem-oval-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000062",
+      "weight": 1,
+      "range": [
+        62,
+        62
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR063000",
+      "type": "document",
+      "name": "Lute of black pear",
+      "img": "icons/commodities/treasure/horn-spiral-pink.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000063",
+      "weight": 1,
+      "range": [
+        63,
+        63
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR064000",
+      "type": "document",
+      "name": "Shipping deed",
+      "img": "icons/sundries/documents/document-sealed-brown-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000064",
+      "weight": 1,
+      "range": [
+        64,
+        64
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR065000",
+      "type": "document",
+      "name": "Silver-chased dagger",
+      "img": "icons/commodities/treasure/brooch-skull-dagger-grey.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000065",
+      "weight": 1,
+      "range": [
+        65,
+        65
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR066000",
+      "type": "document",
+      "name": "Pouch of river pearls",
+      "img": "icons/containers/bags/coinpouch-cloth-purple.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000066",
+      "weight": 1,
+      "range": [
+        66,
+        66
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR067000",
+      "type": "document",
+      "name": "Gold-rimmed spectacles",
+      "img": "icons/commodities/treasure/lense-pipe-bronze.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000067",
+      "weight": 1,
+      "range": [
+        67,
+        67
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR068000",
+      "type": "document",
+      "name": "Enamel music box",
+      "img": "icons/commodities/treasure/puzzle-box-glowing-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000068",
+      "weight": 1,
+      "range": [
+        68,
+        68
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR069000",
+      "type": "document",
+      "name": "Tapestry fragment",
+      "img": "icons/commodities/cloth/cloth-bolt-gold-red.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000069",
+      "weight": 1,
+      "range": [
+        69,
+        69
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR070000",
+      "type": "document",
+      "name": "Silver ewer",
+      "img": "icons/commodities/treasure/goblet-worn-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000070",
+      "weight": 1,
+      "range": [
+        70,
+        70
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR071000",
+      "type": "document",
+      "name": "Gold-stamped ledger",
+      "img": "icons/sundries/books/book-embossed-clasp-gold-brown.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000071",
+      "weight": 1,
+      "range": [
+        71,
+        71
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR072000",
+      "type": "document",
+      "name": "Silver-mounted horn",
+      "img": "icons/sundries/survival/horn-drinking-corked.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000072",
+      "weight": 1,
+      "range": [
+        72,
+        72
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR073000",
+      "type": "document",
+      "name": "Opal pendant",
+      "img": "icons/equipment/neck/amulet-round-gold-green-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000073",
+      "weight": 1,
+      "range": [
+        73,
+        73
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR074000",
+      "type": "document",
+      "name": "Bishop's crozier head",
+      "img": "icons/commodities/treasure/sceptre-jeweled-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000074",
+      "weight": 1,
+      "range": [
+        74,
+        74
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR075000",
+      "type": "document",
+      "name": "Clockwork songbird",
+      "img": "icons/commodities/treasure/trinket-plane-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000075",
+      "weight": 1,
+      "range": [
+        75,
+        75
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR076000",
+      "type": "document",
+      "name": "Emerald chip",
+      "img": "icons/commodities/gems/gem-cut-square-green.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000076",
+      "weight": 1,
+      "range": [
+        76,
+        76
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR077000",
+      "type": "document",
+      "name": "Pair of silver goblets",
+      "img": "icons/commodities/treasure/goblet-coins-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000077",
+      "weight": 1,
+      "range": [
+        77,
+        77
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR078000",
+      "type": "document",
+      "name": "Gold ear-cuff",
+      "img": "icons/equipment/finger/ring-band-engraved-spirals-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000078",
+      "weight": 1,
+      "range": [
+        78,
+        78
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR079000",
+      "type": "document",
+      "name": "Sapphire stickpin",
+      "img": "icons/commodities/gems/gem-faceted-teardrop-blue.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000079",
+      "weight": 1,
+      "range": [
+        79,
+        79
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR080000",
+      "type": "document",
+      "name": "Portrait in oils",
+      "img": "icons/commodities/treasure/plaque-wood-tree.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000080",
+      "weight": 1,
+      "range": [
+        80,
+        80
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR081000",
+      "type": "document",
+      "name": "Ivory fan",
+      "img": "icons/commodities/treasure/trinket-wing-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000081",
+      "weight": 1,
+      "range": [
+        81,
+        81
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR082000",
+      "type": "document",
+      "name": "Gold-banded bracer",
+      "img": "icons/commodities/metal/clasp-steel-braid.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000082",
+      "weight": 1,
+      "range": [
+        82,
+        82
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR083000",
+      "type": "document",
+      "name": "Gold ingot sliver",
+      "img": "icons/commodities/metal/ingot-hammered-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000083",
+      "weight": 1,
+      "range": [
+        83,
+        83
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR084000",
+      "type": "document",
+      "name": "Pearl-sewn gloves",
+      "img": "icons/commodities/cloth/cloth-bolt-glow-white.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000084",
+      "weight": 1,
+      "range": [
+        84,
+        84
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR085000",
+      "type": "document",
+      "name": "Star chart",
+      "img": "icons/tools/navigation/map-chart-tan.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000085",
+      "weight": 1,
+      "range": [
+        85,
+        85
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR086000",
+      "type": "document",
+      "name": "Gold reliquary pendant",
+      "img": "icons/equipment/neck/amulet-round-engraved-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000086",
+      "weight": 1,
+      "range": [
+        86,
+        86
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR087000",
+      "type": "document",
+      "name": "Topaz cluster",
+      "img": "icons/commodities/gems/gem-faceted-rough-yellow.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000087",
+      "weight": 1,
+      "range": [
+        87,
+        87
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR088000",
+      "type": "document",
+      "name": "Silver-chased censer",
+      "img": "icons/commodities/treasure/brass-lamp-yellow.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000088",
+      "weight": 1,
+      "range": [
+        88,
+        88
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR089000",
+      "type": "document",
+      "name": "Bronze statuette",
+      "img": "icons/commodities/treasure/statue-runed-blue-grey.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000089",
+      "weight": 1,
+      "range": [
+        89,
+        89
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR090000",
+      "type": "document",
+      "name": "Gold signet of a guild",
+      "img": "icons/equipment/finger/ring-band-thick-rounded-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000090",
+      "weight": 1,
+      "range": [
+        90,
+        90
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR091000",
+      "type": "document",
+      "name": "Sapphire eye",
+      "img": "icons/commodities/biological/eye-blue-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000091",
+      "weight": 1,
+      "range": [
+        91,
+        91
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR092000",
+      "type": "document",
+      "name": "Silver ingot",
+      "img": "icons/commodities/metal/ingot-silver.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000092",
+      "weight": 1,
+      "range": [
+        92,
+        92
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR093000",
+      "type": "document",
+      "name": "Ruby brooch",
+      "img": "icons/commodities/treasure/brooch-gold-ruby.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000093",
+      "weight": 1,
+      "range": [
+        93,
+        93
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR094000",
+      "type": "document",
+      "name": "Gilded astronomical clock",
+      "img": "icons/tools/navigation/hourglass-yellow.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000094",
+      "weight": 1,
+      "range": [
+        94,
+        94
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR095000",
+      "type": "document",
+      "name": "Gold laurel",
+      "img": "icons/commodities/treasure/crown-gold-laurel-wreath.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000095",
+      "weight": 1,
+      "range": [
+        95,
+        95
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR096000",
+      "type": "document",
+      "name": "Jewelled mask",
+      "img": "icons/commodities/treasure/mask-jeweled-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000096",
+      "weight": 1,
+      "range": [
+        96,
+        96
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR097000",
+      "type": "document",
+      "name": "Gold chalice",
+      "img": "icons/commodities/treasure/cup-trophy-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000097",
+      "weight": 1,
+      "range": [
+        97,
+        97
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR098000",
+      "type": "document",
+      "name": "Diamond ring",
+      "img": "icons/commodities/gems/gem-faceted-diamond-silver-.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000098",
+      "weight": 1,
+      "range": [
+        98,
+        98
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR099000",
+      "type": "document",
+      "name": "Gold ingot",
+      "img": "icons/commodities/metal/ingot-stamped-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000099",
+      "weight": 1,
+      "range": [
+        99,
+        99
+      ],
+      "drawn": false
+    },
+    {
+      "_id": "vbTableVaR100000",
+      "type": "document",
+      "name": "Jewelled coronet",
+      "img": "icons/commodities/treasure/crown-blue-gold.webp",
+      "description": "",
+      "documentUuid": "Compendium.var-borg.valuables.Item.vbValuable000100",
+      "weight": 1,
+      "range": [
+        100,
+        100
       ],
       "drawn": false
     }

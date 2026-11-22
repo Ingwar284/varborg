@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000036",
+  "name": "Silver spoons",
+  "type": "gear",
+  "img": "icons/commodities/metal/ingot-hammered-silver.webp",
+  "system": {
+    "description": "<p>A set of six silver spoons from Silverthorne Silversmiths.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 50,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 36
+    }
+  }
+}

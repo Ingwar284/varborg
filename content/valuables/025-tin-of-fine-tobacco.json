@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000025",
+  "name": "Tin of fine tobacco",
+  "type": "gear",
+  "img": "icons/commodities/treasure/case-red-silver.webp",
+  "system": {
+    "description": "<p>A tin of fine tobacco from the Downybeard Tobacconist, unopened.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 30,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 25
+    }
+  }
+}

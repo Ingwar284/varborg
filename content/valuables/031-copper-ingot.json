@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000031",
+  "name": "Copper ingot",
+  "type": "gear",
+  "img": "icons/commodities/metal/ingot-stamped-copper.webp",
+  "system": {
+    "description": "<p>A rough ingot of Shale-Scrape copper, stamped with a mine number.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 40,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 31
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000006",
+  "name": "Brass astrolabe",
+  "type": "gear",
+  "img": "icons/tools/navigation/sextant-brass-brown.webp",
+  "system": {
+    "description": "<p>A brass astrolabe set for stars that no longer shine.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 60,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 6
+    }
+  }
+}

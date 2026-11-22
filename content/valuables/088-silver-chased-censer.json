@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000088",
+  "name": "Silver-chased censer",
+  "type": "gear",
+  "img": "icons/commodities/treasure/brass-lamp-yellow.webp",
+  "system": {
+    "description": "<p>A silver-chased censer of the Solar Conclave, blackened inside.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 160,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 88
+    }
+  }
+}

@@ -24,6 +24,9 @@ export const PACKS = [
   { name: "powers",    label: "Powers",            documentName: "Item",  types: ["power"] },
   { name: "spells",    label: "Spells",            documentName: "Item",  types: ["spell"] },
   { name: "relics",    label: "Relics",            documentName: "Item",  types: ["relic"] },
+  // Treasure (rules 5; GAPS 341): gear items marked with flags.var-borg.pack.
+  { name: "valuables", label: "Valuables",         documentName: "Item",  types: [] },
+  { name: "trinkets",  label: "Trinkets",          documentName: "Item",  types: [] },
   { name: "foes",      label: "Foes",              documentName: "Actor", types: ["foe"], gmOnly: true },
   { name: "minions",   label: "Minions",           documentName: "Actor", types: ["minion"] },
   { name: "vehicles",  label: "Vehicles",          documentName: "Actor", types: ["vehicle"] },
@@ -58,6 +61,9 @@ export function packFor(data) {
   // Test items for play-tests (Milestone 9 review) stay out of the compendiums.
   if (data.flags?.["var-borg"]?.notPacked) return null;
   const documentName = documentNameOf(data);
+  // An item can name its own pack (the Valuables and Trinkets are gear).
+  const named = data.flags?.["var-borg"]?.pack;
+  if (named) return PACKS.find(pack => pack.name === named && pack.documentName === documentName) ?? null;
   if (documentName === "RollTable") return PACKS.find(pack => pack.documentName === "RollTable") ?? null;
   return PACKS.find(pack => pack.documentName === documentName && pack.types.includes(data.type)) ?? null;
 }

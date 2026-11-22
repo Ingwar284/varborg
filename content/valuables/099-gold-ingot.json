@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000099",
+  "name": "Gold ingot",
+  "type": "gear",
+  "img": "icons/commodities/metal/ingot-stamped-gold.webp",
+  "system": {
+    "description": "<p>A small gold ingot stamped with the sun of the Solar Conclave.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 250,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 99
+    }
+  }
+}

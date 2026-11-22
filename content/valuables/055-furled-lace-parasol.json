@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000055",
+  "name": "Furled lace parasol",
+  "type": "gear",
+  "img": "icons/commodities/cloth/cloth-bolt-glow-white.webp",
+  "system": {
+    "description": "<p>A lace parasol with an ivory handle, furled since the sun went out.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 70,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 55
+    }
+  }
+}

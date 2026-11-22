@@ -97,7 +97,7 @@ test("a small dungeon: coin, d2 Spoils rolls and d4 trinkets", async () => {
 
 test("a deep medium dungeon: double coin, one more Spoils roll, a relic on a 6", async () => {
   // coin 100 → 200; d4 spoils 1 (+1): d20 1, d20 1; d2 trinkets 1: 5;
-  // valuable d12 12; scroll: 1, 1, 1 (Bolts of Assurance); relic d6 6, d2 2, d10 3 → 15.
+  // valuable d100 12; scroll: 1, 1, 1 (Bolts of Assurance); relic d6 6, d2 2, d10 3 → 15.
   const result = await rollTreasure({ size: "medium", region: "deep" },
     loaded(100, 1, 1, 1, 1, 5, 12, 1, 1, 1, 6, 2, 3));
   assert.equal(result.rolledCoin, 100);
@@ -107,6 +107,21 @@ test("a deep medium dungeon: double coin, one more Spoils roll, a relic on a 6",
     ["nothing", "nothing", "trinket", "valuable", "scroll", "relic"]);
   assert.equal(result.finds.at(-1).number, 15);
   assert.equal(result.finds[4].spell.name, "Bolts of Assurance");
+});
+
+test("valuables and trinkets are rolled on d100 (GAPS 341)", async () => {
+  // Small: coin; d2 spoils 1: d20 16 (trinket) d100 87; d4 trinkets 1: 100.
+  const small = loaded(70, 1, 16, 87, 1, 100);
+  const found = await rollTreasure({ size: "small" }, small);
+  assert.deepEqual(found.finds.map(find => [find.kind, find.number]), [["trinket", 87], ["trinket", 100]]);
+  assert.deepEqual(small.asked.filter((_, i) => [3, 5].includes(i)), ["1d100", "1d100"]);
+  // A Spoils valuable (d20 18) and the dungeon's valuables.
+  const spoils = loaded(18, 64);
+  assert.deepEqual(await rollSpoils(spoils), [{ source: "spoils", d20: 18, kind: "valuable", number: 64 }]);
+  assert.deepEqual(spoils.asked, ["1d20", "1d100"]);
+  const lair = loaded(300, 3, 1, 1, 1, 1, 99, 1, 3, 2, 1, 1, 4);
+  await rollTreasure({ size: "lair" }, lair);
+  assert.equal(lair.asked[6], "1d100");
 });
 
 test("a medium dungeon without a 6 on the relic d6 finds no relic", async () => {

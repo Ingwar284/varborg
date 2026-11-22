@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000091",
+  "name": "Sapphire eye",
+  "type": "gear",
+  "img": "icons/commodities/biological/eye-blue-gold.webp",
+  "system": {
+    "description": "<p>A glass eye with a sapphire for a pupil, from a rich man who lost an eye and not his pride.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 175,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 91
+    }
+  }
+}

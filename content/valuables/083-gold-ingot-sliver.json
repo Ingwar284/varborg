@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000083",
+  "name": "Gold ingot sliver",
+  "type": "gear",
+  "img": "icons/commodities/metal/ingot-hammered-gold.webp",
+  "system": {
+    "description": "<p>A sliver of gold cut from a larger ingot, still bearing half a mint mark.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 140,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 83
+    }
+  }
+}

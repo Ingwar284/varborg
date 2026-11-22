@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000014",
+  "name": "Silver thimble",
+  "type": "gear",
+  "img": "icons/commodities/treasure/token-silver-blue.webp",
+  "system": {
+    "description": "<p>A silver thimble engraved with the loom of Anashe.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 20,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 14
+    }
+  }
+}

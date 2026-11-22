@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000029",
+  "name": "Book of hours",
+  "type": "gear",
+  "img": "icons/sundries/books/book-embossed-gold-red.webp",
+  "system": {
+    "description": "<p>A small book of hours, its prayers to Sol picked out in gold leaf.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 40,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 29
+    }
+  }
+}

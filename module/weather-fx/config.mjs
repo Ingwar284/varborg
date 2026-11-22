@@ -49,10 +49,13 @@ const fog = (id, config, options) => shaderPart(id, "FogShader", config, options
 
 /**
  * Our veil (module/weather-fx/shaders.mjs): tint, intensity, vignette, reach,
- * creep, pulse, speed. It darkens and tints; with glow: true it adds light instead.
+ * creep, pulse, speed. It darkens and tints by painting its tint part
+ * see-through over the scene (not by multiplying, which vanishes when
+ * Foundry draws the weather through its roof and suppression filters); with
+ * glow: true it adds light instead.
  */
 const veil = (id, config) => shaderPart(id, weatherShaders().VeilShader, config, {
-  blendMode: config.glow ? PIXI.BLEND_MODES.SCREEN : PIXI.BLEND_MODES.MULTIPLY
+  blendMode: config.glow ? PIXI.BLEND_MODES.SCREEN : PIXI.BLEND_MODES.NORMAL
 });
 
 /** Our lightning flashes: tint, strength, interval (seconds), chance. */
@@ -96,7 +99,7 @@ function stormParts() {
   return [
     fog("stormCloud", { tint: [0.6, 0.65, 0.75], intensity: 0.06, slope: 1.5, speed: -40, scale: 25 },
       { performanceLevel: 2 }),
-    rain("rain", { opacity: 0.5, tint: [0.7, 0.85, 1], intensity: 1.7, strength: 1.6, rotation: 0.55, speed: 0.34 })
+    rain("rain", { opacity: 0.5, tint: [0.7, 0.85, 1], intensity: 1.7, strength: 1.6, rotation: 0.3, speed: 0.34 })
   ];
 }
 
@@ -218,7 +221,12 @@ const TIER_TWO = {
       textures: [shape("spore")], count: 160, lifetime: [5000, 9000],
       velocity: { speed: [10, 35], angle: [20, 70] }, rotation: { spread: Math.PI, speed: [-60, 60] },
       drift: { enabled: true, intensity: 12 },
-      alpha: twinkle(0.55, 0.9), scale: [0.12, 0.35], tint: 0x14130F
+      alpha: twinkle(0.6, 0.95), scale: [0.18, 0.45], tint: 0x14130F
+    }, {
+      // Pale, sickly dust among the spores, so they show on a dark map too.
+      textures: [shape("mote")], count: 70, lifetime: [5000, 9000],
+      velocity: { speed: [10, 35], angle: [20, 70] }, drift: { enabled: true, intensity: 12 },
+      alpha: twinkle(0.35, 0.7), scale: [0.08, 0.18], tint: 0xA4B06A
     })
   ],
 
@@ -265,7 +273,7 @@ const TIER_TWO = {
     particles("lethargy", {
       textures: [shape("mote")], count: 170, lifetime: [7000, 12000],
       velocity: { speed: [1, 6], angle: [0, 360] },
-      alpha: twinkle(0.5, 0.85), scale: [0.15, 0.4], tint: 0x45414F
+      alpha: twinkle(0.55, 0.9), scale: [0.18, 0.45], tint: 0x6E687E
     })
   ],
 
@@ -329,6 +337,11 @@ const TIER_THREE = {
       textures: [shape("ash")], count: 50, lifetime: [4000, 8000],
       velocity: { speed: [10, 30], angle: [240, 300] }, rotation: { spread: Math.PI, speed: [-40, 40] },
       alpha: twinkle(0.4, 0.75), scale: [0.1, 0.25], tint: 0x1A1616
+    }, {
+      // A few dull red cores still glowing, so the dark embers show on a dark map too.
+      textures: [shape("ember")], count: 30, lifetime: [2500, 5000],
+      velocity: { speed: [20, 50], angle: [255, 285] }, rotation: UPRIGHT, drift: { enabled: true, intensity: 10 },
+      alpha: twinkle(0.35, 0.7), scale: [0.08, 0.18], tint: 0x9A2A10, blend: GLOW()
     })
   ],
 
@@ -338,7 +351,12 @@ const TIER_THREE = {
     particles("gloom", {
       textures: [shape("mote")], count: 80, lifetime: [4000, 8000],
       velocity: { speed: [8, 25], angle: [80, 100] }, drift: { enabled: true, intensity: 6 },
-      alpha: twinkle(0.35, 0.65), scale: [0.1, 0.25], tint: 0x2A0808
+      alpha: twinkle(0.45, 0.75), scale: [0.14, 0.32], tint: 0x4A0C0C
+    }, {
+      // Faint red glints among them, so they show on a dark map too.
+      textures: [shape("spark")], count: 25, lifetime: [1500, 3500],
+      velocity: { speed: [8, 25], angle: [80, 100] }, rotation: { spread: Math.PI },
+      alpha: twinkle(0.3, 0.6), scale: [0.08, 0.2], tint: 0xC0302A, blend: GLOW()
     })
   ],
 

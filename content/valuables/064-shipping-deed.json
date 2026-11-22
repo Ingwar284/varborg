@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000064",
+  "name": "Shipping deed",
+  "type": "gear",
+  "img": "icons/sundries/documents/document-sealed-brown-red.webp",
+  "system": {
+    "description": "<p>A shipping deed for a barge on the Clear that no longer floats, still worth something to the right clerk.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 90,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 64
+    }
+  }
+}

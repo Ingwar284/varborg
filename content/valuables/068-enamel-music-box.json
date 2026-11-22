@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000068",
+  "name": "Enamel music box",
+  "type": "gear",
+  "img": "icons/commodities/treasure/puzzle-box-glowing-blue.webp",
+  "system": {
+    "description": "<p>An enamel music box that plays a hymn to Lun, painted with a waning moon.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 100,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 68
+    }
+  }
+}

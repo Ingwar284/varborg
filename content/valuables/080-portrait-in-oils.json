@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000080",
+  "name": "Portrait in oils",
+  "type": "gear",
+  "img": "icons/commodities/treasure/plaque-wood-tree.webp",
+  "system": {
+    "description": "<p>A small portrait in oils of a Pale Regent courtier, the face scratched out.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 130,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 80
+    }
+  }
+}
