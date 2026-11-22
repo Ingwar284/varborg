@@ -29,6 +29,7 @@
         </g>
       </svg>
       <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img">
+      {{> "systems/var-borg/templates/actor/portrait-cutout.hbs"}}
     </div>
     <div class="name-block">
       <input class="actor-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'VARBORG.Sheet.Name'}}">

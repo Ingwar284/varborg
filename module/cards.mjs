@@ -581,10 +581,29 @@ function stackOwners() {
   }));
 }
 
-/** Delete these Cards stacks (Dark Master only). */
+/** The Cards stacks being deleted now, so two clean-ups never delete the same one. */
+const deleting = new Set();
+
+/**
+ * Delete these Cards stacks (Dark Master only). Foundry recalls a stack's
+ * cards as it deletes it: a deck takes back the cards drawn into its hand
+ * or pile, and the hand or pile sends them home. Deleted together, both
+ * reach for the same card. So hands and piles are emptied first, and a
+ * stack already being deleted (every deleted item of a rerolled character
+ * asks for the same Arcana stacks) is left alone.
+ */
 async function deleteStacks(ids) {
-  if (!ids.length) return;
-  await getDocumentClass("Cards").deleteDocuments(ids);
+  const stacks = ids.filter(id => !deleting.has(id)).map(id => game.cards.get(id)).filter(Boolean);
+  if (!stacks.length) return;
+  for (const stack of stacks) deleting.add(stack.id);
+  try {
+    for (const stack of stacks) {
+      if (stack.type !== "deck" && stack.cards.size) await stack.deleteEmbeddedDocuments("Card", stack.cards.map(card => card.id));
+    }
+    await getDocumentClass("Cards").deleteDocuments(stacks.map(stack => stack.id));
+  } finally {
+    for (const stack of stacks) deleting.delete(stack.id);
+  }
 }
 
 /**
@@ -607,6 +626,9 @@ export function registerCardsCleanup() {
     for (const flag of ["arcanaDeck", "arcanaHand", "arcanaPile"]) {
       if (actor.getFlag(SYSTEM, flag) !== undefined) await actor.unsetFlag(SYSTEM, flag);
     }
+    // A rerolled character may have become a Cartomancer again meanwhile.
+    const { ensureArcanaStacks } = await import("./arcana-cards.mjs");
+    await ensureArcanaStacks(actor);
   });
   Hooks.on("deleteActor", async actor => {
     if (!game.user.isActiveGM) return;

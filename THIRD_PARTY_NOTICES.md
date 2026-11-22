@@ -26,6 +26,9 @@ full licence as `OFL.txt`. They are loaded in `styles/base.css`.
 
 - **Skeleton figure** (`assets/equipment-skeleton.webp`): a public-domain
   engraving, supplied by the designer. Shown on the Equipment tab of the character sheet.
+- **Etched token ring** (`assets/token-ring/ring-source.png`, and the
+  `etched-ring.png` sprite sheet built from it): the designer's own art, not
+  third-party. Listed here so its origin is on record.
 
 ## Pirate Borg Foundry system (code only)
 

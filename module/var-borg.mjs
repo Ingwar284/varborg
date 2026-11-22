@@ -75,6 +75,9 @@ import { registerUses } from "./uses.mjs";
 import { registerChoices } from "./choices.mjs";
 import { registerDialogControls } from "./dialog.mjs";
 import { registerSettings } from "./settings.mjs";
+import { registerTokenArt } from "./token-art.mjs";
+import { registerCutout } from "./cutout-dialog.mjs";
+import { registerCoreDefaults } from "./core-defaults.mjs";
 import { registerCards, registerCardsCleanup } from "./cards.mjs";
 import { registerArcanaCards } from "./arcana-cards.mjs";
 import { registerCardsStrip } from "./cards-strip.mjs";
@@ -294,6 +297,11 @@ Hooks.once("init", () => {
 
   // World settings: the Creation Helper toggle.
   registerSettings();
+  // Token pictures made from a character's art or name.
+  registerTokenArt();
+  registerCutout();
+  // VÅR BORG's standard Foundry core settings.
+  registerCoreDefaults();
   // Foundry Cards decks for the Razor deck, when that setting is on (GAPS 320).
   registerCards();
   // A character's card stacks go with them (step 71).

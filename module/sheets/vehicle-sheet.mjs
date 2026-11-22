@@ -12,6 +12,8 @@
  */
 
 import VehicleData from "../data/vehicle.mjs";
+import { canCutOut, cutOutTokenAction } from "../cutout-dialog.mjs";
+import { activatePortraitDrag } from "../portrait-drag.mjs";
 import { MOVING_ATTACK_DR, CARGO_TYPES, roomPerPassenger } from "../rules/vehicles.mjs";
 import { useLimitedItem, hasLimitedUse, frequencyLabel, useButton } from "../uses.mjs";
 import { occupantsOf, boardVehicle, changeOccupant, driveVehicle, vehicleLoad, moveCargo } from "../vehicles.mjs";
@@ -29,6 +31,7 @@ export default class VehicleSheet extends HandlebarsApplicationMixin(ActorSheetV
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
+      cutOutToken: cutOutTokenAction,
       postItem: onPostItem,
       drive: VehicleSheet.#onDrive,
       removeOccupant: VehicleSheet.#onRemoveOccupant,
@@ -80,12 +83,14 @@ export default class VehicleSheet extends HandlebarsApplicationMixin(ActorSheetV
     context.rulesItems = actor.itemTypes.feat
       .toSorted((a, b) => a.sort - b.sort)
       .map(item => ({ item, frequency: hasLimitedUse(item) ? frequencyLabel(item) : "", ...useButton(item) }));
+    context.canCutOut = this.isEditable && canCutOut(this.actor);
     return context;
   }
 
   /** The role menus and Strapped in boxes change the list of who is aboard. */
   async _onRender(context, options) {
     await super._onRender(context, options);
+    activatePortraitDrag(this);
     for (const select of this.element.querySelectorAll("select[data-occupant-role]")) {
       select.addEventListener("change", event => {
         changeOccupant(this.document, Number(event.currentTarget.dataset.index), { role: event.currentTarget.value });

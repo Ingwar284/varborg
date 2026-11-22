@@ -588,6 +588,66 @@
       "RollTooltip": "Roll on the table (rules 2.7). Replaces what is written here.",
       "TableMissing": "The personality table was not found in the Roll Tables compendium."
     },
+    "Portrait": {
+      "Drag": "Click to change the art; drag to move it in the frame"
+    },
+    "Cutout": {
+      "TipCutout": "Fill: click a white area to make it clear, or a clear area to make it white. Clear, White and Ink paint with the brush. Scroll to zoom; drag with the right mouse button (or with Fill) to move around.",
+      "TipToken": "Drag the figure to move it; scroll over it to make it larger or smaller.",
+      "Undo": "Undo",
+      "UndoHint": "Take back the last fill or brush stroke",
+      "Centre": "Centre",
+      "CentreHint": "Put the figure back where it starts, at its own size",
+      "Tool": "Tool",
+      "ToolFill": "Fill",
+      "ToolFillHint": "Click a white area to make it clear, or a clear area to make it white",
+      "ToolClear": "Clear",
+      "ToolClearHint": "Paint to make the paper or ink under the brush clear",
+      "ToolWhite": "White",
+      "ToolWhiteHint": "Paint white paper (bone, if the paper is bone): over clear areas, or over ink",
+      "ToolInk": "Ink",
+      "ToolInkHint": "Paint black ink, for example to close a gap in an outline",
+      "Brush": "Brush",
+      "Lighten": "Lighten",
+      "LightenHint": "For dark art: lifts the dark and middle tones before the threshold, so lines in dark shadows show again. Black stays black and white stays white. Press Auto afterwards for the best threshold for the lightened art.",
+      "Outline": "Outline",
+      "OutlineHint": "A rim of paper (white or bone) this many pixels wide around the whole figure, so a dark figure stands out on a dark map and over the ring. 0 for none.",
+      "ZoomIn": "Zoom in",
+      "ZoomOut": "Zoom out",
+      "Fit": "Fit",
+      "FitHint": "Show the whole picture again",
+      "BrushHint": "The size of the brush",
+      "Button": "Cut out token: make the figure black and white, clear the paper around it, and make it the token",
+      "Title": "Cut out token: {name}",
+      "Show": "Show",
+      "ShowCutout": "Cut-out",
+      "ShowToken": "Token",
+      "Threshold": "Threshold",
+      "ThresholdHint": "Darker than the threshold becomes black ink, lighter becomes paper.",
+      "Auto": "Auto",
+      "AutoHint": "Back to the threshold that best splits this art into dark and light.",
+      "Grow": "Close gaps",
+      "GrowHint": "Thicken the ink by up to 3 pixels, so small gaps in the outline no longer let the clearing into the figure.",
+      "Specks": "Clear specks",
+      "SpecksHint": "Clear small dots of ink loose in the background.",
+      "Paper": "Paper",
+      "PaperHint": "The colour of the paper left inside the figure's outline.",
+      "PaperWhite": "White",
+      "PaperBone": "Bone",
+      "UseAsArt": "Use as art",
+      "UseAsArtHint": "Also make the cut-out the character art on the sheet.",
+      "Hint": "The paper around the figure is cleared; paper inside its outline stays. The token pops out of the ring.",
+      "Make": "Make token",
+      "Done": "{name} has a new cut-out token.",
+      "Failed": "The cut-out token could not be saved. See the console (F12) for details.",
+      "Unreadable": "This art cannot be read here (it may come from another website). Upload it to Foundry first."
+    },
+    "CoreDefaults": {
+      "Reload": "VÅR BORG has set its standard Foundry settings. Reload (F5) to see the VÅR BORG token ring."
+    },
+    "TokenRing": {
+      "Etched": "VÅR BORG etched ring"
+    },
     "Settings": {
       "DialogueStage": {
         "Name": "In-character dialogue box",
@@ -641,7 +701,7 @@
       },
       "TacticsWallHeight": {
         "Name": "Tactics view wall height",
-        "Hint": "How tall walls and doors stand in the tactics view, in feet (5 by default). A wall can set its own in Wall config. Only changes the look."
+        "Hint": "How tall walls and doors stand in the tactics view, in feet (10 by default). A wall can set its own in Wall config. Only changes the look."
       },
       "TacticsHeightScale": {
         "Name": "Tactics view height",
@@ -662,6 +722,14 @@
       "CreationHelper": {
         "Name": "Creation Helper",
         "Hint": "Characters are made at random by default. Switch this on to show the Creation Helper button on character sheets, for choosing each step by hand, and to let players choose their feat when Improving."
+      },
+      "TokenArt": {
+        "Name": "Make tokens from art",
+        "Hint": "When the art of a character, foe, minion, vehicle, chest or party changes, its token is made from it inside Foundry's dynamic token ring; art with a transparent background pops out over the ring. An actor with no art gets a picture from the token art folder whose file name matches its name, or else a badge with its initials. A token picture chosen by hand is never replaced. The pictures are saved in the world's var-borg-tokens folder."
+      },
+      "TokenArtFolder": {
+        "Name": "Token art folder",
+        "Hint": "A folder of pictures named after characters, foes and other actors (for example 'Asa Grabe.webp' or 'Asa Grabe token.png'). A new actor with no art takes the picture with its name. Leave empty to give such actors a badge with their initials."
       },
       "UseWeather": {
         "Name": "Use the Weather subsystem",
@@ -1391,7 +1459,7 @@
       "WallDraws": "Draws tactics wall",
       "WallDrawsHint": "Stand this wall up in the tactics view. On by default for solid, ethereal and window walls and doors; off for terrain and invisible walls. Only changes the look.",
       "WallHeight": "Tactics view height",
-      "WallHeightHint": "How tall this wall stands in the tactics view, in feet. Leave empty for the world setting (5 ft unless changed). Only changes the look.",
+      "WallHeightHint": "How tall this wall stands in the tactics view, in feet. Leave empty for the world setting (10 ft unless changed). Only changes the look.",
       "PropStand": "Stand up in the tactics view",
       "PropStandHint": "Draw this tile upright in the tactics view, like a standee: a tree, a pillar, a statue, a barrel. It stands at the tile's centre, as wide as the tile. Only changes the look.",
       "PropArtHint": "An optional side-on picture for the standing tile, best with a transparent background and its foot at the bottom edge. Left empty, the tile's own picture is used.",
@@ -5305,7 +5373,7 @@
       "Members": "Members",
       "MembersHint": "The characters in this party, with their minions and vehicles under them. Click a name or picture to open that sheet.",
       "NoMembers": "No one yet.",
-      "DropHint": "Drag a character from the Actors sidebar onto this sheet to add them. A character can be in one party at a time.",
+      "DropHint": "Drag a character from the Actors sidebar onto this sheet or onto the party's entry to add them; drag them out of the party in the sidebar to take them out. A character can be in one party at a time.",
       "Open": "Open the sheet",
       "Remove": "Take out of the party",
       "Silver": "Silver",
@@ -5335,7 +5403,8 @@
       "GatherHint": "Take the members and their minions off this scene and show the party's token where the first member stood.",
       "NoPartyToken": "Place {party}'s token on this scene first: Unload puts everyone around it.",
       "AllOut": "Everyone in {party} is already on this scene.",
-      "NoOneOut": "No one from {party} is on this scene."
+      "NoOneOut": "No one from {party} is on this scene.",
+      "Left": "{name} leaves {party}."
     }
   }
 }

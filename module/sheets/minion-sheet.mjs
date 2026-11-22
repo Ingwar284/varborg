@@ -10,6 +10,8 @@
  */
 
 import MinionData from "../data/minion.mjs";
+import { canCutOut, cutOutTokenAction } from "../cutout-dialog.mjs";
+import { activatePortraitDrag } from "../portrait-drag.mjs";
 import { moraleChoices } from "../rules/foe.mjs";
 import { canRollMorale } from "../rules/morale.mjs";
 import { tierStats } from "../rules/minions.mjs";
@@ -46,6 +48,7 @@ export default class MinionSheet extends HandlebarsApplicationMixin(ActorSheetV2
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
+      cutOutToken: cutOutTokenAction,
       postItem: onPostItem,
       createItem: MinionSheet.#onCreateItem,
       editItem: MinionSheet.#onEditItem,
@@ -107,12 +110,14 @@ export default class MinionSheet extends HandlebarsApplicationMixin(ActorSheetV2
       .map(item => ({ item, frequency: hasLimitedUse(item) ? frequencyLabel(item) : "", ...useButton(item) }));
     context.conditions = sheetConditions(actor);
     context.effects = sheetEffects(actor);
+    context.canCutOut = this.isEditable && canCutOut(this.actor);
     return context;
   }
 
   /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options);
+    activatePortraitDrag(this);
     activateConditionControls(this.element, this.document);
     activateEffectControls(this.element, this.document);
   }

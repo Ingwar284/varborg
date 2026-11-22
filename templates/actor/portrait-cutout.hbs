@@ -1,0 +1,7 @@
+{{!-- The scissors on an actor's portrait: the Cut out token dialog (module/cutout-dialog.mjs). --}}
+{{#if canCutOut}}
+<button type="button" class="portrait-cutout" data-action="cutOutToken"
+        data-tooltip="VARBORG.Cutout.Button" aria-label="{{localize 'VARBORG.Cutout.Button'}}">
+  <i class="fa-solid fa-scissors" inert></i>
+</button>
+{{/if}}

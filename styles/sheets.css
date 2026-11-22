@@ -85,6 +85,53 @@
   background: var(--vb-surface-raised) var(--vb-crosshatch);
   box-shadow: inset 0 0 0 1px var(--vb-yellow);
 }
+/* A portrait whose art is being dragged into place (module/portrait-drag.mjs). */
+.var-borg .sheet-header img.portrait[data-vb-portrait-drag] {
+  touch-action: none;
+  user-select: none;
+}
+.var-borg .sheet-header img.portrait.is-dragging {
+  cursor: grabbing;
+}
+/* The scissors on the portrait (Cut out token): a small round button on
+   its lower right, for users who may upload files. On the other sheets the
+   portrait sits in a plain frame that holds the button. */
+.var-borg .sheet-header .portrait-frame {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+}
+.var-borg .sheet-header .portrait-cutout {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--vb-text);
+  background: var(--vb-surface-raised);
+  border: 2px solid var(--vb-line);
+  border-radius: 50%;
+}
+.var-borg .sheet-header .portrait-cutout:hover,
+.var-borg .sheet-header .portrait-cutout:focus-visible {
+  background: var(--vb-accent);
+  color: var(--vb-on-accent);
+}
+.var-borg .sheet-header .portrait-cutout:focus-visible {
+  outline: 2px solid var(--vb-focus);
+  outline-offset: 1px;
+}
+.var-borg .sheet-header .portrait-frame .portrait-cutout {
+  right: -4px;
+  bottom: -4px;
+}
 /* The moon: in the light mood it is faded out and tipped back below the
    left edge, so a change of mood lets it rise into place as the rays fade. */
 .var-borg.character .sheet-header .portrait-sun__moon {
@@ -1918,12 +1965,21 @@ body[data-vb-mood="dark"] .var-borg.character .sheet-header .portrait-sun__stars
   gap: 0 0.5rem;
 }
 
+/* A minion's or vehicle's name with its picture: the picture keeps its full size. */
+.var-borg-sheet .party-companions .link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow: visible;
+}
+
 .var-borg-sheet .party-companions img {
-  width: 22px;
-  height: 22px;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
   object-fit: cover;
+  object-position: 50% 0;
   border: none;
-  vertical-align: middle;
 }
 
 /* Rolls for everyone, above the members. */

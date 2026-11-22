@@ -11,7 +11,21 @@
 
 import { tacticsViewOn, STANDING_ART } from "./tactics-view.mjs";
 import { groundAt, liftOffset, viewFloor } from "./tactics-terrain.mjs";
-import { uprightTransform, depthKey, SORT_NUDGE } from "../rules/tactics-view.mjs";
+import { uprightTransform, uprightOutline, depthKey, SORT_NUDGE } from "../rules/tactics-view.mjs";
+
+/**
+ * The props standing now: their outline as drawn (flat list of map points) and
+ * the spot they stand on, so they are lit and seen as that spot is
+ * (module/canvas/tactics-walls.mjs), like walls and figures.
+ * @returns {Array<{face: number[], feet: Array<{x: number, y: number, elevation: number}>}>}
+ */
+export function standingProps() {
+  const props = [];
+  for (const tile of canvas?.tiles?.placeables ?? []) {
+    if (tile.varBorgPropOutline && tile.visible !== false) props.push(tile.varBorgPropOutline);
+  }
+  return props;
+}
 
 const SYSTEM = "var-borg";
 /** The tile flag: stand this tile up in the tactics view. */
@@ -66,6 +80,7 @@ function propTile(Base) {
       if (!standsUp(this)) {
         if (!this.#standOn) return;
         this.#standOn = false;
+        this.varBorgPropOutline = null;
         mesh.skew.set(0, 0);
         if (this.texture && mesh.texture !== this.texture) mesh.texture = this.texture;
         this.renderFlags.set({ refresh: true });
@@ -88,6 +103,13 @@ function propTile(Base) {
       mesh.skew.set(upright.skewX, upright.skewY);
       mesh.scale.set(upright.scaleX, upright.scaleY);
       mesh.position.set(centre.x + lift.x, centre.y + lift.y);
+      // Its outline as drawn, and the spot it stands on, for light and sight.
+      const foot = { x: centre.x + lift.x, y: centre.y + lift.y };
+      const outline = uprightOutline(foot, Math.abs(document.width), texture.height * scale);
+      this.varBorgPropOutline = {
+        face: outline.flatMap(point => [point.x, point.y]),
+        feet: [{ x: centre.x, y: centre.y, elevation: groundAt(centre) }]
+      };
 
       // Back to front with figures and walls, on the viewed floor.
       mesh.sortLayer = foundry.canvas.groups.PrimaryCanvasGroup.SORT_LAYERS.TOKENS;
@@ -141,6 +163,9 @@ export function registerTacticsProps() {
   Hooks.on("varBorgTacticsTurnStep", refreshProps);
   // A tile's prop setting or art changed.
   Hooks.on("updateTile", (document, changes) => {
-    if (changes.flags?.[SYSTEM] && document.object) document.object.renderFlags.set({ refresh: true });
+    if (!changes.flags?.[SYSTEM] || !document.object) return;
+    document.object.renderFlags.set({ refresh: true });
+    // Light and sight again, so the prop is lit where it now stands.
+    canvas.perception?.update({ refreshLighting: true, refreshVision: true });
   });
 }

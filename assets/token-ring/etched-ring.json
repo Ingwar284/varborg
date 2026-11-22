@@ -1,0 +1,229 @@
+{
+    "config":  {
+                   "defaultColorBand":  {
+                                            "startRadius":  0.667,
+                                            "endRadius":  0.7499
+                                        }
+               },
+    "frames":  {
+                   "token-ring-gargantuan-bkg":  {
+                                                     "frame":  {
+                                                                   "y":  0,
+                                                                   "w":  1024,
+                                                                   "h":  1024,
+                                                                   "x":  0
+                                                               },
+                                                     "rotated":  false,
+                                                     "trimmed":  false,
+                                                     "spriteSourceSize":  {
+                                                                              "y":  0,
+                                                                              "w":  1024,
+                                                                              "h":  1024,
+                                                                              "x":  0
+                                                                          },
+                                                     "sourceSize":  {
+                                                                        "h":  1024,
+                                                                        "w":  1024
+                                                                    },
+                                                     "anchor":  {
+                                                                    "y":  0.5,
+                                                                    "x":  0.5
+                                                                }
+                                                 },
+                   "token-ring-gargantuan":  {
+                                                 "frame":  {
+                                                               "y":  0,
+                                                               "w":  1024,
+                                                               "h":  1024,
+                                                               "x":  1024
+                                                           },
+                                                 "rotated":  false,
+                                                 "trimmed":  false,
+                                                 "spriteSourceSize":  {
+                                                                          "y":  0,
+                                                                          "w":  1024,
+                                                                          "h":  1024,
+                                                                          "x":  0
+                                                                      },
+                                                 "sourceSize":  {
+                                                                    "h":  1024,
+                                                                    "w":  1024
+                                                                },
+                                                 "anchor":  {
+                                                                "y":  0.5,
+                                                                "x":  0.5
+                                                            },
+                                                 "gridTarget":  3,
+                                                 "ringThickness":  0.0829,
+                                                 "ringColor":  "#ece4d2",
+                                                 "backgroundColor":  "#ece4d2"
+                                             },
+                   "token-ring-large-huge-bkg":  {
+                                                     "frame":  {
+                                                                   "y":  0,
+                                                                   "w":  1024,
+                                                                   "h":  1024,
+                                                                   "x":  0
+                                                               },
+                                                     "rotated":  false,
+                                                     "trimmed":  false,
+                                                     "spriteSourceSize":  {
+                                                                              "y":  0,
+                                                                              "w":  1024,
+                                                                              "h":  1024,
+                                                                              "x":  0
+                                                                          },
+                                                     "sourceSize":  {
+                                                                        "h":  1024,
+                                                                        "w":  1024
+                                                                    },
+                                                     "anchor":  {
+                                                                    "y":  0.5,
+                                                                    "x":  0.5
+                                                                }
+                                                 },
+                   "token-ring-large-huge":  {
+                                                 "frame":  {
+                                                               "y":  0,
+                                                               "w":  1024,
+                                                               "h":  1024,
+                                                               "x":  1024
+                                                           },
+                                                 "rotated":  false,
+                                                 "trimmed":  false,
+                                                 "spriteSourceSize":  {
+                                                                          "y":  0,
+                                                                          "w":  1024,
+                                                                          "h":  1024,
+                                                                          "x":  0
+                                                                      },
+                                                 "sourceSize":  {
+                                                                    "h":  1024,
+                                                                    "w":  1024
+                                                                },
+                                                 "anchor":  {
+                                                                "y":  0.5,
+                                                                "x":  0.5
+                                                            },
+                                                 "gridTarget":  2,
+                                                 "ringThickness":  0.0829,
+                                                 "ringColor":  "#ece4d2",
+                                                 "backgroundColor":  "#ece4d2"
+                                             },
+                   "token-ring-med-bkg":  {
+                                              "frame":  {
+                                                            "y":  0,
+                                                            "w":  1024,
+                                                            "h":  1024,
+                                                            "x":  0
+                                                        },
+                                              "rotated":  false,
+                                              "trimmed":  false,
+                                              "spriteSourceSize":  {
+                                                                       "y":  0,
+                                                                       "w":  1024,
+                                                                       "h":  1024,
+                                                                       "x":  0
+                                                                   },
+                                              "sourceSize":  {
+                                                                 "h":  1024,
+                                                                 "w":  1024
+                                                             },
+                                              "anchor":  {
+                                                             "y":  0.5,
+                                                             "x":  0.5
+                                                         }
+                                          },
+                   "token-ring-med":  {
+                                          "frame":  {
+                                                        "y":  0,
+                                                        "w":  1024,
+                                                        "h":  1024,
+                                                        "x":  1024
+                                                    },
+                                          "rotated":  false,
+                                          "trimmed":  false,
+                                          "spriteSourceSize":  {
+                                                                   "y":  0,
+                                                                   "w":  1024,
+                                                                   "h":  1024,
+                                                                   "x":  0
+                                                               },
+                                          "sourceSize":  {
+                                                             "h":  1024,
+                                                             "w":  1024
+                                                         },
+                                          "anchor":  {
+                                                         "y":  0.5,
+                                                         "x":  0.5
+                                                     },
+                                          "gridTarget":  1,
+                                          "ringThickness":  0.0829,
+                                          "ringColor":  "#ece4d2",
+                                          "backgroundColor":  "#ece4d2"
+                                      },
+                   "token-ring-tiny-bkg":  {
+                                               "frame":  {
+                                                             "y":  0,
+                                                             "w":  1024,
+                                                             "h":  1024,
+                                                             "x":  0
+                                                         },
+                                               "rotated":  false,
+                                               "trimmed":  false,
+                                               "spriteSourceSize":  {
+                                                                        "y":  0,
+                                                                        "w":  1024,
+                                                                        "h":  1024,
+                                                                        "x":  0
+                                                                    },
+                                               "sourceSize":  {
+                                                                  "h":  1024,
+                                                                  "w":  1024
+                                                              },
+                                               "anchor":  {
+                                                              "y":  0.5,
+                                                              "x":  0.5
+                                                          }
+                                           },
+                   "token-ring-tiny":  {
+                                           "frame":  {
+                                                         "y":  0,
+                                                         "w":  1024,
+                                                         "h":  1024,
+                                                         "x":  1024
+                                                     },
+                                           "rotated":  false,
+                                           "trimmed":  false,
+                                           "spriteSourceSize":  {
+                                                                    "y":  0,
+                                                                    "w":  1024,
+                                                                    "h":  1024,
+                                                                    "x":  0
+                                                                },
+                                           "sourceSize":  {
+                                                              "h":  1024,
+                                                              "w":  1024
+                                                          },
+                                           "anchor":  {
+                                                          "y":  0.5,
+                                                          "x":  0.5
+                                                      },
+                                           "gridTarget":  0.5,
+                                           "ringThickness":  0.0829,
+                                           "ringColor":  "#ece4d2",
+                                           "backgroundColor":  "#ece4d2"
+                                       }
+               },
+    "meta":  {
+                 "size":  {
+                              "h":  1024,
+                              "w":  2048
+                          },
+                 "version":  "1.0",
+                 "app":  "tools/build-token-ring.ps1",
+                 "image":  "etched-ring.png",
+                 "scale":  "1",
+                 "format":  "RGBA8888"
+             }
+}

@@ -13,6 +13,8 @@
  */
 
 import { onPostItem } from "../item-chat.mjs";
+import { canCutOut, cutOutTokenAction } from "../cutout-dialog.mjs";
+import { activatePortraitDrag } from "../portrait-drag.mjs";
 import { canHold } from "../rules/chests.mjs";
 import { splitChestSilver, takeSilver, takeSomeSilver } from "../chests.mjs";
 import { openTreasureDialog } from "../treasure.mjs";
@@ -31,6 +33,7 @@ export default class ChestSheet extends HandlebarsApplicationMixin(ActorSheetV2)
     // Players do not own chests, but may open one they stand next to.
     viewPermission: CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE,
     actions: {
+      cutOutToken: cutOutTokenAction,
       postItem: onPostItem,
       editItem: ChestSheet.#onEditItem,
       deleteItem: ChestSheet.#onDeleteItem,
@@ -46,6 +49,12 @@ export default class ChestSheet extends HandlebarsApplicationMixin(ActorSheetV2)
   };
 
   /** @override */
+  /** The portrait's art can be dragged into place (module/portrait-drag.mjs). */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    activatePortraitDrag(this);
+  }
+
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const actor = this.document;
@@ -60,6 +69,7 @@ export default class ChestSheet extends HandlebarsApplicationMixin(ActorSheetV2)
         typeLabel: `TYPES.Item.${item.type}`,
         quantity: item.type === "gear" ? item.system.quantity : null
       }));
+    context.canCutOut = this.isEditable && canCutOut(this.actor);
     return context;
   }
 

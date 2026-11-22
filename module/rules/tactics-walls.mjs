@@ -188,7 +188,17 @@ export function needsPost(directions, door = false) {
 /* -------------------------------------------- */
 
 /** Foundry's door animation types (Wall config, Animation). */
-export const DOOR_MOTIONS = ["swing", "slide", "swivel", "ascend", "descend"];
+export const DOOR_MOTIONS = ["swing", "slide", "swivel", "ascend", "descend", "none"];
+
+/**
+ * A door's motion from Foundry's door animation: never set means swing (the
+ * default); Foundry's "None" means the door simply vanishes when opened.
+ */
+export function doorMotion(animation) {
+  if (!animation) return "swing";
+  if (!animation.type) return "none";
+  return DOOR_MOTIONS.includes(animation.type) ? animation.type : "swing";
+}
 
 /**
  * Where each leaf of a door is while it opens, following Foundry's door
@@ -197,7 +207,8 @@ export const DOOR_MOTIONS = ["swing", "slide", "swivel", "ascend", "descend"];
  * - slide: slides into the wall beside it;
  * - swivel: turns about its middle;
  * - ascend: rises up out of its frame, fading;
- * - descend: sinks into the floor.
+ * - descend: sinks into the floor;
+ * - none: fades away as it opens, and is gone when open.
  * direction -1 hinges (or slides) toward the wall's other end; a double door
  * has two leaves that open from the middle.
  * @returns {Array<{a: {x, y}, b: {x, y}, rise: number, height: number, alpha: number}>}
@@ -229,6 +240,7 @@ export function doorLeaves(a, b, openness, { type = "swing", direction = 1, doub
       return { ...leaf, a: { x: centre.x - out.x, y: centre.y - out.y }, b: half.b };
     }
     if (motion === "ascend") return { ...leaf, rise: Math.min(0.95, t * s * 0.9), alpha: 1 - 0.5 * t };
+    if (motion === "none") return { ...leaf, alpha: 1 - t };
     return { ...leaf, height: 1 - Math.min(0.95, t * s * 0.95) };
   });
 }

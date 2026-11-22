@@ -1935,7 +1935,11 @@ item names its GAPS ruling where there is one.
     the scene and shows the party token where the first member stood (made
     there if missing). On the token's right-click buttons (Gather also on a
     member's or minion's token) and on the sheet, Dark Master only
-    (module/party-token.mjs). Room for a stash or base tab later (module/data/party.mjs,
+    (module/party-token.mjs). Feedback, 22 November 2026: parties sit
+    at the top of the Actors list; the sidebar follows a new member, a
+    minion's owner or a vehicle's crew without a reload; minion pictures
+    no longer cropped. Dragging a member out of its party in the sidebar
+    takes it out. Room for a stash or base tab later (module/data/party.mjs,
     module/party.mjs, module/party-directory.mjs, module/sheets/party-sheet.mjs,
     module/rules/party.mjs, templates/actor/party-*.hbs).
 

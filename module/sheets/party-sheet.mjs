@@ -17,6 +17,8 @@
  */
 
 import { addToParty, removeFromParty, memberSummary } from "../party.mjs";
+import { canCutOut, cutOutTokenAction } from "../cutout-dialog.mjs";
+import { activatePortraitDrag } from "../portrait-drag.mjs";
 import { rollPartyTest, rollPartyChance } from "../party-rolls.mjs";
 import { rest } from "../rest.mjs";
 import { newDay } from "../days.mjs";
@@ -34,6 +36,7 @@ export default class PartySheet extends HandlebarsApplicationMixin(ActorSheetV2)
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
+      cutOutToken: cutOutTokenAction,
       openActor: PartySheet.#onOpenActor,
       removeMember: PartySheet.#onRemoveMember,
       partyTest: PartySheet.#onPartyTest,
@@ -64,6 +67,12 @@ export default class PartySheet extends HandlebarsApplicationMixin(ActorSheetV2)
   };
 
   /** @override */
+  /** The portrait's art can be dragged into place (module/portrait-drag.mjs). */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    activatePortraitDrag(this);
+  }
+
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const actor = this.document;
@@ -72,6 +81,7 @@ export default class PartySheet extends HandlebarsApplicationMixin(ActorSheetV2)
     context.isGM = game.user.isGM;
     context.editable = this.isEditable;
     context.members = actor.system.memberActors.map(memberSummary);
+    context.canCutOut = this.isEditable && canCutOut(this.actor);
     return context;
   }
 

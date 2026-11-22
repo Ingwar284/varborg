@@ -45,6 +45,8 @@ import { improveCharacter, choosingFeat, skipFeatChoice, rollImprovingFeat, canI
 import { openCreationHelper, applyClassWithStarting, postCard } from "../creation.mjs";
 import { creationHelperOn } from "../settings.mjs";
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
+import { canCutOut, cutOutTokenAction } from "../cutout-dialog.mjs";
+import { activatePortraitDrag } from "../portrait-drag.mjs";
 import { sheetEffects, activateEffectControls } from "../ongoing.mjs";
 import { rollDetail } from "../personality.mjs";
 import { randomCharacter, chosenRandomCharacter } from "../random-character.mjs";
@@ -274,6 +276,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     form: { submitOnChange: true },
     actions: {
       postItem: onPostItem,
+      cutOutToken: cutOutTokenAction,
       manualAction: CharacterSheet.#onManualAction,
       createItem: CharacterSheet.#onCreateItem,
       rollAbility: CharacterSheet.#onRollAbility,
@@ -519,6 +522,8 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
 
     // Improving (rules 2.8): the Dark Master's button, and the feat still to choose.
     context.isGM = game.user.isGM;
+    // The scissors on the portrait: cut the figure out for the token (module/cutout-dialog.mjs).
+    context.canCutOut = this.isEditable && canCutOut(this.actor);
     context.choosingFeat = choosingFeat(actor);
 
     // Powers, with a line such as "🟒1 ◈◈ · DR12 · Class power".
@@ -633,6 +638,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options);
+    activatePortraitDrag(this);
     activateConditionControls(this.element, this.document);
     activateEffectControls(this.element, this.document);
     // The "Stored in" menus and quantity boxes have no form name, so they

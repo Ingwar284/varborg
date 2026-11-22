@@ -13,9 +13,10 @@
 import { tacticsViewOn } from "./tactics-view.mjs";
 import { liftOffset, mapPicture, viewFloor, drawFootShadow, raisedGroundPatches } from "./tactics-terrain.mjs";
 import { groundHeightAt } from "../terrain-elevation.mjs";
-import { depthKey, SORT_NUDGE, facesViewer } from "../rules/tactics-view.mjs";
+import { standingProps } from "./tactics-props.mjs";
+import { depthKey, SORT_NUDGE, facesViewer, screenUp } from "../rules/tactics-view.mjs";
 import {
-  wallKind, wallPieces, pieceDepth, wallShade, doorLeaf, doorLeaves, drawsTacticsWall, stepOpenness, overlaps, triangleTransform,
+  wallKind, wallPieces, pieceDepth, wallShade, doorLeaf, doorLeaves, doorMotion, drawsTacticsWall, stepOpenness, overlaps, triangleTransform,
   DOOR_STATE, DOOR, SENSE,
   wallPattern, shadeColour, WALL_STYLES, needsPost
 } from "../rules/tactics-walls.mjs";
@@ -26,7 +27,7 @@ export const WALL_HEIGHT = "tacticsWallHeight";
 /** A wall's own choice (flag): drawn standing in the tactics view or not; unset follows its kind. */
 export const DRAW_FLAG = "tacticsDraw";
 /** The height a wall stands when neither it nor the world says otherwise, in feet. */
-const DEFAULT_WALL_HEIGHT = 5;
+const DEFAULT_WALL_HEIGHT = 10;
 
 /** A wall's own height (flag), in grid units; empty for the world setting. */
 export const WALL_HEIGHT_FLAG = "tacticsHeight";
@@ -59,6 +60,8 @@ export const WALL_STYLE = "wallStyle";
 /** How thick a wall is, and its corner posts, in squares. */
 const WALL_THICKNESS = 0.12;
 const POST_SIZE = 0.2;
+/** How far a corner post's top stands above the walls, in squares (on screen). */
+const POST_ABOVE = 0.1;
 
 /** How deep a wall's art is on a top-down map, in squares: the strip stretched up its face. */
 const ART_DEPTH = 0.2;
@@ -430,7 +433,10 @@ function drawPost(graphics, point, base, top, colour) {
     { x: point.x + half, y: point.y + half }, { x: point.x - half, y: point.y + half }
   ];
   const line = Math.max(1, size * 0.015);
-  const raised = { x: top.x + (top.x - base.x) * 0.06, y: top.y + (top.y - base.y) * 0.06 };
+  // The post's top stands a little above the walls: a fixed tenth of a square, whatever their height.
+  const up = screenUp();
+  const above = size * POST_ABOVE;
+  const raised = { x: top.x + up.x * above, y: top.y + up.y * above };
   for (let index = 0; index < 4; index++) {
     const a = corners[index], b = corners[(index + 1) % 4];
     const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
@@ -476,12 +482,14 @@ function doorDuration(document) {
 function drawDoor(graphics, document, a, b, base, top, openness) {
   const animation = document.animation ?? {};
   const leaves = doorLeaves(a, b, openness, {
-    type: animation.type, direction: animation.direction, double: animation.double, strength: animation.strength
+    // Never set: swing (the default). Foundry's "None": the door vanishes as it opens.
+    type: doorMotion(document.animation), direction: animation.direction, double: animation.double, strength: animation.strength
   });
   const texture = doorTexture(document);
   const line = Math.max(1, canvas.grid.size * 0.02);
   const mix = share => ({ x: base.x + (top.x - base.x) * share, y: base.y + (top.y - base.y) * share });
   leaves.forEach((leaf, index) => {
+    if (leaf.alpha <= 0.01) return;
     const leafBase = mix(leaf.rise), leafTop = mix(leaf.rise + leaf.height);
     const face = faceOf(leaf.a, leaf.b, leafBase, leafTop);
     graphics.lineStyle(line * 2, COLOUR.woodDark, leaf.alpha);
@@ -630,6 +638,8 @@ function standingThings() {
   }
   // Raised and sunken ground (square tops, cliff faces, pit squares): lit and seen as the flat ground under them.
   things.push(...raisedGroundPatches());
+  // Standing props (signposts, trees, pillars): lit and seen as the spot they stand on.
+  things.push(...standingProps());
   // Standing figures: their outline (square and figure) is the token's own click area.
   for (const token of canvas.tokens?.placeables ?? []) {
     const area = token.hitArea;
@@ -869,7 +879,20 @@ function onWallUpdate(document, changes) {
     swingDoors();
     return;
   }
-  redrawWall(document.id);
+  // Anything else (moved, retyped, made taller…) can change the corner posts: draw all the walls again.
+  queueWalls();
+}
+
+/** A full redraw waiting, so a burst of wall changes (a corner shared by two walls) redraws once. */
+let wallsQueued = null;
+
+/** Draw all the walls (and their corner posts) again shortly, once. */
+function queueWalls() {
+  if (wallsQueued) clearTimeout(wallsQueued);
+  wallsQueued = setTimeout(() => {
+    wallsQueued = null;
+    drawWalls();
+  }, 30);
 }
 
 /** The wall height field in Wall config. */
@@ -899,6 +922,19 @@ function addWallField(app, element) {
       </div>
       <p class="hint">${t("WallHeightHint")}</p>
     </div>`);
+}
+
+/** A new door with no animation chosen gets Swing, so the tactics view and Foundry's own door agree. */
+function swingByDefault(document, data) {
+  if (!(Number(data.door) > 0) || data.animation?.type) return;
+  document.updateSource({ animation: { ...(document._source.animation ?? {}), type: "swing" } });
+}
+
+/** A wall made into a door, with no animation chosen, gets Swing too. */
+function swingWhenMadeDoor(document, changes) {
+  if (!("door" in changes) || !(Number(changes.door) > 0) || Number(document.door) > 0) return;
+  if (changes.animation?.type || document.animation?.type) return;
+  changes.animation = foundry.utils.mergeObject(changes.animation ?? {}, { type: "swing" }, { inplace: false });
 }
 
 /** The wall style field in Scene config, under the "Opens in" choice (or the navigation box). */
@@ -957,16 +993,20 @@ export function registerTacticsWalls() {
     if (swinging) canvas.app?.ticker.remove(swinging);
     swinging = null;
   });
-  Hooks.on("createWall", document => { if (document.parent === canvas?.scene) redrawWall(document.id); });
+  // A wall added or removed changes the corner posts: draw all the walls again.
+  Hooks.on("createWall", document => { if (document.parent === canvas?.scene && tacticsViewOn()) queueWalls(); });
   Hooks.on("updateWall", onWallUpdate);
   Hooks.on("deleteWall", document => {
     doors.delete(document.id);
-    clearPieces(document.id);
+    if (document.parent === canvas?.scene && tacticsViewOn()) queueWalls();
   });
   // Tokens moving, appearing or changing: check which walls hide them.
   Hooks.on("refreshToken", queueFade);
   Hooks.on("canvasPan", queueFade);
   Hooks.on("renderWallConfig", addWallField);
+  // New doors (and walls made into doors) start with the Swing animation, the default.
+  Hooks.on("preCreateWall", swingByDefault);
+  Hooks.on("preUpdateWall", swingWhenMadeDoor);
   Hooks.on("renderSceneConfig", addSceneStyleField);
   // The scene's wall style changed: draw its walls again.
   Hooks.on("updateScene", (scene, changes) => {

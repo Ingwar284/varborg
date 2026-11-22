@@ -1,6 +1,9 @@
 <section class="var-borg-sheet foe-sheet party-sheet-header">
   <header class="sheet-header">
-    <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+    <div class="portrait-frame">
+      <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+      {{> "systems/var-borg/templates/actor/portrait-cutout.hbs"}}
+    </div>
     <div class="foe-title">
       {{#if editable}}
       <input class="actor-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'VARBORG.Sheet.Name'}}">

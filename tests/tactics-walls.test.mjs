@@ -5,7 +5,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { wallKind, wallPieces, pieceDepth, wallShade, doorLeaf, stepOpenness, overlaps, triangleTransform, wallPattern, shadeColour, needsPost, doorLeaves, drawsTacticsWall, SENSE, DOOR, DOOR_STATE } from "../module/rules/tactics-walls.mjs";
+import { wallKind, wallPieces, pieceDepth, wallShade, doorLeaf, stepOpenness, overlaps, triangleTransform, wallPattern, shadeColour, needsPost, doorLeaves, drawsTacticsWall, doorMotion, SENSE, DOOR, DOOR_STATE } from "../module/rules/tactics-walls.mjs";
 import { depthKey } from "../module/rules/tactics-view.mjs";
 
 test("walls stand up by what they block", () => {
@@ -142,4 +142,15 @@ test("a wall draws in the tactics view by its own setting, else when it blocks s
   assert.equal(drawsTacticsWall(undefined, "none"), false);
   assert.equal(drawsTacticsWall(true, "none"), true);
   assert.equal(drawsTacticsWall(false, "door"), false);
+});
+
+test("a door with no animation set swings; Foundry's None makes it vanish when open", () => {
+  assert.equal(doorMotion(null), "swing");
+  assert.equal(doorMotion({ type: "" }), "none");
+  assert.equal(doorMotion({ type: "slide" }), "slide");
+  assert.equal(doorMotion({ type: "something-else" }), "swing");
+  const [shut] = doorLeaves({ x: 0, y: 0 }, { x: 100, y: 0 }, 0, { type: "none" });
+  const [open] = doorLeaves({ x: 0, y: 0 }, { x: 100, y: 0 }, 1, { type: "none" });
+  assert.equal(shut.alpha, 1);
+  assert.equal(open.alpha, 0);
 });

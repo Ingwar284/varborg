@@ -73,7 +73,17 @@ function trumpOf(card) {
  */
 export async function ensureArcanaStacks(actor) {
   if (!game.user.isActiveGM || !foundryCardsMode() || !(actor?.system?.statBonuses?.reading?.set > 0)) return;
-  if (arcanaStacks(actor)) return;
+  if (arcanaStacks(actor) || making.has(actor.uuid)) return;
+  making.add(actor.uuid);
+  try { await makeArcanaStacks(actor); }
+  finally { making.delete(actor.uuid); }
+}
+
+/** The characters whose Arcana stacks are being made now (each new item asks). */
+const making = new Set();
+
+/** Make the three stacks and keep their ids on the character. */
+async function makeArcanaStacks(actor) {
   const i18n = game.i18n;
   const folderName = i18n.localize("VARBORG.Arcana.FolderName");
   const folder = game.folders.find(f => f.type === "Cards" && f.name === folderName) ?? await Folder.create({ name: folderName, type: "Cards" });
