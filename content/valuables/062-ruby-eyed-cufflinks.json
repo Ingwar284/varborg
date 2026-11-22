@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000062",
+  "name": "Ruby-eyed cufflinks",
+  "type": "gear",
+  "img": "icons/commodities/gems/gem-oval-red.webp",
+  "system": {
+    "description": "<p>A pair of cufflinks shaped like rats, with tiny ruby eyes.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 85,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 62
+    }
+  }
+}

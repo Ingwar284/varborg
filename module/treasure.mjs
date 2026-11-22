@@ -15,7 +15,7 @@
  *
  * Items come from the system's compendiums (gear, weapons, relics,
  * spells), from the armour table of 2.6 (as at character creation) and
- * from the Trinkets and Valuables roll tables.
+ * from the Valuables and Trinkets compendiums (d100 each, GAPS 341).
  */
 
 import {
@@ -48,9 +48,7 @@ const UUIDS = {
   rope: `${GEAR}vbExampleRope000`,
   grapplingHook: `${GEAR}vbGear0140000000`,
   lockpicks: `${GEAR}vbGear0270000000`,
-  grenade: "Compendium.var-borg.weapons.Item.vbWeap0490000000",
-  trinkets: "Compendium.var-borg.tables.RollTable.vbTableTrinket00",
-  valuables: "Compendium.var-borg.tables.RollTable.vbTableValuable0"
+  grenade: "Compendium.var-borg.weapons.Item.vbWeap0490000000"
 };
 const SPELLS_PACK = "var-borg.spells";
 const WEAPONS_PACK = "var-borg.weapons";
@@ -217,9 +215,9 @@ export async function itemsFor(find, weapons) {
     case "poison":
       return compendiumItems(find.colour === "black" ? "poisonBlack" : "poisonRed");
     case "trinket":
-      return trinketItem(find.number);
+      return treasureItem("trinkets", find.number);
     case "valuable":
-      return valuableItem(find.number);
+      return treasureItem("valuables", find.number);
     case "scroll":
     case "tome":
       return spellItem(find.spell, find.kind === "tome");
@@ -245,40 +243,19 @@ async function compendiumItems(...entries) {
   return made;
 }
 
-/** The text of a roll table's row, without its paragraph tags. */
-async function tableText(uuid, number) {
-  const table = await fromUuid(uuid);
-  const result = table?.results.find(entry => entry.range[0] <= number && number <= entry.range[1]);
-  if (!result) return "";
-  const div = document.createElement("div");
-  div.innerHTML = result.description || result.name || "";
-  return div.textContent.trim();
-}
-
-/** A trinket: named by its first sentence, with the whole text as its description. */
-async function trinketItem(number) {
-  const text = await tableText(UUIDS.trinkets, number);
-  if (!text) return [];
-  const name = text.split(/\.\s/)[0].replace(/\.$/, "");
-  return [{
-    name,
-    type: "gear",
-    img: "icons/commodities/treasure/figurine-idol.webp",
-    system: { quantity: 1, price: 0, description: `${text}\n${game.i18n.localize("VARBORG.Treasure.TrinketText")}` }
-  }];
-}
-
-/** A valuable: "A brass pocket watch ... (40 s)" becomes an item worth 40 s. */
-async function valuableItem(number) {
-  const text = await tableText(UUIDS.valuables, number);
-  if (!text) return [];
-  const match = text.match(/^(.*?)\s*\((\d+) s\)\s*$/);
-  return [{
-    name: match ? match[1] : text,
-    type: "gear",
-    img: "icons/commodities/treasure/brooch-gold-ruby.webp",
-    system: { quantity: 1, price: match ? Number(match[2]) : 0, description: game.i18n.localize("VARBORG.Treasure.ValuableText") }
-  }];
+/**
+ * The item numbered `number` in the Valuables or Trinkets compendium
+ * (flags.var-borg.tableNumber), as item data in a list; empty if missing.
+ * @param {"valuables"|"trinkets"} packName
+ * @param {number} number  1 to 100.
+ */
+export async function treasureItem(packName, number) {
+  const pack = game.packs.get(`${SYSTEM}.${packName}`);
+  if (!pack) return [];
+  const index = await pack.getIndex({ fields: [`flags.${SYSTEM}.tableNumber`] });
+  const entry = index.find(item => item.flags?.[SYSTEM]?.tableNumber === number);
+  const data = entry ? await itemData(entry.uuid) : null;
+  return data ? [data] : [];
 }
 
 /** A scroll (or tome) of the rolled spell, made as when a spell is dropped on a sheet. */

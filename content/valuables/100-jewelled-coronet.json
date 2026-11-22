@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000100",
+  "name": "Jewelled coronet",
+  "type": "gear",
+  "img": "icons/commodities/treasure/crown-blue-gold.webp",
+  "system": {
+    "description": "<p>A thin coronet of a minor noble house, set with chips of emerald.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 250,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 100
+    }
+  }
+}

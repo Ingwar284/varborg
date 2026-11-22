@@ -18,7 +18,7 @@
  * III. rolls 6d10 against max HP and, if it is equal or higher, adds a d6
  *      to max HP and to HP;
  * IV.  rolls the find table and adds the find (GAPS 257): 3d10 s to silver,
- *      a trinket (Trinkets table), a weapon (d10 on the weaponry table), a
+ *      a trinket (d100 on the Trinkets compendium, GAPS 341), a weapon (d10 on the weaponry table), a
  *      relic (Relic table) or a spell tome (a scroll of a random spell).
  * Everything goes on one chat card.
  *
@@ -29,7 +29,7 @@ import {
   ABILITY_DIE, HP_ROLL, HP_GAIN_DIE, FIND_DIE, FIND_SILVER, FIND_WEAPON_DIE,
   improveAbilities, gainsHp, findResult, findWeapon
 } from "./rules/improving.mjs";
-import { IMPROVING_GROUPS, improvingCandidates, groupForRoll, pickRandom, uniqueByName, descriptionText } from "./rules/random.mjs";
+import { IMPROVING_GROUPS, improvingCandidates, groupForRoll, pickRandom, uniqueByName } from "./rules/random.mjs";
 import { ABILITIES } from "./rules/abilities.mjs";
 import { CLASS_BOOST } from "./rules/origins.mjs";
 import { canBeImproving } from "./rules/feats.mjs";
@@ -37,6 +37,8 @@ import { signed } from "./dice/ability-test.mjs";
 import { gatherSources, itemData, equipmentItem } from "./creation.mjs";
 import { creationHelperOn, playersImproveOn, improvingGroupChosen } from "./settings.mjs";
 import { VB_DIALOG_CLASSES } from "./dialog.mjs";
+import { treasureItem } from "./treasure.mjs";
+import { TRINKET_DIE } from "./rules/treasure.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -44,8 +46,7 @@ const { renderTemplate } = foundry.applications.handlebars;
 const SYSTEM = "var-borg";
 const CARD_TEMPLATE = "systems/var-borg/templates/chat/improving-card.hbs";
 
-/** The roll tables of the finds (content/tables). */
-const TRINKET_TABLE = "Compendium.var-borg.tables.RollTable.vbTableTrinket00";
+/** The roll table of the relic find (content/tables). */
 const RELIC_TABLE = "Compendium.var-borg.tables.RollTable.vbTableRelic0000";
 
 /** The actor flag that says a feat is still to be chosen. */
@@ -163,15 +164,6 @@ async function drawDocument(uuid, rolls) {
   return null;
 }
 
-/** The text of a roll table's text result. */
-async function drawText(uuid, rolls) {
-  const table = await fromUuid(uuid).catch(() => null);
-  if (!table) return null;
-  const draw = await table.draw({ displayChat: false });
-  if (draw.roll) rolls.push(draw.roll);
-  return descriptionText(draw.results[0]?.description || draw.results[0]?.name || "") || null;
-}
-
 /**
  * A spell tome as a scroll (GAPS 257): the spell's data on a scroll item,
  * which can be read aloud like a scroll; studying it during Downtime
@@ -199,11 +191,10 @@ async function addFind(actor, find, rolls) {
   const i18n = game.i18n;
   const missing = i18n.localize("VARBORG.Improving.Find.Missing");
   if (find === "trinket") {
-    const text = await drawText(TRINKET_TABLE, rolls);
-    if (!text) return missing;
-    const name = i18n.localize("VARBORG.Improving.Find.TrinketName");
-    await actor.createEmbeddedDocuments("Item", [{ name, type: "gear", img: "icons/svg/item-bag.svg", system: { description: text } }]);
-    return i18n.format("VARBORG.Improving.Find.TrinketAdded", { text });
+    const items = await treasureItem("trinkets", await rollInto(rolls, TRINKET_DIE));
+    if (!items.length) return missing;
+    await actor.createEmbeddedDocuments("Item", items);
+    return i18n.format("VARBORG.Improving.Find.TrinketAdded", { text: items[0].name });
   }
   if (find === "weapon") {
     const roll = await rollInto(rolls, FIND_WEAPON_DIE);

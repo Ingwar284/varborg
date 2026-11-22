@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000034",
+  "name": "Moonstone brooch",
+  "type": "gear",
+  "img": "icons/commodities/treasure/brooch-eye-silver-teal.webp",
+  "system": {
+    "description": "<p>A moonstone brooch of the Moon-Watchers, the stone gone cloudy.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 45,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 34
+    }
+  }
+}

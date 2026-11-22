@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000060",
+  "name": "Masked ball invitation",
+  "type": "gear",
+  "img": "icons/sundries/documents/document-gold.webp",
+  "system": {
+    "description": "<p>A gilt-edged invitation to a Council masked ball, the name left blank.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 80,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 60
+    }
+  }
+}

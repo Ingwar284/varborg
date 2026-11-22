@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000075",
+  "name": "Clockwork songbird",
+  "type": "gear",
+  "img": "icons/commodities/treasure/trinket-plane-gold.webp",
+  "system": {
+    "description": "<p>A clockwork songbird that sings when wound, if you can find the key.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 110,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 75
+    }
+  }
+}

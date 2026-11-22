@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000037",
+  "name": "Oyster-shell inlay box",
+  "type": "gear",
+  "img": "icons/commodities/treasure/box-jade-tassel.webp",
+  "system": {
+    "description": "<p>A jewellery box inlaid with oyster shell, its lock picked long ago.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 50,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 37
+    }
+  }
+}

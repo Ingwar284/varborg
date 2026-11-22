@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000086",
+  "name": "Gold reliquary pendant",
+  "type": "gear",
+  "img": "icons/equipment/neck/amulet-round-engraved-gold.webp",
+  "system": {
+    "description": "<p>A gold pendant reliquary holding a splinter said to be from Harkin's coffin.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 150,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 86
+    }
+  }
+}

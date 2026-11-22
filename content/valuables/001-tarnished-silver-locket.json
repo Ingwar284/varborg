@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000001",
+  "name": "Tarnished silver locket",
+  "type": "gear",
+  "img": "icons/equipment/neck/amulet-round-silver-blue.webp",
+  "system": {
+    "description": "<p>A tarnished silver locket holding a lock of grey hair.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 20,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 1
+    }
+  }
+}

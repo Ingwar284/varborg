@@ -65,6 +65,8 @@ import { weaponCoat, poisonFromHit } from "../poison.mjs";
 import { tossesItem, tossItem } from "../toss.mjs";
 import { isDeckWeapon, deckCount, drawFromDeck, cardName, jokerBite, cardFeats, useSleeveAce, askWildCard, cardOutcomeEntries, cardAttackOutcomes } from "../cards.mjs";
 import { cardDie, isJoker, cardHitEffects, SLEEVE_ACE } from "../rules/cards.mjs";
+import { withAnimation } from "../token-animations.mjs";
+import { attackAnimation } from "../canvas/action-pose.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -284,7 +286,7 @@ export async function rollAttack(actor, item, { spendPips = true, power = null }
     content,
     rolls: [roll, ...(bite ? [bite.roll] : []), ...rolls],
     sound: CONFIG.sounds.dice,
-    flags: fortuneFlags(data)
+    flags: withAnimation(fortuneFlags(data), attackAnimation(data.state.tier), { ranged: mode !== "melee" })
   });
   // Holy smite: a Triumph with extra light damage lights the weapon up (GAPS 330).
   if (data.state.tier === "triumph" && triumphGlows(conditions.own)) await startGlow(actor, item);

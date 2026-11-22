@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000070",
+  "name": "Stopper of ember-glass",
+  "type": "gear",
+  "img": "icons/commodities/gems/gem-faceted-round-teal.webp",
+  "system": {
+    "description": "<p>A bottle stopper of ember-glass, its bottle long gone.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 70
+    }
+  }
+}

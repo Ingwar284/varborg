@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000065",
+  "name": "Silver-chased dagger",
+  "type": "gear",
+  "img": "icons/commodities/treasure/brooch-skull-dagger-grey.webp",
+  "system": {
+    "description": "<p>A ceremonial dagger with a silver-chased hilt, too soft to fight with.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 90,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 65
+    }
+  }
+}

@@ -254,7 +254,7 @@ async function applyAgonyResult(actor, id) {
     const { type, formula } = rules.persistent;
     await addPersistentDamage(actor, type, formula);
     lines.push(i18n.format("VARBORG.Agony.Persistent", {
-      type: i18n.localize(`VARBORG.Persistent.Type.${type}`), formula
+      type: i18n.localize(`VARBORG.DamageType.${type}`), formula
     }));
   }
   if (rules.fortune) {

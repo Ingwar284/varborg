@@ -20,6 +20,31 @@ export function canHold(type) {
 }
 
 /**
+ * How much silver a player gets when they ask for an amount: a whole
+ * number, at least 0 and no more than the chest holds. Leaving the amount
+ * out takes it all.
+ * @param {number} inChest  The chest's silver.
+ * @param {number} [asked]  The amount asked for.
+ * @returns {number}
+ */
+export function silverTaken(inChest, asked) {
+  const available = Math.max(0, Math.floor(Number(inChest) || 0));
+  if (asked === undefined || asked === null) return available;
+  const wanted = Math.floor(Number(asked));
+  if (!Number.isFinite(wanted) || wanted <= 0) return 0;
+  return Math.min(wanted, available);
+}
+
+/**
+ * Is a chest empty: no silver and no items? Its token is then removed.
+ * @param {number} silver
+ * @param {number} itemCount
+ */
+export function isEmptyChest(silver, itemCount) {
+  return !(silver > 0) && !(itemCount > 0);
+}
+
+/**
  * Is a token standing next to the chest? Measured like a 5' aura: tokens in
  * neighbouring squares (diagonals too) are next to each other, and bigger
  * tokens reach further.

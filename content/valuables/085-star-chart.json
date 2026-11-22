@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000085",
+  "name": "Star chart",
+  "type": "gear",
+  "img": "icons/tools/navigation/map-chart-tan.webp",
+  "system": {
+    "description": "<p>A star chart drawn before the Gloaming, with constellations no one has seen since.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 150,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 85
+    }
+  }
+}

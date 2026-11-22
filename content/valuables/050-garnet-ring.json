@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000050",
+  "name": "Garnet ring",
+  "type": "gear",
+  "img": "icons/equipment/finger/ring-cabochon-copper-red.webp",
+  "system": {
+    "description": "<p>A garnet ring set in rose gold, sized for a child.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 65,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 50
+    }
+  }
+}

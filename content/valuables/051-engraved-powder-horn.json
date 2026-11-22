@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000051",
+  "name": "Engraved powder horn",
+  "type": "gear",
+  "img": "icons/commodities/treasure/horn-carved-banded.webp",
+  "system": {
+    "description": "<p>A powder horn engraved with a hunt in the Wispweald.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 65,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 51
+    }
+  }
+}

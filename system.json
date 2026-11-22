@@ -60,7 +60,8 @@
       "relic": {}
     },
     "RegionBehavior": {
-      "lasting": {}
+      "lasting": {},
+      "terrainElevation": {}
     },
     "JournalEntryPage": {
       "document": {}
@@ -185,6 +186,28 @@
       }
     },
     {
+      "name": "valuables",
+      "label": "Valuables",
+      "system": "var-borg",
+      "path": "packs/valuables",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "trinkets",
+      "label": "Trinkets",
+      "system": "var-borg",
+      "path": "packs/trinkets",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
       "name": "foes",
       "label": "Foes",
       "system": "var-borg",
@@ -245,6 +268,8 @@
         "powers",
         "spells",
         "relics",
+        "valuables",
+        "trinkets",
         "foes",
         "minions",
         "vehicles",

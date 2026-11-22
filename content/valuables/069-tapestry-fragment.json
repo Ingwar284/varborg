@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000069",
+  "name": "Tapestry fragment",
+  "type": "gear",
+  "img": "icons/commodities/cloth/cloth-bolt-gold-red.webp",
+  "system": {
+    "description": "<p>A fragment of tapestry from the Hospice of the Loom-Mother, showing the first loom.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 100,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 69
+    }
+  }
+}

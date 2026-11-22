@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000020",
+  "name": "Lace collar",
+  "type": "gear",
+  "img": "icons/commodities/cloth/cloth-bolt-embroidered-pink.webp",
+  "system": {
+    "description": "<p>A lace collar from the Seamstresses' Hall, yellowed at the edges.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 25,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 20
+    }
+  }
+}

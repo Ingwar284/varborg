@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000009",
+  "name": "Turning brass cog",
+  "type": "gear",
+  "img": "icons/commodities/treasure/token-brass-round.webp",
+  "system": {
+    "description": "<p>A brass cog that turns slowly by itself.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 9
+    }
+  }
+}

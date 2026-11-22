@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000061",
+  "name": "Ember-glass lamp chimney",
+  "type": "gear",
+  "img": "icons/sundries/lights/lantern-iron-yellow.webp",
+  "system": {
+    "description": "<p>An ember-glass lamp chimney from the Lamplighters' stores, unbroken.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 80,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 61
+    }
+  }
+}

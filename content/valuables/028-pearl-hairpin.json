@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000028",
+  "name": "Pearl hairpin",
+  "type": "gear",
+  "img": "icons/commodities/treasure/pearl-shell.webp",
+  "system": {
+    "description": "<p>A hairpin topped with a grey river pearl from the Clear.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 35,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 28
+    }
+  }
+}

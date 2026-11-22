@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000087",
+  "name": "Box of dead moths",
+  "type": "gear",
+  "img": "icons/commodities/treasure/box-jade-tassel.webp",
+  "system": {
+    "description": "<p>A matchbox of dead moths, all of them facing the same way.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 87
+    }
+  }
+}

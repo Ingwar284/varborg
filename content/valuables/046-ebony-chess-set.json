@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000046",
+  "name": "Ebony chess set",
+  "type": "gear",
+  "img": "icons/sundries/gaming/chess-bishop-gray.webp",
+  "system": {
+    "description": "<p>An ebony and bone chess set, one bishop replaced with a thumb-bone.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 60,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 46
+    }
+  }
+}

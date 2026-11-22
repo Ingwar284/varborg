@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000071",
+  "name": "Burnt-out fuse",
+  "type": "gear",
+  "img": "icons/sundries/survival/fire-lighter-torch.webp",
+  "system": {
+    "description": "<p>The burnt-out fuse of a clay grenade, kept as a keepsake.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 71
+    }
+  }
+}

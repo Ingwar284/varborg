@@ -1,7 +1,8 @@
 {
   "TYPES": {
     "RegionBehavior": {
-      "lasting": "Lasting area (VÅR BORG)"
+      "lasting": "Lasting area (VÅR BORG)",
+      "terrainElevation": "Terrain elevation (VÅR BORG)"
     },
     "Actor": {
       "character": "Character",
@@ -601,6 +602,48 @@
       "MovementAnimations": {
         "Name": "Movement animations",
         "Hint": "Tokens hop when they walk, lift off when they fly, sway when they swim, and so on. Off by default if your computer asks for reduced motion."
+      },
+      "ActionAnimations": {
+        "Name": "Token animations and marks",
+        "Hint": "Tokens lunge when they attack, glow when they use a power (orange) or cast a spell (blue), dodge, brace, tremble, shake red when they lose HP and glow when healed. Marks around a token show cover, a power or spell being sustained, and persistent damage. For your own screen only."
+      },
+      "TacticsView": {
+        "Name": "Tactics view",
+        "Hint": "Show the battlemap as a tilted, diamond-shaped board (on by default). Only changes how the map looks on your own screen; you can also switch it with the cube button in the token controls."
+      },
+      "RaisedGround": {
+        "Name": "Raised ground sets elevation",
+        "Hint": "A Region with a Terrain elevation behaviour sets the ground to its top elevation: raised, or below 0 sunken (a pit). A token walking onto it goes up or down to that height and back when it walks off; flying tokens keep their own elevation. Stepping up 5 ft is free; a higher step is climbing for a creature with a climb speed. No move is blocked. Applies for everyone, with or without the tactics view."
+      },
+      "TerrainRelief": {
+        "Name": "Show raised ground on the map",
+        "Hint": "With the tactics view off, raised and sunken ground (Regions with the Terrain elevation behaviour) is shown as on an engraved map: hachures down each slope, a soft shadow on the side away from the light, and a light line on the lit side. Hovering over it shows its height. For your own screen only."
+      },
+      "TacticsSmoothTurn": {
+        "Name": "Tactics view: smooth turning",
+        "Hint": "The board turns smoothly through each quarter instead of jumping. Raised ground and walls are hidden for the moment it turns. Off if your computer asks for reduced motion. For your own screen only."
+      },
+      "TacticsFollowTurn": {
+        "Name": "Tactics view: follow the turn",
+        "Hint": "In combat, the view glides to the figure whose turn it is when its turn starts. For your own screen only."
+      },
+      "TacticsWallCutaway": {
+        "Name": "Tactics view: walls in front of tokens",
+        "Hint": "What a wall does in the tactics view when it stands in front of a token and would hide it. For your own screen only.",
+        "Cut": "Cut down to a low wall",
+        "Fade": "Fade to see-through"
+      },
+      "TacticsWallHeight": {
+        "Name": "Tactics view wall height",
+        "Hint": "How tall walls and doors stand in the tactics view, in feet (10 = two squares at the default height). A wall can set its own in Wall config. Only changes the look."
+      },
+      "TacticsHeightScale": {
+        "Name": "Tactics view height",
+        "Hint": "How tall each 5 ft of height looks in the tactics view, in grid squares: for raised ground (a Region with a Terrain elevation behaviour) and for flying tokens. Only changes the look."
+      },
+      "TacticsFigureDefault": {
+        "Name": "Tactics view figures",
+        "Hint": "How tokens stand in the tactics view unless a token sets its own: as standees or as pegs."
       },
       "ShowHoverDistance": {
         "Name": "Show distance on hover",
@@ -1274,12 +1317,6 @@
       "Label": "Persistent damage",
       "None": "No persistent damage.",
       "TypeLabel": "Damage type",
-      "Type": {
-        "fire": "Fire",
-        "bleed": "Bleed",
-        "acid": "Acid",
-        "poison": "Poison"
-      },
       "FormulaLabel": "Damage",
       "FormulaHint": "Dice such as d4 or 2d4, or a number such as 7.",
       "Add": "Add",
@@ -1301,6 +1338,57 @@
       "DialogTitle": "Persistent damage: {name}",
       "Has": "Already has {name}.",
       "RemoveHint": "To remove persistent damage, use its ✕ in the Conditions section of the sheet."
+    },
+    "TerrainElevation": {
+      "Behavior": {
+        "FIELDS": {}
+      }
+    },
+    "HeightPainter": {
+      "Title": "Height painter",
+      "Height": "Height (ft)",
+      "Paint": "Paint",
+      "Erase": "Erase",
+      "Hint": "Click or drag over the map to paint grid squares at this height. Each height has one painted Region on the Level you are viewing: new squares join it, and painting over another height moves the squares. Below 0 makes sunken ground. Erase takes squares out (terrain Regions drawn by hand get holes cut instead).",
+      "Gridless": "The height painter needs a square or hex grid.",
+      "Failed": "The height painter could not change the Regions. See the console (F12) for details.",
+      "RegionName": "Height {height} ft"
+    },
+    "TacticsView": {
+      "Button": "Tactics view",
+      "WallStyleLabel": "Wall style (tactics view)",
+      "WallStyleHint": "How this scene's walls look in the tactics view. Map art stretches the map's own wall art up; stone, brick and planks draw an engraved masonry tinted with the colour of the map under each wall. All are solid slabs with a lit top and corner posts. Only changes the look.",
+      "WallStyle": {
+        "art": "Map art",
+        "stone": "Stone",
+        "brick": "Brick",
+        "planks": "Wooden planks"
+      },
+      "StartViewLabel": "Opens in",
+      "StartViewHint": "The view this scene opens in for everyone: the normal map or the tactics view. Anyone can still switch with the cube in the token controls. Each user's own choice leaves the view as it is.",
+      "StartView": {
+        "own": "Each user's own choice",
+        "flat": "Normal view",
+        "tactics": "Tactics view"
+      },
+      "RotateLeft": "Turn the tactics view a quarter anticlockwise",
+      "RotateRight": "Turn the tactics view a quarter clockwise",
+      "Showcase": "Showcase mode: hide the interface and slowly turn the board",
+      "ShowcaseHint": "Showcase mode. Press Esc or click to leave.",
+      "FigureLabel": "Tactics figure",
+      "FigureHint": "How this token stands in the tactics view: as a standee (its picture standing upright) or a peg (a small picture on a stem and base).",
+      "Figure": {
+        "default": "World default",
+        "standee": "Standee",
+        "peg": "Peg"
+      },
+      "WallHeight": "Tactics view height",
+      "WallHeightHint": "How tall this wall stands in the tactics view, in feet. Leave empty for the world setting. Only changes the look.",
+      "PropStand": "Stand up in the tactics view",
+      "PropStandHint": "Draw this tile upright in the tactics view, like a standee: a tree, a pillar, a statue, a barrel. It stands at the tile's centre, as wide as the tile. Only changes the look.",
+      "PropArtHint": "An optional side-on picture for the standing tile, best with a transparent background and its foot at the bottom edge. Left empty, the tile's own picture is used.",
+      "StandingArt": "Standing art",
+      "StandingArtHint": "An optional full-body picture for the tactics view, best with a transparent background and the feet at the bottom edge. Left empty, the token image is used."
     },
     "Panic": {
       "Title": "Panic",
@@ -3686,6 +3774,10 @@
       "Silver": "Silver",
       "SilverAmount": "{silver} s",
       "TakeSilver": "Take the silver",
+      "TakeAmount": "Take an amount",
+      "TakeAmountTitle": "Take silver from {name}",
+      "TakeAmountLabel": "How much silver? ({silver} s in the chest)",
+      "TakeAmountOk": "Take",
       "NoSilverTaker": "Stand next to {name} with your token to take the silver.",
       "TookSilver": "{who} takes {silver} s from {chest}.",
       "SplitEvenly": "Split evenly",
@@ -3830,7 +3922,6 @@
         "silverRolled": "3d10 s: {silver} s, added to silver (now {total} s).",
         "relic": "A relic.",
         "spellTome": "A spell tome holding a random spell (see Learning spells in rules 3.11).",
-        "TrinketName": "Trinket",
         "TrinketAdded": "Added to the Inventory: {text}",
         "WeaponAdded": "d10 on the weaponry table: {roll} → {items}, added to the Inventory.",
         "RelicAdded": "Added to the Inventory: {name}.",
@@ -4964,7 +5055,7 @@
       "Hint": "What the foe carries. Loot is set aside: a weapon here is not an attack, and its effects are off. When the foe drops to 0 HP, its loot and silver drop in a chest on its square.",
       "Silver": "Silver",
       "Spoils": "Spoils",
-      "SpoilsTooltip": "Search the fallen (rules 5): roll a d6. 1–3 nothing worth taking, 4–5 d10 s, 6 one roll on the Spoils table. Beasts carry nothing; every other foe is searched.",
+      "SpoilsTooltip": "Reroll the spoils (rules 5, Searching the fallen): a d6. 1–3 nothing worth taking, 4–5 d10 s, 6 one roll on the Spoils table. Replaces what the last roll gave; loot added by hand stays. A foe rolls its spoils when it is put on the scene. Beasts carry nothing.",
       "Empty": "Carries nothing.",
       "DropHint": "Drag items onto this section to make them loot.",
       "Heading": "Searching {name}",
@@ -5028,8 +5119,6 @@
       "Again": "roll twice more on this table.",
       "Purse": "a purse of {silver} s",
       "Missing": "{name} (not found in the compendiums)",
-      "TrinketText": "A trinket: fetches 1–10 s from a curious buyer.",
-      "ValuableText": "A valuable: sells for its price.",
       "TomeName": "Tome of {spell}",
       "TomeText": "A spell tome teaches the spell permanently after a Downtime of study, or can be read aloud once like a scroll.",
       "AddedToChest": "Put in {name}: {count} items and {silver} s.",

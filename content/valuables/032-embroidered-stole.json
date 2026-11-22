@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000032",
+  "name": "Embroidered stole",
+  "type": "gear",
+  "img": "icons/commodities/cloth/cloth-roll-worn-red.webp",
+  "system": {
+    "description": "<p>A priest's stole embroidered with Brask's anvil in red thread.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 40,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 32
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000003",
+  "name": "Backwards pocket watch",
+  "type": "gear",
+  "img": "icons/tools/navigation/watch-simple-blue.webp",
+  "system": {
+    "description": "<p>A brass pocket watch that runs backwards.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 40,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 3
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000074",
+  "name": "Gear of a stopped clock",
+  "type": "gear",
+  "img": "icons/commodities/metal/hinge-brass.webp",
+  "system": {
+    "description": "<p>A brass gear stamped \"Tirelessly Turning Wheel\". It does not turn.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 74
+    }
+  }
+}

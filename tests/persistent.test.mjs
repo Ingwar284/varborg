@@ -11,13 +11,15 @@ import {
   strongestPerType, testEndsPersistent, foeRollEndsPersistent
 } from "../module/rules/persistent.mjs";
 import { OUTCOME_PERSISTENT } from "../module/rules/outcomes.mjs";
+import { DAMAGE_TYPES } from "../module/rules/equipment.mjs";
 
-test("the four types in the rules: fire, bleed, acid and poison (GAPS 289)", () => {
-  assert.deepEqual(PERSISTENT_TYPES, ["fire", "bleed", "acid", "poison"]);
+test("every damage type can be persistent; the four from the rules come first (GAPS 336)", () => {
+  assert.deepEqual(PERSISTENT_TYPES.slice(0, 4), ["fire", "bleed", "acid", "poison"]);
+  assert.deepEqual([...PERSISTENT_TYPES].sort(), [...DAMAGE_TYPES].sort());
+  assert.equal(new Set(PERSISTENT_TYPES).size, PERSISTENT_TYPES.length);
 });
 
 test("the persistent types are written once: outcomes use the same list (REVIEW S10)", () => {
-  assert.deepEqual(OUTCOME_PERSISTENT, ["fire", "bleed", "acid", "poison"]);
   assert.equal(OUTCOME_PERSISTENT, PERSISTENT_TYPES);
 });
 

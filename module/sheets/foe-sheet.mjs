@@ -148,7 +148,7 @@ export default class FoeSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return created ?? null;
   }
 
-  /** The Spoils button searches the fallen foe (rules 5) and adds what is found to its loot. */
+  /** The Spoils button searches the fallen foe again (rules 5), replacing what the last roll gave. */
   static async #onSearchFoe() {
     await searchFoe(this.document);
   }

@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000045",
+  "name": "Coral rosary",
+  "type": "gear",
+  "img": "icons/equipment/neck/choker-carved-bone.webp",
+  "system": {
+    "description": "<p>A rosary of red coral, prayed smooth by Tidemonger fingers.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 60,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 45
+    }
+  }
+}

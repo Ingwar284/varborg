@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000052",
+  "name": "Silver hand mirror",
+  "type": "gear",
+  "img": "icons/sundries/survival/mirror-plain.webp",
+  "system": {
+    "description": "<p>A silver hand mirror; the back shows Nele pouring the rivers.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 70,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 52
+    }
+  }
+}

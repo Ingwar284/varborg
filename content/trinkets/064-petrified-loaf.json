@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000064",
+  "name": "Petrified loaf",
+  "type": "gear",
+  "img": "icons/commodities/treasure/tablet-stone-grey-pink.webp",
+  "system": {
+    "description": "<p>A loaf of bread turned to stone, a bite taken from one end.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 64
+    }
+  }
+}

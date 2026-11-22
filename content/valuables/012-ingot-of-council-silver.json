@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000012",
+  "name": "Ingot of Council silver",
+  "type": "gear",
+  "img": "icons/commodities/metal/ingot-engraved-silver.webp",
+  "system": {
+    "description": "<p>An ingot of Council silver, stamped with a mask.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 250,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 12
+    }
+  }
+}

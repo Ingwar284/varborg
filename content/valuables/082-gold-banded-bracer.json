@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000082",
+  "name": "Gold-banded bracer",
+  "type": "gear",
+  "img": "icons/commodities/metal/clasp-steel-braid.webp",
+  "system": {
+    "description": "<p>A leather bracer banded with gold, from an old Wickguard captain's dress uniform.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 140,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 82
+    }
+  }
+}

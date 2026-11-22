@@ -60,6 +60,18 @@ test("sorting puts each kind of entry in the right pack", () => {
   assert.equal(packFor({ type: "foe" }).name, "foes");
   assert.equal(packFor({ type: "vehicle" }).name, "vehicles");
   assert.equal(packFor({ type: "character" }), null);
+  assert.equal(packFor({ type: "gear", flags: { "var-borg": { pack: "valuables" } } }).name, "valuables");
+  assert.equal(packFor({ type: "gear", flags: { "var-borg": { pack: "trinkets" } } }).name, "trinkets");
+});
+
+test("the Valuables and Trinkets compendiums have 100 numbered entries each (GAPS 341)", () => {
+  for (const pack of ["valuables", "trinkets"]) {
+    const entries = contentFiles.filter(({ data }) => data.flags?.["var-borg"]?.pack === pack);
+    assert.equal(entries.length, 100, pack);
+    const numbers = entries.map(({ data }) => data.flags["var-borg"].tableNumber).sort((a, b) => a - b);
+    assert.deepEqual(numbers, Array.from({ length: 100 }, (_, i) => i + 1), pack);
+    for (const { data } of entries) assert.equal(data.type, "gear", data.name);
+  }
 });
 
 test("roll tables (no type, a formula and results) go into the Roll Tables pack, with keys for their results", () => {

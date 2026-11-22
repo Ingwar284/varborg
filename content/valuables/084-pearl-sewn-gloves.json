@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000084",
+  "name": "Pearl-sewn gloves",
+  "type": "gear",
+  "img": "icons/commodities/cloth/cloth-bolt-glow-white.webp",
+  "system": {
+    "description": "<p>A lady's evening gloves sewn with seed pearls.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 140,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 84
+    }
+  }
+}

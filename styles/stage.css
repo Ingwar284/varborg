@@ -919,6 +919,75 @@ body.vb-mood-to-light::after { background: var(--vb-atmosphere-light-flourish); 
   to { opacity: 0; }
 }
 
+/* -------------------------------------------- */
+/*  Tactics view controls (module/canvas/tactics-controls.mjs, DESIGN.md 8.16) */
+/* -------------------------------------------- */
+
+/* The fold-out beside the view switch: its own panel on the page (placed by script beside the cube), shown while open. */
+.vb-tactics-flyout {
+  position: fixed;
+  z-index: 100;
+  display: none;
+  gap: 4px;
+}
+.vb-tactics-flyout.is-open { display: flex; }
+.vb-tactics-flyout__button {
+  display: grid;
+  place-items: center;
+  width: var(--control-size, 36px);
+  height: var(--control-size, 36px);
+  margin: 0;
+  padding: 0;
+  background: var(--vb-hud-bg);
+  color: var(--vb-hud-text);
+  border: 1px solid var(--vb-hud-line);
+  border-radius: 4px;
+  box-shadow: var(--vb-shadow-soft);
+  cursor: pointer;
+}
+.vb-tactics-flyout__button:hover { background: linear-gradient(var(--vb-hud-hover), var(--vb-hud-hover)), var(--vb-hud-bg); }
+.vb-tactics-flyout__button:focus-visible { outline: 2px solid var(--vb-focus-on-band); outline-offset: 2px; }
+.vb-tactics-flyout__button.is-active { color: var(--vb-band-hover); border-color: var(--vb-band-hover); }
+
+/* The height tag that follows the mouse over raised or sunken ground (module/canvas/flat-relief.mjs). */
+.vb-height-tag {
+  position: fixed;
+  z-index: 100;
+  display: none;
+  padding: 2px 8px;
+  background: var(--vb-hud-bg);
+  color: var(--vb-hud-text);
+  border: 1px solid var(--vb-hud-line);
+  box-shadow: var(--vb-shadow-soft);
+  font-family: var(--vb-font-body);
+  font-size: 13px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.vb-height-tag.is-shown { display: block; }
+
+/* Showcase mode: the interface steps aside; a short hint says how to leave, then fades. */
+body.vb-showcase #interface { display: none !important; }
+.vb-showcase-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 100;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: var(--vb-hud-bg);
+  color: var(--vb-hud-text);
+  border: 1px solid var(--vb-hud-line);
+  box-shadow: var(--vb-shadow-soft);
+  font-family: var(--vb-font-body);
+  pointer-events: none;
+  animation: vb-showcase-hint 4s ease-in forwards;
+}
+@keyframes vb-showcase-hint {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vb-orbs { transition: opacity 0.3s ease; }
   .vb-turns .vb-turn { transition: none; }
@@ -931,6 +1000,8 @@ body.vb-mood-to-light::after { background: var(--vb-atmosphere-light-flourish); 
   body[data-vb-mood="dark"] .vb-orb--gloom:not(.is-empty, .is-filling, .is-spending) { animation: none; }
   body.vb-mood-to-dark::after,
   body.vb-mood-to-light::after { display: none; }
+  /* The showcase hint just stays a moment, then goes, without fading. */
+  .vb-showcase-hint { animation: none; opacity: 1; }
 }
 
 /* ================================================================

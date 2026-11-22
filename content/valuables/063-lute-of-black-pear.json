@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000063",
+  "name": "Lute of black pear",
+  "type": "gear",
+  "img": "icons/commodities/treasure/horn-spiral-pink.webp",
+  "system": {
+    "description": "<p>A lute of black pearwood from the Golden Lyre, two strings missing.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 85,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 63
+    }
+  }
+}

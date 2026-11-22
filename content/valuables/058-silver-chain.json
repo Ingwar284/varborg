@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000058",
+  "name": "Silver chain",
+  "type": "gear",
+  "img": "icons/commodities/metal/chain-silver.webp",
+  "system": {
+    "description": "<p>A heavy silver chain of office, its medallion pried off.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 75,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 58
+    }
+  }
+}

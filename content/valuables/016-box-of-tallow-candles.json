@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000016",
+  "name": "Box of tallow candles",
+  "type": "gear",
+  "img": "icons/sundries/lights/candle-unlit-tan.webp",
+  "system": {
+    "description": "<p>A box of twelve good tallow candles, wrapped in oilcloth, never lit.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 20,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 16
+    }
+  }
+}

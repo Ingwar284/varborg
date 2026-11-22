@@ -44,12 +44,23 @@ const DIALOG_TEMPLATE = "systems/var-borg/templates/dice/persistent-dialog.hbs";
 /** The status every persistent damage effect carries, so it shows on the token. */
 export const PERSISTENT_STATUS = "persistentDamage";
 
-/** The token icon for each type (Foundry's own icons). */
+/** The token icon for each type (Foundry's own icons, GAPS 336). */
 export const PERSISTENT_ICONS = {
   fire: "icons/svg/fire.svg",
   bleed: "icons/svg/blood.svg",
   acid: "icons/svg/acid.svg",
-  poison: "icons/svg/poison.svg"
+  poison: "icons/svg/poison.svg",
+  bludgeoning: "icons/svg/daze.svg",
+  piercing: "icons/svg/thrust.svg",
+  slashing: "icons/svg/sword.svg",
+  cold: "icons/svg/frozen.svg",
+  electricity: "icons/svg/lightning.svg",
+  sonic: "icons/svg/sound.svg",
+  force: "icons/svg/explosion.svg",
+  light: "icons/svg/sun.svg",
+  dark: "icons/svg/light-off.svg",
+  spirit: "icons/svg/aura.svg",
+  mental: "icons/svg/terror.svg"
 };
 
 /**
@@ -66,7 +77,7 @@ export function registerPersistentDamage() {
 /** "Persistent fire damage (d4)". */
 function persistentName(type, formula) {
   return game.i18n.format("VARBORG.Persistent.Name", {
-    type: game.i18n.localize(`VARBORG.Persistent.Type.${type}`).toLowerCase(), formula
+    type: game.i18n.localize(`VARBORG.DamageType.${type}`).toLowerCase(), formula
   });
 }
 
@@ -114,7 +125,7 @@ export async function addPersistentDamage(actor, type, formula) {
 export async function askPersistentDamage(actor) {
   const i18n = game.i18n;
   const content = await renderTemplate(DIALOG_TEMPLATE, {
-    types: PERSISTENT_TYPES.map(id => ({ id, label: i18n.localize(`VARBORG.Persistent.Type.${id}`) })),
+    types: PERSISTENT_TYPES.map(id => ({ id, label: i18n.localize(`VARBORG.DamageType.${id}`) })),
     current: persistentEffects(actor).map(({ effect }) => i18n.format("VARBORG.Persistent.Has", { name: effect.name }))
   });
   const data = await DialogV2.input({

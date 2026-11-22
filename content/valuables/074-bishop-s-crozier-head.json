@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000074",
+  "name": "Bishop's crozier head",
+  "type": "gear",
+  "img": "icons/commodities/treasure/sceptre-jeweled-gold.webp",
+  "system": {
+    "description": "<p>The silver head of a crozier, sawn from its staff.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 110,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 74
+    }
+  }
+}

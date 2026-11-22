@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000010",
+  "name": "Ember-glass gem",
+  "type": "gear",
+  "img": "icons/commodities/gems/gem-faceted-radiant-red.webp",
+  "system": {
+    "description": "<p>A cut ember-glass gem that glows faintly in the dark.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 120,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 10
+    }
+  }
+}

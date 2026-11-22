@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000081",
+  "name": "Dried sea-star",
+  "type": "gear",
+  "img": "icons/commodities/treasure/pearl-shell.webp",
+  "system": {
+    "description": "<p>A dried sea-star with one arm missing.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 81
+    }
+  }
+}

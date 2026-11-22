@@ -128,7 +128,8 @@ test("the content checks know 'when its attack hits' and 'stay at 1 HP' (step 52
   const { effectProblems, blankEffect } = await import("../module/rules/item-effects.mjs");
   const base = blankEffect("hook");
   assert.deepEqual(effectProblems({ ...base, event: "attackHits", action: "targetPersistent", amount: "d2", damageType: "bleed" }), []);
-  assert.deepEqual(effectProblems({ ...base, event: "attackHits", action: "targetPersistent", amount: "d2", damageType: "cold" }), ["persistent type: cold"]);
+  assert.deepEqual(effectProblems({ ...base, event: "attackHits", action: "targetPersistent", amount: "d2", damageType: "cold" }), []);
+  assert.deepEqual(effectProblems({ ...base, event: "attackHits", action: "targetPersistent", amount: "d2", damageType: "nonsense" }), ["persistent type: nonsense"]);
   assert.deepEqual(effectProblems({ ...base, event: "attackHits", action: "targetCondition", condition: "restrained" }), []);
   assert.deepEqual(effectProblems({ ...base, event: "turnStart", action: "targetCondition", condition: "restrained" }), ["targetCondition at turnStart"]);
   assert.deepEqual(effectProblems({ ...base, event: "zeroHp", action: "dropToOne", loseArmour: true }), []);

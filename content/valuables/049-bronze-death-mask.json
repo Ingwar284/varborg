@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000049",
+  "name": "Bronze death mask",
+  "type": "gear",
+  "img": "icons/commodities/treasure/mask-jeweled-gold.webp",
+  "system": {
+    "description": "<p>A bronze death mask of a forgotten Councillor.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 65,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 49
+    }
+  }
+}

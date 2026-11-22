@@ -9,7 +9,9 @@
  * on 12 or higher it ends." Mooks fail every test (rules 3.14), so a mook's
  * never ends.
  *
- * Different types all apply. Of the same type only the one with the
+ * Persistent damage can be of any of the fifteen damage types (GAPS 336);
+ * the rules name fire, bleed, acid and poison, which come first in the
+ * list. Different types all apply. Of the same type only the one with the
  * highest average damage applies (GAPS 19, 37), and the weaker one is
  * removed (GAPS 76).
  *
@@ -17,8 +19,16 @@
  * formula: "d4" }.
  */
 
-/** "Catching fire, bleeding, acid and poison are all Persistent Damage." */
-export const PERSISTENT_TYPES = ["fire", "bleed", "acid", "poison"];
+import { DAMAGE_TYPES } from "./equipment.mjs";
+
+/**
+ * "Catching fire, bleeding, acid and poison are all Persistent Damage."
+ * The designer opened it to every damage type (GAPS 336). Those four come
+ * first, so fire is still the first choice in the dialog; then the rest in
+ * the order of DAMAGE_TYPES.
+ */
+const RULES_PERSISTENT = ["fire", "bleed", "acid", "poison"];
+export const PERSISTENT_TYPES = [...RULES_PERSISTENT, ...DAMAGE_TYPES.filter(type => !RULES_PERSISTENT.includes(type))];
 
 /** Persistent damage stored before GAPS 289 named bleeding "bleeding". */
 export function currentPersistentType(type) {

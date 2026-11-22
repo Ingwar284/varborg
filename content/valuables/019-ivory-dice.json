@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000019",
+  "name": "Ivory dice",
+  "type": "gear",
+  "img": "icons/sundries/gaming/dice-pair-white-green.webp",
+  "system": {
+    "description": "<p>A set of ivory dice in a velvet bag, every face honest.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 25,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 19
+    }
+  }
+}

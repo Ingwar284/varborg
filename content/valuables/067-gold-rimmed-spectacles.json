@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000067",
+  "name": "Gold-rimmed spectacles",
+  "type": "gear",
+  "img": "icons/commodities/treasure/lense-pipe-bronze.webp",
+  "system": {
+    "description": "<p>A pair of gold-rimmed spectacles from the Great Archives, with a scholar's name scratched inside.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 95,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 67
+    }
+  }
+}

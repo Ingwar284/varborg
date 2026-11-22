@@ -79,10 +79,11 @@ test("rounds rolled when the area is placed decide when it ends", () => {
   assert.equal(endsAtRound({ duration: "rounds", rounds: "d6" }, 1, 0), 2);
 });
 
-test("a lasting effect can give persistent damage, of a persistent type only", () => {
+test("a lasting effect can give persistent damage, of any damage type (GAPS 336)", () => {
   assert.ok(LASTING_KINDS.includes("persistent"));
   assert.deepEqual(lastingEffectProblems({ trigger: "enterOrStart", kind: "persistent", formula: "d4", damageType: "fire" }), []);
-  assert.deepEqual(lastingEffectProblems({ trigger: "enterOrStart", kind: "persistent", formula: "d4", damageType: "cold" }), ["persistent type: cold"]);
+  assert.deepEqual(lastingEffectProblems({ trigger: "enterOrStart", kind: "persistent", formula: "d4", damageType: "cold" }), []);
+  assert.deepEqual(lastingEffectProblems({ trigger: "enterOrStart", kind: "persistent", formula: "d4", damageType: "nonsense" }), ["persistent type: nonsense"]);
   assert.deepEqual(lastingEffectProblems({ trigger: "enter", kind: "damage", formula: "", damageType: "" }), ["formula: "]);
   assert.deepEqual(lastingEffectProblems({ trigger: "whileInside", kind: "condition", condition: "blinded" }), []);
   assert.deepEqual(lastingEffectProblems({ trigger: "whileInside", kind: "condition", condition: "" }), ["condition: none"]);

@@ -9,11 +9,23 @@
  *
  * The cost of each step (difficult terrain, crawling…) is already worked
  * out by module/movement.mjs; this file only adds it up into actions.
+ *
+ * In the tactics view, the ruler's line and squares are drawn on the ground
+ * they cross: up on raised ground, down in a pit. Only the drawing moves;
+ * the distances are measured as before.
  */
 
 import { turnState } from "../combat.mjs";
 import { payForSteps, speedFor } from "../rules/movement.mjs";
 import { actorSpeeds } from "../movement.mjs";
+import { tacticsViewOn } from "./tactics-view.mjs";
+import { groundAt, liftOffset } from "./tactics-terrain.mjs";
+
+/** A map point moved up (or down) onto the ground there, in the tactics view. */
+function onGround(point) {
+  const lift = liftOffset(groundAt(point));
+  return lift ? { x: point.x + lift.x, y: point.y + lift.y } : point;
+}
 
 /** Square colours: paid by leftover feet, then by the 1st to 4th Move action. */
 const LEFTOVER_COLOUR = 0x5b8fb9;
@@ -36,6 +48,29 @@ export default class VarBorgTokenRuler extends foundry.canvas.placeables.tokens.
   static WAYPOINT_LABEL_TEMPLATE = "systems/var-borg/templates/hud/waypoint-label.hbs";
 
   /**
+   * In the tactics view, the squares the ruler shades are drawn on the
+   * ground they lie on. Foundry draws them from the grid's square corners,
+   * which this ruler alone asks for: while it draws, those corners are
+   * lifted onto the ground.
+   * @override
+   */
+  refresh(options) {
+    if (!tacticsViewOn()) return super.refresh(options);
+    const grid = canvas.grid;
+    const getVertices = grid.getVertices;
+    grid.getVertices = function(offset) {
+      const corners = getVertices.call(this, offset);
+      const lift = liftOffset(groundAt(this.getCenterPoint(offset)));
+      return lift ? corners.map(point => ({ x: point.x + lift.x, y: point.y + lift.y })) : corners;
+    };
+    try {
+      return super.refresh(options);
+    } finally {
+      delete grid.getVertices;
+    }
+  }
+
+  /**
    * Add up the planned path into Move actions. Each planned waypoint gets
    * `varBorg`: {actions, left, feet, tooFar}, counted from where this
    * move starts.
@@ -43,6 +78,8 @@ export default class VarBorgTokenRuler extends foundry.canvas.placeables.tokens.
    */
   _preparePath(path) {
     super._preparePath(path);
+    // The line runs through each waypoint's centre: on the ground it crosses.
+    if (tacticsViewOn()) for (const waypoint of path) waypoint.center = onGround(waypoint.center);
     const budget = this.#moveBudget();
     if (!budget) return;
     const planned = path.filter(waypoint => waypoint.stage === "planned");

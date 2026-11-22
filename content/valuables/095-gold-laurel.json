@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000095",
+  "name": "Gold laurel",
+  "type": "gear",
+  "img": "icons/commodities/treasure/crown-gold-laurel-wreath.webp",
+  "system": {
+    "description": "<p>A gold laurel wreath awarded to a Seven Visages player, bent where it was sat on.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 200,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 95
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000030",
+  "name": "Silver snuffbox",
+  "type": "gear",
+  "img": "icons/commodities/treasure/case-red-silver.webp",
+  "system": {
+    "description": "<p>A silver snuffbox from Sneed's Snuffery, still half full.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 40,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 30
+    }
+  }
+}

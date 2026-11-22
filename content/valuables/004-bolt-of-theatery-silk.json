@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000004",
+  "name": "Bolt of Theatery silk",
+  "type": "gear",
+  "img": "icons/commodities/cloth/cloth-bolt-purple.webp",
+  "system": {
+    "description": "<p>A bolt of Theatery silk in deep indigo.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 40,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 4
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000098",
+  "name": "Diamond ring",
+  "type": "gear",
+  "img": "icons/commodities/gems/gem-faceted-diamond-silver-.webp",
+  "system": {
+    "description": "<p>A ring with a small, perfect diamond, in a box from the House of Gems.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 230,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 98
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000043",
+  "name": "Crystal decanter",
+  "type": "gear",
+  "img": "icons/consumables/potions/bottle-bulb-empty-glass.webp",
+  "system": {
+    "description": "<p>A crystal decanter from Thackeray's Glasswares, its stopper chipped.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 55,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 43
+    }
+  }
+}

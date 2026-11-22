@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000027",
+  "name": "Wickguard medal",
+  "type": "gear",
+  "img": "icons/commodities/treasure/medal-ribbon-silver-blue.webp",
+  "system": {
+    "description": "<p>A Wickguard medal for valour, the ribbon torn away.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 35,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 27
+    }
+  }
+}

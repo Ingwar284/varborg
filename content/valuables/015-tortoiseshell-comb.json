@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000015",
+  "name": "Tortoiseshell comb",
+  "type": "gear",
+  "img": "icons/commodities/treasure/trinket-wing-white.webp",
+  "system": {
+    "description": "<p>A tortoiseshell comb with three teeth missing.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 20,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 15
+    }
+  }
+}

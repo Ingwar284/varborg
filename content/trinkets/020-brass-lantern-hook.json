@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000020",
+  "name": "Brass lantern-hook",
+  "type": "gear",
+  "img": "icons/commodities/biological/hand-yellow-red.webp",
+  "system": {
+    "description": "<p>A small brass lantern-hook shaped like a hand. Hung on it, a lantern never blows out in wind.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 20
+    }
+  }
+}

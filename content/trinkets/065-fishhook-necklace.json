@@ -1,0 +1,27 @@
+{
+  "_id": "vbTrinket0000065",
+  "name": "Fishhook necklace",
+  "type": "gear",
+  "img": "icons/equipment/neck/choker-chain-thin-gold.webp",
+  "system": {
+    "description": "<p>A necklace of rusted fishhooks from a Reekwater widow.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "price": 0,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "trinkets",
+      "tableNumber": 65
+    }
+  }
+}

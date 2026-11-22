@@ -1,0 +1,27 @@
+{
+  "_id": "vbValuable000059",
+  "name": "Jade figurine",
+  "type": "gear",
+  "img": "icons/commodities/treasure/figurine-owl.webp",
+  "system": {
+    "description": "<p>A jade figurine of an owl, cold even in a warm hand.</p><p><em>A valuable: sells for its price.</em></p>",
+    "price": 80,
+    "cumbersome": false,
+    "storedIn": "",
+    "quantity": 1,
+    "expendable": "",
+    "usedUp": false,
+    "medicine": false,
+    "light": "",
+    "lightMinutes": 60,
+    "lightRange": 40,
+    "frequency": "",
+    "frequencyUsed": false
+  },
+  "flags": {
+    "var-borg": {
+      "pack": "valuables",
+      "tableNumber": 59
+    }
+  }
+}
