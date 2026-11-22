@@ -1,0 +1,17 @@
+{{!-- A test for everyone, from the party sheet (step 91): one row per member, then how many got each result. --}}
+<div class="var-borg-card party-test-card">
+  <h3>{{title}}</h3>
+  {{#each rows}}
+  <section class="group-panic-row">
+    <header class="group-panic-name">
+      <img src="{{img}}" alt="">
+      <strong>{{name}}</strong>
+      <span class="group-panic-roll">{{total}} {{localize "VARBORG.Test.Versus"}} {{localize "VARBORG.Test.DR"}} {{dr}}</span>
+    </header>
+    {{#if modeLabel}}<p class="modifier">{{modeLabel}}</p>{{/if}}
+    {{#each notes}}<p class="modifier">{{this}}</p>{{/each}}
+    <p class="tier tier-{{tier}}">{{tierLabel}}</p>
+  </section>
+  {{/each}}
+  <p class="party-test-counts">{{#each counts}}<span class="tier-{{tier}}">{{label}}: {{count}}</span>{{#unless @last}} · {{/unless}}{{/each}}</p>
+</div>

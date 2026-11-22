@@ -14,6 +14,8 @@
  *   on hover (step 44).
  * - Chests are neutral and not linked, so each chest placed on a map holds
  *   its own items. They have no bars.
+ * - A party (step 91) is friendly and linked, with no bars: one token that
+ *   stands for the whole party on a map.
  * - Every token but a chest has vision (playtest feedback). Its range is 0:
  *   there is no darkvision in the rules, so a token sees only lit areas
  *   (rules 3.15).
@@ -60,6 +62,15 @@ export const TOKEN_DEFAULTS = {
     displayName: DISPLAY.HOVER,
     displayBars: DISPLAY.HOVER,
     bar1: { attribute: "hp" },
+    bar2: { attribute: null },
+    sight: { enabled: true, range: 0 }
+  },
+  party: {
+    actorLink: true,
+    disposition: DISPOSITION.FRIENDLY,
+    displayName: DISPLAY.HOVER,
+    displayBars: DISPLAY.NONE,
+    bar1: { attribute: null },
     bar2: { attribute: null },
     sight: { enabled: true, range: 0 }
   },

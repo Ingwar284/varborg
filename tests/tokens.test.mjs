@@ -82,3 +82,12 @@ test("every token but a chest has vision, range 0 (sees only lit areas)", () => 
   for (const type of ["character", "foe", "minion", "vehicle"]) assert.deepEqual(TOKEN_DEFAULTS[type].sight, { enabled: true, range: 0 });
   assert.equal(TOKEN_DEFAULTS.chest.sight.enabled, false);
 });
+
+test("a party: linked, friendly, no bars, vision range 0", () => {
+  const p = TOKEN_DEFAULTS.party;
+  assert.equal(p.actorLink, true);
+  assert.equal(p.disposition, DISPOSITION.FRIENDLY);
+  assert.equal(p.displayBars, DISPLAY.NONE);
+  assert.equal(p.bar1.attribute, null);
+  assert.deepEqual(p.sight, { enabled: true, range: 0 });
+});

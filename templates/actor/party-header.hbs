@@ -1,0 +1,13 @@
+<section class="var-borg-sheet foe-sheet party-sheet-header">
+  <header class="sheet-header">
+    <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+    <div class="foe-title">
+      {{#if editable}}
+      <input class="actor-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'VARBORG.Sheet.Name'}}">
+      {{else}}
+      <h1 class="actor-name">{{actor.name}}</h1>
+      {{/if}}
+      <span class="party-count">{{localize "VARBORG.Party.MemberCount" count=members.length}}</span>
+    </div>
+  </header>
+</section>

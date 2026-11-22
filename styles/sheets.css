@@ -1,4 +1,4 @@
-/* VÅR BORG: actor sheets (character, foe, minion, vehicle).
+/* VÅR BORG: actor sheets (character, foe, minion, vehicle, chest, party).
    This file covers the character header band and its In Darkness stamp, the
    tab bar, the abilities, resources, inventory, condition, power and vehicle
    lists, the foe, minion and vehicle sheets, and the etched contents shared by
@@ -221,7 +221,7 @@ body[data-vb-mood="dark"] .var-borg.character .sheet-header .portrait-sun__stars
 /* Tab bar: a black band. The open tab is page-coloured and joins the page
    over the thin accent line under the bar. Each name stays on one line, and
    the row wraps on a narrow sheet. */
-.var-borg.character nav.sheet-tabs {
+.var-borg:is(.character, .party) nav.sheet-tabs {
   flex: 0 0 auto;
   flex-wrap: wrap;
   justify-content: center;
@@ -235,25 +235,25 @@ body[data-vb-mood="dark"] .var-borg.character .sheet-header .portrait-sun__stars
   line-height: 2;
 }
 
-.var-borg.character nav.sheet-tabs > a {
+.var-borg:is(.character, .party) nav.sheet-tabs > a {
   white-space: nowrap;
   padding: 0 0.65rem;
   color: var(--vb-band-text);
   text-shadow: none;
 }
 
-.var-borg.character nav.sheet-tabs > a > i {
+.var-borg:is(.character, .party) nav.sheet-tabs > a > i {
   margin-right: 0.25rem;
   font-size: 0.875em;
 }
 
-.var-borg.character nav.sheet-tabs > a:hover {
+.var-borg:is(.character, .party) nav.sheet-tabs > a:hover {
   color: var(--vb-band-hover);
   text-decoration: underline;
   text-shadow: none;
 }
 
-.var-borg.character nav.sheet-tabs > a.active {
+.var-borg:is(.character, .party) nav.sheet-tabs > a.active {
   position: relative;
   background: var(--vb-surface);
   color: var(--vb-text);
@@ -262,13 +262,13 @@ body[data-vb-mood="dark"] .var-borg.character .sheet-header .portrait-sun__stars
   text-shadow: none;
 }
 
-.var-borg.character nav.sheet-tabs > a:focus-visible {
+.var-borg:is(.character, .party) nav.sheet-tabs > a:focus-visible {
   outline: 2px solid var(--vb-focus-on-band);
   outline-offset: -2px;
 }
 
 /* The open tab sits on the page, so its ring is the page-coloured one. */
-.var-borg.character nav.sheet-tabs > a.active:focus-visible {
+.var-borg:is(.character, .party) nav.sheet-tabs > a.active:focus-visible {
   outline: 2px solid var(--vb-focus);
   outline-offset: -2px;
 }
@@ -1772,4 +1772,168 @@ body[data-vb-mood="dark"] .var-borg.character .sheet-header .portrait-sun__stars
   .var-borg-sheet .equipment-doll { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .var-borg-sheet .equipment-figure { display: none; }
   .var-borg-sheet .equipment-column.right { grid-column: 2; }
+}
+
+/* ---------- Party sheet (step 91) ---------- */
+/* Built like the character sheet: the header band and tab bar run edge to
+   edge, and only the open tab scrolls. The header is the foe header. */
+.application.var-borg.party .window-content {
+  padding: 0;
+  gap: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.application.var-borg.party .foe-sheet > .sheet-header {
+  margin: 0;
+}
+
+.application.var-borg.party .party-sheet-header {
+  flex: 0 0 auto;
+  gap: 0;
+}
+
+.var-borg-sheet .party-count {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.var-borg.party .tab.var-borg-sheet {
+  display: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem;
+}
+
+.var-borg.party .tab.var-borg-sheet.active {
+  display: flex;
+}
+
+.var-borg-sheet .party-members {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.var-borg-sheet .party-member {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border: 2px solid var(--vb-line);
+  background: var(--vb-surface-raised);
+}
+
+.var-borg-sheet .party-portrait {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  --vb-btn-bg: var(--vb-surface);
+  --vb-btn-border: var(--vb-line);
+}
+
+.var-borg-sheet .party-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+}
+
+.var-borg-sheet .party-member-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.var-borg-sheet .party-member-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+}
+
+.var-borg-sheet .party-member-title .party-name {
+  font-size: 1.1rem;
+}
+
+.var-borg-sheet .party-member-title .party-remove {
+  margin-left: auto;
+}
+
+.var-borg-sheet .party-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.var-borg-sheet .party-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 4.2rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--vb-line);
+  background: var(--vb-surface);
+}
+
+.var-borg-sheet .party-stats dt {
+  font-size: 0.7rem;
+  color: var(--vb-text-soft);
+  text-transform: uppercase;
+}
+
+.var-borg-sheet .party-stats dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.var-borg-sheet .party-conditions {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--vb-alert);
+}
+
+.var-borg-sheet .party-companions {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.75rem;
+  border-left: 3px solid var(--vb-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.var-borg-sheet .party-companions li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+
+.var-borg-sheet .party-companions img {
+  width: 22px;
+  height: 22px;
+  object-fit: cover;
+  border: none;
+  vertical-align: middle;
+}
+
+/* Rolls for everyone, above the members. */
+.var-borg-sheet .party-rolls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.var-borg-sheet .party-rolls button {
+  flex: 1 1 auto;
+  width: auto;
 }

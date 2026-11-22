@@ -1,0 +1,12 @@
+<section class="tab var-borg-sheet {{tabs.notes.cssClass}}" data-group="primary" data-tab="notes">
+  <section class="details">
+    <label>
+      <span>{{localize "VARBORG.Party.Description"}}</span>
+      <textarea name="system.description" rows="4" {{#unless editable}}disabled{{/unless}}>{{system.description}}</textarea>
+    </label>
+    <label>
+      <span>{{localize "VARBORG.Party.Notes"}}</span>
+      <textarea name="system.notes" rows="10" {{#unless editable}}disabled{{/unless}}>{{system.notes}}</textarea>
+    </label>
+  </section>
+</section>

@@ -42,6 +42,7 @@ const MISERY_MODE = "miseryMode";
 const OMENS_PER_MISERY = "omensPerMisery";
 const CARD_DRAW = "cardDraw";
 const CARDS_STRIP_OPEN = "cardsStripOpen";
+const PARTY_FOLDED = "partyFolded";
 
 /** Called from the init hook. */
 export function registerSettings() {
@@ -129,6 +130,14 @@ export function registerSettings() {
     onChange: redrawTablePanels
   });
 
+  // The parties folded shut in the Actors sidebar, for this user (step 91).
+  game.settings.register(SYSTEM, PARTY_FOLDED, {
+    scope: "client",
+    config: false,
+    type: Array,
+    default: []
+  });
+
   // The cards strip at the hotbar: open or minimised, for this user (step 70).
   game.settings.register(SYSTEM, CARDS_STRIP_OPEN, {
     scope: "client",
@@ -153,6 +162,18 @@ export function registerSettings() {
       Hooks.callAll("varBorgCardDraw", value);
     }
   });
+}
+
+/** The ids of the parties folded shut in the Actors sidebar, for this user. */
+export function partyFolded() {
+  const folded = game.settings.get(SYSTEM, PARTY_FOLDED);
+  return Array.isArray(folded) ? folded : [];
+}
+
+/** Fold a party shut in the Actors sidebar, or open it, for this user. */
+export function setPartyFolded(partyId, folded) {
+  const rest = partyFolded().filter(id => id !== partyId);
+  return game.settings.set(SYSTEM, PARTY_FOLDED, folded ? [...rest, partyId] : rest);
 }
 
 /** Whether the cards strip is open (not minimised), for this user. */

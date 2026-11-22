@@ -42,7 +42,8 @@
       "foe": {},
       "minion": {},
       "vehicle": {},
-      "chest": {}
+      "chest": {},
+      "party": {}
     },
     "Item": {
       "weapon": {},

@@ -1,0 +1,58 @@
+<section class="tab var-borg-sheet party-overview {{tabs.overview.cssClass}}" data-group="primary" data-tab="overview">
+  <div class="party-rolls">
+    <button type="button" data-action="partyTest" data-tooltip="{{localize 'VARBORG.Party.TestHint'}}"><i class="fa-solid fa-dice-d20"></i> {{localize "VARBORG.Party.TestButton"}}</button>
+    <button type="button" data-action="partyChance" data-tooltip="{{localize 'VARBORG.Party.ChanceHint'}}"><i class="fa-solid fa-dice"></i> {{localize "VARBORG.Party.ChanceButton"}}</button>
+    {{#if isGM}}
+    <button type="button" data-action="partyRest" data-tooltip="{{localize 'VARBORG.Party.RestHint'}}"><i class="fa-solid fa-campground"></i> {{localize "VARBORG.Party.RestButton"}}</button>
+    <button type="button" data-action="partyNewDay" data-tooltip="{{localize 'VARBORG.Party.NewDayHint'}}"><i class="fa-solid fa-sun"></i> {{localize "VARBORG.Party.NewDayButton"}}</button>
+    <button type="button" data-action="partyUnload" data-tooltip="{{localize 'VARBORG.Party.UnloadHint'}}"><i class="fa-solid fa-people-arrows"></i> {{localize "VARBORG.Party.Unload"}}</button>
+    <button type="button" data-action="partyGather" data-tooltip="{{localize 'VARBORG.Party.GatherHint'}}"><i class="fa-solid fa-people-group"></i> {{localize "VARBORG.Party.Gather"}}</button>
+    {{/if}}
+  </div>
+  <h2 data-tooltip="{{localize 'VARBORG.Party.MembersHint'}}">{{localize "VARBORG.Party.Members"}}</h2>
+  <ul class="party-members">
+    {{#each members}}
+    <li class="party-member" data-actor-id="{{id}}">
+      <button type="button" class="party-portrait" data-action="openActor" {{#unless canOpen}}disabled{{/unless}}
+              data-tooltip="{{localize 'VARBORG.Party.Open'}}" aria-label="{{localize 'VARBORG.Party.Open'}}"><img src="{{img}}" alt=""></button>
+      <div class="party-member-body">
+        <div class="party-member-title">
+          <button type="button" class="link-button party-name" data-action="openActor" {{#unless canOpen}}disabled{{/unless}}><strong>{{name}}</strong></button>
+          {{#if lineage}}<span class="item-summary">{{lineage}}</span>{{/if}}
+          {{#if @root.editable}}
+          <button type="button" class="icon-button party-remove" data-action="removeMember"
+                  data-tooltip="{{localize 'VARBORG.Party.Remove'}}" aria-label="{{localize 'VARBORG.Party.Remove'}}">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          {{/if}}
+        </div>
+        <dl class="party-stats">
+          <div><dt>{{localize "VARBORG.Sheet.HP"}}</dt><dd>{{hp.value}} / {{hp.max}}</dd></div>
+          <div><dt>{{localize "VARBORG.Sheet.Wounds"}}</dt><dd>{{wounds.value}} / {{wounds.max}}</dd></div>
+          <div><dt>{{localize "VARBORG.Sheet.Fortune"}}</dt><dd>{{fortune}}</dd></div>
+          <div><dt>{{localize "VARBORG.Party.Silver"}}</dt><dd>{{silver}}</dd></div>
+          {{#each abilities}}
+          <div class="party-ability"><dt>{{localize label}}</dt><dd>{{value}}</dd></div>
+          {{/each}}
+        </dl>
+        {{#if conditions.length}}
+        <p class="party-conditions"><i class="fa-solid fa-heart-crack" aria-hidden="true"></i> {{#each conditions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+        {{/if}}
+        {{#if companions.length}}
+        <ul class="party-companions">
+          {{#each companions}}
+          <li data-actor-id="{{id}}">
+            <button type="button" class="link-button" data-action="openActor"><img src="{{img}}" alt=""> {{name}}</button>
+            <span class="item-summary">{{localize typeLabel}} · {{localize "VARBORG.Sheet.HP"}} {{hp.value}} / {{hp.max}}</span>
+          </li>
+          {{/each}}
+        </ul>
+        {{/if}}
+      </div>
+    </li>
+    {{else}}
+    <li class="empty">{{localize "VARBORG.Party.NoMembers"}}</li>
+    {{/each}}
+  </ul>
+  {{#if editable}}<p class="hint">{{localize "VARBORG.Party.DropHint"}}</p>{{/if}}
+</section>

@@ -44,7 +44,7 @@ language. Work in small steps and tell me how to test each one in Foundry.
   data models. `module/sheets/`: the sheets. `templates/`, `styles/`.
 - `content/`: compendium content as JSON; `packs/` is built from it
   (`tools/`). Example content lives in `content/examples/`.
-- Actor types: character, foe, minion, vehicle, chest. Item types: weapon,
+- Actor types: character, foe, minion, vehicle, chest, party. Item types: weapon,
   armour, shield, gear, container, ancestry, background, class, feat,
   power, spell, scroll, relic.
 

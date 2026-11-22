@@ -1911,3 +1911,47 @@ item names its GAPS ruling where there is one.
     link to the items (content/valuables/, content/trinkets/; an item's
     flags.var-borg.pack puts it in a named pack, tools/packs.mjs;
     module/treasure.mjs treasureItem).
+
+91. **Party sheet** (all four steps built, to be tested; designer's request,
+    22 November 2026; table set-up, not a rule). New actor type `party`.
+    Built: the party sheet with an Overview tab (each member's HP, Wounds,
+    Fortune, silver, abilities and conditions, with their minions and
+    vehicles under them) and a Notes tab. The Dark Master drags characters
+    onto it and takes them out with the cross; a character is in one party
+    at a time; members' players may look at it. Step 2: in the Actors
+    sidebar a party works like a folder: its members, and under each their
+    minions and vehicles, are shown only under it; a fold arrow opens or
+    shuts it (for each user); searching still finds everyone; dropping a
+    character on the party's entry adds it (module/party-directory.mjs).
+    Step 3: above the members, Test for everyone (one ability and DR, no
+    dialogs, one card with each result and how many got each; no group
+    success is worked out), Chance die for everyone, and for the Dark
+    Master Rest and New day; a player rolls only for their own members
+    (module/party-rolls.mjs, templates/chat/party-test-card.hbs).
+    Step 4: the party token (friendly, linked, no bars). Unload puts each
+    member and their minions around it (its square first, then the nearest
+    free squares, same level and elevation) and hides it; anyone already on
+    the scene stays put; vehicles are placed by hand. Gather takes them off
+    the scene and shows the party token where the first member stood (made
+    there if missing). On the token's right-click buttons (Gather also on a
+    member's or minion's token) and on the sheet, Dark Master only
+    (module/party-token.mjs). Room for a stash or base tab later (module/data/party.mjs,
+    module/party.mjs, module/party-directory.mjs, module/sheets/party-sheet.mjs,
+    module/rules/party.mjs, templates/actor/party-*.hbs).
+
+92. **Stacked tokens** (built, to be tested; player feedback, 22 November
+    2026; how tokens are shown and picked, not a rule). Two or more tokens
+    the user can see on the same square at the same elevation are a stack.
+    Yours on top: on a player's screen their own tokens are drawn and
+    clicked above the others, and the one they have selected above those
+    (the Dark Master sees Foundry's order, selected on top). Click again:
+    clicking your selected token again (no drag, no double click) selects
+    the next token down the stack that you may select. Coin stack: on the
+    flat map, coin edges peek out under the top token (up to three), and a
+    gold number on an ink coin says how many are there (above the head in
+    the tactics view). Fan-out: resting the mouse on a stack for a moment
+    spreads its tokens round a ring so any can be clicked; they fold back
+    when the mouse leaves, or at once when a drag starts. A client setting
+    switches the fan off; reduced motion makes it instant
+    (module/rules/token-stacks.mjs, module/canvas/token-stacks.mjs,
+    module/canvas/token.mjs).

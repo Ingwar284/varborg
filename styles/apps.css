@@ -1947,3 +1947,59 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ---------- Actors sidebar: a party works like a folder (step 91) ---------- */
+/* Foundry's sidebar keeps its own colours, so these rules only lay things
+   out; the lines take the text colour. */
+.directory .directory-item.vb-party .vb-party-fold {
+  flex: 0 0 1.4rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  min-height: 0;
+  margin: auto 0.15rem auto 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.directory .directory-item.vb-party .vb-party-fold:disabled {
+  opacity: 0.3;
+}
+
+.directory .directory-item.vb-party .entry-name {
+  font-weight: 700;
+}
+
+.directory .vb-party-group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.directory .vb-party-group.vb-folded {
+  display: none;
+}
+
+/* While searching, every party is open so its matches can be seen. */
+.directory .directory-list.vb-searching .vb-party-group.vb-folded {
+  display: block;
+}
+
+.directory .vb-party-group > .vb-party-list {
+  margin: 0 0 0.25rem 0.9rem;
+  padding: 0;
+  border-left: 2px solid currentColor;
+  border-left-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.directory .directory-item.vb-party-depth-2 {
+  padding-left: 1.25rem;
+}
+
+.directory .directory-item.vb-party-depth-2 .thumbnail {
+  width: 32px;
+  height: 32px;
+}

@@ -17,7 +17,10 @@
  * - while in cover, sustaining a power or spell, or taking persistent
  *   damage, marks show on the ground around it (module/canvas/lasting-marks.mjs);
  * - in the tactics view, its picture stands upright as a standee, or lies
- *   as a raised coin (a peg) (module/canvas/tactics-view.mjs).
+ *   as a raised coin (a peg) (module/canvas/tactics-view.mjs);
+ * - on a square shared with other tokens (a stack), yours is drawn on top,
+ *   clicking your selected token again picks the next one down, and resting
+ *   the mouse on the stack spreads it out (module/canvas/token-stacks.mjs).
  */
 
 import { ChestAwareToken } from "../chests.mjs";
@@ -31,6 +34,7 @@ import { tacticsViewOn, tokenFigure, standingArtOf, heightScale } from "./tactic
 import { groundAt, viewFloor } from "./tactics-terrain.mjs";
 import { groundHeightAt } from "../terrain-elevation.mjs";
 import { groundedWaypoint } from "../raised-ground.mjs";
+import { tokenRank, hoverStack, unhoverStack, closeFan, queueStackCycle, cancelStackCycle } from "./token-stacks.mjs";
 import {
   uprightTransform, screenUp, screenRight, depthKey, liftFor, standingHeight, SORT_NUDGE,
   toScreen, faceToward, FACE_TOWARD, FACE_BACK, uprightOutline, coinSide, convexHull, COIN_SIZE, COIN_THICKNESS
@@ -44,6 +48,10 @@ const COIN_RING = 0xb4b8c0;
 const COIN_INNER = 0.86;
 /** Behind a coin's picture when the token sets no ring background. */
 const COIN_BACKGROUND = 0x22252a;
+/** How far one draw rank lifts a token's picture above Foundry's own sort (module/canvas/token-stacks.mjs). */
+const RANK_SORT = 1e9;
+/** How far one draw rank lifts a tactics figure above another on the same square. */
+const RANK_NUDGE = 0.001;
 /** The client setting that switches movement animations on or off. */
 export const MOVEMENT_ANIMATIONS = "movementAnimations";
 
@@ -112,6 +120,9 @@ export default class VarBorgToken extends ChestAwareToken {
 
   /** @inheritDoc  Start of a drag: shade the squares this token can reach. */
   _initializeDragLeft(event) {
+    // A fanned-out stack folds back first, so the drag starts from the token's real place.
+    closeFan(true);
+    cancelStackCycle();
     super._initializeDragLeft(event);
     try {
       showReach(this);
@@ -135,12 +146,63 @@ export default class VarBorgToken extends ChestAwareToken {
     } catch (error) {
       console.error("VÅR BORG | Hover distance failed", error);
     }
+    hoverStack(this);
   }
 
   /** @inheritDoc  No longer hovered: remove the distance. */
   _onHoverOut(event) {
     hideHoverDistance(this);
+    unhoverStack();
     super._onHoverOut(event);
+  }
+
+  /* -------------------------------------------- */
+  /*  Stacks (module/canvas/token-stacks.mjs)     */
+  /* -------------------------------------------- */
+
+  /** Where a fanned-out stack has moved this token, in pixels; null when not fanned. */
+  varBorgFanOffset = null;
+
+  /** Whether this token was already selected when the mouse went down on it. */
+  #wasControlled = false;
+
+  /** @inheritDoc  Note whether this is a click on the token already selected. */
+  _onClickLeft(event) {
+    cancelStackCycle();
+    this.#wasControlled = this.controlled && !event.shiftKey && game.activeTool !== "target";
+    return super._onClickLeft(event);
+  }
+
+  /** @inheritDoc  The selected token clicked again (no drag): pick the next one down its stack. */
+  _onUnclickLeft(event) {
+    const result = super._onUnclickLeft(event);
+    if (this.#wasControlled) queueStackCycle(this);
+    this.#wasControlled = false;
+    return result;
+  }
+
+  /** @inheritDoc  A double click opens the sheet; it does not pick the next token. */
+  _onClickLeft2(event) {
+    cancelStackCycle();
+    return super._onClickLeft2(event);
+  }
+
+  /** The token's centre where it is drawn now: moved aside while its stack is fanned out. */
+  #fannedCentre() {
+    const centre = this.center;
+    const offset = this.varBorgFanOffset;
+    return offset ? { x: centre.x + offset.x, y: centre.y + offset.y } : centre;
+  }
+
+  /** Move the whole token (picture, border, bars, name, where it is clicked) aside while fanned out. */
+  #refreshFan() {
+    const offset = this.varBorgFanOffset;
+    if (!offset) return;
+    this.position.set(this.document.x + offset.x, this.document.y + offset.y);
+    if (!tacticsViewOn() && this.mesh) {
+      this.mesh.position.x += offset.x;
+      this.mesh.position.y += offset.y;
+    }
   }
 
   /** @inheritDoc  On raised ground, a dragged token's destination takes the ground's height (GAPS 338). */
@@ -238,7 +300,9 @@ export default class VarBorgToken extends ChestAwareToken {
     super._refreshPosition();
     this.#refreshMotion();
     this.#refreshAction();
-    this.#marks?.position.set(this.center.x, this.center.y);
+    this.#refreshFan();
+    const centre = this.#fannedCentre();
+    this.#marks?.position.set(centre.x, centre.y);
   }
 
   /** The movement pose, while moving. */
@@ -274,10 +338,14 @@ export default class VarBorgToken extends ChestAwareToken {
     this.#dimIfDown();
   }
 
-  /** @inheritDoc  Dimmer while down. */
+  /**
+   * @inheritDoc  Dimmer while down. Drawn above the other tokens at its
+   * elevation by rank: the one selected, then yours (module/canvas/token-stacks.mjs).
+   */
   _refreshState() {
     super._refreshState();
     this.#dimIfDown();
+    if (this.mesh) this.mesh.sort = tokenRank(this) * RANK_SORT + (this.document.sort ?? 0);
   }
 
   /** @inheritDoc  Draw the lasting marks once the token is drawn. */
@@ -672,11 +740,13 @@ export default class VarBorgToken extends ChestAwareToken {
 
     // Where it stands: the token's centre, lifted by its elevation.
     const size = canvas.grid.size;
-    const centre = this.center;
+    // Moved aside while its stack is fanned out (module/canvas/token-stacks.mjs).
+    const centre = this.#fannedCentre();
+    const realCentre = this.center;
     const { width, height } = this.document.getSize();
     const up = screenUp();
     // On raised ground (a Region, module/canvas/tactics-terrain.mjs), or higher when flying above it.
-    const ground = groundAt(centre);
+    const ground = groundAt(realCentre);
     // Heights are drawn from the floor of the Level being viewed.
     const floor = viewFloor();
     const groundLift = liftFor(ground - floor, canvas.grid.distance, size, heightScale());
@@ -710,8 +780,9 @@ export default class VarBorgToken extends ChestAwareToken {
       top = thickness;
     } else {
       // A standee: the picture upright, feet on the centre, facing the way it last went.
+      // (Turns by where it really moved, not where a fanned-out stack put it.)
       if (this.#lastCentre) {
-        const moved = toScreen({ x: centre.x - this.#lastCentre.x, y: centre.y - this.#lastCentre.y });
+        const moved = toScreen({ x: realCentre.x - this.#lastCentre.x, y: realCentre.y - this.#lastCentre.y });
         this.#facing = faceToward(moved.x, this.#facing);
       }
       const angle = (this.#isProne() ? PRONE_ANGLE : 0) + poseAngle;
@@ -734,10 +805,11 @@ export default class VarBorgToken extends ChestAwareToken {
     // All on the viewed floor, sorted back to front with walls and raised ground
     // (so a pit's floor, below everything, never covers a figure in it).
     mesh.elevation = floor;
-    mesh.zIndex = depth + SORT_NUDGE.figure;
+    // On a shared square, the one selected, then yours, in front (module/canvas/token-stacks.mjs).
+    mesh.zIndex = depth + SORT_NUDGE.figure + tokenRank(this) * RANK_NUDGE;
 
     const shadowAt = { x: centre.x + up.x * groundLift, y: centre.y + up.y * groundLift };
-    this.#lastCentre = { x: centre.x, y: centre.y };
+    this.#lastCentre = { x: realCentre.x, y: realCentre.y };
     this.#standPoint = shadowAt;
     this.#headPoint = { x: foot.x + up.x * top, y: foot.y + up.y * top };
     this.#drawGroundShadow(shadowAt, coin ? Math.min(width, height) / 2 * COIN_SIZE * 1.05 : width * 0.32, raised - groundLift);

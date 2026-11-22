@@ -15,13 +15,19 @@ import { liftOffset, mapPicture, viewFloor, drawFootShadow, raisedGroundPatches 
 import { groundHeightAt } from "../terrain-elevation.mjs";
 import { depthKey, SORT_NUDGE, facesViewer } from "../rules/tactics-view.mjs";
 import {
-  wallKind, wallPieces, pieceDepth, wallShade, doorLeaf, stepOpenness, overlaps, triangleTransform, DOOR_STATE, DOOR, SENSE,
+  wallKind, wallPieces, pieceDepth, wallShade, doorLeaf, doorLeaves, drawsTacticsWall, stepOpenness, overlaps, triangleTransform,
+  DOOR_STATE, DOOR, SENSE,
   wallPattern, shadeColour, WALL_STYLES, needsPost
 } from "../rules/tactics-walls.mjs";
 
 const SYSTEM = "var-borg";
 /** The world setting: how tall walls stand, in grid units (feet). */
 export const WALL_HEIGHT = "tacticsWallHeight";
+/** A wall's own choice (flag): drawn standing in the tactics view or not; unset follows its kind. */
+export const DRAW_FLAG = "tacticsDraw";
+/** The height a wall stands when neither it nor the world says otherwise, in feet. */
+const DEFAULT_WALL_HEIGHT = 5;
+
 /** A wall's own height (flag), in grid units; empty for the world setting. */
 export const WALL_HEIGHT_FLAG = "tacticsHeight";
 
@@ -78,8 +84,8 @@ function reducedMotion() {
 function heightOf(wall) {
   const own = Number(wall.getFlag?.(SYSTEM, WALL_HEIGHT_FLAG));
   if (Number.isFinite(own) && own > 0) return own;
-  try { return Number(game.settings.get(SYSTEM, WALL_HEIGHT)) || 10; }
-  catch { return 10; }
+  try { return Number(game.settings.get(SYSTEM, WALL_HEIGHT)) || DEFAULT_WALL_HEIGHT; }
+  catch { return DEFAULT_WALL_HEIGHT; }
 }
 
 /** Remove every drawn piece. */
@@ -293,7 +299,7 @@ function drawWallPiece(graphics, kind, a, b, base, top, picture, art = [a, b], s
   const half = size * WALL_THICKNESS / 2;
   const na = { x: a.x + toward.x * half, y: a.y + toward.y * half }, nb = { x: b.x + toward.x * half, y: b.y + toward.y * half };
   const fa = { x: a.x - toward.x * half, y: a.y - toward.y * half }, fb = { x: b.x - toward.x * half, y: b.y - toward.y * half };
-  const solidTo = kind === "window" ? 0.35 : 1;
+  const solidTo = 1;
   const face = partOf(na, nb, base, top, 0, solidTo);
 
   fillWallFace(graphics, style, picture, art, face, colour);
@@ -309,13 +315,106 @@ function drawWallPiece(graphics, kind, a, b, base, top, picture, art = [a, b], s
   const capColour = style === "art" ? COLOUR.cap : shadeColour(colour, 0.3);
   graphics.lineStyle(line, COLOUR.outline, 0.8).beginFill(capColour, style === "art" ? 0.55 : 1).drawPolygon(flat(cap)).endFill().lineStyle(0);
 
-  if (kind === "window") {
-    // Glass above the low wall.
-    const glass = partOf(a, b, base, top, solidTo, 1);
-    graphics.lineStyle(line * 2, COLOUR.woodDark, 0.9);
-    graphics.beginFill(COLOUR.glass, 0.25).drawPolygon(flat(glass)).endFill();
-    graphics.lineStyle(0);
+  if (kind === "window") drawWindow(graphics, na, nb, base, top);
+}
+
+/** The near side of a wall (toward the viewer), with its thickness: its ground line there. */
+function nearSide(a, b) {
+  const length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+  const across = { x: -(b.y - a.y) / length, y: (b.x - a.x) / length };
+  const toward = facesViewer({ x: 0, y: 0 }, across) ? across : { x: -across.x, y: -across.y };
+  const half = canvas.grid.size * WALL_THICKNESS / 2;
+  return [{ x: a.x + toward.x * half, y: a.y + toward.y * half }, { x: b.x + toward.x * half, y: b.y + toward.y * half }];
+}
+
+/** A rectangle on a face, by shares (u along it, v up it), as four map points. */
+function faceRect(a, b, base, top, u0, u1, v0, v1) {
+  return [onFace(a, b, base, top, u0, v0), onFace(a, b, base, top, u1, v0), onFace(a, b, base, top, u1, v1), onFace(a, b, base, top, u0, v1)];
+}
+
+/**
+ * A little window in a wall face: a wooden frame, four panes of glass with a
+ * cross of glazing bars and a glint, and a sill below. About half a square
+ * wide (less on a short wall), in the upper half of the wall.
+ */
+function drawWindow(graphics, a, b, base, top) {
+  const size = canvas.grid.size;
+  const length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+  const height = Math.hypot(top.x - base.x, top.y - base.y) || 1;
+  const halfWidth = Math.min(0.32, (size * 0.24) / length);
+  const u0 = 0.5 - halfWidth, u1 = 0.5 + halfWidth;
+  const tall = Math.min(0.4, (size * 0.42) / height);
+  const v0 = 0.72 - tall, v1 = 0.72;
+  const line = Math.max(1, size * 0.012);
+  const frame = Math.min(0.06, (size * 0.035) / length), frameV = Math.min(0.06, (size * 0.035) / height);
+  // The frame, then the glass inside it.
+  graphics.lineStyle(line, COLOUR.outline, 0.9).beginFill(COLOUR.woodDark, 1).drawPolygon(flat(faceRect(a, b, base, top, u0, u1, v0, v1))).endFill();
+  const glass = faceRect(a, b, base, top, u0 + frame, u1 - frame, v0 + frameV, v1 - frameV);
+  graphics.lineStyle(0).beginFill(COLOUR.glass, 0.55).drawPolygon(flat(glass)).endFill();
+  // A glint across the glass.
+  const g0 = onFace(a, b, base, top, u0 + frame * 2, v0 + (v1 - v0) * 0.35), g1 = onFace(a, b, base, top, u0 + (u1 - u0) * 0.45, v1 - frameV * 2);
+  graphics.lineStyle(line * 1.5, 0xffffff, 0.35).moveTo(g0.x, g0.y).lineTo(g1.x, g1.y);
+  // The glazing bars: a cross.
+  const um = (u0 + u1) / 2, vm = (v0 + v1) / 2;
+  const c0 = onFace(a, b, base, top, um, v0), c1 = onFace(a, b, base, top, um, v1);
+  const c2 = onFace(a, b, base, top, u0, vm), c3 = onFace(a, b, base, top, u1, vm);
+  graphics.lineStyle(line * 1.6, COLOUR.woodDark, 1).moveTo(c0.x, c0.y).lineTo(c1.x, c1.y).moveTo(c2.x, c2.y).lineTo(c3.x, c3.y);
+  // The sill.
+  const sill = faceRect(a, b, base, top, u0 - frame, u1 + frame, v0 - frameV * 1.2, v0);
+  graphics.lineStyle(line, COLOUR.outline, 0.9).beginFill(COLOUR.cap, 0.85).drawPolygon(flat(sill)).endFill().lineStyle(0);
+}
+
+/**
+ * The Dark Master's view of a shut secret door: the wall it hides in (same
+ * style and colour as its neighbours), with the door's outline scratched in
+ * dashes and a small watching eye, in the engraved style. Players see only
+ * the wall.
+ */
+function drawSecretMark(graphics, a, b, base, top) {
+  const size = canvas.grid.size;
+  const [na, nb] = nearSide(a, b);
+  const line = Math.max(1, size * 0.014);
+  const ink = COLOUR.secret;
+  // The door's outline: up one side, over a rounded top, down the other, in dashes.
+  const outline = [];
+  const steps = 14;
+  for (let i = 0; i <= steps; i++) {
+    const angle = Math.PI * i / steps;
+    outline.push([0.5 - Math.cos(angle) * 0.32, 0.68 + Math.sin(angle) * 0.14]);
   }
+  const path = [[0.18, 0], ...outline, [0.82, 0]];
+  graphics.lineStyle(line, ink, 0.85);
+  let dash = true;
+  for (let i = 0; i < path.length - 1; i++) {
+    const [u0, v0] = path[i], [u1, v1] = path[i + 1];
+    const pieces = (i === 0 || i === path.length - 2) ? 6 : 1;
+    for (let k = 0; k < pieces; k++) {
+      dash = !dash;
+      if (!dash) continue;
+      const p0 = onFace(na, nb, base, top, u0 + (u1 - u0) * k / pieces, v0 + (v1 - v0) * k / pieces);
+      const p1 = onFace(na, nb, base, top, u0 + (u1 - u0) * (k + 1) / pieces, v0 + (v1 - v0) * (k + 1) / pieces);
+      graphics.moveTo(p0.x, p0.y).lineTo(p1.x, p1.y);
+    }
+  }
+  // A small watching eye in the middle: an almond and its pupil.
+  const length = Math.hypot(nb.x - na.x, nb.y - na.y) || 1;
+  const height = Math.hypot(top.x - base.x, top.y - base.y) || 1;
+  const eyeU = (size * 0.12) / length, eyeV = (size * 0.05) / height;
+  const lid = sign => Array.from({ length: 9 }, (_, i) => {
+    const t = i / 8;
+    return onFace(na, nb, base, top, 0.5 + (t * 2 - 1) * eyeU, 0.45 + sign * Math.sin(t * Math.PI) * eyeV);
+  });
+  for (const sign of [1, -1]) {
+    const points = lid(sign);
+    graphics.moveTo(points[0].x, points[0].y);
+    for (const point of points.slice(1)) graphics.lineTo(point.x, point.y);
+  }
+  graphics.lineStyle(0);
+  const pupil = Array.from({ length: 10 }, (_, i) => {
+    const angle = Math.PI * 2 * i / 10;
+    return onFace(na, nb, base, top, 0.5 + Math.cos(angle) * eyeU * 0.35, 0.45 + Math.sin(angle) * eyeV * 0.8);
+  });
+  graphics.beginFill(ink, 0.9).drawPolygon(flat(pupil)).endFill();
 }
 
 /**
@@ -346,27 +445,73 @@ function drawPost(graphics, point, base, top, colour) {
   graphics.lineStyle(line, COLOUR.outline, 0.8).beginFill(shadeColour(colour, 0.35), 1).drawPolygon(flat(cap)).endFill().lineStyle(0);
 }
 
-/** Draw a door panel: its leaf (turned by how open it is), frame, and a band if locked. */
-function drawDoor(graphics, document, a, b, base, top, openness, isSecret) {
-  const leaf = doorLeaf(a, b, openness);
-  const face = faceOf(leaf.a, leaf.b, base, top);
+/** Door pictures (Foundry's door animation texture), loaded once: path → texture (null while loading). */
+const doorTextures = new Map();
+
+/** A door's picture, if it has one and it is loaded (loading it, and redrawing the door, if not). */
+function doorTexture(document) {
+  const src = document.animation?.texture;
+  if (!src) return null;
+  if (doorTextures.has(src)) return doorTextures.get(src);
+  doorTextures.set(src, null);
+  foundry.canvas.loadTexture(src).then(texture => {
+    doorTextures.set(src, texture ?? null);
+    if (texture) redrawWall(document.id);
+  }).catch(error => console.warn(`VÅR BORG | Door picture could not be loaded: ${src}`, error));
+  return null;
+}
+
+/** How long a door takes to open or shut, in milliseconds: its own setting, else its animation's. */
+function doorDuration(document) {
+  const animation = document.animation;
+  return Number(animation?.duration) || CONFIG.Wall.animationTypes?.[animation?.type]?.duration || 500;
+}
+
+/**
+ * Draw a door: each leaf moved as Foundry's door animation says (swing,
+ * slide, swivel, ascend or descend; double doors; direction and strength),
+ * showing the door's own picture when it has one, else wooden planks; a
+ * locked door has an iron band across it.
+ */
+function drawDoor(graphics, document, a, b, base, top, openness) {
+  const animation = document.animation ?? {};
+  const leaves = doorLeaves(a, b, openness, {
+    type: animation.type, direction: animation.direction, double: animation.double, strength: animation.strength
+  });
+  const texture = doorTexture(document);
   const line = Math.max(1, canvas.grid.size * 0.02);
-  graphics.lineStyle(line * 2, isSecret ? COLOUR.secret : COLOUR.woodDark, 1);
-  graphics.beginFill(COLOUR.wood, 1).drawPolygon(flat(face)).endFill();
-  graphics.lineStyle(0);
-  graphics.beginFill(0x000000, wallShade(leaf.a, leaf.b) * 0.7).drawPolygon(flat(face)).endFill();
-  // Planks.
-  graphics.lineStyle(line, COLOUR.woodDark, 0.6);
-  for (const t of [0.33, 0.66]) {
-    const p = { x: leaf.a.x + (leaf.b.x - leaf.a.x) * t, y: leaf.a.y + (leaf.b.y - leaf.a.y) * t };
-    graphics.moveTo(p.x + base.x, p.y + base.y).lineTo(p.x + top.x, p.y + top.y);
-  }
-  // A locked door has an iron band across it.
-  if (document.ds === DOOR_STATE.LOCKED) {
-    const band = partOf(leaf.a, leaf.b, base, top, 0.45, 0.58);
-    graphics.lineStyle(0).beginFill(COLOUR.iron, 1).drawPolygon(flat(band)).endFill();
-  }
-  graphics.lineStyle(0);
+  const mix = share => ({ x: base.x + (top.x - base.x) * share, y: base.y + (top.y - base.y) * share });
+  leaves.forEach((leaf, index) => {
+    const leafBase = mix(leaf.rise), leafTop = mix(leaf.rise + leaf.height);
+    const face = faceOf(leaf.a, leaf.b, leafBase, leafTop);
+    graphics.lineStyle(line * 2, COLOUR.woodDark, leaf.alpha);
+    if (texture) {
+      // The door's own picture across the leaf (the second leaf of a double door mirrored, as Foundry does).
+      const flip = Boolean(animation.flip) !== (index === 1);
+      const w = texture.width, h = texture.height;
+      const corners = flip ? [{ x: w, y: h }, { x: 0, y: h }, { x: w, y: 0 }] : [{ x: 0, y: h }, { x: w, y: h }, { x: 0, y: 0 }];
+      const t = triangleTransform(corners, [face[0], face[1], face[3]]);
+      graphics.beginTextureFill({ texture, matrix: new PIXI.Matrix(t.a, t.b, t.c, t.d, t.tx, t.ty), alpha: leaf.alpha });
+    } else {
+      graphics.beginFill(COLOUR.wood, leaf.alpha);
+    }
+    graphics.drawPolygon(flat(face)).endFill();
+    graphics.lineStyle(0);
+    graphics.beginFill(0x000000, wallShade(leaf.a, leaf.b) * 0.7 * leaf.alpha).drawPolygon(flat(face)).endFill();
+    if (!texture) {
+      // Planks.
+      graphics.lineStyle(line, COLOUR.woodDark, 0.6 * leaf.alpha);
+      for (const share of [0.33, 0.66]) {
+        const p = { x: leaf.a.x + (leaf.b.x - leaf.a.x) * share, y: leaf.a.y + (leaf.b.y - leaf.a.y) * share };
+        graphics.moveTo(p.x + leafBase.x, p.y + leafBase.y).lineTo(p.x + leafTop.x, p.y + leafTop.y);
+      }
+    }
+    if (document.ds === DOOR_STATE.LOCKED) {
+      const band = partOf(leaf.a, leaf.b, leafBase, leafTop, 0.45, 0.58);
+      graphics.lineStyle(0).beginFill(COLOUR.iron, leaf.alpha).drawPolygon(flat(band)).endFill();
+    }
+    graphics.lineStyle(0);
+  });
 }
 
 /** Draw one wall (all its pieces). */
@@ -374,8 +519,10 @@ function drawWall(wall, picture) {
   const document = wall.document;
   // Only the walls of the Level being viewed (a wall set to no Level is on every one).
   if (canvas.level && typeof document.includedInLevel === "function" && !document.includedInLevel(canvas.level)) return;
-  const kind = wallKind(document, game.user.isGM);
-  if (kind === "none") return;
+  let kind = wallKind(document, game.user.isGM);
+  // "Draws tactics wall" (Wall config): by default solid, ethereal and window walls and doors stand; terrain and invisible ones do not.
+  if (!drawsTacticsWall(document.getFlag?.(SYSTEM, DRAW_FLAG), wallKind(document, true))) return;
+  if (kind === "none") kind = "solid";
   const [x0, y0, x1, y1] = document.c;
   const a = { x: x0, y: y0 }, b = { x: x1, y: y1 };
   const scene = canvas.scene;
@@ -425,10 +572,23 @@ function drawWall(wall, picture) {
   if (kind === "door") {
     const state = doors.get(document.id) ?? { current: document.ds === DOOR_STATE.OPEN ? 1 : 0 };
     state.target = document.ds === DOOR_STATE.OPEN ? 1 : 0;
+    state.duration = doorDuration(document);
     doors.set(document.id, state);
     const openness = state.current;
-    const draw = (graphics, share) => drawDoor(graphics, document, a, b, base, topAt(share), openness, document.door === 2);
-    add(new PIXI.LegacyGraphics(), doorLeaf(a, b, openness), 1, draw);
+    // A shut secret door (seen by the Dark Master) is its wall with the door scratched into it.
+    const hidden = document.door === DOOR.SECRET && openness === 0 && state.target === 0;
+    const borrowed = hidden ? borrowedArt(document) : null;
+    const art = hidden ? artStrip(a, b, borrowed) : null;
+    const hiddenColour = borrowed
+      ? wallColour(borrowed.from, { x: borrowed.from.x + borrowed.along.x * borrowed.length, y: borrowed.from.y + borrowed.along.y * borrowed.length })
+      : colour;
+    const draw = hidden
+      ? (graphics, share) => {
+        drawWallPiece(graphics, "solid", a, b, base, topAt(share), picture, art, style, hiddenColour);
+        drawSecretMark(graphics, a, b, base, topAt(share));
+      }
+      : (graphics, share) => drawDoor(graphics, document, a, b, base, topAt(share), openness);
+    add(new PIXI.LegacyGraphics(), { a, b }, 1, draw);
     return;
   }
   for (const piece of wallPieces(a, b, canvas.grid.size)) {
@@ -630,9 +790,10 @@ function swingDoors() {
   if (swinging) return;
   swinging = () => {
     let moving = false;
-    const duration = reducedMotion() ? 0 : 300;
     for (const [wallId, state] of doors) {
       if (state.current === state.target) continue;
+      // As long as the door's own animation takes (Wall config); at once under reduced motion.
+      const duration = reducedMotion() ? 0 : (state.duration ?? 500);
       state.current = stepOpenness(state.current, state.target, canvas.app.ticker.deltaMS, duration);
       redrawWall(wallId);
       moving = true;
@@ -703,7 +864,7 @@ function onWallUpdate(document, changes) {
   if (doorOnly && doors.has(document.id)) {
     const state = doors.get(document.id);
     state.target = document.ds === DOOR_STATE.OPEN ? 1 : 0;
-    // A locked or unlocked door redraws at once; an opening or closing one swings.
+    // A locked or unlocked door redraws at once; an opening or closing one moves as its animation says.
     redrawWall(document.id);
     swingDoors();
     return;
@@ -719,9 +880,17 @@ function addWallField(app, element) {
   if (!anchor) return;
   const t = key => foundry.utils.escapeHTML(game.i18n.localize(`VARBORG.TacticsView.${key}`));
   const own = wall.getFlag(SYSTEM, WALL_HEIGHT_FLAG) ?? "";
-  let fallback = 10;
+  let fallback = DEFAULT_WALL_HEIGHT;
   try { fallback = game.settings.get(SYSTEM, WALL_HEIGHT); } catch { /* the default */ }
+  const draws = drawsTacticsWall(wall.getFlag(SYSTEM, DRAW_FLAG), wallKind(wall, true)) ? "checked" : "";
   anchor.insertAdjacentHTML("afterend", `
+    <div class="form-group var-borg-tactics-wall">
+      <label for="${app.id}-vb-wall-draws">${t("WallDraws")}</label>
+      <div class="form-fields">
+        <input type="checkbox" id="${app.id}-vb-wall-draws" name="flags.${SYSTEM}.${DRAW_FLAG}" ${draws}>
+      </div>
+      <p class="hint">${t("WallDrawsHint")}</p>
+    </div>
     <div class="form-group var-borg-tactics-wall">
       <label for="${app.id}-vb-wall-height">${t("WallHeight")}</label>
       <div class="form-fields">
@@ -763,7 +932,7 @@ export function registerTacticsWalls() {
     config: true,
     type: Number,
     range: { min: 1, max: 40, step: 1 },
-    default: 10,
+    default: DEFAULT_WALL_HEIGHT,
     onChange: () => drawWalls()
   });
   game.settings.register(SYSTEM, WALL_CUTAWAY, {

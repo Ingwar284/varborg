@@ -192,6 +192,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The test for everyone (party sheet, step 91) uses the same rows; under them, how many got each result. */
+.var-borg-card .party-test-counts {
+  border-top: 1px solid var(--vb-line-soft);
+  padding-top: 0.3rem;
+  margin: 0.3rem 0 0;
+  text-align: center;
+  font-weight: 700;
+}
+
 .var-borg-card .natural {
   text-align: center;
   font-style: italic;

@@ -9,7 +9,8 @@
       "foe": "Foe",
       "minion": "Minion",
       "vehicle": "Vehicle",
-      "chest": "Chest"
+      "chest": "Chest",
+      "party": "Party"
     },
     "Item": {
       "weapon": "Weapon",
@@ -131,7 +132,8 @@
       "Relic": "VÅR BORG relic sheet",
       "Vehicle": "VÅR BORG vehicle sheet",
       "Chest": "VÅR BORG chest sheet",
-      "DocumentPage": "VÅR BORG document page"
+      "DocumentPage": "VÅR BORG document page",
+      "Party": "VÅR BORG party sheet"
     },
     "Equipment": {
       "WornAsLabel": "Worn as",
@@ -623,6 +625,10 @@
         "Name": "Tactics view: smooth turning",
         "Hint": "The board turns smoothly through each quarter instead of jumping. Raised ground and walls are hidden for the moment it turns. Off if your computer asks for reduced motion. For your own screen only."
       },
+      "StackFan": {
+        "Name": "Spread out stacked tokens",
+        "Hint": "When tokens share a square, resting the mouse on them spreads them out in a ring so you can click the one you want. They fold back when the mouse leaves. For your own screen only."
+      },
       "TacticsFollowTurn": {
         "Name": "Tactics view: follow the turn",
         "Hint": "In combat, the view glides to the figure whose turn it is when its turn starts. For your own screen only."
@@ -635,7 +641,7 @@
       },
       "TacticsWallHeight": {
         "Name": "Tactics view wall height",
-        "Hint": "How tall walls and doors stand in the tactics view, in feet (10 = two squares at the default height). A wall can set its own in Wall config. Only changes the look."
+        "Hint": "How tall walls and doors stand in the tactics view, in feet (5 by default). A wall can set its own in Wall config. Only changes the look."
       },
       "TacticsHeightScale": {
         "Name": "Tactics view height",
@@ -1382,8 +1388,10 @@
         "standee": "Standee",
         "peg": "Peg"
       },
+      "WallDraws": "Draws tactics wall",
+      "WallDrawsHint": "Stand this wall up in the tactics view. On by default for solid, ethereal and window walls and doors; off for terrain and invisible walls. Only changes the look.",
       "WallHeight": "Tactics view height",
-      "WallHeightHint": "How tall this wall stands in the tactics view, in feet. Leave empty for the world setting. Only changes the look.",
+      "WallHeightHint": "How tall this wall stands in the tactics view, in feet. Leave empty for the world setting (5 ft unless changed). Only changes the look.",
       "PropStand": "Stand up in the tactics view",
       "PropStandHint": "Draw this tile upright in the tactics view, like a standee: a tree, a pillar, a statue, a barrel. It stands at the tile's centre, as wide as the tile. Only changes the look.",
       "PropArtHint": "An optional side-on picture for the standing tile, best with a transparent background and its foot at the bottom edge. Left empty, the tile's own picture is used.",
@@ -5287,6 +5295,47 @@
       "Last": "Last drawn from {item}: {card}",
       "Minimise": "Minimise the cards",
       "Expand": "Show the cards in play"
+    },
+    "Party": {
+      "Tab": {
+        "overview": "Overview",
+        "notes": "Notes"
+      },
+      "MemberCount": "Members: {count}",
+      "Members": "Members",
+      "MembersHint": "The characters in this party, with their minions and vehicles under them. Click a name or picture to open that sheet.",
+      "NoMembers": "No one yet.",
+      "DropHint": "Drag a character from the Actors sidebar onto this sheet to add them. A character can be in one party at a time.",
+      "Open": "Open the sheet",
+      "Remove": "Take out of the party",
+      "Silver": "Silver",
+      "Description": "Description",
+      "Notes": "Notes",
+      "OnlyGM": "Only the Dark Master can change who is in the party.",
+      "OnlyCharacters": "Only characters from the Actors sidebar can join a party. Their minions and vehicles come with them.",
+      "Joined": "{name} joins {party}.",
+      "Fold": "Fold the party shut",
+      "Unfold": "Open the party",
+      "TestButton": "Test for everyone",
+      "TestHint": "Every member you can roll for tests the same ability against the same DR at once, without a dialog for each. Their conditions, armour and item effects still count. One card shows each result.",
+      "TestTitle": "Test for everyone: {party}",
+      "TestCardTitle": "{ability} test for everyone, DR {dr}",
+      "Ability": "Ability",
+      "ChanceButton": "Chance die for everyone",
+      "ChanceHint": "Every member you can roll for rolls their Chance die (2d6 + Fortune).",
+      "RestButton": "Rest",
+      "RestHint": "Open the Rest window, as from the table panel.",
+      "NewDayButton": "New day",
+      "NewDayHint": "Open the New day window, as from the table panel.",
+      "NoOneToRoll": "There is no member of this party you can roll for.",
+      "Unload": "Unload",
+      "UnloadHint": "Put each member and their minions around the party's token on this scene, and hide the party token. Anyone already on the scene stays where they are. Vehicles are placed by hand.",
+      "Gather": "Gather",
+      "GatherNamed": "Gather into {party}",
+      "GatherHint": "Take the members and their minions off this scene and show the party's token where the first member stood.",
+      "NoPartyToken": "Place {party}'s token on this scene first: Unload puts everyone around it.",
+      "AllOut": "Everyone in {party} is already on this scene.",
+      "NoOneOut": "No one from {party} is on this scene."
     }
   }
 }

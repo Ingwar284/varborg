@@ -5,7 +5,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { wallKind, wallPieces, pieceDepth, wallShade, doorLeaf, stepOpenness, overlaps, triangleTransform, wallPattern, shadeColour, needsPost, SENSE, DOOR, DOOR_STATE } from "../module/rules/tactics-walls.mjs";
+import { wallKind, wallPieces, pieceDepth, wallShade, doorLeaf, stepOpenness, overlaps, triangleTransform, wallPattern, shadeColour, needsPost, doorLeaves, drawsTacticsWall, SENSE, DOOR, DOOR_STATE } from "../module/rules/tactics-walls.mjs";
 import { depthKey } from "../module/rules/tactics-view.mjs";
 
 test("walls stand up by what they block", () => {
@@ -106,4 +106,40 @@ test("posts stand at corners, ends and doors, but not in the middle of a straigh
   assert.equal(needsPost([right]), true);
   assert.equal(needsPost([right, left, down]), true);
   assert.equal(needsPost([right, left], true), true);
+});
+
+test("a shut door is one leaf in its wall, whatever its animation", () => {
+  for (const type of ["swing", "slide", "swivel", "ascend", "descend"]) {
+    const [leaf] = doorLeaves({ x: 0, y: 0 }, { x: 100, y: 0 }, 0, { type });
+    assert.ok(Math.abs(leaf.a.x) < 1e-9 && Math.abs(leaf.b.x - 100) < 1e-9, type);
+    assert.equal(leaf.rise, 0);
+    assert.equal(leaf.height, 1);
+  }
+});
+
+test("open doors move as their animation says", () => {
+  const a = { x: 0, y: 0 }, b = { x: 100, y: 0 };
+  const [slid] = doorLeaves(a, b, 1, { type: "slide" });
+  assert.ok(Math.abs(slid.b.x) < 1e-9);
+  const [risen] = doorLeaves(a, b, 1, { type: "ascend" });
+  assert.ok(risen.rise > 0.5 && risen.alpha < 1);
+  const [sunk] = doorLeaves(a, b, 1, { type: "descend" });
+  assert.ok(sunk.height < 0.2);
+  const [swivelled] = doorLeaves(a, b, 1, { type: "swivel" });
+  assert.ok(Math.abs((swivelled.a.x + swivelled.b.x) / 2 - 50) < 1e-9);
+});
+
+test("a double door has two leaves opening from the middle; direction picks the hinge", () => {
+  const leaves = doorLeaves({ x: 0, y: 0 }, { x: 100, y: 0 }, 0, { double: true });
+  assert.equal(leaves.length, 2);
+  assert.equal(leaves[1].a.x, 100);
+  const [backwards] = doorLeaves({ x: 0, y: 0 }, { x: 100, y: 0 }, 0, { direction: -1 });
+  assert.equal(backwards.a.x, 100);
+});
+
+test("a wall draws in the tactics view by its own setting, else when it blocks sight", () => {
+  assert.equal(drawsTacticsWall(undefined, "solid"), true);
+  assert.equal(drawsTacticsWall(undefined, "none"), false);
+  assert.equal(drawsTacticsWall(true, "none"), true);
+  assert.equal(drawsTacticsWall(false, "door"), false);
 });

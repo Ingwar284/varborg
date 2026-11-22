@@ -20,6 +20,11 @@ import { registerVehicles } from "./vehicles.mjs";
 import ChestData from "./data/chest.mjs";
 import ChestSheet from "./sheets/chest-sheet.mjs";
 import { registerChests } from "./chests.mjs";
+import PartyData from "./data/party.mjs";
+import PartySheet from "./sheets/party-sheet.mjs";
+import { registerParty } from "./party.mjs";
+import { registerPartyDirectory } from "./party-directory.mjs";
+import { registerPartyToken } from "./party-token.mjs";
 import { registerEncounters } from "./encounters.mjs";
 import { registerTreasure } from "./treasure.mjs";
 import { WeaponData, ArmourData, ShieldData, GearData, ContainerData } from "./data/equipment.mjs";
@@ -81,6 +86,7 @@ import { registerHeightPainter } from "./canvas/height-painter.mjs";
 import { registerTacticsWeather } from "./canvas/tactics-weather.mjs";
 import { registerTacticsSpotlight } from "./canvas/tactics-spotlight.mjs";
 import { registerTacticsControls } from "./canvas/tactics-controls.mjs";
+import { registerTokenStacks } from "./canvas/token-stacks.mjs";
 import { registerTacticsProps } from "./canvas/tactics-props.mjs";
 import { registerFlatRelief } from "./canvas/flat-relief.mjs";
 import { registerTokenAnimations } from "./token-animations.mjs";
@@ -103,6 +109,9 @@ Hooks.once("init", () => {
   CONFIG.Actor.dataModels.minion = MinionData;
   CONFIG.Actor.dataModels.vehicle = VehicleData;
   CONFIG.Actor.dataModels.chest = ChestData;
+  CONFIG.Actor.dataModels.party = PartyData;
+  // The Actors sidebar: a party works like a folder for its members (step 91).
+  registerPartyDirectory();
 
   // Actor sheets.
   const Actors = foundry.documents.collections.Actors;
@@ -115,6 +124,7 @@ Hooks.once("init", () => {
   Actors.registerSheet("var-borg", MinionSheet, { types: ["minion"], makeDefault: true, label: "VARBORG.Sheet.Minion" });
   Actors.registerSheet("var-borg", VehicleSheet, { types: ["vehicle"], makeDefault: true, label: "VARBORG.Sheet.Vehicle" });
   Actors.registerSheet("var-borg", ChestSheet, { types: ["chest"], makeDefault: true, label: "VARBORG.Sheet.Chest" });
+  Actors.registerSheet("var-borg", PartySheet, { types: ["party"], makeDefault: true, label: "VARBORG.Sheet.Party" });
 
   // Item data and sheets: weapons, armour, shields, gear, containers, feats,
   // powers, spells, scrolls, and the class, ancestry and background a character comes from.
@@ -212,6 +222,9 @@ Hooks.once("init", () => {
   registerVehicles();
   // Chests: opened by double clicking their token when next to it.
   registerChests();
+  registerParty();
+  // The party token: Unload and Gather on its right-click buttons (step 91).
+  registerPartyToken();
   // Movement: speeds, movement types and what moves cost (rules 3.7).
   registerMovement();
   // Token animations: attacks lunge, powers and spells glow, damage shakes.
@@ -230,6 +243,8 @@ Hooks.once("init", () => {
   registerTacticsSpotlight();
   // The tactics view's fold-out buttons, smooth turning and showcase mode.
   registerTacticsControls();
+  // Tokens sharing a square: yours on top, click again for the next, coin edges and a count, fan-out on hover.
+  registerTokenStacks();
   // Tiles marked to stand up are drawn upright in the tactics view (trees, pillars, statues).
   registerTacticsProps();
   // Raised and sunken ground shown on the flat map: hachures, cast shadow and a height tag.
