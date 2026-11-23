@@ -538,7 +538,7 @@ function openPanel(Panel) {
 }
 
 /** Open a panel unless it is already open. */
-function openIfClosed(key) {
+export function openIfClosed(key) {
   if (!foundry.applications.instances.get(PANELS[key].DEFAULT_OPTIONS.id)) togglePanel(key);
 }
 

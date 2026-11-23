@@ -75,6 +75,7 @@ import { registerUses } from "./uses.mjs";
 import { registerChoices } from "./choices.mjs";
 import { registerDialogControls } from "./dialog.mjs";
 import { registerSettings } from "./settings.mjs";
+import { registerSettingsLayout } from "./settings-layout.mjs";
 import { registerTokenArt } from "./token-art.mjs";
 import { registerCutout } from "./cutout-dialog.mjs";
 import { registerCoreDefaults } from "./core-defaults.mjs";
@@ -101,6 +102,7 @@ import { registerWeatherFx } from "./weather-fx/config.mjs";
 import { registerSceneWeather } from "./scene-weather.mjs";
 import { registerSceneDarkness } from "./scene-darkness.mjs";
 import { registerPrayer } from "./prayer.mjs";
+import { registerLanding } from "./landing.mjs";
 
 Hooks.once("init", () => {
   console.log("VÅR BORG | Initialising system");
@@ -206,6 +208,8 @@ Hooks.once("init", () => {
   registerPanels();
   // The Ongoing panel beside the sidebar (player feedback).
   registerOngoingPanel();
+  // The landing scene: the etching as a menu (designer's request).
+  registerLanding();
   // The Shadowblight table button on a spell's Ruin card (rules 3.11).
   registerShadowblight();
   // The Toughness button on medicine box cards (step 34).
@@ -297,6 +301,8 @@ Hooks.once("init", () => {
 
   // World settings: the Creation Helper toggle.
   registerSettings();
+  // Sorts the system's entries in Configure Settings into labelled boxes.
+  registerSettingsLayout();
   // Token pictures made from a character's art or name.
   registerTokenArt();
   registerCutout();

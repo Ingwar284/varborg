@@ -31,7 +31,7 @@ import { actionPose, ACTION_DURATION, ACTION_COLOUR, DOWN_ALPHA, PRONE_ANGLE } f
 import { lastingMarks, hasMarks, marksMove, sustainAngle, fireFlicker, MARK_COLOUR } from "./lasting-marks.mjs";
 import { strongestShield, shieldCover, takenCover } from "../rules/defence.mjs";
 import { tacticsViewOn, tokenFigure, standingArtOf, heightScale } from "./tactics-view.mjs";
-import { groundAt, viewFloor } from "./tactics-terrain.mjs";
+import { groundAt, viewFloor, liftOffset } from "./tactics-terrain.mjs";
 import { groundHeightAt } from "../terrain-elevation.mjs";
 import { groundedWaypoint } from "../raised-ground.mjs";
 import { tokenRank, hoverStack, unhoverStack, closeFan, queueStackCycle, cancelStackCycle } from "./token-stacks.mjs";
@@ -207,10 +207,44 @@ export default class VarBorgToken extends ChestAwareToken {
 
   /** @inheritDoc  On raised ground, a dragged token's destination takes the ground's height (GAPS 338). */
   _getDragWaypointPosition(current, changes, options) {
+    // In the tactics view the figure is drawn up the screen by its height: aim so it stays under the pointer.
+    if (changes && (("x" in changes) || ("y" in changes)) && tacticsViewOn()) {
+      try {
+        changes = this.#underPointer(current, changes);
+      } catch (error) {
+        console.error("VÅR BORG | Drag under the pointer failed", error);
+      }
+    }
     const position = super._getDragWaypointPosition(current, changes, options);
     // Height changed by hand during the drag: left as asked.
     if (changes && ("elevation" in changes)) return position;
     return groundedWaypoint(this.document, current, position, this._getDragMovementAction());
+  }
+
+  /**
+   * Where to drop the token so that, drawn at the height it will have there,
+   * it stands under the mouse pointer. Foundry measures a drag from the
+   * token's own flat spot, so it proposes the flat map point under the
+   * pointer; but raised ground and raised figures are drawn further up the
+   * screen. The token's spot is found by stepping back down by the lift of
+   * its height there, a few times until it settles. A token standing on the
+   * ground follows the ground (GAPS 338), so its height there is the
+   * ground's; a flying or lifted token keeps its own (never below the ground).
+   */
+  #underPointer(current, changes) {
+    const { width, height } = this.document.getSize();
+    const x = changes.x ?? current.x, y = changes.y ?? current.y;
+    const pointer = { x: x + width / 2, y: y + height / 2 };
+    const source = this.document._source;
+    const sourceElevation = Number(source.elevation) || 0;
+    const onGround = Math.abs(sourceElevation - groundAt({ x: source.x + width / 2, y: source.y + height / 2 })) < 0.001;
+    const heightAt = spot => (onGround ? groundAt(spot) : standingHeight(sourceElevation, groundAt(spot)));
+    let centre = pointer;
+    for (let i = 0; i < 4; i++) {
+      const lift = liftOffset(heightAt(centre)) ?? { x: 0, y: 0 };
+      centre = { x: pointer.x - lift.x, y: pointer.y - lift.y };
+    }
+    return { ...changes, x: centre.x - width / 2, y: centre.y - height / 2 };
   }
 
   /** @inheritDoc  On raised ground, an arrow-key step takes the ground's height (GAPS 338). */

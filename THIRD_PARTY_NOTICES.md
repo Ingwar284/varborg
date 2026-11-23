@@ -29,6 +29,16 @@ full licence as `OFL.txt`. They are loaded in `styles/base.css`.
 - **Etched token ring** (`assets/token-ring/ring-source.png`, and the
   `etched-ring.png` sprite sheet built from it): the designer's own art, not
   third-party. Listed here so its origin is on record.
+- **Stargazers with a lantern** (`assets/join/luyken-stargazers.webp`): an
+  etching by Jan Luyken (1649-1712), public domain, supplied by the
+  designer. Toned, lit and composed into the join-screen background
+  `assets/join/join-background.jpg` by `tools/join-screen/compose.html`.
+- **Woman shading her eyes from the sun** (`assets/landing/luyken-sun.webp`):
+  a public-domain etching (seventeenth-century Dutch style), supplied by the
+  designer. Used unchanged as the landing scene's background.
+- **Maps of the Dusklands and Emberglow** (`assets/maps/dusklands.webp`,
+  `assets/maps/emberglow.webp`): supplied by the designer for the system's
+  map scenes. Used unchanged.
 
 ## Pirate Borg Foundry system (code only)
 

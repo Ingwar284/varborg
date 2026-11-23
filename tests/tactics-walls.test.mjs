@@ -154,3 +154,11 @@ test("a door with no animation set swings; Foundry's None makes it vanish when o
   assert.equal(shut.alpha, 1);
   assert.equal(open.alpha, 0);
 });
+
+test("earth faces are layers of soil with pebbles; rock draws no pattern", () => {
+  const { lines, blocks } = wallPattern("earth", 300, 100, 100);
+  assert.ok(lines.length >= 1);
+  assert.ok(blocks.some(block => block.u0 === 0 && block.u1 === 1));
+  for (const block of blocks) assert.ok(block.v0 >= 0 && block.v1 <= 1 && block.u0 >= 0 && block.u1 <= 1);
+  assert.deepEqual(wallPattern("rock", 300, 100, 100), { lines: [], blocks: [] });
+});

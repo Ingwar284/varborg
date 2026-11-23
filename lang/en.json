@@ -648,6 +648,16 @@
     "TokenRing": {
       "Etched": "VÅR BORG etched ring"
     },
+    "SettingsGroups": {
+      "Rules": "Rules options",
+      "Screen": "Look and feel",
+      "Tokens": "Tokens",
+      "Map": "Map and movement",
+      "Tactics": "Tactics view",
+      "World": "World setup",
+      "Upkeep": "Upkeep and tools",
+      "Other": "Other"
+    },
     "Settings": {
       "DialogueStage": {
         "Name": "In-character dialogue box",
@@ -675,7 +685,7 @@
       },
       "RaisedGround": {
         "Name": "Raised ground sets elevation",
-        "Hint": "A Region with a Terrain elevation behaviour sets the ground to its top elevation: raised, or below 0 sunken (a pit). A token walking onto it goes up or down to that height and back when it walks off; flying tokens keep their own elevation. Stepping up 5 ft is free; a higher step is climbing for a creature with a climb speed. No move is blocked. Applies for everyone, with or without the tactics view."
+        "Hint": "A Region with a Terrain elevation behaviour sets the ground to its top elevation: raised, or below 0 sunken (a pit). A token walking onto it goes up or down to that height and back when it walks off; flying tokens keep their own elevation. Stepping up 5 ft is free; a higher step is climbing for a creature with a climb speed. No move is blocked. Tiles, drawings, lights, sounds and notes placed or moved onto it get its height too (unless placed higher). Applies for everyone, with or without the tactics view."
       },
       "TerrainRelief": {
         "Name": "Show raised ground on the map",
@@ -1430,6 +1440,15 @@
     },
     "TacticsView": {
       "Button": "Tactics view",
+      "CliffStyleLabel": "Cliff style (tactics view)",
+      "CliffStyleHint": "How the sides of raised ground and pits look in the tactics view. Rock is etched with hatching; stone, brick, planks and earth draw that face instead. All are tinted with the colour of the map along each cliff's top edge. Only changes the look.",
+      "CliffStyle": {
+        "rock": "Rock",
+        "stone": "Stone",
+        "brick": "Brick",
+        "planks": "Wooden planks",
+        "earth": "Earth"
+      },
       "WallStyleLabel": "Wall style (tactics view)",
       "WallStyleHint": "How this scene's walls look in the tactics view. Map art stretches the map's own wall art up; stone, brick and planks draw an engraved masonry tinted with the colour of the map under each wall. All are solid slabs with a lit top and corner posts. Only changes the look.",
       "WallStyle": {
@@ -1462,6 +1481,8 @@
       "WallHeightHint": "How tall this wall stands in the tactics view, in feet. Leave empty for the world setting (10 ft unless changed). Only changes the look.",
       "PropStand": "Stand up in the tactics view",
       "PropStandHint": "Draw this tile upright in the tactics view, like a standee: a tree, a pillar, a statue, a barrel. It stands at the tile's centre, as wide as the tile. Only changes the look.",
+      "PropSize": "Standing size",
+      "PropSizeHint": "How big this tile stands in the tactics view: 1 is as wide as the tile, 2 twice as big, 0.5 half. The tile itself and its place on the map do not change.",
       "PropArtHint": "An optional side-on picture for the standing tile, best with a transparent background and its foot at the bottom edge. Left empty, the tile's own picture is used.",
       "StandingArt": "Standing art",
       "StandingArtHint": "An optional full-body picture for the tactics view, best with a transparent background and the feet at the bottom edge. Left empty, the token image is used."
@@ -2657,6 +2678,65 @@
         }
       },
       "Heading": "Weather"
+    },
+    "Landing": {
+      "SettingName": "Landing scene",
+      "SettingHint": "While this scene is shown, a main menu covers the screen: the party, the Dusklands and Emberglow maps, the calendar, the weather, the omens, the chronicle and the world wiki, beside the etching. For players the toolbar and scene list are hidden too; the Dark Master keeps them.",
+      "None": "None",
+      "WikiSettingName": "World wiki address",
+      "WikiSettingHint": "The web page the tower on the landing scene opens in a window. Leave it empty to switch the tower off.",
+      "CreateMenuName": "Create landing scene",
+      "CreateLabel": "Create landing scene",
+      "CreateHint": "Makes a scene with the etching of the woman and the sun as its background, and picks it as the landing scene.",
+      "SceneName": "The Last Sun",
+      "Title": "VÅR BORG",
+      "DateLine": "{weekday}, {date} · {phase}",
+      "Created": "Created the scene {name} and picked it as the landing scene.",
+      "NoParty": "There is no party yet. Create one in the Actors tab.",
+      "NoWiki": "No world wiki address is set in the settings.",
+      "WikiTitle": "The World",
+      "OpenInBrowser": "Open in browser",
+      "WikiHome": "Home",
+      "WikiLoading": "Unrolling the chronicle…",
+      "WikiOpen": "World wiki",
+      "ChronicleNone": "Nothing was written down.",
+      "Back": "Back",
+      "Hp": "HP {value}/{max}",
+      "AtDeathsDoor": "At Death's Door",
+      "Dead": "Dead",
+      "Spot": {
+        "party": "The Party",
+        "calendar": "The Calendar",
+        "weather": "The Weather",
+        "omens": "Omens and Miseries",
+        "wiki": "The World",
+        "chronicle": "The Chronicle",
+        "dusklands": "The Dusklands",
+        "emberglow": "Emberglow"
+      }
+    },
+    "Maps": {
+      "CreateMenuName": "Create map scenes",
+      "CreateLabel": "Create map scenes",
+      "CreateHint": "Makes two scenes with hex grids, the Dusklands (one hex is 12 miles, one phase of Trek) and the city of Emberglow (one hex is a 100-yard street block), and picks them for the landing menu. Players can open both.",
+      "Created": "Created and picked the map scenes: {names}.",
+      "Back": "Main menu",
+      "RulerOne": "{hexes} hex: {phases} phases",
+      "RulerMany": "{hexes} hexes: {phases} phases",
+      "dusklands": {
+        "SettingName": "Dusklands map",
+        "SettingHint": "The scene The Dusklands on the landing menu opens. On it the ruler also shows the phases a stretch takes by Trek, Gallop and Cruise.",
+        "SceneName": "The Dusklands",
+        "Missing": "No Dusklands map is set. The Dark Master can create one with Create map scenes in the settings.",
+        "Scale": "1 hex = 12 miles, one phase of Trek"
+      },
+      "emberglow": {
+        "SettingName": "Emberglow map",
+        "SettingHint": "The scene Emberglow on the landing menu opens.",
+        "SceneName": "Emberglow",
+        "Missing": "No Emberglow map is set. The Dark Master can create one with Create map scenes in the settings.",
+        "Scale": "1 hex = 100 yards, a street block"
+      }
     },
     "WeatherFx": {
       "Label": {

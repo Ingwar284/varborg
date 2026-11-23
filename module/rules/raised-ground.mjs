@@ -7,10 +7,10 @@
  * ft (one grid distance) or less is free; a higher step by a creature with a
  * climb speed is climbing, paid at that speed; without one the Dark Master
  * decides (Tested movement, GAPS 279). Stepping down is free (GAPS 339).
- * A walking (crawling, swimming, climbing) step always ends on the ground,
- * so a token that stops flying lands, on a block's top if it is over one. A
- * flying token keeps its own height but never goes below the ground under
- * it, and nothing ends a step below the ground on the token's own Level.
+ * A token above the ground (flying, or lifted by hand) keeps its own height
+ * as it moves, but never goes below the ground under it; it lands when its
+ * movement is switched from flying (module/raised-ground.mjs). Nothing ends a
+ * step below the ground on the token's own Level.
  */
 
 /** Movement actions that keep their own elevation instead of following the ground. */
@@ -35,21 +35,25 @@ const EPSILON = 1e-6;
 export function followGround(steps, { elevation, ground, gridDistance, canClimb }) {
   // A token below the ground stands on it (one placed inside a block stands on its top).
   let current = Math.max(Number(elevation) || 0, ground);
+  // Standing on the ground, or above it (flying, or lifted by hand): only a token on the ground follows it.
+  let onGround = current <= ground + EPSILON;
   return steps.map(step => {
     let result;
     if (step.otherLevel) {
       // Onto another Level (Change Level): as Foundry planned.
       result = { elevation: step.elevation, action: step.action };
-    } else if (!step.moved || OFF_GROUND_ACTIONS.includes(step.action)) {
-      // Only going up or down, or flying: its own height, but never below the ground.
+    } else if (!step.moved || OFF_GROUND_ACTIONS.includes(step.action) || !onGround) {
+      // Only going up or down, flying, or already above the ground: its own height, never below the ground.
       result = { elevation: Math.max(step.elevation, step.ground), action: step.action };
     } else {
-      // Walking lands on the ground there; a high step is climbing for a creature that can climb.
+      // On the ground: onto the ground there; a high step is climbing for a creature that can climb.
       const rise = step.ground - current;
       const climbs = (rise > gridDistance + EPSILON) && canClimb;
       result = { elevation: step.ground, action: climbs ? "climb" : step.action };
     }
     current = result.elevation;
+    // Reaching ground as high as it is (a raised token walking onto a ledge), it stands on it from then on.
+    if (!step.otherLevel) onGround = current <= step.ground + EPSILON;
     return result;
   });
 }

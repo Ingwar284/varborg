@@ -2171,3 +2171,10 @@
 .var-borg-cutout .vb-cutout__canvas.is-cut.is-panning {
   cursor: grabbing;
 }
+
+/* Configure Settings: VÅR BORG's entries sorted into boxes
+   (module/settings-layout.mjs). Foundry draws the fieldset and legend;
+   a box whose entries the search filter has hidden is hidden too. */
+.vb-settings-group:not(:has(> .form-group:not([hidden]))) {
+  display: none;
+}

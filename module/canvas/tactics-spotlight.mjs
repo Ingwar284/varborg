@@ -143,7 +143,8 @@ export function registerTacticsSpotlight() {
   game.settings.register(SYSTEM, FOLLOW_TURN, {
     name: "VARBORG.Settings.TacticsFollowTurn.Name",
     hint: "VARBORG.Settings.TacticsFollowTurn.Hint",
-    scope: "client",
+    // Stored per player (not per browser), so two logins on one computer keep their own.
+    scope: "user",
     config: true,
     type: Boolean,
     default: true

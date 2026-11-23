@@ -11,7 +11,7 @@
  */
 
 import { tacticsViewOn } from "./tactics-view.mjs";
-import { liftOffset, mapPicture, viewFloor, drawFootShadow, raisedGroundPatches } from "./tactics-terrain.mjs";
+import { liftOffset, mapPicture, viewFloor, drawFootShadow, raisedGroundPatches, mapColour } from "./tactics-terrain.mjs";
 import { groundHeightAt } from "../terrain-elevation.mjs";
 import { standingProps } from "./tactics-props.mjs";
 import { depthKey, SORT_NUDGE, facesViewer, screenUp } from "../rules/tactics-view.mjs";
@@ -179,51 +179,9 @@ function sceneWallStyle() {
 /*  Wall colours from the map                   */
 /* -------------------------------------------- */
 
-/** Reads colours off a small copy of the map picture, made once per scene drawing. */
-let sampler = null;
-
-/** A reader of the map's colours at map points (null without a map picture). */
-function makeSampler(picture) {
-  if (!picture?.texture?.valid) return null;
-  try {
-    const texture = picture.texture;
-    const scale = Math.min(1, 256 / Math.max(texture.width, texture.height));
-    const sprite = new PIXI.Sprite(texture);
-    sprite.scale.set(scale);
-    const small = canvas.app.renderer.generateTexture(sprite, { resolution: 1 });
-    const pixels = canvas.app.renderer.extract.pixels(small);
-    const width = small.width, height = small.height;
-    small.destroy(true);
-    sprite.destroy();
-    const toPicture = picture.matrix.clone().invert();
-    return point => {
-      const at = toPicture.apply(point);
-      const x = Math.floor(at.x * scale), y = Math.floor(at.y * scale);
-      if (x < 0 || y < 0 || x >= width || y >= height) return null;
-      const index = ((y * width) + x) * 4;
-      return [pixels[index], pixels[index + 1], pixels[index + 2]];
-    };
-  } catch (error) {
-    console.warn("VÅR BORG | Could not read the map's colours for walls", error);
-    return null;
-  }
-}
-
 /** A wall's colour: the average of the map along it (its own art), a little darkened; plain stone without one. */
 function wallColour(a, b) {
-  if (!sampler) return COLOUR.plain;
-  const sum = [0, 0, 0];
-  let count = 0;
-  for (let i = 0; i <= 6; i++) {
-    const t = i / 6;
-    const colour = sampler({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-    if (!colour) continue;
-    sum[0] += colour[0]; sum[1] += colour[1]; sum[2] += colour[2];
-    count++;
-  }
-  if (!count) return COLOUR.plain;
-  const average = (sum[0] / count << 16) | (sum[1] / count << 8) | (sum[2] / count);
-  return shadeColour(average, -0.15);
+  return shadeColour(mapColour(a, b, COLOUR.plain), -0.15);
 }
 
 /* -------------------------------------------- */
@@ -658,6 +616,24 @@ function inShape(shape, point) {
   return Boolean(shape?.contains?.(point.x, point.y));
 }
 
+/**
+ * Whether a point is lit, as Foundry decides it: inside a light (the scene's
+ * global light counting only within its darkness range) and not inside a
+ * darkness source. Falls back to the map's lights if Foundry's test is missing.
+ */
+function litAt(point, lights) {
+  const effects = canvas.effects;
+  try {
+    if (typeof effects?.testInsideLight === "function") {
+      if (typeof effects.testInsideDarkness === "function" && effects.testInsideDarkness(point)) return false;
+      return effects.testInsideLight(point);
+    }
+  } catch (error) {
+    console.warn("VÅR BORG | Light test failed", error);
+  }
+  return lights.some(light => inShape(light.shape, point));
+}
+
 /** The light sources that light the map (not the scene's global light). */
 function mapLights() {
   const GlobalLight = foundry.canvas.sources.GlobalLightSource;
@@ -676,16 +652,22 @@ function showStandingThings(visibility) {
     .filter(source => source.active && !source.isBlinded && !source.isPreview);
   if (!viewers.length) return;
   const lights = mapLights();
-  const globalLit = canvas.environment?.globalLightSource?.active ?? false;
   let changed = false;
   for (const { face, feet } of standingThings()) {
-    const seen = viewers.filter(viewer => feet.some(foot => inShape(viewer.los ?? viewer.light, foot)));
-    if (!seen.length) continue;
-    if (seen.some(viewer => feet.some(foot => inShape(viewer.shape, foot)))) {
+    // One and the same spot at its foot must be in a token's line of sight and either within its sight
+    // range or lit: a wall lit on its far side (a lamp inside a hut) and seen only from its dark near side stays dark.
+    let inRange = false, lit = false;
+    for (const foot of feet) {
+      const looking = viewers.filter(viewer => inShape(viewer.los ?? viewer.light, foot));
+      if (!looking.length) continue;
+      if (looking.some(viewer => inShape(viewer.shape, foot))) inRange = true;
+      // Foundry's own test: global light only within its darkness range, every light, and darkness sources.
+      if (litAt(foot, lights)) lit = true;
+    }
+    if (inRange) {
       vision.sight.beginFill(0xFF0000).drawPolygon(face).endFill();
       changed = true;
     }
-    const lit = globalLit || lights.some(light => feet.some(foot => inShape(light.shape, foot)));
     if (lit) {
       vision.light.sources.beginFill(0xFF0000).drawPolygon(face).endFill();
       vision.light.mask.beginFill(0xFF0000).drawPolygon(face).endFill();
@@ -743,7 +725,6 @@ export function drawWalls() {
   try {
     if (!tacticsViewOn() || !canvas?.ready || !canvas.primary || !canvas.walls) return;
     const picture = mapPicture();
-    sampler = makeSampler(picture);
     postEnds.clear();
     for (const wall of canvas.walls.placeables) drawWall(wall, picture);
     drawPosts();
@@ -959,6 +940,46 @@ function addSceneStyleField(app, element) {
     </div>`);
 }
 
+/** The ground a wall stands on: the higher side, so a wall on the edge of raised ground stands on its rim. */
+function wallGround(document) {
+  const [x0, y0, x1, y1] = document.c;
+  const middle = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
+  const length = Math.hypot(x1 - x0, y1 - y0) || 1;
+  const step = Math.max(2, canvas.grid.size * 0.1);
+  const across = { x: -(y1 - y0) / length * step, y: (x1 - x0) / length * step };
+  return Math.max(
+    groundHeightAt(canvas.scene, { x: middle.x + across.x, y: middle.y + across.y }, canvas.level),
+    groundHeightAt(canvas.scene, { x: middle.x - across.x, y: middle.y - across.y }, canvas.level)
+  );
+}
+
+/**
+ * Door icons on raised ground: Foundry puts a door's icon flat at the middle
+ * of its line on the map. In the tactics view it is lifted onto the ground
+ * the door stands on. Wraps DoorControl#reposition.
+ */
+function liftDoorIcons() {
+  const DoorControl = foundry.canvas.containers.DoorControl;
+  const reposition = DoorControl.prototype.reposition;
+  DoorControl.prototype.reposition = function(...args) {
+    const result = reposition.apply(this, args);
+    try {
+      if (tacticsViewOn() && this.wall?.document && canvas?.scene) {
+        const lift = liftOffset(wallGround(this.wall.document));
+        if (lift) this.position.set(this.position.x + lift.x, this.position.y + lift.y);
+      }
+    } catch (error) {
+      console.error("VÅR BORG | Lifting a door icon failed", error);
+    }
+    return result;
+  };
+}
+
+/** Place every door icon again (the ground or the view changed). */
+function repositionDoorIcons() {
+  for (const wall of canvas?.walls?.placeables ?? []) wall.doorControl?.reposition?.();
+}
+
 /** Register the setting and the hooks. Called once at init. */
 export function registerTacticsWalls() {
   game.settings.register(SYSTEM, WALL_HEIGHT, {
@@ -974,7 +995,8 @@ export function registerTacticsWalls() {
   game.settings.register(SYSTEM, WALL_CUTAWAY, {
     name: "VARBORG.Settings.TacticsWallCutaway.Name",
     hint: "VARBORG.Settings.TacticsWallCutaway.Hint",
-    scope: "client",
+    // Stored per player (not per browser), so two logins on one computer keep their own.
+    scope: "user",
     config: true,
     type: String,
     choices: {
@@ -987,7 +1009,6 @@ export function registerTacticsWalls() {
   Hooks.on("varBorgTacticsGround", drawWalls);
   Hooks.on("canvasTearDown", () => {
     pieces = [];
-    sampler = null;
     postEnds.clear();
     doors.clear();
     if (swinging) canvas.app?.ticker.remove(swinging);
@@ -1004,6 +1025,9 @@ export function registerTacticsWalls() {
   Hooks.on("refreshToken", queueFade);
   Hooks.on("canvasPan", queueFade);
   Hooks.on("renderWallConfig", addWallField);
+  liftDoorIcons();
+  // The ground was drawn again, or the view switched: door icons go to the new ground.
+  Hooks.on("varBorgTacticsGround", repositionDoorIcons);
   // New doors (and walls made into doors) start with the Swing animation, the default.
   Hooks.on("preCreateWall", swingByDefault);
   Hooks.on("preUpdateWall", swingWhenMadeDoor);

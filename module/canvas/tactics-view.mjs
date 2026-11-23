@@ -251,7 +251,8 @@ export function registerTacticsView() {
   game.settings.register(SYSTEM, TACTICS_VIEW, {
     name: "VARBORG.Settings.TacticsView.Name",
     hint: "VARBORG.Settings.TacticsView.Hint",
-    scope: "client",
+    // Stored per player (not per browser), so two logins on one computer keep their own.
+    scope: "user",
     config: true,
     type: Boolean,
     // On for everyone who has not chosen; each user can switch it off.
@@ -265,7 +266,8 @@ export function registerTacticsView() {
     }
   });
   game.settings.register(SYSTEM, TACTICS_QUARTERS, {
-    scope: "client",
+    // Stored per player (not per browser), so two logins on one computer keep their own.
+    scope: "user",
     config: false,
     type: Number,
     default: 0,

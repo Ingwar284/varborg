@@ -112,3 +112,17 @@ test("every region has 100 read-aloud Scenery lines in lang/en.json (GAPS 309)",
     assert.equal(Object.keys(scenery[region]).length, 100, region);
   }
 });
+
+test("phases to cross a stretch of hexes (GAPS 342)", async () => {
+  const { phasesToCross } = await import("../module/rules/travel.mjs");
+  assert.equal(phasesToCross(0, 1), 0);
+  assert.equal(phasesToCross(3, 1), 3);
+  assert.equal(phasesToCross(3, 2), 2);
+  assert.equal(phasesToCross(3, 3), 1);
+  assert.equal(phasesToCross(4, 3), 2);
+  // Energy void halves the speed; Energy font makes it ×1.5.
+  assert.equal(phasesToCross(3, 0.5), 6);
+  assert.equal(phasesToCross(3, 1.5), 2);
+  assert.equal(phasesToCross(6, 4.5), 2);
+  assert.equal(phasesToCross(2, 0), Infinity);
+});

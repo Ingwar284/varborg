@@ -166,3 +166,17 @@ export function cleanMethod(method) {
 export function cleanRegion(region) {
   return REGIONS.includes(region) ? region : "heartlands";
 }
+
+/**
+ * How many phases a party needs to cross a number of hexes at a speed in
+ * hexes per phase (GAPS 342): a part-hex phase counts as a whole one.
+ * @param {number} hexes  Hexes to cross (0 or more).
+ * @param {number} speed  Hexes per phase (Trek 1, Gallop 2, Cruise 3, after weather).
+ * @returns {number} Whole phases; 0 for no distance; Infinity if the party cannot move.
+ */
+export function phasesToCross(hexes, speed) {
+  if (!(hexes > 0)) return 0;
+  if (!(speed > 0)) return Infinity;
+  // Rounded first, so 1.5 × 2 hexes is 3, not 3.0000000004.
+  return Math.ceil(Math.round((hexes / speed) * 1e6) / 1e6);
+}

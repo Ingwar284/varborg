@@ -7,6 +7,7 @@
    5. The light orb, weather and time of day at the top right of the map (module/torch.mjs).
    6. The mood flourish: a short wash of light or dark when the mood changes (module/mood.mjs).
    7. The cards strip above the hotbar: readings and last drawn cards (module/cards-strip.mjs).
+   8. The landing scene: the etching as a menu, and the world wiki window (module/landing.mjs).
 
    Artwork (the orbs, the torch, the splash and its words) keeps the palette
    constants, so it looks the same in both moods. Interface (the dialogue box,
@@ -1147,4 +1148,485 @@ body.vb-showcase #interface { display: none !important; }
   line-height: 1.2;
   opacity: 0.8;
   white-space: nowrap;
+}
+
+
+/* ================================================================
+   8. Landing scene
+   A minimalist main menu over the whole map (module/landing.mjs): the
+   menu on the left, the etching on the right. The menu screen stops at
+   the sidebar (module/landing.mjs sets its right edge).
+   ================================================================ */
+
+.vb-landing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 20;                       /* over the map, under the interface and windows */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4vw;
+  padding: 6vh 5vw 6vh clamp(140px, 11vw, 240px);
+  background: radial-gradient(ellipse at 70% 45%, var(--vb-ink-soft), var(--vb-ink) 70%);
+  color: var(--vb-paper);
+}
+body[data-vb-mood-ready] .vb-landing { animation: vb-landing-in 700ms ease-out; }
+@keyframes vb-landing-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* While the menu is up: Foundry's hotbar and players list and the system's
+   on-screen extras go away; for players, the toolbar and scene list too. */
+body.vb-landing-active #hotbar,
+body.vb-landing-active #players,
+body.vb-landing-active #var-borg-torch,
+body.vb-landing-active #var-borg-pool-orbs,
+body.vb-landing-active #var-borg-cards-strip,
+body.vb-landing-active #var-borg-ongoing,
+body.vb-landing-active .var-borg-chat-rolls,
+body.vb-landing-player #scene-controls,
+body.vb-landing-player #scene-navigation {
+  display: none !important;
+}
+
+/* ---- The menu ---- */
+
+.vb-landing__menu {
+  justify-self: end;
+  width: min(30rem, 100%);
+  display: flex;
+  flex-direction: column;
+}
+.vb-landing__title {
+  margin: 0;
+  border: 0;
+  font-family: var(--vb-font-display);
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: normal;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--vb-paper);
+}
+.vb-landing__date {
+  margin: .6rem 0 0;
+  font-family: var(--vb-font-head);
+  font-size: 1.05rem;
+  letter-spacing: .08em;
+  color: var(--vb-paper-shade);
+}
+.vb-landing__notes {
+  margin: .9rem 0 0;
+  padding: 0 0 0 .8rem;
+  list-style: none;
+  border-left: 2px solid var(--vb-orange);
+  border-radius: 0;
+  font-family: var(--vb-font-body);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--vb-paper);
+}
+.vb-landing__notes li + li { margin-top: .25rem; }
+
+.vb-landing__nav ul {
+  margin: 2.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.vb-landing__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.vb-landing__item[hidden] { display: none; }
+
+/* A menu item is bare text; hovered or focused, it turns ember with a lozenge before it. */
+.vb-landing__item > button,
+.vb-landing__back {
+  --vb-btn-bg: transparent;
+  --vb-btn-fg: var(--vb-paper);
+  --vb-btn-border: transparent;
+  --vb-btn-hover-bg: transparent;
+  --vb-btn-hover-fg: var(--vb-orange);
+  --vb-btn-hover-border: transparent;
+  --button-background-color: var(--vb-btn-bg);
+  --button-text-color: var(--vb-btn-fg);
+  --button-border-color: var(--vb-btn-border);
+  --button-hover-background-color: var(--vb-btn-hover-bg);
+  --button-hover-text-color: var(--vb-btn-hover-fg);
+  --button-hover-border-color: var(--vb-btn-hover-border);
+  position: relative;
+  flex: none;
+  width: auto;
+  height: auto;
+  padding: .1rem 0 .1rem 1.4rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--vb-font-head);
+  font-size: 1.6rem;
+  letter-spacing: .04em;
+  line-height: 1.25;
+  text-align: left;
+}
+.vb-landing__item > button::before {
+  content: "";
+  position: absolute;
+  left: .2rem;
+  top: 50%;
+  width: .45rem;
+  height: .45rem;
+  background: var(--vb-orange);
+  transform: translate(-.4rem, -50%) rotate(45deg);
+  opacity: 0;
+}
+body[data-vb-mood-ready] .vb-landing__item > button::before { transition: opacity 150ms ease, transform 150ms ease; }
+.vb-landing__item > button:focus-visible { --vb-btn-fg: var(--vb-orange); }
+.vb-landing__item > button:hover::before,
+.vb-landing__item > button:focus-visible::before {
+  opacity: 1;
+  transform: translate(0, -50%) rotate(45deg);
+}
+.vb-landing__item > button:focus-visible { outline: 1px solid var(--vb-orange); outline-offset: 2px; }
+
+/* The Party is the main item: larger, in sun yellow. */
+.vb-landing__item.is-main > button {
+  --vb-btn-fg: var(--vb-yellow);
+  font-size: 2.1rem;
+}
+.vb-landing__item.is-main > button:focus-visible { --vb-btn-fg: var(--vb-orange); }
+
+/* The party's portraits beside The Party, each in an HP ring:
+   orange for the HP left, ink for the HP lost. */
+.vb-landing__party {
+  display: flex;
+  gap: .4rem;
+}
+.vb-landing__member {
+  --vb-btn-bg: var(--vb-ink);
+  --vb-btn-fg: var(--vb-paper);
+  --vb-btn-border: var(--vb-ink-soft);
+  --vb-btn-hover-bg: var(--vb-ink);
+  --vb-btn-hover-fg: var(--vb-paper);
+  --vb-btn-hover-border: var(--vb-yellow);
+  --button-background-color: var(--vb-btn-bg);
+  --button-text-color: var(--vb-btn-fg);
+  --button-border-color: var(--vb-btn-border);
+  --button-hover-background-color: var(--vb-btn-hover-bg);
+  --button-hover-text-color: var(--vb-btn-hover-fg);
+  --button-hover-border-color: var(--vb-btn-hover-border);
+  position: relative;
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 3px;
+  border-width: 1px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-image: conic-gradient(var(--vb-orange) calc(var(--vb-landing-hp, 1) * 1turn), var(--vb-ink-soft) 0);
+}
+.vb-landing__member img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 50%;
+}
+body[data-vb-mood-ready] .vb-landing__member { transition: transform 150ms ease; }
+.vb-landing__member:hover { transform: translateY(-2px); }
+/* At Death's Door: dark, with an ember skull. Dead: grey and faded, a pale skull. */
+.vb-landing__member.is-door img { filter: grayscale(.6) brightness(.5) contrast(1.2); }
+.vb-landing__member.is-dead img { filter: grayscale(1) brightness(.45); }
+.vb-landing__member.is-dead { opacity: .6; }
+.vb-landing__member-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: .9rem;
+  color: var(--vb-paper);
+}
+.vb-landing__member.is-door .vb-landing__member-mark { color: var(--vb-orange); }
+
+/* One quiet line under the menu. */
+.vb-landing__status {
+  margin: 2.6rem 0 0;
+  font-family: var(--vb-font-body);
+  font-size: .95rem;
+  letter-spacing: .03em;
+  color: var(--vb-paper-shade);
+  opacity: .7;
+}
+
+/* ---- The chronicle, in place of the menu ---- */
+
+.vb-landing__chronicle { display: none; }
+.vb-landing.is-chronicle .vb-landing__nav { display: none; }
+.vb-landing.is-chronicle .vb-landing__chronicle {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2.2rem;
+}
+.vb-landing__chronicle h2 {
+  margin: 0 0 .8rem;
+  border: 0;
+  font-family: var(--vb-font-head);
+  font-size: 1.6rem;
+  font-weight: normal;
+  letter-spacing: .04em;
+  color: var(--vb-orange);
+}
+.vb-landing__chronicle ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vb-landing__chronicle li {
+  display: flex;
+  flex-direction: column;
+  padding: .4rem 0;
+  border-bottom: 1px solid var(--vb-ink-soft);
+}
+.vb-landing__chronicle li.is-today .vb-landing__chronicle-date { color: var(--vb-yellow); }
+.vb-landing__chronicle-date {
+  font-family: var(--vb-font-head);
+  font-size: 1rem;
+  letter-spacing: .05em;
+}
+.vb-landing__chronicle-line {
+  font-family: var(--vb-font-body);
+  font-size: .95rem;
+  color: var(--vb-paper-shade);
+}
+.vb-landing__chronicle-line.is-none { font-style: italic; opacity: .7; }
+.vb-landing__back {
+  align-self: flex-start;
+  margin-top: 1.2rem;
+  padding-left: 0;
+  font-size: 1.2rem;
+}
+.vb-landing__back:focus-visible { outline: 1px solid var(--vb-orange); outline-offset: 2px; }
+
+/* ---- The etching ---- */
+
+.vb-landing__print {
+  position: relative;
+  height: min(84vh, 58vw);
+  aspect-ratio: 648 / 843;
+  background: var(--vb-paper);       /* the etching's paper is see-through in the file */
+  /* A hairline round the print and a second one 9px out; the gap between
+     is see-through, so it is always the colour of the background. */
+  box-shadow: 0 0 0 1px var(--vb-paper-shade);
+  outline: 1px solid var(--vb-ink-soft);
+  outline-offset: 9px;
+}
+.vb-landing__print > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.vb-landing__sky,
+.vb-landing__moon-slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vb-landing__sky,
+.vb-landing__moon-slot { pointer-events: none; }
+
+/* The sun: a soft warm glow by day, dimmed by each Misery. */
+.vb-landing__glow-core { stop-color: var(--vb-yellow); stop-opacity: .4; }
+.vb-landing__glow-edge { stop-color: var(--vb-yellow); stop-opacity: 0; }
+.vb-landing__shadow-clear { stop-color: var(--vb-black); stop-opacity: 0; }
+.vb-landing__shadow-dark { stop-color: var(--vb-black); stop-opacity: 1; }
+.vb-landing__glow { mix-blend-mode: multiply; opacity: 1; }
+.vb-landing__veil { fill: var(--vb-ink); opacity: 0; }
+.vb-landing__shadow { opacity: 0; }
+.vb-landing__eclipse { fill: var(--vb-ink); opacity: 0; mix-blend-mode: multiply; }
+body[data-vb-mood-ready] .vb-landing__glow,
+body[data-vb-mood-ready] .vb-landing__veil,
+body[data-vb-mood-ready] .vb-landing__shadow,
+body[data-vb-mood-ready] .vb-landing__eclipse { transition: opacity 1200ms ease; }
+
+.vb-landing[data-misery="1"] .vb-landing__glow { opacity: .85; }
+.vb-landing[data-misery="2"] .vb-landing__glow { opacity: .7; }
+.vb-landing[data-misery="3"] .vb-landing__glow { opacity: .55; }
+.vb-landing[data-misery="4"] .vb-landing__glow { opacity: .4; }
+.vb-landing[data-misery="5"] .vb-landing__glow { opacity: .28; }
+.vb-landing[data-misery="6"] .vb-landing__glow { opacity: .15; }
+.vb-landing[data-misery="1"] .vb-landing__shadow { opacity: .1; }
+.vb-landing[data-misery="2"] .vb-landing__shadow { opacity: .2; }
+.vb-landing[data-misery="3"] .vb-landing__shadow { opacity: .3; }
+.vb-landing[data-misery="4"] .vb-landing__shadow { opacity: .4; }
+.vb-landing[data-misery="5"] .vb-landing__shadow { opacity: .5; }
+.vb-landing[data-misery="6"] .vb-landing__shadow { opacity: .6; }
+.vb-landing[data-misery="7"] .vb-landing__shadow { opacity: .75; }
+
+/* Night: the print darkens and the sun's glow goes out. A day with no sun
+   (or the end at Misery VII): the sun's disc is shaded all day; the shade
+   multiplies, so the etched lines and the woman's head still show. */
+.vb-landing[data-phase="night"] .vb-landing__veil { opacity: .45; }
+.vb-landing[data-phase="night"] .vb-landing__glow,
+.vb-landing.is-sunless .vb-landing__glow,
+.vb-landing[data-misery="7"] .vb-landing__glow { opacity: 0; }
+.vb-landing.is-sunless .vb-landing__eclipse { opacity: .45; }
+
+/* The moon after dusk: the sun's size and place, behind the woman (the
+   moon's drawing has her outline cut out of it; module/landing.mjs). */
+.vb-landing__moon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vb-landing__moon .moon-dark { fill: var(--vb-ink); }
+.vb-landing__moon .moon-lit { fill: var(--vb-paper); }
+.vb-landing__moon .moon-rim { fill: none; stroke: var(--vb-paper); stroke-width: 0.04; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-landing { animation: none; }
+}
+
+/* ---- The Main menu button on the Dusklands and Emberglow maps
+   (module/travel-maps.mjs): an ink plate at the top of the screen. ---- */
+.vb-map-back {
+  --vb-btn-bg: var(--vb-ink);
+  --vb-btn-fg: var(--vb-paper);
+  --vb-btn-border: var(--vb-ink-soft);
+  --vb-btn-hover-bg: var(--vb-orange);
+  --vb-btn-hover-fg: var(--vb-ink);
+  --vb-btn-hover-border: var(--vb-orange);
+  --button-background-color: var(--vb-btn-bg);
+  --button-text-color: var(--vb-btn-fg);
+  --button-border-color: var(--vb-btn-border);
+  --button-hover-background-color: var(--vb-btn-hover-bg);
+  --button-hover-text-color: var(--vb-btn-hover-fg);
+  --button-hover-border-color: var(--vb-btn-hover-border);
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;                       /* over the map, under windows */
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  width: auto;
+  height: auto;
+  padding: .35rem 1rem;
+  border-width: 1px;
+  border-bottom: 2px solid var(--vb-orange);
+  border-radius: 0;
+  font-family: var(--vb-font-head);
+  font-size: 1.1rem;
+  letter-spacing: .04em;
+  box-shadow: var(--vb-shadow-soft);
+}
+.vb-map-back em {
+  font-family: var(--vb-font-body);
+  font-style: italic;
+  font-size: .85rem;
+  opacity: .75;
+}
+
+/* The world wiki window (step 3): an ink bar over the page, the page in an
+   inset frame, and a veil with the sun turning while a page loads. */
+.vb-wiki .window-content {
+  padding: 0;
+  overflow: hidden;
+}
+.vb-wiki__body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+.vb-wiki__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--vb-band);
+  color: var(--vb-band-text);
+  border-bottom: 2px solid var(--vb-band-accent);
+}
+.vb-wiki__bar button {
+  --vb-btn-bg: var(--vb-band);
+  --vb-btn-fg: var(--vb-band-text);
+  --vb-btn-border: var(--vb-band-text);
+  --vb-btn-hover-bg: var(--vb-accent);
+  --vb-btn-hover-fg: var(--vb-on-accent);
+  --vb-btn-hover-border: var(--vb-accent);
+  --button-background-color: var(--vb-btn-bg);
+  --button-text-color: var(--vb-btn-fg);
+  --button-border-color: var(--vb-btn-border);
+  --button-hover-background-color: var(--vb-btn-hover-bg);
+  --button-hover-text-color: var(--vb-btn-hover-fg);
+  --button-hover-border-color: var(--vb-btn-hover-border);
+  flex: none;
+  width: auto;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 0;
+  font-family: var(--vb-font-head);
+}
+.vb-wiki__address {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-family: var(--vb-font-body);
+  font-size: .85rem;
+  opacity: .75;
+}
+.vb-wiki__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 6px;
+  border: 2px solid var(--vb-line);
+  box-shadow: inset 0 0 0 1px var(--vb-line-soft);
+}
+.vb-wiki__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--vb-paper);
+}
+.vb-wiki__veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--vb-stipple), var(--vb-surface);
+  color: var(--vb-text);
+  font-family: var(--vb-font-head);
+  font-size: 1.3rem;
+  opacity: 0;
+  pointer-events: none;
+}
+.vb-wiki__veil i {
+  font-size: 2.6rem;
+  color: var(--vb-accent);
+}
+.vb-wiki__body.is-loading .vb-wiki__veil { opacity: 1; pointer-events: auto; }
+body[data-vb-mood-ready] .vb-wiki__veil { transition: opacity 400ms ease; }
+body[data-vb-mood-ready] .vb-wiki__body.is-loading .vb-wiki__veil i { animation: vb-wiki-turn 6s linear infinite; }
+@keyframes vb-wiki-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .vb-wiki__body.is-loading .vb-wiki__veil i { animation: none; }
 }

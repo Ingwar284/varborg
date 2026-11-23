@@ -1959,3 +1959,40 @@ item names its GAPS ruling where there is one.
     switches the fan off; reduced motion makes it instant
     (module/rules/token-stacks.mjs, module/canvas/token-stacks.mjs,
     module/canvas/token.mjs).
+93. **Landing scene** (built and checked in the browser, to be tested by
+    the designer; designer's request, 23 November 2026; no rules change).
+    A world setting, Landing scene, picks a scene; "Create landing scene"
+    makes one with the etching of the woman and the sun
+    (assets/landing/luyken-sun.webp). Redone the same day as a minimalist
+    main menu: while that scene is shown, a menu screen covers the map. On
+    the left the title, the date and time of day, today's calendar notes,
+    the menu (The Party first, with the party's portraits in HP rings,
+    marked at Death's Door and when dead; The Calendar, The Weather, Omens
+    and Miseries, Ember and Gloom, The Chronicle, The Field Journal, The
+    World) and one status line (weather, Misery, region and travel method).
+    On the right the etching: hovering an item lights its part of the
+    picture, and the parts can be clicked. The sun glows by day and dims
+    with each Misery; at night the print darkens and a moon in today's
+    phase takes the sun's place behind the woman. The Chronicle swaps the menu for the last
+    seven days of the day log. Foundry's hotbar, players list and the
+    system's on-screen extras are hidden on that scene; for players the
+    toolbar and scene list too. The world wiki (LegendKeeper, address in a
+    world setting) opens in a window with Home and Open in browser, which
+    remembers its place, and from a World wiki button in the left toolbar
+    on any scene (module/landing.mjs, styles/stage.css). Dropped in the
+    redesign: the weather banner, Misery plate, signpost, seals in the tree
+    and weather drawn on the print.
+94. **Dusklands and Emberglow maps** (built, to be tested; designer's
+    request, 23 November 2026; GAPS 342). Two scenes with hex grids, made
+    by "Create map scenes" in the settings and picked in two world
+    settings: the Dusklands (1 hex = 12 miles = one phase of Trek, about
+    20 hexes across the dashed circle) and Emberglow (1 hex = a 100-yard
+    street block, on the full-size 5793 × 8192 art). The landing menu opens
+    them (The Dusklands, Emberglow; Ember and Gloom and The Field Journal
+    left the menu to make room). On either map a Main menu button at the
+    top goes back to the landing scene. On the Dusklands map the ruler and
+    the token ruler add the hexes and the phases by Trek, Gallop and
+    Cruise at today's speed (module/travel-maps.mjs, rules/travel.mjs
+    phasesToCross with its test). The maps and the landing scene are black
+    around the art and open with the crosshatch transition; scenes made
+    earlier get this once, if still at Foundry's defaults.

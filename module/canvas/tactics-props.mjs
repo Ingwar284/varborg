@@ -30,6 +30,14 @@ export function standingProps() {
 const SYSTEM = "var-borg";
 /** The tile flag: stand this tile up in the tactics view. */
 export const PROP_FLAG = "tacticsStand";
+/** The tile flag: how big the standing picture is (1 = as wide as the tile). */
+export const PROP_SIZE_FLAG = "tacticsStandSize";
+
+/** A standing tile's size, from its flag: a positive number, 1 by default. */
+function propSize(tile) {
+  const size = Number(tile.document?.getFlag?.(SYSTEM, PROP_SIZE_FLAG) ?? tile.getFlag?.(SYSTEM, PROP_SIZE_FLAG));
+  return Number.isFinite(size) && size > 0 ? size : 1;
+}
 
 /** Whether a tile stands up in the tactics view now. */
 function standsUp(tile) {
@@ -95,7 +103,9 @@ function propTile(Base) {
       // As wide as the tile, its height in proportion; its foot on the ground at the tile's centre.
       const document = this.document;
       const centre = { x: document.x + (document.width / 2), y: document.y + (document.height / 2) };
-      const scale = Math.abs(document.width) / texture.width;
+      // As wide as the tile, times its standing size (Tile config).
+      const width = Math.abs(document.width) * propSize(this);
+      const scale = width / texture.width;
       const upright = uprightTransform(0, scale, scale);
       const lift = liftOffset(groundAt(centre)) ?? { x: 0, y: 0 };
       mesh.anchor.set(0.5, 1);
@@ -105,7 +115,7 @@ function propTile(Base) {
       mesh.position.set(centre.x + lift.x, centre.y + lift.y);
       // Its outline as drawn, and the spot it stands on, for light and sight.
       const foot = { x: centre.x + lift.x, y: centre.y + lift.y };
-      const outline = uprightOutline(foot, Math.abs(document.width), texture.height * scale);
+      const outline = uprightOutline(foot, width, texture.height * scale);
       this.varBorgPropOutline = {
         face: outline.flatMap(point => [point.x, point.y]),
         feet: [{ x: centre.x, y: centre.y, elevation: groundAt(centre) }]
@@ -135,6 +145,7 @@ function addTileFields(app, element) {
   if (!imageGroup) return;
   const t = key => foundry.utils.escapeHTML(game.i18n.localize(`VARBORG.TacticsView.${key}`));
   const stands = tile.getFlag(SYSTEM, PROP_FLAG) ? "checked" : "";
+  const size = tile.getFlag(SYSTEM, PROP_SIZE_FLAG) ?? 1;
   const art = foundry.utils.escapeHTML(tile.getFlag(SYSTEM, STANDING_ART) ?? "");
   imageGroup.insertAdjacentHTML("afterend", `
     <div class="form-group var-borg-tactics-prop">
@@ -143,6 +154,14 @@ function addTileFields(app, element) {
         <input type="checkbox" id="${app.id}-vb-prop" name="flags.${SYSTEM}.${PROP_FLAG}" ${stands}>
       </div>
       <p class="hint">${t("PropStandHint")}</p>
+    </div>
+    <div class="form-group var-borg-tactics-prop">
+      <label for="${app.id}-vb-prop-size">${t("PropSize")}</label>
+      <div class="form-fields">
+        <input type="number" id="${app.id}-vb-prop-size" name="flags.${SYSTEM}.${PROP_SIZE_FLAG}"
+          value="${foundry.utils.escapeHTML(String(size))}" min="0.1" max="10" step="0.1">
+      </div>
+      <p class="hint">${t("PropSizeHint")}</p>
     </div>
     <div class="form-group var-borg-tactics-prop">
       <label for="${app.id}-vb-prop-art">${t("StandingArt")}</label>

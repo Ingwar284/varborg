@@ -108,6 +108,9 @@ export function triangleTransform([p0, p1, p2], [q0, q1, q2]) {
 /** The scene's wall styles: the map's own art stretched up, or a drawn masonry tinted from it. */
 export const WALL_STYLES = ["art", "stone", "brick", "planks"];
 
+/** The scene's cliff styles: etched rock, or a drawn face (stone, brick, planks, or earth in layers), tinted from the map. */
+export const CLIFF_STYLES = ["rock", "stone", "brick", "planks", "earth"];
+
 /** A steady "random" number from 0 to 1 for two whole numbers (the same every time). */
 function steady(a, b) {
   const x = Math.sin(a * 12.9898 + b * 78.233 + 0.5) * 43758.5453;
@@ -125,7 +128,26 @@ function steady(a, b) {
  */
 export function wallPattern(style, length, height, size) {
   const lines = [], blocks = [];
-  if (!(length > 0) || !(height > 0) || !WALL_STYLES.includes(style) || style === "art") return { lines, blocks };
+  if (!(length > 0) || !(height > 0) || !["stone", "brick", "planks", "earth"].includes(style)) return { lines, blocks };
+  if (style === "earth") {
+    // Layers of soil: uneven bands across the face, with pebbles scattered in them.
+    let v = 0, layer = 0;
+    while (v < 1) {
+      const thick = Math.max(0.08, (size * (0.1 + 0.18 * steady(layer, 5))) / height);
+      const v1 = Math.min(1, v + thick);
+      blocks.push({ u0: 0, u1: 1, v0: v, v1, shade: steady(layer, 9) * 2 - 1 });
+      if (v1 < 1) lines.push([0, v1, 1, v1]);
+      const pebbles = Math.round((length / size) * 3 * steady(layer, 13));
+      for (let k = 0; k < pebbles; k++) {
+        const u = steady(layer * 17 + k, 21), at = v + (v1 - v) * steady(layer * 17 + k, 23);
+        const w = (size * 0.05) / length, h = (size * 0.035) / height;
+        blocks.push({ u0: Math.max(0, u - w), u1: Math.min(1, u + w), v0: Math.max(0, at - h), v1: Math.min(1, at + h), shade: 0.9 });
+      }
+      v = v1;
+      layer++;
+    }
+    return { lines, blocks };
+  }
   if (style === "planks") {
     const count = Math.max(1, Math.round(length / (size * 0.16)));
     for (let i = 0; i < count; i++) {

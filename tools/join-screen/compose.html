@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  VÅR BORG join-screen background composer.
+  Renders a 1920x1080 picture that tools/join-screen/render.ps1 saves to
+  assets/join/join-background.jpg. Foundry's join page cannot load system CSS,
+  so everything the screen shows lives in this one picture.
+  Foundry draws it with background-size: cover at 50% opacity over black.
+  Art: Jan Luyken, public domain.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Fraktur"; src: url("../../fonts/unifraktur-maguntia/UnifrakturMaguntia-Book.ttf"); }
+  @font-face { font-family: "Fell"; src: url("../../fonts/im-fell-english-sc/IMFeENsc28P.ttf"); }
+
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #141210; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #141210; }
+  .stage > * { position: absolute; }
+
+  #stars { inset: 0; }
+
+  /* The etching: toned to ink and bone, feathered into the night on the left.
+     The source is black ink on a transparent ground, so it gets white paper behind it. */
+  .print {
+    left: 640px; top: -38px; background: #fff;
+    filter: url(#duotone) contrast(1.08);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 4%, #000 42%, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, transparent 4%, #000 42%, #000 100%);
+  }
+  .print img { display: block; height: 1160px; }
+
+  /* Hand-coloured lantern: tints only the light parts of the print. */
+  .lantern-tint {
+    left: 1198px; top: 563px; width: 0; height: 0;
+    box-shadow: 0 0 60px 60px rgba(242, 194, 48, .9);
+    mix-blend-mode: multiply;
+  }
+  .lantern-glow {
+    left: 1198px; top: 563px; width: 760px; height: 760px; translate: -50% -50%;
+    background: radial-gradient(circle, rgba(242,194,48,.55) 0%, rgba(236,106,31,.28) 22%, rgba(143,50,8,.10) 45%, transparent 68%);
+    mix-blend-mode: screen;
+  }
+
+  .vignette {
+    inset: 0;
+    background: radial-gradient(ellipse 85% 95% at 62% 50%, transparent 55%, rgba(20,18,16,.75) 100%);
+  }
+
+  .mark { left: 96px; bottom: 92px; color: #ece4d2; }
+  .mark h1 {
+    margin: 0; font: 400 128px/1 "Fraktur"; letter-spacing: 2px;
+    text-shadow: 3px 3px 0 #8f3208;
+  }
+  .mark .rule {
+    margin: 18px 0 14px 6px; width: 380px; height: 2px;
+    background: linear-gradient(to right, #ec6a1f, rgba(236,106,31,0));
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="duotone" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.078 0.925"/>
+      <feFuncG type="table" tableValues="0.071 0.894"/>
+      <feFuncB type="table" tableValues="0.063 0.824"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<div class="stage">
+  <canvas id="stars" width="1920" height="1080"></canvas>
+  <div class="print"><img src="../../assets/join/luyken-stargazers.webp" alt=""></div>
+  <div class="lantern-tint"></div>
+  <div class="lantern-glow"></div>
+  <div class="vignette"></div>
+  <div class="mark">
+    <h1>Vår Borg</h1>
+    <div class="rule"></div>
+  </div>
+</div>
+
+<script>
+  // The etching's star field, carried across the dark left side.
+  // Seeded so every render gives the same sky.
+  let seed = 1693;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ctx = document.getElementById("stars").getContext("2d");
+  for (let i = 0; i < 900; i++) {
+    const x = rand() * 1100;
+    const y = Math.pow(rand(), 1.6) * 1080;          // denser near the top
+    const fade = (1 - y / 1080) * (1 - x / 1300);
+    const r = rand() < 0.04 ? 1.6 + rand() * 1.2 : 0.5 + rand() * 0.9;
+    ctx.fillStyle = `rgba(236, 228, 210, ${(0.25 + rand() * 0.75) * fade})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    if (r > 1.6) {                                     // a few bright stars glint
+      ctx.strokeStyle = `rgba(236, 228, 210, ${0.5 * fade})`;
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(x - r * 4, y); ctx.lineTo(x + r * 4, y);
+      ctx.moveTo(x, y - r * 4); ctx.lineTo(x, y + r * 4);
+      ctx.stroke();
+    }
+  }
+</script>
+</body>
+</html>

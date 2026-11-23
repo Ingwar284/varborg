@@ -222,9 +222,69 @@ async function landAfterFlying(document, changes, options, userId) {
   }
 }
 
+/* -------------------------------------------- */
+/*  Placed things on raised ground              */
+/* -------------------------------------------- */
+
+/** The middle of a placed thing (a tile, drawing, light, sound or note) from its data. */
+const PLACED_CENTRES = {
+  Tile: data => ({ x: (data.x ?? 0) + (data.width ?? 0) / 2, y: (data.y ?? 0) + (data.height ?? 0) / 2 }),
+  Drawing: data => ({ x: (data.x ?? 0) + (data.shape?.width ?? 0) / 2, y: (data.y ?? 0) + (data.shape?.height ?? 0) / 2 }),
+  AmbientLight: data => ({ x: data.x ?? 0, y: data.y ?? 0 }),
+  AmbientSound: data => ({ x: data.x ?? 0, y: data.y ?? 0 }),
+  Note: data => ({ x: data.x ?? 0, y: data.y ?? 0 })
+};
+
+/** The ground under a placed thing, on the Level being viewed (its scene's floor elsewhere). */
+function groundUnder(document, data, centreOf) {
+  const scene = document.parent;
+  const level = scene === canvas?.scene ? canvas.level : null;
+  return groundHeightAt(scene, centreOf(data), level);
+}
+
+/**
+ * Placing a tile, drawing, light, sound or note on raised ground (or in a
+ * pit): its elevation becomes the ground's there, unless it was placed higher
+ * (a roof tile keeps its own).
+ */
+function placeOnGround(centreOf) {
+  return document => {
+    const scene = document.parent;
+    if (!raisedGroundOn() || !hasRaisedGround(scene)) return;
+    const source = document._source;
+    const ground = groundUnder(document, source, centreOf);
+    if ((Number(source.elevation) || 0) >= ground) return;
+    document.updateSource({ elevation: ground });
+  };
+}
+
+/**
+ * Moving a placed thing that sits on the ground: it follows the ground to its
+ * new spot (onto a ledge, into a pit). One raised above the ground by hand,
+ * or given a new elevation in the same change, keeps it.
+ */
+function moveOnGround(centreOf) {
+  return (document, changes) => {
+    if (!("x" in changes || "y" in changes || "width" in changes || "height" in changes || "shape" in changes)) return;
+    if ("elevation" in changes) return;
+    const scene = document.parent;
+    if (!raisedGroundOn() || !hasRaisedGround(scene)) return;
+    const source = document._source;
+    const before = groundUnder(document, source, centreOf);
+    if (Math.abs((Number(source.elevation) || 0) - before) > 0.001) return;
+    const after = groundUnder(document, foundry.utils.mergeObject(foundry.utils.deepClone(source), changes, { inplace: false }), centreOf);
+    if (after !== before) changes.elevation = after;
+  };
+}
+
 /** Register the behaviour type, the setting and the token document. Called once at init. */
 export function registerRaisedGround() {
   registerTerrainElevation();
+  // Tiles, drawings, lights, sounds and notes placed or moved on raised ground stand on it.
+  for (const [name, centreOf] of Object.entries(PLACED_CENTRES)) {
+    Hooks.on(`preCreate${name}`, placeOnGround(centreOf));
+    Hooks.on(`preUpdate${name}`, moveOnGround(centreOf));
+  }
   Hooks.on("preUpdateToken", rememberFlying);
   Hooks.on("updateToken", landAfterFlying);
   game.settings.register(SYSTEM, RAISED_GROUND, {

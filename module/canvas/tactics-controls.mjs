@@ -230,7 +230,8 @@ export function registerTacticsControls() {
   game.settings.register(SYSTEM, SMOOTH_TURN, {
     name: "VARBORG.Settings.TacticsSmoothTurn.Name",
     hint: "VARBORG.Settings.TacticsSmoothTurn.Hint",
-    scope: "client",
+    // Stored per player (not per browser), so two logins on one computer keep their own.
+    scope: "user",
     config: true,
     type: Boolean,
     default: true

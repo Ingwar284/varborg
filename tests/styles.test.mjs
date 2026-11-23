@@ -23,7 +23,7 @@ const cardsPath = path.join(stylesDir, "cards.css");
 const DECLARATION = /(--vb-[\w-]+)\s*:\s*((?:url\("[^"]*"\)|[^;])+);/g;
 
 // Tokens that the code sets from JavaScript, so no stylesheet declares them.
-const SET_FROM_JAVASCRIPT = new Set(["--vb-burn", "--vb-splash-tilt"]);
+const SET_FROM_JAVASCRIPT = new Set(["--vb-burn", "--vb-splash-tilt", "--vb-landing-hp"]);
 
 // The contrast pairs for both moods: [foreground, background, minimum ratio].
 const CONTRAST_PAIRS = [

@@ -46,10 +46,12 @@ test("a flying token keeps its own height, but never below the ground", () => {
   assert.equal(followGround([low], { ...start, elevation: 5 })[0].elevation, 10);
 });
 
-test("a token that stops flying lands: walking ends on the ground, a block's top included", () => {
-  const landing = followGround([{ ...walk(10), elevation: 30 }], { ...start, elevation: 30 })[0];
-  assert.equal(landing.elevation, 10);
-  assert.equal(landing.action, "walk");
+test("a token lifted by hand keeps its height when it walks, and lands only on ground as high", () => {
+  const lifted = followGround([{ ...walk(10), elevation: 30 }], { ...start, elevation: 30 })[0];
+  assert.equal(lifted.elevation, 30);
+  const steps = followGround([{ ...walk(10), elevation: 10 }, { ...walk(0), elevation: 10 }], { ...start, elevation: 10 });
+  assert.equal(steps[0].elevation, 10);
+  assert.equal(steps[1].elevation, 0);
 });
 
 test("lowering a token by hand stops at the ground", () => {

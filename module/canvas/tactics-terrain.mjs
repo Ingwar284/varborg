@@ -20,6 +20,44 @@
 import { tacticsViewOn, heightScale } from "./tactics-view.mjs";
 import { screenUp, liftFor, cliffFaces, uniqueEdges, hatchLines, toScreen, depthKey, facesViewer, SORT_NUDGE } from "../rules/tactics-view.mjs";
 import { cellKey, parseCellKey } from "../rules/height-painter.mjs";
+import { shadeColour, wallPattern, CLIFF_STYLES } from "../rules/tactics-walls.mjs";
+
+/** The scene flag: how cliff faces look (CLIFF_STYLES: etched rock, stone, brick, planks or earth). */
+export const CLIFF_STYLE = "cliffStyle";
+
+/** This scene's cliff style. */
+function sceneCliffStyle() {
+  const style = canvas?.scene?.getFlag("var-borg", CLIFF_STYLE);
+  return CLIFF_STYLES.includes(style) ? style : "rock";
+}
+
+/**
+ * A drawn cliff face (stone, brick, planks or earth): its blocks a little
+ * lighter or darker for variety, and its joints in ink, over the face's
+ * colour. The face runs from the ground edge a-b at the low lift up to the
+ * high lift.
+ */
+function drawCliffPattern(graphics, style, a, b, low, high) {
+  const size = canvas.grid.size;
+  const length = Math.hypot(b.x - a.x, b.y - a.y);
+  const height = Math.hypot(high.x - low.x, high.y - low.y);
+  const { lines, blocks } = wallPattern(style, length, height, size);
+  const at = (u, v) => ({
+    x: a.x + (b.x - a.x) * u + low.x + (high.x - low.x) * v,
+    y: a.y + (b.y - a.y) * u + low.y + (high.y - low.y) * v
+  });
+  for (const block of blocks) {
+    const corners = [at(block.u0, block.v0), at(block.u1, block.v0), at(block.u1, block.v1), at(block.u0, block.v1)];
+    graphics.beginFill(block.shade > 0 ? 0xffffff : 0x000000, Math.abs(block.shade) * 0.1)
+      .drawPolygon(corners.flatMap(point => [point.x, point.y])).endFill();
+  }
+  graphics.lineStyle(Math.max(1, size * 0.01), HATCH.colour, 0.5);
+  for (const [u0, v0, u1, v1] of lines) {
+    const start = at(u0, v0), end = at(u1, v1);
+    graphics.moveTo(start.x, start.y).lineTo(end.x, end.y);
+  }
+  graphics.lineStyle(0);
+}
 import { terrainHeight, raisedRegionsOf, groundHeightAt, surroundingHeight, levelFloor } from "../terrain-elevation.mjs";
 
 /** Colours used when the scene has no map picture. */
@@ -216,6 +254,80 @@ function maskFlatGrid(shapes) {
   mesh.mask = gridMask;
 }
 
+/* -------------------------------------------- */
+/*  The map's colours                           */
+/* -------------------------------------------- */
+
+/** Reads colours off a small copy of the map picture: made once per map picture. */
+let colourReader = null;
+let colourReaderFor = null;
+
+/** A reader of the map's colours at map points (null without a map picture). */
+function makeColourReader(picture) {
+  if (!picture?.texture?.valid) return null;
+  try {
+    const texture = picture.texture;
+    const scale = Math.min(1, 256 / Math.max(texture.width, texture.height));
+    const sprite = new PIXI.Sprite(texture);
+    sprite.scale.set(scale);
+    const small = canvas.app.renderer.generateTexture(sprite, { resolution: 1 });
+    const pixels = canvas.app.renderer.extract.pixels(small);
+    const width = small.width, height = small.height;
+    small.destroy(true);
+    sprite.destroy();
+    const toPicture = picture.matrix.clone().invert();
+    return point => {
+      const at = toPicture.apply(point);
+      const x = Math.floor(at.x * scale), y = Math.floor(at.y * scale);
+      if (x < 0 || y < 0 || x >= width || y >= height) return null;
+      const index = ((y * width) + x) * 4;
+      return [pixels[index], pixels[index + 1], pixels[index + 2]];
+    };
+  } catch (error) {
+    console.warn("VÅR BORG | Could not read the map's colours", error);
+    return null;
+  }
+}
+
+/**
+ * The average colour of the map along a line (from a to b), as 0xRRGGBB;
+ * `fallback` without a map picture. Used for wall faces and cliff faces.
+ */
+export function mapColour(a, b, fallback) {
+  const picture = mapPicture();
+  if (!picture) return fallback;
+  if (colourReaderFor !== picture.texture) {
+    colourReader = makeColourReader(picture);
+    colourReaderFor = picture.texture;
+  }
+  if (!colourReader) return fallback;
+  const sum = [0, 0, 0];
+  let count = 0;
+  for (let i = 0; i <= 6; i++) {
+    const t = i / 6;
+    const colour = colourReader({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    if (!colour) continue;
+    sum[0] += colour[0]; sum[1] += colour[1]; sum[2] += colour[2];
+    count++;
+  }
+  if (!count) return fallback;
+  return (Math.round(sum[0] / count) << 16) | (Math.round(sum[1] / count) << 8) | Math.round(sum[2] / count);
+}
+
+/** A cliff's rock colour: the map's colour along its top edge, darkened. */
+function rockColour(a, b) {
+  return shadeColour(mapColour(a, b, PLAIN_SIDE), -0.35);
+}
+
+/** Bands across a face, darker toward its foot, from a low edge (l0, l1) to a high one (h0, h1). */
+function shadeTowardFoot(graphics, l0, l1, h0, h1) {
+  const at = (p, q, share) => ({ x: p.x + (q.x - p.x) * share, y: p.y + (q.y - p.y) * share });
+  for (const [from, to, alpha] of [[0, 0.2, 0.3], [0.2, 0.45, 0.16], [0.45, 0.7, 0.06]]) {
+    const corners = [at(l0, h0, from), at(l1, h1, from), at(l1, h1, to), at(l0, h0, to)];
+    graphics.beginFill(0x000000, alpha).drawPolygon(corners.flatMap(point => [point.x, point.y])).endFill();
+  }
+}
+
 /** Fill with the map picture (moved by dx, dy), or a plain colour. */
 function fillWith(graphics, picture, colour, dx = 0, dy = 0) {
   if (!picture) return graphics.beginFill(colour, 1);
@@ -248,15 +360,21 @@ function drawFaces(parent, picture, nodes, low, high, shapes) {
   const etching = new PIXI.LegacyGraphics();
   const size = canvas.grid.size;
   const drop = { x: low.x - high.x, y: low.y - high.y };
+  const cliffStyle = sceneCliffStyle();
   for (const { a, b, shade } of faces) {
     const quad = [a.x + low.x, a.y + low.y, b.x + low.x, b.y + low.y, b.x + high.x, b.y + high.y, a.x + high.x, a.y + high.y];
     shapes?.push(quad);
-    fillWith(rock, picture, PLAIN_SIDE);
+    rock.beginFill(rockColour(a, b), 1);
     rock.drawPolygon(quad);
     rock.endFill();
     rock.beginFill(0x000000, shade);
     rock.drawPolygon(quad);
     rock.endFill();
+    if (cliffStyle !== "rock") {
+      // A drawn face (stone, brick, planks or earth), crisp over the softened rock.
+      drawCliffPattern(etching, cliffStyle, a, b, low, high);
+      continue;
+    }
 
     // Etched lines down the face, from its top edge.
     const top = [{ x: a.x + high.x, y: a.y + high.y }, { x: b.x + high.x, y: b.y + high.y }];
@@ -422,9 +540,17 @@ function drawFacePiece(picture, a, b, low, high, shade) {
   const graphics = new PIXI.LegacyGraphics();
   const size = canvas.grid.size;
   const quad = [a.x + low.x, a.y + low.y, b.x + low.x, b.y + low.y, b.x + high.x, b.y + high.y, a.x + high.x, a.y + high.y];
-  fillWith(graphics, picture, PLAIN_SIDE);
-  graphics.drawPolygon(quad).endFill();
+  // Rock in the map's colour along the top edge (not the map copied, which shows the ground behind).
+  graphics.beginFill(rockColour(a, b), 1).drawPolygon(quad).endFill();
   graphics.beginFill(0x000000, shade).drawPolygon(quad).endFill();
+  shadeTowardFoot(graphics,
+    { x: a.x + low.x, y: a.y + low.y }, { x: b.x + low.x, y: b.y + low.y },
+    { x: a.x + high.x, y: a.y + high.y }, { x: b.x + high.x, y: b.y + high.y });
+  const style = sceneCliffStyle();
+  if (style !== "rock") {
+    drawCliffPattern(graphics, style, a, b, low, high);
+    return { graphics, quad };
+  }
   const top = [{ x: a.x + high.x, y: a.y + high.y }, { x: b.x + high.x, y: b.y + high.y }];
   const drop = { x: low.x - high.x, y: low.y - high.y };
   graphics.lineStyle(Math.max(1, size * 0.012), HATCH.colour, HATCH.alpha);
@@ -608,6 +734,32 @@ function liftGridHighlights() {
 }
 
 /**
+ * Lights standing on raised ground (or in a pit): Foundry draws each light as
+ * one piece at its spot on the flat map, so its colour and animation would
+ * show further down the screen than the block it stands on. In the tactics
+ * view a light (or darkness) whose source stands on ground above or below
+ * the viewed floor is drawn lifted to that ground. Sight is not lifted (it
+ * stays flat, so the floor is seen where it is). Wraps RenderedEffectSource#_drawMesh.
+ */
+function liftRaisedLights() {
+  const sources = foundry.canvas.sources;
+  const original = sources.RenderedEffectSource.prototype._drawMesh;
+  sources.RenderedEffectSource.prototype._drawMesh = function(layerId) {
+    const mesh = original.call(this, layerId);
+    try {
+      if (!mesh || !tacticsViewOn() || (this instanceof sources.PointVisionSource)) return mesh;
+      const { x, y } = this.data ?? {};
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return mesh;
+      const lift = liftOffset(groundAt({ x, y }));
+      if (lift) mesh.position.set(x + lift.x, y + lift.y);
+    } catch (error) {
+      console.error("VÅR BORG | Lifting a light failed", error);
+    }
+    return mesh;
+  };
+}
+
+/**
  * What can be seen: Foundry works light and sight out on the flat map, and
  * they stay there. Raised and sunken ground, walls and figures are drawn
  * somewhere else on screen than the flat spot under them, so after Foundry
@@ -615,6 +767,7 @@ function liftGridHighlights() {
  * (module/canvas/tactics-walls.mjs). Wraps CanvasVisibility#refreshVisibility.
  */
 function showRaisedThings() {
+  liftRaisedLights();
   const Visibility = foundry.canvas.groups.CanvasVisibility;
   const original = Visibility.prototype.refreshVisibility;
   Visibility.prototype.refreshVisibility = function(...args) {
@@ -702,6 +855,29 @@ function refreshLights() {
   canvas?.perception?.update({ refreshLighting: true, refreshVision: true });
 }
 
+/** The cliff style field in Scene config, under the wall style (or the navigation box). */
+function addCliffStyleField(app, element) {
+  const scene = app.document;
+  if (!scene || element.querySelector(".var-borg-cliff-style")) return;
+  const anchor = (element.querySelector(".var-borg-wall-style")
+    ?? element.querySelector(".var-borg-start-view")
+    ?? element.querySelector('[name="navigation"]')?.closest(".form-group")
+    ?? element.querySelector('[name="name"]')?.closest(".form-group"));
+  if (!anchor) return;
+  const t = key => foundry.utils.escapeHTML(game.i18n.localize(`VARBORG.TacticsView.${key}`));
+  const chosen = scene.getFlag("var-borg", CLIFF_STYLE) ?? "rock";
+  const options = CLIFF_STYLES.map(value =>
+    `<option value="${value}" ${value === chosen ? "selected" : ""}>${t(`CliffStyle.${value}`)}</option>`).join("");
+  anchor.insertAdjacentHTML("afterend", `
+    <div class="form-group var-borg-cliff-style">
+      <label for="${app.id}-vb-cliff-style">${t("CliffStyleLabel")}</label>
+      <div class="form-fields">
+        <select id="${app.id}-vb-cliff-style" name="flags.var-borg.${CLIFF_STYLE}">${options}</select>
+      </div>
+      <p class="hint">${t("CliffStyleHint")}</p>
+    </div>`);
+}
+
 /** Redraw when a Region's shape or height changes. */
 function onRegionChange(region, changes) {
   if (region.parent !== canvas?.scene) return;
@@ -728,8 +904,13 @@ export function registerTacticsTerrain() {
   showRaisedThings();
   Hooks.on("canvasReady", drawTerrain);
   Hooks.on("varBorgTacticsView", drawTerrain);
-  Hooks.on("canvasTearDown", () => { terrain = null; gridMask = null; cellPieces = []; });
+  Hooks.on("canvasTearDown", () => { terrain = null; gridMask = null; cellPieces = []; colourReader = colourReaderFor = null; });
   // While the board turns smoothly the raised ground is hidden; it is redrawn for the new side.
+  // The scene's cliff style changed: draw the ground again.
+  Hooks.on("updateScene", (scene, changes) => {
+    if (scene === canvas?.scene && (CLIFF_STYLE in (changes.flags?.["var-borg"] ?? {}))) queueTerrain();
+  });
+  Hooks.on("renderSceneConfig", addCliffStyleField);
   Hooks.on("varBorgTacticsTurning", turning => {
     if (terrain && !terrain.destroyed) terrain.visible = !turning;
     for (const piece of cellPieces) if (!piece.destroyed) piece.visible = !turning;
