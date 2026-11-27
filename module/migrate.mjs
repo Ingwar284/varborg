@@ -102,7 +102,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 20;
+export const DATA_VERSION = 21;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -146,6 +146,7 @@ export async function migrateWorld() {
   }
   if (version < 19) await refreshLayOnHands();
   if (version < 20) await refreshPrayerOfTheFaithful();
+  if (version < 21) await countImprovements();
   await game.settings.set(SYSTEM, SETTING, DATA_VERSION);
   console.log(`VÅR BORG | World data brought up to version ${DATA_VERSION}`);
 }
@@ -445,5 +446,19 @@ async function saveEffectTypes() {
       if (token.actorLink || !actor || !token.delta?.effects?.size) continue;
       await save(actor, actor.effects.filter(effect => token.delta.effects.has(effect.id)));
     }
+  }
+}
+
+/**
+ * Version 21 (GAPS 353): characters count their improvements. A character
+ * made before starts at the number of its feats marked "Gained through
+ * Improving"; a power taken instead, or a skipped choice, left no mark,
+ * so the Dark Master may raise it by hand.
+ */
+async function countImprovements() {
+  for (const actor of game.actors.filter(actor => actor.type === "character")) {
+    if (actor.system.improvements) continue;
+    const count = actor.items.filter(item => item.type === "feat" && item.system.improving).length;
+    if (count) await actor.update({ "system.improvements": count });
   }
 }

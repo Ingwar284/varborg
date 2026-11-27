@@ -1,5 +1,7 @@
 <div class="var-borg-card improving-card">
   <h3>{{title}}</h3>
+  <p class="sum">{{improvements}}</p>
+  {{#if newRank}}<p class="sum"><strong>{{newRank}}</strong></p>{{/if}}
   {{#if hpFixedNow}}<p class="sum">{{localize "VARBORG.Improving.HpFixedNow"}}</p>{{/if}}
 
   <h4>{{localize "VARBORG.Improving.Step.abilities"}}</h4>

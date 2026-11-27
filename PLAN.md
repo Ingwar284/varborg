@@ -2119,3 +2119,16 @@ item names its GAPS ruling where there is one.
        wide), drawn from the edge of the token's square the way the token
        is turned (unturned, to the right); turning the token turns the
        line. The Razor wire is now a 15' line.
+97. **Rank and Hardened foes** (built, to be tested; designer's request, 27
+    November 2026; GAPS 353). A character counts its improvements: the
+    Improve button adds one, and the number can be edited under the name
+    on the sheet, beside the rank (every five: Rookie, Novice, Experienced,
+    Veteran, Legend). Characters made before start at their feats marked
+    "Gained through Improving" (data version 21). A foe or NPC has a
+    Hardened box: ticking it multiplies its HP by the party's rank (the
+    average of the party actors' members, or of player-owned characters
+    with no party), and unticking restores it. Against a Hardened foe a
+    character defends, and tests against its gloom abilities, with Bane,
+    and its damage is multiplied by that character's own rank (a minion
+    uses its owner's). Rules in module/rules/rank.mjs with its test;
+    Foundry side in module/hardened.mjs.

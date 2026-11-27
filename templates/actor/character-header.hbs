@@ -34,6 +34,12 @@
     <div class="name-block">
       <input class="actor-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'VARBORG.Sheet.Name'}}">
       {{#if lineage}}<div class="actor-lineage">{{lineage}}</div>{{/if}}
+      <label class="actor-rank" data-tooltip="{{rank.hint}}">
+        <span>{{rank.label}}</span>
+        <span>·</span>
+        <span>{{localize "VARBORG.Rank.Improved"}}</span>
+        <input type="number" name="system.improvements" value="{{system.improvements}}" min="0" step="1">
+      </label>
     </div>
     {{#if inDarkness}}<span class="vb-dark-stamp">{{localize "VARBORG.Condition.inDarkness"}}</span>{{/if}}
   </div>

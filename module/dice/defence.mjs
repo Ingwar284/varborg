@@ -31,6 +31,7 @@ import { modifiedDr, wornArmour, isEncumbered } from "../rules/test-modifiers.mj
 import { carrying } from "../rules/carrying.mjs";
 import { isDamageFormula } from "../rules/equipment.mjs";
 import { damageFormula, stepDownArmourDie } from "../rules/attack.mjs";
+import { hardenedAgainst, hardenedDamage } from "../hardened.mjs";
 import { hpAfterDamage } from "../rules/health.mjs";
 import { killedByDamage } from "../deaths-door.mjs";
 import {
@@ -129,9 +130,11 @@ export async function rollDefence(actor, attack) {
   if (!paid) return;
 
   const fromConditions = totalModifiers([...conditions.own, ...conditions.foe]);
+  // A Hardened foe: Bane, and damage times the defender's rank (GAPS 353).
+  const hardened = hardenedAgainst(foe, actor);
   const { boons: boonCount, banes: baneCount, mode: diceRule } = tallyBoonsAndBanes({
     boonFlags: [options.boon, paid.boon],
-    baneFlags: [options.bane, paid.bane, automatic.encumberedBane],
+    baneFlags: [options.bane, paid.bane, automatic.encumberedBane, Boolean(hardened)],
     counts: [fromConditions]
   });
   // A hazard can be defended with another ability (GAPS 347).
@@ -156,6 +159,7 @@ export async function rollDefence(actor, attack) {
     automatic.encumberedBane ? i18n.localize("VARBORG.Test.EncumberedBane") : null,
     ...conditionNotes(conditions.own),
     ...conditionNotes(conditions.foe, foe?.name),
+    hardened?.note,
     paid.note
   ].filter(Boolean);
 
@@ -169,6 +173,8 @@ export async function rollDefence(actor, attack) {
     diceRule, abilityScore, dr, uncoveredDr,
     damageFormula: fixed || isDamageFormula(formula) ? formula : null,
     attackDamage: attack.system.damage,
+    // A Hardened foe's damage multiplier for this defender (GAPS 353).
+    hardened: hardened?.multiplier ?? 1,
     // A ranged attack, thrown included (Riffle parry, step 69b3c).
     ranged: attack.system.kind === "ranged",
     // The attack's damage type, for resistances and immunities (GAPS 289).
@@ -254,7 +260,7 @@ export async function settleDefenceCard(actor, data) {
     if (state.damage === null) {
       const damageRoll = await new Roll(inputs.damageFormula).evaluate();
       rolls.push(damageRoll);
-      state.damage = damageRoll.total;
+      state.damage = hardenedDamage(damageRoll.total, inputs.hardened);
     }
     if (state.soak === null) {
       state.soak = 0;

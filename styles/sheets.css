@@ -226,6 +226,43 @@ body[data-vb-mood="dark"] .var-borg.character .sheet-header .portrait-sun__stars
   width: 100%;
 }
 
+/* The rank and the count of improvements (GAPS 353) sit along the top edge,
+   in the same small capitals as the lineage. */
+.var-borg.character .sheet-header .actor-rank {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.2rem;
+  line-height: 1;
+  color: var(--vb-band-text);
+  font-family: var(--vb-font-head);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  font-variant: small-caps;
+  opacity: 0.85;
+}
+.application.var-borg.character .sheet-header .actor-rank input {
+  width: 2.4em;
+  height: 1.2em;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+.application.var-borg.character .sheet-header .actor-rank input:hover,
+.application.var-borg.character .sheet-header .actor-rank input:focus {
+  outline: none;
+  border-bottom-color: var(--vb-band-accent);
+}
+
 .var-borg.character .sheet-header .actor-lineage {
   position: absolute;
   left: 0;

@@ -4267,6 +4267,24 @@
       "NotCargo": "{item} cannot be carried as cargo. Vehicles take weapons, armour, shields, gear, containers, scrolls and relics, and feats as special rules.",
       "CannotMove": "You must own both {from} and where {item} is going to move it."
     },
+    "Rank": {
+      "rookie": "Rookie",
+      "novice": "Novice",
+      "experienced": "Experienced",
+      "veteran": "Veteran",
+      "legend": "Legend",
+      "Improved": "Improved",
+      "Count": "Improved {count} times: {rank}.",
+      "Reached": "{name} is now {rank}!",
+      "Hint": "Every five improvements is a rank: Rookie, Novice, Experienced, Veteran, Legend. {count} more to the next rank. A Hardened foe's damage against this character grows with its rank.",
+      "HintTop": "Every five improvements is a rank: Rookie, Novice, Experienced, Veteran, Legend. This is the highest rank."
+    },
+    "Hardened": {
+      "Label": "Hardened",
+      "Hint": "A foe for improved characters. Its HP and damage are multiplied (Rookie ×1.5, Novice ×2, Experienced ×2.5, Veteran ×3, Legend ×3.5), and characters defend against it with Bane. HP uses the party's average rank when ticked; damage uses the rank of the character it hits.",
+      "OnHint": "Hardened: HP ×{multiplier} (the party's rank when ticked; max HP was {base}). Damage grows with the rank of the character it hits, and characters defend against it with Bane. Untick to restore its HP.",
+      "Note": "{name} is Hardened: Bane, damage ×{multiplier} ({rank})."
+    },
     "Improving": {
       "Tooltip": "Improving (rules 2.8): roll for each ability, a feat, more HP and a find. The Dark Master decides when.",
       "AskTitle": "Improve {name}",

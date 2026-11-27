@@ -7,6 +7,7 @@
  * Dropping a class, ancestry or background applies it.
  */
 
+import { rankFor, toNextRank } from "../rules/rank.mjs";
 import { ABILITIES } from "../rules/abilities.mjs";
 import { rollAbilityTest, signed } from "../dice/ability-test.mjs";
 import { rollContestedTest } from "../dice/contested-test.mjs";
@@ -381,6 +382,16 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       .map(type => actor.itemTypes[type]?.[0]?.name)
       .filter(Boolean)
       .join(" · ");
+    // Under that: the rank and how many times it has improved (GAPS 353).
+    {
+      const rank = rankFor(system.improvements);
+      const next = toNextRank(system.improvements);
+      context.rank = {
+        label: game.i18n.localize(`VARBORG.Rank.${rank}`),
+        hint: next === null ? game.i18n.localize("VARBORG.Rank.HintTop")
+          : game.i18n.format("VARBORG.Rank.Hint", { count: next })
+      };
+    }
     // The box shows the score in use, such as "+3", with what is added on top
     // under it, such as "+1 Warrior" (GAPS 111). Clicking the box edits the
     // score as rolled, which is what is stored.

@@ -33,6 +33,7 @@ import { IMPROVING_GROUPS, improvingCandidates, groupForRoll, pickRandom, unique
 import { ABILITIES } from "./rules/abilities.mjs";
 import { CLASS_BOOST } from "./rules/origins.mjs";
 import { canBeImproving } from "./rules/feats.mjs";
+import { rankFor } from "./rules/rank.mjs";
 import { signed } from "./dice/ability-test.mjs";
 import { gatherSources, itemData, equipmentItem } from "./creation.mjs";
 import { creationHelperOn, playersImproveOn, improvingGroupChosen } from "./settings.mjs";
@@ -244,6 +245,14 @@ export async function improveCharacter(actor) {
   const fixesHpNow = !actor.system.hpFixed;
   if (fixesHpNow) await actor.update({ "system.hpFixed": true });
 
+  // Count it; every five improvements is a rank (GAPS 353).
+  const rankBefore = rankFor(actor.system.improvements);
+  const improvements = (actor.system.improvements ?? 0) + 1;
+  await actor.update({ "system.improvements": improvements });
+  const newRank = rankFor(improvements) !== rankBefore
+    ? i18n.format("VARBORG.Rank.Reached", { name: actor.name, rank: i18n.localize(`VARBORG.Rank.${rankFor(improvements)}`) })
+    : null;
+
   // I. Ability changes, compared with the score in use without Sanity lost (GAPS 179).
   const d6 = {};
   for (const ability of ABILITIES) d6[ability] = await roll(ABILITY_DIE);
@@ -282,6 +291,8 @@ export async function improveCharacter(actor) {
   const content = await renderTemplate(CARD_TEMPLATE, {
     title,
     hpFixedNow: fixesHpNow,
+    improvements: i18n.format("VARBORG.Rank.Count", { count: improvements, rank: i18n.localize(`VARBORG.Rank.${rankFor(improvements)}`) }),
+    newRank,
     abilities: abilities.map(a => ({
       label: i18n.localize(`VARBORG.Ability.${a.ability}`),
       roll: a.roll,

@@ -70,6 +70,9 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       // Max HP follows X + Toughness until the first Long Rest or Improving
       // sets this (GAPS 111). After that max HP is fixed (GAPS 3).
       hpFixed: new BooleanField({ required: true, initial: false }),
+      // How many times the character has improved (rules 2.8); every five
+      // is a rank, Rookie to Legend (GAPS 353, module/rules/rank.mjs).
+      improvements: wholeNumber(),
       // Silver is the only currency (GAPS 35).
       silver: wholeNumber(),
       // An attack Ruin: Bane on attacks until Recover (rules 3.4, GAPS 17).
