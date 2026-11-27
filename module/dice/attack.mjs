@@ -67,6 +67,7 @@ import { isDeckWeapon, deckCount, drawFromDeck, cardName, jokerBite, cardFeats, 
 import { cardDie, isJoker, cardHitEffects, SLEEVE_ACE } from "../rules/cards.mjs";
 import { withAnimation } from "../token-animations.mjs";
 import { attackAnimation } from "../canvas/action-pose.mjs";
+import { fightsAsFoe } from "../rules/foe.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -232,7 +233,7 @@ export async function rollAttack(actor, item, { spendPips = true, power = null }
   const setDamage = conditions.own.findLast(mod => mod.setDamage)?.setDamage;
   const weaponDie = card ? cardDieUsed : weapon.damage;
   const formula = setDamage || damageFormula(weaponDie, options.beyondRange);
-  const foe = target?.type === "foe" ? target : null;
+  const foe = fightsAsFoe(target) ? target : null;
   const inputs = {
     formula: `${diceFormula(diceRule)} + @ability`,
     rollData: { ability: abilityScore },
@@ -579,7 +580,7 @@ async function lowerAreaArmour(foes, lower, applied) {
  */
 function attackConditions(actor, target, mode, ability, item) {
   const own = conditionsOf(actor);
-  const against = target?.type === "foe" ? conditionsOf(target) : null;
+  const against = fightsAsFoe(target) ? conditionsOf(target) : null;
   // The weapon's tags and item (the chosen weapon) and the target's category (step 49h).
   const effectContext = {
     roll: "attack", ability, weapon: weaponTags(item.system, mode),
@@ -764,7 +765,7 @@ export async function retargetAttack(message) {
   if (!data || data.card !== CARD.ATTACK || data.inputs.area) return false;
   if (message.getFlag(SYSTEM, "damageInflicted")) return false;
   const target = [...game.user.targets][0]?.actor ?? null;
-  if (target?.type !== "foe") {
+  if (!fightsAsFoe(target)) {
     ui.notifications.warn(i18n.localize("VARBORG.Attack.RetargetNone"));
     return false;
   }

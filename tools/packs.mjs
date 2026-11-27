@@ -30,6 +30,8 @@ export const PACKS = [
   { name: "foes",      label: "Foes",              documentName: "Actor", types: ["foe"], gmOnly: true },
   { name: "minions",   label: "Minions",           documentName: "Actor", types: ["minion"] },
   { name: "vehicles",  label: "Vehicles",          documentName: "Actor", types: ["vehicle"] },
+  // Hazards and traps (PLAN step 96e): hidden from players, as foes.
+  { name: "hazards",   label: "Hazards",           documentName: "Actor", types: ["hazard"], gmOnly: true },
   // Roll tables have no type: every roll table goes here (step 48j).
   { name: "tables",    label: "Roll Tables",       documentName: "RollTable", types: [] }
 ];
@@ -38,13 +40,13 @@ export const PACKS = [
  * Document types that are never packed. Player characters are made in the
  * world (with the creation helper), so the Example Hero stays an example only.
  */
-export const UNPACKED_TYPES = ["character", "chest", "party"];
+export const UNPACKED_TYPES = ["character", "chest", "party", "npc"];
 
 /** Foundry's database collection name for each document class. */
 const COLLECTIONS = { Actor: "actors", Item: "items", RollTable: "tables" };
 
 /** Item and Actor types can share no names, so the type alone tells which document class a file is. */
-const ACTOR_TYPES = new Set(["character", "foe", "minion", "vehicle"]);
+const ACTOR_TYPES = new Set(["character", "foe", "minion", "vehicle", "hazard"]);
 
 /**
  * "Actor", "Item" or "RollTable" for a content file's data. A roll table

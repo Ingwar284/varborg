@@ -11,7 +11,7 @@
  * The maths is in module/rules/height-painter.mjs.
  */
 
-import { cellKey, cellRuns, heightHue, parseCellKey, addCells, removeCells } from "../rules/height-painter.mjs";
+import { cellKey, cellRuns, heightHue, parseCellKey, addCells, removeCells, squareCellsOf } from "../rules/height-painter.mjs";
 import { raisedRegionsOf, terrainHeight, TERRAIN_TYPE } from "../terrain-elevation.mjs";
 
 const SYSTEM = "var-borg";
@@ -183,10 +183,18 @@ function shapesOf(cells, hole = false) {
   }));
 }
 
-/** A painted Region's square keys, or null for a Region not made by the painter. */
+/**
+ * A painted Region's square keys, or null for a Region not made by the
+ * painter. A record that no longer fits its shape (a Region dragged before
+ * the record followed it) is read afresh from the shape.
+ */
 function paintedCellsOf(region) {
   const keys = region.getFlag(SYSTEM, CELLS_FLAG);
-  return Array.isArray(keys) ? keys : null;
+  if (!Array.isArray(keys)) return null;
+  const grid = canvas.grid;
+  const fits = !grid || keys.every(key => region.polygonTree?.testPoint(grid.getCenterPoint(parseCellKey(key))));
+  if (fits) return keys;
+  return cellsOfShapes(region.parent, region.shapes.map(shape => shape.toObject?.() ?? shape)) ?? keys;
 }
 
 /** The update that gives a painted Region these squares (its shape rebuilt from them). */
@@ -276,8 +284,51 @@ function addTool(controls) {
 }
 
 /** Register the tool and the mouse handling. Called once at init. */
+/**
+ * The squares of a painted Region from new shapes: on a square grid, its
+ * whole-square rectangles; on a hex grid, each outline that is exactly one
+ * hex. Null when the shapes are no longer whole squares (reshaped by hand).
+ */
+function cellsOfShapes(scene, shapes) {
+  const grid = scene === canvas?.scene ? canvas.grid : scene?.grid;
+  if (!grid || grid.isGridless) return null;
+  if (grid.isSquare) return squareCellsOf(shapes, grid.sizeX, grid.sizeY);
+  const filled = [], holes = new Set();
+  for (const shape of shapes ?? []) {
+    if (shape?.type !== "polygon" || !(shape.points?.length >= 6)) return null;
+    const points = shape.points;
+    let x = 0, y = 0;
+    for (let i = 0; i < points.length; i += 2) { x += points[i]; y += points[i + 1]; }
+    const count = points.length / 2;
+    const offset = grid.getOffset({ x: x / count, y: y / count });
+    const corners = grid.getVertices(offset).map(point => `${Math.round(point.x)},${Math.round(point.y)}`);
+    const own = new Set();
+    for (let i = 0; i < points.length; i += 2) own.add(`${Math.round(points[i])},${Math.round(points[i + 1])}`);
+    if (corners.length !== own.size || corners.some(corner => !own.has(corner))) return null;
+    if (shape.hole) holes.add(cellKey(offset));
+    else filled.push(cellKey(offset));
+  }
+  return [...new Set(filled)].filter(key => !holes.has(key));
+}
+
+/**
+ * A painted Region moved or reshaped outside the painter (dragged, or edited
+ * by hand): its record of painted squares follows its new shapes, so the
+ * tactics view draws it where it now is and the painter keeps adding to and
+ * erasing from it. Shapes that are no longer whole squares drop the record
+ * (the Region is then drawn from its shape, like a hand-drawn one).
+ */
+function keepPaintedCells(region, changes) {
+  if (!changes || !("shapes" in changes) || !paintedCellsOf(region)) return;
+  // The painter's own update brings its record with it.
+  if (foundry.utils.hasProperty(changes, `flags.${SYSTEM}.${CELLS_FLAG}`)) return;
+  const keys = cellsOfShapes(region.parent, changes.shapes);
+  foundry.utils.setProperty(changes, `flags.${SYSTEM}.${CELLS_FLAG}`, keys?.length ? keys : null);
+}
+
 export function registerHeightPainter() {
   Hooks.on("getSceneControlButtons", addTool);
+  Hooks.on("preUpdateRegion", keepPaintedCells);
   // Caught before Foundry's own canvas handling, and only while the painter is in use.
   window.addEventListener("pointerdown", onPointerDown, true);
   window.addEventListener("pointermove", onPointerMove, true);

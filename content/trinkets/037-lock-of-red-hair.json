@@ -5,7 +5,7 @@
   "img": "icons/sundries/documents/document-letter-tan.webp",
   "system": {
     "description": "<p>A lock of red hair tied with string, wrapped in a love letter.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 1,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,

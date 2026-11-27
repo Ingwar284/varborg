@@ -28,6 +28,8 @@ import { VB_DIALOG_CLASSES } from "./dialog.mjs";
 import { splitSilver } from "./rules/treasure.mjs";
 import { movedItemData } from "./vehicles.mjs";
 import { oneAtATime, inOrder } from "./busy.mjs";
+import { isMerchant, openShop } from "./merchant.mjs";
+import { isHazard, tryDisable } from "./hazards.mjs";
 
 const SOCKET = "system.var-borg";
 const SYSTEM = "var-borg";
@@ -84,9 +86,22 @@ export function isChest(actor) {
  * enough. Other tokens work as usual.
  */
 export class ChestAwareToken extends foundry.canvas.placeables.Token {
-  /** @override  Anyone may double click a chest, not only those who can see its sheet. */
+  /** Does a double click open a merchant's shop (a player, not the Dark Master: step 95d)? */
+  get #opensShop() {
+    return !game.user.isGM && isMerchant(this.actor);
+  }
+
+  /** Does a double click try to disable a revealed hazard (a player, not the Dark Master: step 96c)? */
+  get #disablesHazard() {
+    return !game.user.isGM && isHazard(this.document) && !this.document.hidden;
+  }
+
+  /**
+   * @override  Anyone may double click a chest, not only those who can see
+   * its sheet; and a player may double click a merchant to open its shop.
+   */
   _canView(user, event) {
-    if (!isChest(this.actor)) return super._canView(user, event);
+    if (!isChest(this.actor) && !this.#opensShop && !this.#disablesHazard) return super._canView(user, event);
     if (!this.layer.active || canvas.regions._placementContext || this.layer._draggedToken) return false;
     if (canvas.controls.ruler.active) return false;
     return true;
@@ -94,6 +109,16 @@ export class ChestAwareToken extends foundry.canvas.placeables.Token {
 
   /** @override */
   _onClickLeft2(event) {
+    if (this.#opensShop) {
+      if (!this._propagateLeftClick(event)) event.stopPropagation();
+      openShop(this.document);
+      return;
+    }
+    if (this.#disablesHazard) {
+      if (!this._propagateLeftClick(event)) event.stopPropagation();
+      tryDisable(this.document);
+      return;
+    }
     if (!isChest(this.actor)) return super._onClickLeft2(event);
     if (!this._propagateLeftClick(event)) event.stopPropagation();
     openChest(this.document);
@@ -132,14 +157,14 @@ export function openChest(chestToken) {
  * The tokens on this scene that stand for the user: the ones they have
  * selected, or else every token they own. Chests do not count.
  */
-function userTokens(scene) {
+export function userTokens(scene) {
   const owned = scene.tokens.filter(token => token.actor && !isChest(token.actor) && token.actor.isOwner);
   const selected = owned.filter(token => token.object?.controlled);
   return selected.length ? selected : owned;
 }
 
 /** Are these two tokens next to each other? */
-function tokensNextTo(a, b) {
+export function tokensNextTo(a, b) {
   const one = a.object;
   const two = b.object;
   if (!one || !two || a.parent !== b.parent) return false;
@@ -204,20 +229,25 @@ async function transfer(item, target) {
 }
 
 /**
- * The actor that would take a chest's silver: the user's token standing
- * next to the chest (the selected one first). Warns and returns null if
- * there is none, or if no Dark Master is logged in to make the change.
+ * The actor that would take something from a chest: the user's token
+ * standing next to the chest (the selected one first), one that carries
+ * silver (a character or minion, not a foe's token the user happens to
+ * own). Warns and returns null if there is none, or if no Dark Master is
+ * logged in to make the change.
  * @param {Actor} chest
+ * @param {string} [warning]  The lang key warned when no one stands next to it.
  * @returns {Actor|null}
  */
-function silverTaker(chest) {
+function chestTaker(chest, warning = "VARBORG.Chest.NoSilverTaker") {
   const i18n = game.i18n;
   const chestToken = chest.token ?? chest.getActiveTokens(false, true)[0];
   const taker = chestToken
-    ? userTokens(chestToken.parent).find(token => tokensNextTo(token, chestToken))?.actor
+    ? userTokens(chestToken.parent)
+      .filter(token => typeof token.actor?.system?.silver === "number")
+      .find(token => tokensNextTo(token, chestToken))?.actor
     : null;
-  if (!taker || typeof taker.system?.silver !== "number") {
-    ui.notifications.warn(i18n.format("VARBORG.Chest.NoSilverTaker", { name: chest.name }));
+  if (!taker) {
+    ui.notifications.warn(i18n.format(warning, { name: chest.name }));
     return null;
   }
   if (!game.users.activeGM) {
@@ -225,6 +255,18 @@ function silverTaker(chest) {
     return null;
   }
   return taker;
+}
+
+/**
+ * Take an item out of a chest (its Take button): it goes to the user's
+ * token standing next to the chest, moved as if dragged onto its sheet.
+ * @param {Actor} chest
+ * @param {Item} item
+ */
+export async function takeItem(chest, item) {
+  if (!item || item.parent !== chest) return;
+  const taker = chestTaker(chest, "VARBORG.Chest.NoItemTaker");
+  if (taker) await moveItem(item, taker);
 }
 
 /**
@@ -236,7 +278,7 @@ function silverTaker(chest) {
  */
 export async function takeSilver(chest, amount) {
   if (!(chest.system.silver > 0)) return;
-  const taker = silverTaker(chest);
+  const taker = chestTaker(chest);
   if (!taker) return;
   game.socket.emit(SOCKET, { action: "chestSilver", chestUuid: chest.uuid, targetUuid: taker.uuid, amount, userId: game.user.id });
 }
@@ -249,7 +291,7 @@ export async function takeSilver(chest, amount) {
 export async function takeSomeSilver(chest) {
   const i18n = game.i18n;
   const silver = chest.system.silver ?? 0;
-  if (!(silver > 0) || !silverTaker(chest)) return;
+  if (!(silver > 0) || !chestTaker(chest)) return;
   const data = await foundry.applications.api.DialogV2.input({
     classes: VB_DIALOG_CLASSES,
     window: { title: i18n.format("VARBORG.Chest.TakeAmountTitle", { name: chest.name }), icon: "fa-solid fa-hand-holding-dollar" },

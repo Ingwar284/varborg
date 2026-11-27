@@ -11,7 +11,7 @@
  */
 
 import { tacticsViewOn } from "./tactics-view.mjs";
-import { liftOffset, mapPicture, viewFloor, drawFootShadow, raisedGroundPatches, mapColour } from "./tactics-terrain.mjs";
+import { liftOffset, mapPicture, viewFloor, drawFootShadow, raisedGroundPatches, mapColour, raisedTops } from "./tactics-terrain.mjs";
 import { groundHeightAt } from "../terrain-elevation.mjs";
 import { standingProps } from "./tactics-props.mjs";
 import { depthKey, SORT_NUDGE, facesViewer, screenUp } from "../rules/tactics-view.mjs";
@@ -647,34 +647,241 @@ function mapLights() {
  */
 function showStandingThings(visibility) {
   const vision = visibility?.vision;
-  if (!vision || !tacticsViewOn()) return;
+  if (!vision) return;
+  const own = tacticsSight(vision);
+  if (!own) return;
+  own.erase.clear();
+  own.add.clear();
+  if (!tacticsViewOn()) {
+    canvas.masks.vision.renderDirty = true;
+    return;
+  }
+  // Nothing past the map's edge is seen in the tactics view (Foundry's sight reaches into the padding).
+  eraseOutsideScene(own.erase);
   const viewers = [...(canvas.effects?.visionSources ?? [])]
     .filter(source => source.active && !source.isBlinded && !source.isPreview);
-  if (!viewers.length) return;
-  const lights = mapLights();
-  let changed = false;
-  for (const { face, feet } of standingThings()) {
-    // One and the same spot at its foot must be in a token's line of sight and either within its sight
-    // range or lit: a wall lit on its far side (a lamp inside a hut) and seen only from its dark near side stays dark.
-    let inRange = false, lit = false;
-    for (const foot of feet) {
-      const looking = viewers.filter(viewer => inShape(viewer.los ?? viewer.light, foot));
-      if (!looking.length) continue;
-      if (looking.some(viewer => inShape(viewer.shape, foot))) inRange = true;
-      // Foundry's own test: global light only within its darkness range, every light, and darkness sources.
-      if (litAt(foot, lights)) lit = true;
-    }
-    if (inRange) {
-      vision.sight.beginFill(0xFF0000).drawPolygon(face).endFill();
-      changed = true;
-    }
-    if (lit) {
-      vision.light.sources.beginFill(0xFF0000).drawPolygon(face).endFill();
-      vision.light.mask.beginFill(0xFF0000).drawPolygon(face).endFill();
-      changed = true;
+  if (viewers.length) {
+    const lights = mapLights();
+    // Raised and sunken tops: the flat sight where each is drawn on screen is taken away, then the token's actual
+    // sight and the lit areas, cut to each top and lifted, are added, so the edge of what is seen follows its real
+    // outline (instead of stepping square by square) and is not seen twice.
+    showRaisedTops(own, viewers, lights);
+    for (const { face, feet, top } of standingThings()) {
+      // Square tops are shown by their cut outline above.
+      if (top) continue;
+      // One and the same spot at its foot must be in a token's line of sight and either within its sight
+      // range or lit: a wall lit on its far side (a lamp inside a hut) and seen only from its dark near side stays dark.
+      let shown = false;
+      for (const foot of feet) {
+        const looking = viewers.filter(viewer => inShape(viewer.los ?? viewer.light, foot));
+        if (!looking.length) continue;
+        // Within its sight range, or lit (Foundry's own test: global light only within its darkness range,
+        // every light, and darkness sources).
+        if (looking.some(viewer => inShape(viewer.shape, foot)) || litAt(foot, lights)) { shown = true; break; }
+      }
+      if (shown) own.add.beginFill(0xFF0000).drawPolygon(face).endFill();
     }
   }
-  if (changed) canvas.masks.vision.renderDirty = true;
+  canvas.masks.vision.renderDirty = true;
+}
+
+/**
+ * The tactics view's own part of what can be seen, drawn after Foundry's
+ * (after its darkness too): an eraser (the flat sight where raised ground is
+ * drawn on screen, and past the map's edge) and what is added back (the lifted
+ * tops and the standing things). Made once for each vision container.
+ */
+function tacticsSight(vision) {
+  if (vision.destroyed) return null;
+  let own = vision.varBorgTactics;
+  if (!own || own.erase.destroyed) {
+    const erase = new PIXI.LegacyGraphics();
+    erase.blendMode = PIXI.BLEND_MODES.ERASE;
+    const add = new PIXI.LegacyGraphics();
+    add.blendMode = PIXI.BLEND_MODES.MAX_COLOR;
+    own = vision.varBorgTactics = { erase, add };
+  }
+  // Last of all, so nothing of Foundry's is drawn over them.
+  vision.addChild(own.erase);
+  vision.addChild(own.add);
+  return own;
+}
+
+/** Take away all sight outside the scene's own area (its padding and beyond). */
+function eraseOutsideScene(graphics) {
+  const scene = canvas.dimensions.sceneRect;
+  const far = Math.max(canvas.dimensions.width, canvas.dimensions.height) * 4;
+  const left = scene.x - far, top = scene.y - far, right = scene.right + far, bottom = scene.bottom + far;
+  graphics.beginFill(0xFF0000)
+    .drawRect(left, top, right - left, scene.y - top)
+    .drawRect(left, scene.bottom, right - left, bottom - scene.bottom)
+    .drawRect(left, scene.y, scene.x - left, scene.height)
+    .drawRect(scene.right, scene.y, right - scene.right, scene.height)
+    .endFill();
+}
+
+/* -------------------------------------------- */
+/*  Cutting shapes (Foundry's clipper library)  */
+/* -------------------------------------------- */
+
+const CLIP_SCALE = 100;
+
+/** A shape as clipper paths (whole numbers). */
+function pathsOf(shape) {
+  if (!shape) return [];
+  try {
+    if (typeof shape.toClipperPoints === "function") return [shape.toClipperPoints({ scalingFactor: CLIP_SCALE })];
+    if (typeof shape.toPolygon === "function") return [shape.toPolygon().toClipperPoints({ scalingFactor: CLIP_SCALE })];
+  } catch (error) {
+    console.warn("VÅR BORG | Reading a shape failed", error);
+  }
+  return [];
+}
+
+/** Flat point lists as clipper paths, all turned the same way. */
+function pathsFromPoints(lists) {
+  return lists.map(points => {
+    const path = [];
+    for (let i = 0; i < points.length; i += 2) path.push({ X: Math.round(points[i] * CLIP_SCALE), Y: Math.round(points[i + 1] * CLIP_SCALE) });
+    if (!ClipperLib.Clipper.Orientation(path)) path.reverse();
+    return path;
+  });
+}
+
+/** Clipper paths moved by an offset (map units). */
+function movedPaths(paths, offset) {
+  const dx = Math.round(offset.x * CLIP_SCALE), dy = Math.round(offset.y * CLIP_SCALE);
+  return paths.map(path => path.map(point => ({ X: point.X + dx, Y: point.Y + dy })));
+}
+
+/** One clipper operation (intersection, difference or union) of two sets of paths. */
+function clipPaths(subject, clip, type) {
+  if (!subject.length) return [];
+  if (!clip.length) return type === ClipperLib.ClipType.ctIntersection ? [] : subject;
+  try {
+    const clipper = new ClipperLib.Clipper();
+    clipper.AddPaths(subject, ClipperLib.PolyType.ptSubject, true);
+    clipper.AddPaths(clip, ClipperLib.PolyType.ptClip, true);
+    const out = new ClipperLib.Paths();
+    clipper.Execute(type, out, ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
+    return out.filter(path => path.length >= 3);
+  } catch (error) {
+    console.warn("VÅR BORG | Cutting a shape failed", error);
+    return [];
+  }
+}
+
+/** Draw clipper paths (outlines with their holes) into a graphics, moved by an offset. */
+function drawPaths(graphics, paths, offset = { x: 0, y: 0 }) {
+  const flat = path => path.flatMap(point => [(point.X / CLIP_SCALE) + offset.x, (point.Y / CLIP_SCALE) + offset.y]);
+  const outers = [], holes = [];
+  for (const path of paths) (ClipperLib.Clipper.Orientation(path) ? outers : holes).push(flat(path));
+  for (const outer of outers) {
+    graphics.beginFill(0xFF0000).drawPolygon(outer);
+    const shape = new PIXI.Polygon(outer);
+    for (const hole of holes) {
+      if (!shape.contains(hole[0], hole[1])) continue;
+      graphics.beginHole().drawPolygon(hole).endHole();
+    }
+    graphics.endFill();
+  }
+}
+
+/**
+ * The screen area a raised block takes up, as map paths: its own area at the
+ * height of the ground around it, at its top, and every side between.
+ */
+function sweptPaths(area, baseLift, lift) {
+  const sweep = [...movedPaths(area, baseLift), ...movedPaths(area, lift)];
+  const bx = Math.round(baseLift.x * CLIP_SCALE), by = Math.round(baseLift.y * CLIP_SCALE);
+  const tx = Math.round(lift.x * CLIP_SCALE), ty = Math.round(lift.y * CLIP_SCALE);
+  for (const path of area) {
+    for (let i = 0; i < path.length; i++) {
+      const a = path[i], b = path[(i + 1) % path.length];
+      const side = [
+        { X: a.X + bx, Y: a.Y + by }, { X: b.X + bx, Y: b.Y + by },
+        { X: b.X + tx, Y: b.Y + ty }, { X: a.X + tx, Y: a.Y + ty }
+      ];
+      if (!ClipperLib.Clipper.Orientation(side)) side.reverse();
+      sweep.push(side);
+    }
+  }
+  return unionOf(sweep);
+}
+
+/** The union of a set of paths. */
+function unionOf(paths) {
+  try {
+    const clipper = new ClipperLib.Clipper();
+    clipper.AddPaths(paths, ClipperLib.PolyType.ptSubject, true);
+    const out = new ClipperLib.Paths();
+    clipper.Execute(ClipperLib.ClipType.ctUnion, out, ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
+    return out.filter(path => path.length >= 3);
+  } catch (error) {
+    console.warn("VÅR BORG | Joining shapes failed", error);
+    return paths;
+  }
+}
+
+/** Each top's own area (its outline less its holes and less the smaller tops inside it), worked out once per ground. */
+let ownAreas = { tops: null, count: 0, areas: [] };
+
+/** The tops drawn now, each with its own area as clipper paths. */
+function topsWithAreas() {
+  const tops = raisedTops();
+  if (ownAreas.tops === tops && ownAreas.count === tops.length) return ownAreas.areas;
+  // Largest first: a smaller top later in the list sits on (or in) a larger one, and takes its part.
+  const outlines = tops.map(top => pathsFromPoints(top.outlines));
+  const areas = tops.map((top, index) => {
+    let area = clipPaths(outlines[index], pathsFromPoints(top.holes ?? []), ClipperLib.ClipType.ctDifference);
+    const later = outlines.slice(index + 1).flat();
+    if (later.length) area = clipPaths(area, later, ClipperLib.ClipType.ctDifference);
+    // Where it is drawn on screen: a raised block from the ground around it to its top; a pit, its opening.
+    const screen = !area.length ? [] : (top.raised ? sweptPaths(area, top.baseLift, top.lift) : movedPaths(area, top.baseLift));
+    return { top, area, screen };
+  });
+  ownAreas = { tops, count: tops.length, areas };
+  return areas;
+}
+
+/** Whether the scene's global light lights the map now (only within its darkness range). */
+function globalLightNow() {
+  const global = canvas.environment?.globalLightSource;
+  if (!global?.active) return false;
+  const level = canvas.environment.darknessLevel ?? 0;
+  const { min = 0, max = 1 } = global.data?.darkness ?? {};
+  return (level >= min) && (level <= max);
+}
+
+/**
+ * Show raised and sunken tops as the token sees them. First the flat sight
+ * where each is drawn on screen is taken away (a raised block: from the
+ * ground around it up to its top; a pit: its opening). Then its sight within
+ * range, and the lit areas in its line of sight, are cut to its own area and
+ * drawn lifted where the top is drawn (a pit's floor only within its opening).
+ */
+function showRaisedTops(own, viewers, lights) {
+  const globalLit = globalLightNow();
+  const ClipType = ClipperLib.ClipType;
+  const tops = topsWithAreas();
+  for (const { screen } of tops) if (screen.length) drawPaths(own.erase, screen);
+  const lightPaths = globalLit ? null : lights.map(light => pathsOf(light.shape)).filter(paths => paths.length);
+  for (const { top, area } of tops) {
+    if (!area.length) continue;
+    // A pit's floor is seen only within its opening (drawn at the ground around it).
+    const within = top.raised ? area
+      : clipPaths(area, movedPaths(area, { x: top.baseLift.x - top.lift.x, y: top.baseLift.y - top.lift.y }), ClipType.ctIntersection);
+    if (!within.length) continue;
+    for (const viewer of viewers) {
+      // Within its sight range.
+      drawPaths(own.add, clipPaths(within, pathsOf(viewer.shape), ClipType.ctIntersection), top.lift);
+      // Lit, within its line of sight.
+      const seen = clipPaths(within, pathsOf(viewer.los ?? viewer.light), ClipType.ctIntersection);
+      if (!seen.length) continue;
+      if (globalLit) drawPaths(own.add, seen, top.lift);
+      else for (const paths of lightPaths) drawPaths(own.add, clipPaths(seen, paths, ClipType.ctIntersection), top.lift);
+    }
+  }
 }
 
 /** How bright dim light makes a standing thing (1 = bright light). */
@@ -1004,7 +1211,11 @@ export function registerTacticsWalls() {
       fade: "VARBORG.Settings.TacticsWallCutaway.Fade"
     },
     default: "cut",
-    onChange: () => queueFade()
+    onChange: () => {
+      queueFade();
+      // Standing props follow the same choice (module/canvas/tactics-props.mjs).
+      Hooks.callAll("varBorgTacticsCutaway");
+    }
   });
   Hooks.on("varBorgTacticsGround", drawWalls);
   Hooks.on("canvasTearDown", () => {

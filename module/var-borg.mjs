@@ -19,7 +19,14 @@ import VehicleSheet from "./sheets/vehicle-sheet.mjs";
 import { registerVehicles } from "./vehicles.mjs";
 import ChestData from "./data/chest.mjs";
 import ChestSheet from "./sheets/chest-sheet.mjs";
+import HazardData from "./data/hazard.mjs";
+import HazardSheet from "./sheets/hazard-sheet.mjs";
+import { registerHazards } from "./hazards.mjs";
+import NpcData from "./data/npc.mjs";
+import NpcSheet from "./sheets/npc-sheet.mjs";
 import { registerChests } from "./chests.mjs";
+import { registerMerchants } from "./merchant.mjs";
+import { registerTrade } from "./trade.mjs";
 import PartyData from "./data/party.mjs";
 import PartySheet from "./sheets/party-sheet.mjs";
 import { registerParty } from "./party.mjs";
@@ -90,8 +97,11 @@ import { registerHeightPainter } from "./canvas/height-painter.mjs";
 import { registerTacticsWeather } from "./canvas/tactics-weather.mjs";
 import { registerTacticsSpotlight } from "./canvas/tactics-spotlight.mjs";
 import { registerTacticsControls } from "./canvas/tactics-controls.mjs";
+import { registerSideMenus } from "./canvas/side-menus.mjs";
+import { registerDarkMasterTools } from "./dark-master-tools.mjs";
 import { registerTokenStacks } from "./canvas/token-stacks.mjs";
 import { registerTacticsProps } from "./canvas/tactics-props.mjs";
+import { registerTacticsPlaceables } from "./canvas/tactics-placeables.mjs";
 import { registerFlatRelief } from "./canvas/flat-relief.mjs";
 import { registerTokenAnimations } from "./token-animations.mjs";
 import { registerChatRolls } from "./chat-rolls.mjs";
@@ -101,6 +111,7 @@ import { registerMood } from "./mood.mjs";
 import { registerWeatherFx } from "./weather-fx/config.mjs";
 import { registerSceneWeather } from "./scene-weather.mjs";
 import { registerSceneDarkness } from "./scene-darkness.mjs";
+import { registerSceneDefaults } from "./scene-defaults.mjs";
 import { registerPrayer } from "./prayer.mjs";
 import { registerLanding } from "./landing.mjs";
 
@@ -114,6 +125,8 @@ Hooks.once("init", () => {
   CONFIG.Actor.dataModels.minion = MinionData;
   CONFIG.Actor.dataModels.vehicle = VehicleData;
   CONFIG.Actor.dataModels.chest = ChestData;
+  CONFIG.Actor.dataModels.hazard = HazardData;
+  CONFIG.Actor.dataModels.npc = NpcData;
   CONFIG.Actor.dataModels.party = PartyData;
   // The Actors sidebar: a party works like a folder for its members (step 91).
   registerPartyDirectory();
@@ -128,7 +141,9 @@ Hooks.once("init", () => {
   Actors.registerSheet("var-borg", FoeSheet, { types: ["foe"], makeDefault: true, label: "VARBORG.Sheet.Foe" });
   Actors.registerSheet("var-borg", MinionSheet, { types: ["minion"], makeDefault: true, label: "VARBORG.Sheet.Minion" });
   Actors.registerSheet("var-borg", VehicleSheet, { types: ["vehicle"], makeDefault: true, label: "VARBORG.Sheet.Vehicle" });
+  Actors.registerSheet("var-borg", NpcSheet, { types: ["npc"], makeDefault: true, label: "VARBORG.Sheet.Npc" });
   Actors.registerSheet("var-borg", ChestSheet, { types: ["chest"], makeDefault: true, label: "VARBORG.Sheet.Chest" });
+  Actors.registerSheet("var-borg", HazardSheet, { types: ["hazard"], makeDefault: true, label: "VARBORG.Sheet.Hazard" });
   Actors.registerSheet("var-borg", PartySheet, { types: ["party"], makeDefault: true, label: "VARBORG.Sheet.Party" });
 
   // Item data and sheets: weapons, armour, shields, gear, containers, feats,
@@ -196,6 +211,9 @@ Hooks.once("init", () => {
   registerSceneWeather();
   // Outdoor scenes whose darkness follows the time of day (GAPS 311).
   registerSceneDarkness();
+  // New scenes start following the weather and the time of day, lit by
+  // Global Illumination up to darkness 0.5.
+  registerSceneDefaults();
   registerPrayer();
   // Wounds at 0 HP: the wound test and the Table of Agony (rules 3.5).
   registerAgony();
@@ -229,6 +247,11 @@ Hooks.once("init", () => {
   registerVehicles();
   // Chests: opened by double clicking their token when next to it.
   registerChests();
+  // Hazards and traps: hidden when placed (step 96).
+  registerHazards();
+  // NPC merchants: players next to one open its shop (step 95d).
+  registerMerchants();
+  registerTrade();
   registerParty();
   // The party token: Unload and Gather on its right-click buttons (step 91).
   registerPartyToken();
@@ -248,8 +271,12 @@ Hooks.once("init", () => {
   registerTacticsWeather();
   // The turn spotlight in the tactics view: a gold ring and marker on the figure whose turn it is.
   registerTacticsSpotlight();
-  // The tactics view's fold-out buttons, smooth turning and showcase mode.
+  // The system's own buttons at the foot of the leftmost control column, each with a fold-out menu.
+  registerSideMenus();
+  // The tactics view's switch and fold-out buttons, smooth turning and showcase mode.
   registerTacticsControls();
+  // The Dark Master tools: group Panic test, encounter builder, treasure.
+  registerDarkMasterTools();
   // Tokens sharing a square: yours on top, click again for the next, coin edges and a count, fan-out on hover.
   registerTokenStacks();
   // Tiles marked to stand up are drawn upright in the tactics view (trees, pillars, statues).
@@ -341,6 +368,10 @@ Hooks.once("init", () => {
   // GM-only "Check for local file links" button (playtest feedback).
   registerLocalLinks();
 });
+
+// Tiles, drawings, journal pins, light and sound icons, templates and Regions drawn on the ground under them in
+// the tactics view. At setup, so it wraps the classes set at init (module/canvas/tactics-placeables.mjs).
+Hooks.once("setup", () => registerTacticsPlaceables());
 
 Hooks.once("ready", async () => {
   console.log("VÅR BORG | Ready");

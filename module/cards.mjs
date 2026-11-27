@@ -28,6 +28,7 @@ import {
 import { actionSymbols } from "./rules/expendable.mjs";
 import { killedByDamage } from "./deaths-door.mjs";
 import { foundryCardsMode } from "./settings.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 const SYSTEM = "var-borg";
 const FLAG = "deck";
@@ -566,7 +567,7 @@ export function cardAttackOutcomes(actor, item, entries) {
     source: `${actor.uuid}|${item.id}`,
     targets: targets.map(other => other.uuid),
     allyTargets: targets.filter(other => ["character", "minion"].includes(other.type)).map(other => other.uuid),
-    foeTargets: targets.filter(other => other.type === "foe").map(other => other.uuid),
+    foeTargets: targets.filter(other => fightsAsFoe(other)).map(other => other.uuid),
     user: actor.uuid, partner: "", chosen: []
   };
 }

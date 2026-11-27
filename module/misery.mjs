@@ -30,7 +30,7 @@
 import {
   LIGHT_DICE, OMEN_DIE, END_LEVEL, numeral, sunriseDie, isEnd, isOne, cleanMisery, afterLightDie,
   STAGES, cleanTrack, newestLevel, isDue, newOmenOutcome, ongoingOutcome, bringNext, startOmen, advanceOmen,
-  stageOf, miseryFromTrack, cleanPerMisery
+  stageOf, miseryFromTrack, cleanPerMisery, completeCount
 } from "./rules/misery.mjs";
 import { VB_DIALOG_CLASSES } from "./dialog.mjs";
 import { omensMode, omensPerMisery } from "./settings.mjs";
@@ -122,14 +122,20 @@ function resultTitle(level, result) {
   });
 }
 
+/** The prophecy of a Misery's result: the quote at the head of its wiki page. */
+function prophecy(level, result) {
+  return game.i18n.localize(`VARBORG.Misery.Prophecy.${numeral(level)}${result}`);
+}
+
 /** The text of one omen of a Misery's result. */
 function omenStepText(level, result, step) {
   return game.i18n.localize(`VARBORG.Misery.OmenStep.${numeral(level)}${result}.${step}`);
 }
 
 /**
- * Where the omens stand: "Misery II is due…", "Misery II comes once an
- * omen of Misery I reaches stage 4.", or "" once the world has ended.
+ * Where the omens stand: "Misery II is due…", "Misery II comes once 2
+ * omens of Misery I are complete (1 so far).", or "" once the world has
+ * ended (GAPS 349).
  */
 function nextLine(track, perMisery) {
   const i18n = game.i18n;
@@ -140,10 +146,12 @@ function nextLine(track, perMisery) {
     return level >= 6 ? i18n.localize("VARBORG.Misery.Omens.EndDue")
       : i18n.format("VARBORG.Misery.Omens.Due", { name: miseryName(level + 1) });
   }
-  return i18n.format("VARBORG.Misery.Omens.NextAt", {
+  const count = cleanPerMisery(perMisery);
+  return i18n.format(count === 1 ? "VARBORG.Misery.Omens.NextAtOne" : "VARBORG.Misery.Omens.NextAt", {
     name: level >= 6 ? numeral(END_LEVEL) : miseryName(level + 1),
     current: miseryName(level),
-    stage: cleanPerMisery(perMisery)
+    count,
+    done: completeCount(track)
   });
 }
 
@@ -154,6 +162,7 @@ function omenContext(level, { result, stage }) {
     result,
     title: resultTitle(level, result),
     name: game.i18n.localize(`VARBORG.Misery.ResultName.${numeral(level)}${result}`),
+    prophecy: prophecy(level, result),
     stage,
     done: stage >= STAGES,
     hasEarlier: stage > 1,
@@ -178,6 +187,7 @@ export function miseryContext() {
     numeral: numeral(level),
     name: miseryName(level),
     omen: level && omen ? omenText(level, omen) : "",
+    prophecy: level >= 1 && level <= 6 && omen ? prophecy(level, omen) : "",
     end: isEnd(level),
     sunless,
     sunDie: sunriseDie(level)?.replace(/^1/, "") ?? "",
@@ -188,6 +198,7 @@ export function miseryContext() {
   const track = currentTrack();
   const perMisery = omensPerMisery();
   context.omen = "";
+  context.prophecy = "";
   context.miseries = track.miseries.map((misery, index) => {
     const omens = misery.omens.map(o => omenContext(index + 1, o));
     return {
@@ -306,11 +317,12 @@ async function rollInto(rolls, formula) {
   return roll.total;
 }
 
-/** "II:3 Shattered mirrors · Stage 2 of 6" and the stage's text. */
-function stageLines(track, level, result) {
+/** "II:3 Shattered mirrors · Stage 2 of 6", the prophecy when the omen is new, and the stage's text. */
+function stageLines(track, level, result, isNew = false) {
   const stage = stageOf(track, level, result);
   return [
     { text: `${resultTitle(level, result)} · ${game.i18n.format("VARBORG.Misery.Omens.Step", { step: stage })}`, cls: "misery-omen" },
+    ...(isNew ? [{ text: prophecy(level, result), cls: "misery-prophecy" }] : []),
     { text: omenStepText(level, result, stage) }
   ];
 }
@@ -387,7 +399,8 @@ export async function omenForTravel(kind) {
     after = advanceOmen(track, level, result);
   }
 
-  lines.push(...stageLines(after, level, result));
+  // A new omen opens with its prophecy.
+  lines.push(...stageLines(after, level, result, outcome.kind !== "advance"));
   const next = isDue(after, perMisery) ? nextLine(after, perMisery) : "";
   if (next) lines.push({ text: next, cls: "hint" });
   // Today's sky stays as it was; a new Misery's sunrise die is first rolled at the next dawn.
@@ -547,7 +560,8 @@ async function postMiseryCard({ level, omen, lines, sunLine, sunless, rolls }) {
     + `<h3>${i18n.localize("VARBORG.Misery.CardTitle")}: ${escape(miseryName(level))}</h3>`
     + lines.map(line => `<p>${escape(line)}</p>`).join("");
   if (omen && level >= 1 && level <= 6) {
-    html += `<p class="misery-omen"><strong>${escape(omenText(level, omen))}</strong></p>`;
+    html += `<p class="misery-omen"><strong>${escape(omenText(level, omen))}</strong></p>`
+      + `<p class="misery-prophecy">${escape(prophecy(level, omen))}</p>`;
   }
   if (sunLine) html += `<p class="misery-sun${sunless ? " sunless" : ""}">${escape(sunLine)}</p>`;
   if (isEnd(level)) {

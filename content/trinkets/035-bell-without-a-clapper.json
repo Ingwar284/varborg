@@ -5,7 +5,7 @@
   "img": "icons/commodities/treasure/token-silver-gem-cut.webp",
   "system": {
     "description": "<p>A small bell without a clapper, tied with a black ribbon.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 8,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,

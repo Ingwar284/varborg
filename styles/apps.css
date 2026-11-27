@@ -1180,6 +1180,24 @@
   border-color: var(--vb-line);
 }
 
+/* The prophecy: the quote at the head of the omen's wiki page, set as an epigraph (GAPS 349). */
+.var-borg-table-panel .omen-prophecy {
+  margin: 0.25rem 0 0.1rem;
+  padding: 0.05rem 0 0.05rem 0.55rem;
+  border-left: 2px solid var(--vb-accent);
+  font-style: italic;
+  font-size: 0.88em;
+  line-height: 1.35;
+  color: var(--vb-text-soft);
+}
+
+.var-borg-table-panel .omen-prophecy::before { content: "“"; }
+.var-borg-table-panel .omen-prophecy::after { content: "”"; }
+
+.var-borg-table-panel .omen.done .omen-prophecy {
+  border-left-color: var(--vb-line-soft);
+}
+
 .var-borg-table-panel .omen-now {
   margin: 0.2rem 0 0;
   font-size: 0.9em;
@@ -2008,14 +2026,39 @@
   margin: auto 0;
 }
 
-/* The Cut out token dialog (module/cutout-dialog.mjs). The preview follows
-   the art's shape: as wide as the dialog, as tall as the art needs, up to
-   about half the screen. It sits on a grey checkerboard, so clear areas
-   show as clear. */
+/* The Cut out token dialog (module/cutout-dialog.mjs). Two columns: the
+   preview with its tools on the left, the settings in three boxes on the
+   right (one column when the window is narrow). The preview follows the
+   art's shape, up to most of the screen's height, on a grey checkerboard so
+   clear areas show as clear. */
+.var-borg-cutout .dialog-content {
+  container-type: inline-size;
+}
+.var-borg-cutout [hidden] {
+  display: none;
+}
+@container (min-width: 620px) {
+  .var-borg-cutout .vb-cutout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: 12px;
+    align-items: start;
+  }
+}
+.var-borg-cutout .vb-cutout__view {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.var-borg-cutout .vb-cutout__controls fieldset {
+  margin: 0 0 8px;
+}
+
+/* Tabs: Cut-out / Token, and the tools. */
 .var-borg-cutout .vb-cutout__show {
   display: flex;
   gap: 4px;
-  margin-bottom: 6px;
 }
 .var-borg-cutout .vb-cutout__tab {
   flex: 1;
@@ -2030,6 +2073,7 @@
   flex: 1;
   padding: 3px 6px;
   text-align: center;
+  white-space: nowrap;
   font-family: var(--vb-font-head);
   border: 1px solid var(--vb-line);
   cursor: pointer;
@@ -2042,10 +2086,13 @@
   outline: 2px solid var(--vb-focus);
   outline-offset: 1px;
 }
+
+/* The preview. */
 .var-borg-cutout .vb-cutout__preview {
+  position: relative;
+  overflow: hidden;
   display: flex;
   justify-content: center;
-  margin-bottom: 8px;
   border: 1px solid var(--vb-line-soft);
   background-color: var(--vb-checker-light);
   background-image:
@@ -2059,10 +2106,81 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: min(50vh, 420px);
+  max-height: min(62vh, 560px);
 }
-.var-borg-cutout .form-group > label {
-  flex: 0 0 7.5em;
+.var-borg-cutout .vb-cutout__canvas.is-cut {
+  cursor: crosshair;
+  transform-origin: 0 0;
+}
+.var-borg-cutout .vb-cutout__canvas.is-cut.is-brush {
+  cursor: none;
+  touch-action: none;
+}
+.var-borg-cutout .vb-cutout__canvas.is-cut.is-zoomed {
+  image-rendering: pixelated;
+}
+.var-borg-cutout .vb-cutout__canvas.is-token {
+  cursor: grab;
+  touch-action: none;
+}
+.var-borg-cutout .vb-cutout__canvas.is-cut.is-panning,
+.var-borg-cutout .vb-cutout__canvas.is-token.is-dragging {
+  cursor: grabbing;
+}
+.var-borg-cutout .vb-cutout__cursor {
+  position: absolute;
+  border: 1px solid var(--vb-ink);
+  box-shadow: 0 0 0 1px var(--vb-paper);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* The bars under the preview: tools; brush size, zoom and Undo; the tip. */
+.var-borg-cutout .vb-cutout__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.var-borg-cutout .vb-cutout__toolset {
+  flex: 1;
+}
+.var-borg-cutout .vb-cutout__bar button {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 0 8px;
+}
+.var-borg-cutout .vb-cutout__bar .vb-cutout__icon {
+  padding: 0;
+  width: 28px;
+}
+.var-borg-cutout .vb-cutout__size {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.var-borg-cutout .vb-cutout__size input {
+  flex: 1;
+  min-width: 0;
+}
+.var-borg-cutout .vb-cutout__zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.var-borg-cutout .vb-cutout__zoom-value {
+  min-width: 4.5ch;
+  text-align: center;
+}
+.var-borg-cutout .vb-cutout__tip {
+  flex: 1;
+  margin: 0;
+}
+
+/* The settings. */
+.var-borg-cutout .vb-cutout__controls .form-group > label {
+  flex: 0 0 6.5em;
 }
 .var-borg-cutout .vb-cutout__value {
   min-width: 3ch;
@@ -2073,103 +2191,42 @@
   width: auto;
   padding: 0 8px;
 }
-/* Under the preview: what a click or drag does, and Undo or Centre. In the
-   Cut-out preview a click flips an area (crosshair); in the Token preview
-   the figure is dragged (hand) and scrolled to resize it. */
-.var-borg-cutout .vb-cutout__tools {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: -4px 0 8px;
-}
-.var-borg-cutout .vb-cutout__tools .hint {
-  flex: 1;
-  margin: 0;
-}
-.var-borg-cutout .vb-cutout__tools button {
-  flex: 0 0 auto;
-  width: auto;
-  padding: 0 8px;
-}
-.var-borg-cutout .vb-cutout__tools [hidden] {
-  display: none;
-}
-.var-borg-cutout .vb-cutout__canvas.is-cut {
-  cursor: crosshair;
-}
-.var-borg-cutout .vb-cutout__canvas.is-token {
-  cursor: grab;
-  touch-action: none;
-}
-.var-borg-cutout .vb-cutout__canvas.is-token.is-dragging {
-  cursor: grabbing;
-}
-/* The tools of the Cut-out preview: Fill, and the Clear, White and Ink
-   brushes with their size. The brush's outline follows the pointer. */
-.var-borg-cutout [hidden] {
-  display: none;
-}
-.var-borg-cutout .vb-cutout__brush {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.var-borg-cutout .vb-cutout__brush .vb-cutout__toolset {
-  flex: 1;
-  margin: 0;
-}
-.var-borg-cutout .vb-cutout__size {
-  flex: 0 0 9em;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.var-borg-cutout .vb-cutout__size input {
-  min-width: 0;
+
+/* Under the preview: Original (held), Undo and Start over; the keys icon
+   in the tip; the grounds of the Token preview. */
+.var-borg-cutout .vb-cutout__spacer {
   flex: 1;
 }
-.var-borg-cutout .vb-cutout__preview {
-  position: relative;
-  overflow: hidden;
+.var-borg-cutout .vb-cutout__compare.is-active {
+  --vb-btn-bg: var(--vb-accent);
+  --vb-btn-fg: var(--vb-on-accent);
 }
-.var-borg-cutout .vb-cutout__canvas.is-cut.is-brush {
-  cursor: none;
-  touch-action: none;
+.var-borg-cutout .vb-cutout__keys {
+  margin-left: 4px;
+  cursor: help;
 }
-.var-borg-cutout .vb-cutout__cursor {
-  position: absolute;
-  border: 1px solid var(--vb-ink);
-  box-shadow: 0 0 0 1px var(--vb-paper);
-  border-radius: 50%;
-  pointer-events: none;
+.var-borg-cutout .vb-cutout__grounds {
+  flex: 1;
 }
-/* Zooming the Cut-out preview: the picture is scaled inside the frame,
-   with sharp pixels so lines can be fixed one pixel at a time. */
-.var-borg-cutout .vb-cutout__tools {
-  flex-wrap: wrap;
+.var-borg-cutout .vb-cutout__preview.is-ground-light {
+  background: var(--vb-ground-light);
 }
-.var-borg-cutout .vb-cutout__tools .hint {
-  flex: 1 0 100%;
+.var-borg-cutout .vb-cutout__preview.is-ground-dark {
+  background: var(--vb-ground-dark);
 }
-.var-borg-cutout .vb-cutout__zoom {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-right: auto;
+.var-borg-cutout .vb-cutout:focus {
+  outline: none;
 }
-.var-borg-cutout .vb-cutout__zoom-value {
-  min-width: 4.5ch;
-  text-align: center;
+
+/* New art for the Cut out token dialog: a file dragged over the preview,
+   and the wait while pasted art is read and saved. */
+.var-borg-cutout .vb-cutout__preview.is-drop {
+  outline: 3px dashed var(--vb-accent);
+  outline-offset: -3px;
 }
-.var-borg-cutout .vb-cutout__canvas.is-cut {
-  transform-origin: 0 0;
-}
-.var-borg-cutout .vb-cutout__canvas.is-cut.is-zoomed {
-  image-rendering: pixelated;
-}
-.var-borg-cutout .vb-cutout__canvas.is-cut.is-panning {
-  cursor: grabbing;
+.var-borg-cutout .vb-cutout.is-loading .vb-cutout__preview {
+  opacity: 0.5;
+  cursor: progress;
 }
 
 /* Configure Settings: VÅR BORG's entries sorted into boxes
@@ -2177,4 +2234,135 @@
    a box whose entries the search filter has hidden is hidden too. */
 .vb-settings-group:not(:has(> .form-group:not([hidden]))) {
   display: none;
+}
+
+/* ---- Merchant shop (step 95d, GAPS 345; module/merchant.mjs) ---- */
+/* The window keeps its size; the stock list scrolls inside it. */
+.application.var-borg.merchant-shop .window-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.application.var-borg .merchant-shop-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vb-space-3);
+  flex: 1;
+  min-height: 0;
+}
+
+.application.var-borg .merchant-shop-body .shop-header {
+  display: flex;
+  gap: var(--vb-space-3);
+  align-items: flex-start;
+}
+
+.application.var-borg .merchant-shop-body .shop-portrait {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid var(--vb-line);
+  flex: none;
+}
+
+.application.var-borg .merchant-shop-body .shop-title h1 {
+  margin: 0;
+  border: none;
+}
+
+.application.var-borg .merchant-shop-body .shop-description {
+  margin: var(--vb-space-1) 0 0;
+  white-space: pre-wrap;
+  color: var(--vb-text-soft);
+}
+
+.application.var-borg .merchant-shop-body .shop-purses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--vb-space-2) var(--vb-space-4);
+  padding: var(--vb-space-2) 0;
+  border-top: 1px solid var(--vb-line-soft);
+  border-bottom: 1px solid var(--vb-line-soft);
+}
+
+/* The stock and the customer's things scroll together under the purses. */
+.application.var-borg .merchant-shop-body .shop-lists {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vb-space-3);
+}
+
+/* The Haggler line: the deal in force, and the Haggle button (step 95e). */
+.application.var-borg .merchant-shop-body .shop-haggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vb-space-2);
+}
+
+
+.application.var-borg .merchant-shop-body .shop-deal {
+  color: var(--vb-text-soft);
+  font-style: italic;
+}
+
+.application.var-borg .merchant-shop-body .shop-haggle button {
+  flex: none;
+  width: auto;
+  margin-left: auto;
+}
+
+.application.var-borg .merchant-shop-body .shop-trade {
+  flex: none;
+  width: auto;
+  min-width: 3.5rem;
+  margin: 0 0 0 var(--vb-space-2);
+  padding: 0 var(--vb-space-2);
+  line-height: 1.6;
+}
+
+.application.var-borg .merchant-shop-body .shop-price {
+  margin-left: auto;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* One row per item: a small framed icon, the name (with how many), the
+   price and the button. The shop has its own icon class, so the sheet
+   rules for clickable item icons do not stretch it. */
+.application.var-borg .merchant-shop-body .item-row {
+  gap: var(--vb-space-2);
+  padding: var(--vb-space-1) 0;
+  border-bottom: 1px solid var(--vb-line-soft);
+}
+
+.application.var-borg .merchant-shop-body .item-row:last-child {
+  border-bottom: none;
+}
+
+.application.var-borg .merchant-shop-body .item-row img.shop-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border: 1px solid var(--vb-line-soft);
+}
+
+.application.var-borg .merchant-shop-body .item-row .item-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.application.var-borg .merchant-shop-body .shop-quantity {
+  font-weight: normal;
+  font-size: 0.875rem;
+  color: var(--vb-text-soft);
 }

@@ -111,7 +111,7 @@ export function groundHeightAt(scene, point, level = null) {
 }
 
 /** A point inside a Region (the middle of its first outline, or that outline's first corner). */
-function pointInside(region) {
+export function pointInside(region) {
   const node = [...(region.polygonTree ?? [])].find(entry => !entry.isHole && entry.points?.length >= 6);
   if (!node) return null;
   const points = node.points;

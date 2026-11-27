@@ -40,6 +40,7 @@ import { featLoweredDamage } from "../rules/item-effects.mjs";
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
 import { aimArea } from "../areas.mjs";
 import { withAnimation } from "../token-animations.mjs";
+import { fightsAsFoe } from "../rules/foe.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -172,10 +173,10 @@ export async function rollGloomTest(actor, power, { shared = null } = {}) {
     ];
   }
   // Marks on the foe from powers (GAPS 223).
-  if (foe?.type === "foe") conditionMods.push(...itemRollMods(foe, { roll: "defendAgainst" }));
+  if (fightsAsFoe(foe)) conditionMods.push(...itemRollMods(foe, { roll: "defendAgainst" }));
   // The foe's Stupefied Boon on a defence against its gloom ability (rules 3.13,
   // Foe line). Not on an ability's own test: the Foe line says "defend".
-  const foeMods = !test.own && foe?.type === "foe" ? gloomFoeConditions(conditionsOf(foe).conditions) : [];
+  const foeMods = !test.own && fightsAsFoe(foe) ? gloomFoeConditions(conditionsOf(foe).conditions) : [];
   // Item effects for the player to tick when they apply (PLAN step 49d).
   const optional = itemOptionalMods(actor, effectContext);
   // Armour soaks the damage either way (GAPS 123); natural armour too (GAPS 188).
@@ -233,7 +234,7 @@ export async function rollGloomTest(actor, power, { shared = null } = {}) {
   // "Next roll only" buffs are used up (GAPS 235).
   await useUpNextRollBuffs(actor, ["gloomTest", test.own ? "test" : "defence"]);
   // A mark for the foe's next attack only is used up (GAPS 223).
-  if (foe?.type === "foe") await useUpNextAttackMarks(foe);
+  if (fightsAsFoe(foe)) await useUpNextAttackMarks(foe);
 
   const title = i18n.format("VARBORG.Gloom.TestTitle", { name: power.name });
   const formulas = {};

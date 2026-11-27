@@ -1,0 +1,15 @@
+{{!-- Shared by the foe sheet and the NPC sheet (step 95c). --}}
+  <div class="foe-meta">
+    <label>
+      <span>{{localize "VARBORG.Foe.TierLabel"}}</span>
+      <select name="system.tier">{{selectOptions tiers selected=system.tier localize=true}}</select>
+    </label>
+    <label>
+      <span>{{localize "VARBORG.Foe.CategoryLabel"}}</span>
+      <select name="system.category">{{selectOptions categories selected=system.category localize=true}}</select>
+    </label>
+    <label data-tooltip="{{localize 'VARBORG.Foe.MookHint'}}">
+      <input type="checkbox" name="system.mook" {{checked system.mook}}>
+      <span>{{localize "VARBORG.Foe.Mook"}}</span>
+    </label>
+  </div>

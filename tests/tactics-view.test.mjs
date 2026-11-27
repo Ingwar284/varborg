@@ -5,7 +5,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { tacticsMatrix, tacticsTransform, toScreen, toMap, screenUp, depthKey, figureFor, uprightTransform, compose, liftFor, uprightOutline, coinSide, convexHull, regionGround, groundHeight, polygonArea, standingHeight, cliffFaces, uniqueEdges, setQuarters, getQuarters, hatchLines, screenAngleToMap, turnParticleAngle, facesViewer, SORT_NUDGE, faceToward, setExtraTurn, easeTurn } from "../module/rules/tactics-view.mjs";
+import { tacticsMatrix, tacticsTransform, toScreen, toMap, screenUp, depthKey, figureFor, uprightTransform, compose, liftFor, uprightOutline, coinSide, convexHull, regionGround, groundHeight, polygonArea, standingHeight, cliffFaces, uniqueEdges, setQuarters, getQuarters, hatchLines, screenAngleToMap, turnParticleAngle, facesViewer, SORT_NUDGE, faceToward, setExtraTurn, easeTurn, footprintPoints, commonHeight, pointUnderLift, drawnHeight, tileRect, tileCentre, groundSpotUnder } from "../module/rules/tactics-view.mjs";
 
 const near = (actual, expected, label) => assert.ok(Math.abs(actual - expected) < 1e-9, `${label}: ${actual} ≠ ${expected}`);
 
@@ -231,4 +231,66 @@ test("an extra turn in progress turns the board, and is gone when set back to 0"
   } finally {
     setExtraTurn(0);
   }
+});
+
+test("footprintPoints spreads points over a rectangle, kept in from its edges", () => {
+  const points = footprintPoints({ x: 0, y: 0, width: 200, height: 100 }, 100, 25);
+  // x: 25 to 175 (two steps → 3 points); y: 25 to 75 (one step → 2 points).
+  assert.equal(points.length, 6);
+  assert.deepEqual(points[0], { x: 25, y: 25 });
+  assert.deepEqual(points.at(-1), { x: 175, y: 75 });
+});
+
+test("footprintPoints gives the centre of a small rectangle and flips negative sizes", () => {
+  assert.deepEqual(footprintPoints({ x: 0, y: 0, width: 10, height: 10 }, 100, 25), [{ x: 5, y: 5 }]);
+  assert.deepEqual(footprintPoints({ x: 10, y: 10, width: -10, height: -10 }, 100, 25), [{ x: 5, y: 5 }]);
+});
+
+test("footprintPoints keeps to the most points per side", () => {
+  const points = footprintPoints({ x: 0, y: 0, width: 10000, height: 100 }, 100, 0, 12);
+  assert.equal(points.filter(point => point.y === 0).length, 12);
+});
+
+test("commonHeight is the shared height, or null when heights differ", () => {
+  assert.equal(commonHeight([10, 10, 10]), 10);
+  assert.equal(commonHeight([0, 10]), null);
+  assert.equal(commonHeight([]), null);
+});
+
+test("pointUnderLift steps back down by the lift where it lands", () => {
+  // Raised ground (lift 0, -50) left of x = 100; flat ground to the right.
+  const liftAt = point => (point.x < 100 ? { x: 0, y: -50 } : null);
+  assert.deepEqual(pointUnderLift({ x: 50, y: 0 }, liftAt), { x: 50, y: 50 });
+  assert.deepEqual(pointUnderLift({ x: 150, y: 0 }, liftAt), { x: 150, y: 0 });
+});
+
+test("drawnHeight: own elevation above all the ground wins, else one shared ground height", () => {
+  assert.equal(drawnHeight([0, 40], 50), 50);
+  assert.equal(drawnHeight([40, 40], 40), 40);
+  assert.equal(drawnHeight([40, 40], 0), 40);
+  assert.equal(drawnHeight([0, 40], 20), null);
+  assert.equal(drawnHeight([0, 40], null), null);
+  assert.equal(drawnHeight([], 30), null);
+});
+
+test("tileRect: a tile's x and y are its anchor point (the middle by default)", () => {
+  assert.deepEqual(tileRect({ x: 1000, y: 700, width: 200, height: 100 }), { x: 900, y: 650, width: 200, height: 100 });
+  assert.deepEqual(tileRect({ x: 1000, y: 700, width: 200, height: 100, anchorX: 0, anchorY: 0 }), { x: 1000, y: 700, width: 200, height: 100 });
+  assert.deepEqual(tileRect({ x: 1000, y: 700, width: -200, height: 100 }), { x: 900, y: 650, width: 200, height: 100 });
+  assert.deepEqual(tileCentre({ x: 1000, y: 700, width: 200, height: 100, anchorX: 0, anchorY: 0 }), { x: 1100, y: 750 });
+  assert.deepEqual(tileCentre({ x: 1000, y: 700, width: 200, height: 100 }), { x: 1000, y: 700 });
+});
+
+
+test("groundSpotUnder: the spot drawn in front wins where a block hides lower ground", () => {
+  // A block 10 high covering y 100..200, drawn 50 up the screen (y - 50); flat ground elsewhere.
+  const groundAt = point => (point.y >= 100 && point.y < 200 ? 10 : 0);
+  const liftOf = height => (height ? { x: 0, y: -50 * height / 10 } : null);
+  const depthOf = point => point.y;
+  // Mouse at y 90: flat ground at 90 (behind the block) and the block's top at 140 are both drawn there.
+  assert.deepEqual(groundSpotUnder({ x: 0, y: 90 }, [0, 10], groundAt, liftOf, depthOf), { x: 0, y: 140 });
+  // Mouse at y 20: only flat ground.
+  assert.deepEqual(groundSpotUnder({ x: 0, y: 20 }, [0, 10], groundAt, liftOf, depthOf), { x: 0, y: 20 });
+  // Mouse at y 175 (on the cliff face below the top's front edge): no ground drawn there.
+  assert.equal(groundSpotUnder({ x: 0, y: 175 }, [0, 10], groundAt, liftOf, depthOf), null);
 });

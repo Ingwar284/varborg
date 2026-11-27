@@ -5,7 +5,7 @@
   "img": "icons/commodities/treasure/brooch-shield-grey.webp",
   "system": {
     "description": "<p>A mourning brooch with a plait of hair under glass, the name on the back filed off.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 9,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,

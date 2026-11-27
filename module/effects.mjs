@@ -25,6 +25,7 @@ import { makeItemMinion, makeCompanion, raiseThrall, ownedThralls } from "./mini
 import { VB_DIALOG_CLASSES } from "./dialog.mjs";
 import { isClaimed, claimOnce } from "./card-once.mjs";
 import { addFieldJournalEntry, writeKindOnFeat } from "./field-journal.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 
@@ -591,7 +592,7 @@ export async function runItemHooks(actor, event, context = {}) {
   // Characters, and foes' passives (step 52b). A foe at 0 HP only acts at that moment.
   if (actor?.type === "character") {
     if (isDead(actor)) return;
-  } else if (actor?.type === "foe") {
+  } else if (fightsAsFoe(actor)) {
     if (!(actor.system.hp?.value > 0) && event !== "zeroHp") return;
   } else return;
   // Rolling twice is done by the roll; Steady nerves and Dwarven

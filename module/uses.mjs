@@ -28,6 +28,7 @@ import { oneAtATime } from "./busy.mjs";
 import { isTossed, canToss } from "./rules/toss.mjs";
 import { tossesItem, tossItem, placesItem } from "./toss.mjs";
 import { aimArea, keepArea } from "./areas.mjs";
+import { endHaggles } from "./trade.mjs";
 
 /** Load the Use button the sheets share. */
 export function registerUses() {
@@ -298,6 +299,8 @@ export function actorsForNewDay() {
  */
 export async function resetAndAnnounce(actors, event) {
   const back = await resetLimitedUses(actors, event);
+  // Haggler deals end too: this visit's, or a Ruin at Downtime (step 95e).
+  await endHaggles(actors, event);
   const esc = foundry.utils.escapeHTML;
   for (const [actor, names] of back) {
     await ChatMessage.create({

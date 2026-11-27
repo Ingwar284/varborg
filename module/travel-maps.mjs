@@ -16,12 +16,15 @@
  * travel ruler. On either map a Main menu button at the top takes this
  * user back to the landing scene. Players can open both maps. The maps
  * and the landing scene are black around the art and open with a
- * crosshatch transition.
+ * crosshatch transition. The maps open in the normal view, not the
+ * tactics view, and have the standard scene settings (module/scene-defaults.mjs).
  */
 
 import { METHODS, phasesToCross } from "./rules/travel.mjs";
 import { travelSpeed } from "./rules/weather-effects.mjs";
 import { currentWeather } from "./weather.mjs";
+import { giveStandardSettings } from "./scene-defaults.mjs";
+import { START_VIEW } from "./canvas/tactics-view.mjs";
 
 const SYSTEM = "var-borg";
 const FLAG = "travelMap";
@@ -88,7 +91,12 @@ export function registerTravelMaps({ backToMenu, landingScene }) {
 
   Hooks.once("setup", fillSceneChoices);
   // Scenes made before the look was chosen get it once, if still at Foundry's defaults.
-  Hooks.once("ready", () => giveSceneLook([mapScene("dusklands"), mapScene("emberglow"), landingScene()]));
+  Hooks.once("ready", async () => {
+    await giveSceneLook([mapScene("dusklands"), mapScene("emberglow"), landingScene()]);
+    // Maps made before the standard scene settings get them once (module/scene-defaults.mjs).
+    await giveStandardSettings([mapScene("dusklands"), mapScene("emberglow")]);
+    await openInNormalView([mapScene("dusklands"), mapScene("emberglow")]);
+  });
   for (const hook of ["createScene", "deleteScene"]) Hooks.on(hook, fillSceneChoices);
   Hooks.on("updateScene", (scene, changes) => {
     if ("name" in changes) fillSceneChoices();
@@ -150,7 +158,7 @@ async function createMapScenes() {
       ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED },
       levels: [{ name, background: { src: map.art, color: SCENE_LOOK.color } }],
       transition: { type: SCENE_LOOK.transition },
-      flags: { [SYSTEM]: { [FLAG]: kind } }
+      flags: { [SYSTEM]: { [FLAG]: kind, [START_VIEW]: "flat" } }
     });
     if (!scene) continue;
     await game.settings.set(SYSTEM, map.setting, scene.id);
@@ -174,6 +182,27 @@ async function giveSceneLook(scenes) {
       await level.update({ "background.color": SCENE_LOOK.color });
     }
     if (!scene.transition?.type) await scene.update({ "transition.type": SCENE_LOOK.transition });
+  }
+}
+
+/**
+ * Active Dark Master only: the maps open in the normal view, not the tactics
+ * view (designer's request, 25 November 2026). Only for a map whose "Opens in"
+ * was never chosen; a choice the Dark Master made is kept.
+ * @param {(Scene|null)[]} scenes
+ */
+async function openInNormalView(scenes) {
+  if (!game.user.isActiveGM) return;
+  const updates = [];
+  for (const scene of new Set(scenes.filter(Boolean))) {
+    if (scene.getFlag(SYSTEM, START_VIEW) === undefined) {
+      updates.push({ _id: scene.id, [`flags.${SYSTEM}.${START_VIEW}`]: "flat" });
+    }
+  }
+  try {
+    if (updates.length) await Scene.updateDocuments(updates);
+  } catch (error) {
+    console.error("VÅR BORG | Could not set the maps to open in the normal view", error);
   }
 }
 

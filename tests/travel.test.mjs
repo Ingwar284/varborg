@@ -39,7 +39,7 @@ test("both omen results are omens", () => {
 });
 
 test("encounter points follow the Combat Tables", () => {
-  assert.deepEqual(ENCOUNTER_POINTS, { easy: 3, standard: 4, hard: 6 });
+  assert.deepEqual(ENCOUNTER_POINTS, { easy: 3, standard: 5, hard: 8 });
 });
 
 test("four regions, and a d100 of scenery", () => {

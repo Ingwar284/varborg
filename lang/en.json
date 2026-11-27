@@ -2,14 +2,17 @@
   "TYPES": {
     "RegionBehavior": {
       "lasting": "Lasting area (VÅR BORG)",
-      "terrainElevation": "Terrain elevation (VÅR BORG)"
+      "terrainElevation": "Terrain elevation (VÅR BORG)",
+      "hazard": "Hazard trigger (VÅR BORG)"
     },
     "Actor": {
       "character": "Character",
       "foe": "Foe",
+      "npc": "NPC",
       "minion": "Minion",
       "vehicle": "Vehicle",
       "chest": "Chest",
+      "hazard": "Hazard",
       "party": "Party"
     },
     "Item": {
@@ -132,6 +135,8 @@
       "Relic": "VÅR BORG relic sheet",
       "Vehicle": "VÅR BORG vehicle sheet",
       "Chest": "VÅR BORG chest sheet",
+      "Hazard": "VÅR BORG hazard sheet",
+      "Npc": "VÅR BORG NPC sheet",
       "DocumentPage": "VÅR BORG document page",
       "Party": "VÅR BORG party sheet"
     },
@@ -592,31 +597,51 @@
       "Drag": "Click to change the art; drag to move it in the frame"
     },
     "Cutout": {
-      "TipCutout": "Fill: click a white area to make it clear, or a clear area to make it white. Clear, White and Ink paint with the brush. Scroll to zoom; drag with the right mouse button (or with Fill) to move around.",
-      "TipToken": "Drag the figure to move it; scroll over it to make it larger or smaller.",
+      "TipCutout": "Scroll to zoom; drag with the right mouse button to move around. Hold Space to see the original.",
+      "TipToken": "Drag to move the figure; scroll to resize it. T switches back to the cut-out.",
       "Undo": "Undo",
-      "UndoHint": "Take back the last fill or brush stroke",
+      "UndoHint": "Take back the last fill or brush stroke (Ctrl+Z)",
       "Centre": "Centre",
       "CentreHint": "Put the figure back where it starts, at its own size",
       "Tool": "Tool",
+      "Paste": "Paste",
+      "PasteHint": "Cut out an image from the clipboard instead (or press Ctrl+V); you can also drop an image file on the preview. It is saved in the world's var-borg-tokens folder.",
+      "PasteNone": "There is no image on the clipboard. Copy one first, or press Ctrl+V in the dialog.",
+      "PasteUnreadable": "That image could not be read.",
+      "PasteNotSaved": "The pasted image could not be saved in the world, so the dialog will not remember it.",
+      "Original": "Original",
+      "OriginalHint": "Hold to see the original art in place of the cut-out (or hold Space)",
+      "StartOver": "Start over",
+      "StartOverHint": "Take back every fill and stroke, put the settings and the framing back, and show the whole picture",
+      "StartOverSure": "Take back all {count} fills and strokes and put the settings back? This cannot be undone.",
+      "Keys": "Keys: Ctrl+V paste an image; Ctrl+Z undo; F, C, W, I the tools; [ and ] the brush size; + and - zoom, 0 fit; hold Space for the original; T switches between Cut-out and Token.",
+      "Ground": "Ground",
+      "GroundChecker": "Clear",
+      "GroundLight": "Light",
+      "GroundDark": "Dark",
+      "GroundHint": "What the token stands on in the preview: a checkerboard, light ground or dark ground, to judge how well it reads on a map",
+      "SectionTones": "Black and white",
+      "SectionClean": "Clean up",
+      "SectionFinish": "Finish",
       "ToolFill": "Fill",
-      "ToolFillHint": "Click a white area to make it clear, or a clear area to make it white",
+      "ToolFillHint": "Fill (F): click a white area to make it clear, or a clear area to make it white",
       "ToolClear": "Clear",
-      "ToolClearHint": "Paint to make the paper or ink under the brush clear",
+      "ToolClearHint": "Clear (C): paint to make the paper or ink under the brush clear",
       "ToolWhite": "White",
-      "ToolWhiteHint": "Paint white paper (bone, if the paper is bone): over clear areas, or over ink",
+      "ToolWhiteHint": "White (W): paint white paper (bone, if the paper is bone), over clear areas or over ink",
       "ToolInk": "Ink",
-      "ToolInkHint": "Paint black ink, for example to close a gap in an outline",
+      "ToolInkHint": "Ink (I): paint black ink, for example to close a gap in an outline",
       "Brush": "Brush",
       "Lighten": "Lighten",
       "LightenHint": "For dark art: lifts the dark and middle tones before the threshold, so lines in dark shadows show again. Black stays black and white stays white. Press Auto afterwards for the best threshold for the lightened art.",
+      "Holes": "Holes",
+      "HolesHint": "Clear large areas of paper that ink closes in, such as the space between a bow and its string. 0 clears none; higher clears smaller holes too (1: only very large holes, 10: holes down to half a percent of the picture). Small enclosed paper, such as a face, stays. Fill can turn a hole white again.",
       "Outline": "Outline",
       "OutlineHint": "A rim of paper (white or bone) this many pixels wide around the whole figure, so a dark figure stands out on a dark map and over the ring. 0 for none.",
-      "ZoomIn": "Zoom in",
-      "ZoomOut": "Zoom out",
-      "Fit": "Fit",
-      "FitHint": "Show the whole picture again",
-      "BrushHint": "The size of the brush",
+      "ZoomIn": "Zoom in (+)",
+      "ZoomOut": "Zoom out (-)",
+      "FitHint": "Show the whole picture again (0)",
+      "BrushHint": "The size of the brush ([ smaller, ] larger)",
       "Button": "Cut out token: make the figure black and white, clear the paper around it, and make it the token",
       "Title": "Cut out token: {name}",
       "Show": "Show",
@@ -627,7 +652,7 @@
       "Auto": "Auto",
       "AutoHint": "Back to the threshold that best splits this art into dark and light.",
       "Grow": "Close gaps",
-      "GrowHint": "Thicken the ink by up to 3 pixels, so small gaps in the outline no longer let the clearing into the figure.",
+      "GrowHint": "Seal gaps in the outline so the clearing cannot leak into the figure: at 2, gaps up to 4 pixels wide hold; at 6, up to 12; at 12, up to 24 (for ragged edges such as fur). The lines keep their own thickness and the gap stays white, as in the art. Narrow nooks (between fingers) may stay white too; Fill clears them.",
       "Specks": "Clear specks",
       "SpecksHint": "Clear small dots of ink loose in the background.",
       "Paper": "Paper",
@@ -636,7 +661,6 @@
       "PaperBone": "Bone",
       "UseAsArt": "Use as art",
       "UseAsArtHint": "Also make the cut-out the character art on the sheet.",
-      "Hint": "The paper around the figure is cleared; paper inside its outline stays. The token pops out of the ring.",
       "Make": "Make token",
       "Done": "{name} has a new cut-out token.",
       "Failed": "The cut-out token could not be saved. See the console (F12) for details.",
@@ -681,7 +705,7 @@
       },
       "TacticsView": {
         "Name": "Tactics view",
-        "Hint": "Show the battlemap as a tilted, diamond-shaped board (on by default). Only changes how the map looks on your own screen; you can also switch it with the cube button in the token controls."
+        "Hint": "Show the battlemap as a tilted, diamond-shaped board (on by default). Only changes how the map looks on your own screen; you can also switch it with the cube button at the foot of the leftmost control column."
       },
       "RaisedGround": {
         "Name": "Raised ground sets elevation",
@@ -693,7 +717,10 @@
       },
       "TacticsSmoothTurn": {
         "Name": "Tactics view: smooth turning",
-        "Hint": "The board turns smoothly through each quarter instead of jumping. Raised ground and walls are hidden for the moment it turns. Off if your computer asks for reduced motion. For your own screen only."
+        "Hint": "Instead of jumping, the board swings round: the old side swings away and fades as the new side swings in. \"As my computer asks\" turns instantly when your computer asks for reduced motion (on Windows: Settings, Accessibility, Visual effects, Animation effects off). For your own screen only.",
+        "auto": "As my computer asks",
+        "always": "Always",
+        "never": "Never"
       },
       "StackFan": {
         "Name": "Spread out stacked tokens",
@@ -704,9 +731,9 @@
         "Hint": "In combat, the view glides to the figure whose turn it is when its turn starts. For your own screen only."
       },
       "TacticsWallCutaway": {
-        "Name": "Tactics view: walls in front of tokens",
-        "Hint": "What a wall does in the tactics view when it stands in front of a token and would hide it. For your own screen only.",
-        "Cut": "Cut down to a low wall",
+        "Name": "Tactics view: walls and props in front of tokens",
+        "Hint": "What a wall or a standing tile (a tree, a statue) does in the tactics view when it stands in front of a token and would hide it. For your own screen only.",
+        "Cut": "Cut down low",
         "Fade": "Fade to see-through"
       },
       "TacticsWallHeight": {
@@ -747,13 +774,13 @@
       },
       "MiseryMode": {
         "Name": "Dying of the light",
-        "Hint": "How the Miseries come. Light die: the base rules (1.5); each dawn the group's light die is rolled, and on a 1 the next Misery comes. Omens of Misery: no light die; the Omen results on the road start the omens of each Misery and move them through their six stages, and the next Misery comes once an omen of the newest has reached the stage set below. Each mode keeps its own Miseries, so you can switch back.",
+        "Hint": "How the Miseries come. Light die: the base rules (1.5); each dawn the group's light die is rolled, and on a 1 the next Misery comes. Omens of Misery: no light die; the Omen results on the road start the omens of each Misery and move them through their six stages, and the next Misery comes once the number of omens of the newest set below are complete. Each mode keeps its own Miseries, so you can switch back.",
         "lightDie": "Light die (rules 1.5)",
         "omens": "Omens of Misery"
       },
       "OmensPerMisery": {
         "Name": "Omens before the next Misery",
-        "Hint": "Omens of Misery only: the stage (1 to 6) an omen of the newest Misery must reach before the next Misery is due. The next Omen (new) result on the road then brings it."
+        "Hint": "Omens of Misery only: how many omens of the newest Misery (1 to 6) must be complete, at their stage 6, before the next Misery is due. The next Omen (new) result on the road then brings it. Its older omens stay live and can still move on."
       },
       "PlayersImprove": {
         "Name": "Players can improve",
@@ -1458,7 +1485,7 @@
         "planks": "Wooden planks"
       },
       "StartViewLabel": "Opens in",
-      "StartViewHint": "The view this scene opens in for everyone: the normal map or the tactics view. Anyone can still switch with the cube in the token controls. Each user's own choice leaves the view as it is.",
+      "StartViewHint": "The view this scene opens in for everyone: the normal map or the tactics view. Anyone can still switch with the cube at the foot of the leftmost control column. Each user's own choice leaves the view as it is.",
       "StartView": {
         "own": "Each user's own choice",
         "flat": "Normal view",
@@ -1518,7 +1545,6 @@
       "Ends": "{name}: {result} ends.",
       "UsedUp": "{name}: {result} used up.",
       "Group": {
-        "Button": "Group Panic test",
         "Title": "Group Panic test",
         "Speaker": "Panic",
         "NoCharacters": "No characters to test: select their tokens, or place them on the scene."
@@ -2786,7 +2812,7 @@
     "SceneDarkness": {
       "Locked": "{name} follows the time of day, but its Darkness Lock is on, so its darkness was not changed. Turn the lock off in Scene Configuration to let it follow the clock.",
       "Follow": "Darkness follows the time of day",
-      "FollowHint": "For outdoor maps. Each time the clock moves, this scene’s darkness is set for the hour: daylight from 6:00 to 17:00, night from 18:00 to 5:00, fading over the hour before dawn and before dusk. The Darkness Lock above stops it. Moving the slider by hand lasts until the clock moves again. Whether night counts as darkness for the rules is set by Global Illumination’s darkness threshold."
+      "FollowHint": "For outdoor maps. Each time the clock moves, this scene’s darkness is set for the hour: daylight from 6:00 to 17:00, night from 18:00 to 5:00, fading over the hour before dawn and before dusk. On a day when no sun rises, it stays night all day. The Darkness Lock above stops it. Moving the slider by hand lasts until the clock moves again. Whether night counts as darkness for the rules is set by Global Illumination’s darkness threshold."
     },
     "Misery": {
       "Title": "The Misery",
@@ -2825,7 +2851,7 @@
       "EndTitle": "VII. The world finally dies.",
       "EndText": "All is lost. Nothing remains. The game and your lives end here. Burn your character sheets.",
       "Omens": {
-        "Mode": "Omens of Misery: the next Misery is due once an omen of the newest reaches stage {count}.",
+        "Mode": "Omens of Misery: the next Misery is due once {count} omens of the newest are complete.",
         "ResultTitle": "{numeral}:{result} {name}",
         "Step": "Stage {step} of 6",
         "Track": "stage {step}/6",
@@ -2841,7 +2867,8 @@
         "SetTooltip": "Set the Miseries by hand: the stage of each omen, and whether the sun rose today.",
         "Count": "{count} omens",
         "CountOne": "1 omen",
-        "NextAt": "{name} comes once an omen of {current} reaches stage {stage}.",
+        "NextAt": "{name} comes once {count} omens of {current} are complete ({done} so far).",
+        "NextAtOne": "{name} comes once 1 omen of {current} is complete.",
         "FirstOmen": "Its first omen, d6: {result}.",
         "New": "A new omen of {name}, d6: {result}.",
         "NewRerolled": "A new omen of {name}, d6: {rolls} (a result already begun is rolled again).",
@@ -2886,6 +2913,44 @@
         "VI4": "The stars shall turn to dust, falling as grey snow upon a shadowed world.",
         "VI5": "Every young heart shall beat once more, then stop in unison. These empty vessels shall not remain empty for long.",
         "VI6": "The moon is swallowed by a great shadow, leaving only a faint, blood-red ring in the sky."
+      },
+      "Prophecy": {
+        "I1": "The winds carry the ashes of the end. The falling ash leaves strange marks, symbols that spread doom and unrest.",
+        "I2": "The children dream for all of us now, and what they see was never meant for waking eyes.",
+        "I3": "The sea has kept everything we ever gave it. Now it is giving it back, whether we want it or not.",
+        "I4": "The flowers have stopped waiting for the sun. They have found something better to grow towards.",
+        "I5": "Every saint we carved has been crying, and we called it a miracle. Look closer. They are crying because something inside them wants out.",
+        "I6": "High on Spine's Fang the Vigilant Bell has rung, and every bell in the land has answered. Somewhere, somebody has died. It is the world.",
+        "II1": "You will hear them before you see them, and you will swear it is someone you know, screaming.",
+        "II2": "It was somebody's shadow once. It has been looking for that somebody for five hundred years, and it has decided anybody will do.",
+        "II3": "Every mirror in the land broke at the same moment. Look into the pieces. Somebody is looking back, and they want to come through.",
+        "II4": "The trees have been listening for a very long time. They remember the names that we have forgotten, and they want to give them back.",
+        "II5": "The birds have left. All of them. They flew into the sun as one great serpent, and the sun did not give them back.",
+        "II6": "The children are speaking the language the stars spoke when the world was made. They are reading something out. It is a list.",
+        "III1": "Lun has drawn a veil over his eye. Beneath it, in the red light, the shadows no longer need anyone to cast them.",
+        "III2": "The mountains are bleeding silver, and every fool in the realm is running uphill to catch it. The mountains are not bleeding for them.",
+        "III3": "Something under the ground has put down roots, and the roots are made of iron. Where they go, nothing else will grow.",
+        "III4": "Someone has given every house an hourglass. Nobody turned it. It is counting anyway.",
+        "III5": "For a heartbeat the sky went out, and we saw what is behind it. Nothing. And the nothing was looking at us.",
+        "III6": "It smells like a summer that will never come again. Breathe it in. Weep. It burns.",
+        "IV1": "The sky is old, and it has torn. Through the tear the stars are bleeding, and their blood is light.",
+        "IV2": "Write it down while you still can. Then read it again tomorrow, and see what is left.",
+        "IV3": "Something is calling up from the deep places. The stone heard it first. The stone is afraid.",
+        "IV4": "Ara is going out. She knows it. So she is burning as brightly as she can, while she can, and we are standing too close.",
+        "IV5": "The flowers are singing for the world, because no one else will. Listen too long and you will lie down to listen forever.",
+        "IV6": "The fields are full and the people are starving. The bread is black. It tastes of ash. Eat it anyway. There is nothing else.",
+        "V1": "Khael forged the world from the light of the stars. Now the stars are coming down to take it back.",
+        "V2": "Your shadow has followed you all your life. It is tired of following. It is hungry.",
+        "V3": "Lun's eye is cracking. The Moon-Watchers say he has seen too much. Soon he will scream, and you will hear nothing ever again.",
+        "V4": "The stars are afraid. They are older than the world and they have seen everything. Ask yourself what could frighten them.",
+        "V5": "The dead are smiling. They know something we do not. Soon they will tell us, and we will smile too.",
+        "V6": "Seven braziers lit the Gloaming. Six are gone. Now a beast with seven heads walks out of the dusk, and every head remembers a fire.",
+        "VI1": "Strike the flint. Strike it again. Pray. The spark will not catch. Fire has left the world, and it took the warmth with it.",
+        "VI2": "It has been sleeping under the world since before the world. The voice in the deep was IT, talking in its sleep. It is not asleep any more.",
+        "VI3": "Listen. No wind. No birds. No heartbeat. Say something. You did. Nobody heard it, not even you.",
+        "VI4": "It is snowing. It is not snow. It is the stars, ground to dust, falling on us. Catch some on your tongue. It tastes of nothing at all.",
+        "VI5": "The young went quietly, all at once, in the night. They did not suffer. That is the only mercy in this. Now something else is moving into the houses they left.",
+        "VI6": "Lun's eye is closing. Something is eating it. When it is done, there will be nothing in the sky at night but a ring of red, like the mark a cup leaves on a table."
       },
       "ResultName": {
         "I1": "Rains of ash",
@@ -3916,11 +3981,176 @@
       "BurntOut": "The relic is burnt out and destroyed.",
       "RecoverHint": "If it is recovered, the Dark Master unticks Destroyed on the relic."
     },
+    "Trade": {
+      "Buy": "Buy",
+      "Sell": "Sell",
+      "StockHint": "The price is what you pay for one, Haggler counted. Prices are rounded down.",
+      "Wares": "{name}'s things",
+      "WaresHint": "What the merchant pays for one (rules 4. Economy, Selling): gear half its price, valuables their value, trinkets a d10 each when offered, spell scrolls 5 × DR, a relic its first value. Haggler counts for gear only.",
+      "NothingToSell": "Nothing to sell.",
+      "TrinketPrice": "d10 s",
+      "NoCustomerHint": "To trade, stand next to the merchant with your character's token. Dark Master: select a character's token before opening the shop to see it as they do.",
+      "NoCustomer": "Only a character with silver can trade here.",
+      "HowMany": "How many? (up to {stack})",
+      "BuyTitle": "Buy {item}",
+      "SellTitle": "Sell {item}",
+      "EachBuy": "{silver} s each.",
+      "EachSell": "The merchant pays {silver} s each.",
+      "EachTrinket": "The merchant offers a d10 s for each, rolled when you offer them.",
+      "TrinketOffer": "{name} offers {silver} s for {item}.",
+      "TrinketAccept": "{name} offers {silver} s. Sell?",
+      "CannotAfford": "{name} cannot pay {silver} s.",
+      "PurseShort": "{name} does not have {silver} s to pay.",
+      "Gone": "{name} no longer has that.",
+      "BoughtCard": "{customer} buys {item} from {merchant} for {silver} s.",
+      "SoldCard": "{customer} sells {item} to {merchant} for {silver} s.",
+      "Haggle": "Haggle",
+      "HaggleTooltip": "Haggler: test Presence DR12, once per visit to a settlement. The result counts with every merchant until you leave.",
+      "ChooseDeal": "Success! Until you leave, choose one:",
+      "ChooseBuy": "Buy at three-quarters",
+      "ChooseSell": "Sell gear at three-quarters",
+      "HaggleCard": "{name} haggles: {deal}",
+      "Deal": {
+        "triumph": "Buys at three-quarters and sells gear at full price until leaving.",
+        "success": {
+          "buy": "Buys at three-quarters until leaving.",
+          "sell": "Sells gear at three-quarters until leaving.",
+          "none": "Usual prices."
+        },
+        "failure": "Usual prices.",
+        "ruin": "Word has got around: pays a quarter more until the next Downtime."
+      }
+    },
+    "Merchant": {
+      "Toggle": "Merchant",
+      "ToggleHint": "A merchant sells its Stock and buys from players for its Purse (GAPS 345). Players whose token stands next to its token open its shop by double clicking it.",
+      "Stock": "Stock",
+      "StockHint": "What the merchant has for sale, at the prices shown. Items bought leave the stock; items sold to the merchant join it. Stock is set aside like loot, and drops in a chest if the merchant drops to 0 HP.",
+      "StockDropHint": "Drag items onto this section to add them to the stock.",
+      "NoStock": "Nothing for sale.",
+      "Purse": "Purse",
+      "PurseHint": "The merchant's silver. It cannot pay more than this for what players sell.",
+      "OpenShop": "See the shop as players do (the selected token is the customer)",
+      "ShopTitle": "{name}'s shop",
+      "NoToken": "You have no token on this scene to visit {name} with.",
+      "TooFar": "Stand next to {name} to trade."
+    },
+    "Npc": {
+      "FromFoe": {
+        "Hint": "Drag a foe here from the Actors sidebar or a compendium to give this NPC its statistics, attacks, gloom abilities and passives. In a fight an NPC is a foe in every way.",
+        "Title": "Use a foe's statistics",
+        "Confirm": "Give {name} the statistics, attacks, gloom abilities and passives of {foe}? {name}'s own are replaced. The description, details, affinity, silver and loot stay.",
+        "Done": "{name} now has the statistics of {foe}."
+      },
+      "Affinity": {
+        "Heading": "Affinity",
+        "Hint": "How the NPC feels about the party: 2d6, rolled when the NPC was made. Click a number to set it. Only the Dark Master sees this.",
+        "Reroll": "Reroll the 2d6 (shown to the Dark Master only). Replaces the affinity.",
+        "RollFlavour": "Affinity towards the party: {band}",
+        "kill": "Kill!",
+        "killHint": "Immediate, lethal hostility.",
+        "angered": "Angered",
+        "angeredHint": "Hostile or aggressive, likely to attack or threaten.",
+        "indifferent": "Indifferent",
+        "indifferentHint": "Neutral; no immediate reaction or attack.",
+        "almostFriendly": "Almost friendly",
+        "almostFriendlyHint": "Amicable or wary curiosity.",
+        "helpful": "Helpful",
+        "helpfulHint": "Friendly and willing to cooperate or aid."
+      },
+      "Description": "Description",
+      "NoDescription": "Nothing is known of them yet.",
+      "DetailsHint": "Rolled when the NPC was made: personality traits always, a physical mark and an idiosyncrasy each only on a d6 of 1–2. Only the Dark Master sees these.",
+      "RollChanceTooltip": "Roll on the table (rules 2.7), shown to the Dark Master only. Replaces what is written here. A new NPC only has one on a d6 of 1–2; clear the box to give them none."
+    },
+    "Hazard": {
+      "Description": "Description",
+      "DescriptionPlaceholder": "What it is, what gives it away, what happens when it goes off.",
+      "Damage": "Damage",
+      "DamageHint": "What it does to a creature that sets it off. A character or minion defends against it (see Defend); a foe takes it without rolling. Armour soaks it.",
+      "Dice": "Dice",
+      "DamageType": "Damage type",
+      "Condition": "Condition",
+      "ConditionHint": "A condition it gives to anyone who fails or ruins the Defend (a foe always gets it). None for no condition.",
+      "NoCondition": "None",
+      "Tests": "Tests",
+      "TestsHint": "The ability and DR for each test against this hazard.",
+      "Ability": "Ability",
+      "Spot": "Spot",
+      "SpotHint": "The first time a character can see the hidden hazard, the system tests this once for them, in secret, and tells only the Dark Master (GAPS 347). Presence DR14 by default.",
+      "SpotSummary": "Spot {ability} DR{dr}",
+      "Defend": "Defend",
+      "DefendHint": "A character or minion that sets it off tests this: Triumph no damage, Success half, Failure full, Ruin double (as lingering areas, GAPS 284). Agility DR12 by default.",
+      "Disable": "Disable",
+      "DisableHint": "A character trying to disable it tests this: Triumph or Success disables it, Failure does nothing (they may try again), Ruin sets it off on them (GAPS 347).",
+      "Method": "How to disable it",
+      "MethodPlaceholder": "Such as: jam the pressure plate with a spike.",
+      "Trigger": "Trigger",
+      "TriggerHint": "The area on the map that sets it off when a creature enters it, and how often it can go off.",
+      "Shape": "Area",
+      "Shapes": {
+        "square": "Square",
+        "circle": "Circle",
+        "line": "Line"
+      },
+      "Size": "Size (feet)",
+      "SizeHint": "A square's side, a circle's radius or a line's length, in feet. 5 is one tile. A line is 5 feet wide and runs from the token the way it is turned (unturned, to the right); turn the token to aim it.",
+      "Frequency": "How often",
+      "Frequencies": {
+        "entry": "Each time",
+        "once": "Once",
+        "round": "Once per round",
+        "day": "Once per day"
+      },
+      "After": "After it goes off",
+      "Afters": {
+        "stay": "Stays as it is",
+        "show": "Shown to all",
+        "remove": "Removed"
+      },
+      "FoesKnow": "Foes know it",
+      "FoesKnowHint": "Foes walk past it without setting it off.",
+      "Disabled": "Disabled",
+      "DisabledHint": "A disabled hazard stays on the map but never goes off.",
+      "SetOff": "{name} sets off {hazard}!",
+      "DamageLine": "Damage: {formula} = {damage}.",
+      "DefendButton": "{name} defends ({ability} DR{dr})",
+      "Lasts": "Condition lasts",
+      "EscapeDr": "Escape DR",
+      "Persistent": "Persistent",
+      "PersistentHint": "Persistent damage on a Failure or Ruin, such as d4; blank for none. A foe always takes it.",
+      "PersistentType": "Persistent type",
+      "PersistentThreat": "On a Failure or Ruin: {formula} persistent {type} damage.",
+      "PersistentTaken": "{name} takes {formula} persistent {type} damage.",
+      "TryDisable": "Disable",
+      "TryDisableHint": "The selected character, standing next to this hazard, tries to disable it with the ability and DR above. Players double click a revealed hazard instead.",
+      "DisablePurpose": "Disable {name}. {method}",
+      "DisableDone": "{name} disables {hazard}.",
+      "DisableFailed": "{name} fails to disable {hazard}, and may try again.",
+      "DisableRuin": "{name} sets off {hazard} while trying to disable it!",
+      "AlreadyDisabled": "{name} is already disabled.",
+      "NoToken": "You need a token on this scene to disable {name}.",
+      "SelectCharacter": "Select the token of the character who tries to disable {name}.",
+      "TooFar": "Stand next to {name} to disable it.",
+      "NeedGM": "The Dark Master must be connected to disable a hazard.",
+      "FromToken": "Open this hazard's sheet from its token on the map to disable it.",
+      "SecretSpeaker": "Hazards",
+      "SecretHeading": "Secret Spot test",
+      "Spotted": "{name} spots the {hazard}.",
+      "NotSpotted": "{name} does not notice the {hazard}.",
+      "SpotRoll": "{ability}: d20 {die} + {score} = {total} against DR{dr}: {tier}.",
+      "Reveal": "Reveal the {hazard} to everyone",
+      "Gone": "That hazard is no longer on the map.",
+      "StepInTitle": "Step into a hazard?",
+      "StepInAsk": "{name} would step into the {hazard}, which they can see. Step in anyway? It may go off.",
+      "StepIn": "Step in",
+      "StayBack": "Stay back"
+    },
     "Chest": {
       "Contents": "Contents",
       "ContentsHint": "What is inside. Drag an item onto your character sheet to take it, or from your sheet onto this list to put it in.",
       "Empty": "Empty.",
-      "DragHint": "Drag items out to take them, or in to leave them here.",
+      "DragHint": "Take items with their button or drag them onto your sheet; drag items in from your sheet to leave them here.",
       "NoToken": "You need a token on this scene to open {name}.",
       "TooFar": "Stand next to {name} to open it.",
       "CannotHold": "{item} cannot be put in a chest.",
@@ -3935,6 +4165,9 @@
       "TakeAmountLabel": "How much silver? ({silver} s in the chest)",
       "TakeAmountOk": "Take",
       "NoSilverTaker": "Stand next to {name} with your token to take the silver.",
+      "NoItemTaker": "Stand next to {name} with your token to take things from it.",
+      "TakeItem": "Take",
+      "TakeItemHint": "Give this to your character standing next to the chest.",
       "TookSilver": "{who} takes {silver} s from {chest}.",
       "SplitEvenly": "Split evenly",
       "SplitHint": "Share the silver equally among the characters of the players logged in now (each player's character is set in User Configuration). What cannot be split stays in the chest.",
@@ -5149,8 +5382,13 @@
       "NotYourTurn": "In combat, you can only do this on your own turn.",
       "NoActions": "No actions left this turn; spent anyway."
     },
+    "DarkMasterTools": {
+      "Button": "Dark Master tools",
+      "GroupPanic": "Group Panic test",
+      "Encounter": "Build encounter",
+      "Treasure": "Roll treasure"
+    },
     "Encounter": {
-      "Open": "Build encounter (Dark Master)",
       "Title": "Encounter builder",
       "Players": "Players",
       "DifficultyLabel": "Difficulty",
@@ -5158,13 +5396,15 @@
         "easy": "Easy",
         "standard": "Standard",
         "hard": "Hard",
-        "deadly": "Deadly"
+        "deadly": "Deadly",
+        "apex": "Apex"
       },
       "Feel": {
         "easy": "A scuffle in the soot. Costs a little HP, maybe a torch.",
         "standard": "A real fight. Someone will bleed.",
         "hard": "The wick burns low. Expect a wound or a fallen PC.",
-        "deadly": "A boss, or a slaughter. Someone may not walk out."
+        "deadly": "A boss, or a slaughter. Someone may not walk out.",
+        "apex": "One Mighty foe, a difficult boss. A fight to survive as much as to win: show the players a way out."
       },
       "Points": "{points} points",
       "DarkHint": "A Standard fight in the dark, with no light to see by, plays as a Hard one. Terrain and surprise can raise a fight a full step.",
@@ -5192,6 +5432,7 @@
         "boss": "Boss",
         "bossGuard": "Boss and guard",
         "eliteBand": "Elite band",
+        "warlord": "Warlord and retinue",
         "apex": "Apex"
       },
       "Threat": "Threat: {total} of {budget} points",
@@ -5224,7 +5465,6 @@
       "Dropped": "{name} dropped its loot in a chest on its square."
     },
     "Treasure": {
-      "Open": "Roll treasure (Dark Master)",
       "Title": "Treasure",
       "DialogTitle": "Roll treasure",
       "DialogTitleChest": "Roll treasure into {name}",

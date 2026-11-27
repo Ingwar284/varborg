@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz017000000000",
+  "name": "Warding glyph",
+  "type": "hazard",
+  "img": "icons/svg/terror.svg",
+  "prototypeToken": {
+    "name": "Warding glyph",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/terror.svg"
+    }
+  },
+  "system": {
+    "description": "A sigil scratched into a threshold, almost too faint to see. Crossing it opens the mind to something that should stay shut.",
+    "damage": {
+      "formula": "2d6",
+      "type": "dark",
+      "condition": "frightened",
+      "lasts": {
+        "kind": "encounter",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 16
+    },
+    "defend": {
+      "ability": "sanity",
+      "dr": 14
+    },
+    "disable": {
+      "ability": "sanity",
+      "dr": 14,
+      "method": "Scratch out every line of the glyph without reading it."
+    },
+    "area": {
+      "shape": "square",
+      "size": 5
+    },
+    "frequency": "once",
+    "after": "remove",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

@@ -2,7 +2,8 @@
  * Scenes that follow today's weather (step 63, GAPS 308).
  *
  * Scene Configuration gets two fields under Foundry's Weather menu:
- * - Follows today's weather (flags.var-borg.followWeather, off by default);
+ * - Follows today's weather (flags.var-borg.followWeather; on for new scenes,
+ *   module/scene-defaults.mjs);
  * - Precipitation falls as rain or snow (flags.var-borg.precipitation).
  *
  * Whenever the weather changes (a new day, a Long Rest, Downtime, a travel

@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz013000000000",
+  "name": "Choking gas",
+  "type": "hazard",
+  "img": "icons/svg/biohazard.svg",
+  "prototypeToken": {
+    "name": "Choking gas",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/biohazard.svg"
+    }
+  },
+  "system": {
+    "description": "Vents in the walls hiss out a green-grey gas when the door shuts. It burns the throat and leaves the lungs heavy for days.",
+    "damage": {
+      "formula": "d6",
+      "type": "poison",
+      "condition": "fatigued",
+      "lasts": {
+        "kind": "",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 12
+    },
+    "defend": {
+      "ability": "toughness",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 14,
+      "method": "Stop up the vents with wet cloth."
+    },
+    "area": {
+      "shape": "circle",
+      "size": 10
+    },
+    "frequency": "round",
+    "after": "stay",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

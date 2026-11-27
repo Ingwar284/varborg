@@ -66,7 +66,11 @@ export default class FoeSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   };
 
   static PARTS = {
-    main: { template: `${TEMPLATES}/foe-sheet.hbs`, templates: [`${TEMPLATES}/item-description-row.hbs`], scrollable: [""] }
+    main: {
+      template: `${TEMPLATES}/foe-sheet.hbs`,
+      templates: [`${TEMPLATES}/item-description-row.hbs`, `${TEMPLATES}/foe-meta.hbs`, `${TEMPLATES}/foe-body.hbs`],
+      scrollable: [""]
+    }
   };
 
   /** The gloom abilities whose description is open, by id. Kept while the sheet is open. */
@@ -106,6 +110,14 @@ export default class FoeSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       .map(item => ({ item, frequency: hasLimitedUse(item) ? frequencyLabel(item) : "", ...useButton(item) }));
     // What it carries, dropped in a chest at 0 HP (GAPS 328).
     context.loot = lootOf(actor).map(item => ({ item, quantity: item.system.quantity > 1 ? item.system.quantity : 0 }));
+    // The Loot section's words (an NPC merchant calls it Stock: step 95d).
+    context.lootText = {
+      heading: "VARBORG.FoeLoot.Loot",
+      hint: "VARBORG.FoeLoot.Hint",
+      silver: "VARBORG.FoeLoot.Silver",
+      empty: "VARBORG.FoeLoot.Empty",
+      dropHint: "VARBORG.FoeLoot.DropHint"
+    };
     context.isGM = game.user.isGM;
     context.conditions = sheetConditions(actor);
     context.effects = sheetEffects(actor);

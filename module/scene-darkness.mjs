@@ -2,8 +2,8 @@
  * Scenes whose darkness follows the time of day (GAPS 311).
  *
  * Scene Configuration gets a field under Foundry's Darkness Level slider:
- * Darkness follows the time of day (flags.var-borg.followTimeOfDay, off by
- * default). Meant for outdoor maps.
+ * Darkness follows the time of day (flags.var-borg.followTimeOfDay; on for
+ * new scenes, module/scene-defaults.mjs). Meant for outdoor maps.
  *
  * Whenever the world clock moves (Next phase, +1 h, a rest, travel, a
  * module), the active Dark Master's client sets every following scene's
@@ -13,6 +13,9 @@
  * when the world loads. Moving the slider by hand lasts until the clock
  * moves again. A following scene with Foundry's Darkness Lock on is left
  * alone, and the Dark Master is warned once per scene (player feedback).
+ * On a day when no sun rises (the Misery's sunrise die), following scenes
+ * stay at full night all day (GAPS 350); they are set again whenever the
+ * Misery changes, so they light up at the next dawn with a sun.
  *
  * Whether night counts as darkness for the rules (In Darkness, Bane) is up
  * to the scene's Global Illumination setting, as for any scene
@@ -20,9 +23,13 @@
  */
 
 import { darknessAt } from "./rules/scene-darkness.mjs";
+import { currentMisery } from "./misery.mjs";
 
 const SYSTEM = "var-borg";
 const FOLLOW = "followTimeOfDay";
+
+/** The settings that hold whether the sun rose today (module/misery.mjs) and which Misery mode is used. */
+const MISERY_KEYS = [`${SYSTEM}.misery`, `${SYSTEM}.omenTrack`, `${SYSTEM}.miseryMode`];
 
 /** Locked scenes the Dark Master has been warned about this session. */
 const warnedLocked = new Set();
@@ -34,6 +41,10 @@ export function registerSceneDarkness() {
     if (changes.flags?.[SYSTEM] && (FOLLOW in changes.flags[SYSTEM])) followTimeOfDay([scene]);
   });
   Hooks.on("updateWorldTime", () => followTimeOfDay());
+  // Whether the sun rose today lives in the Misery settings (GAPS 350).
+  Hooks.on("updateSetting", setting => {
+    if (MISERY_KEYS.includes(setting.key)) followTimeOfDay();
+  });
   Hooks.once("ready", () => followTimeOfDay());
 }
 
@@ -49,7 +60,7 @@ function follows(scene) {
  */
 export async function followTimeOfDay(scenes = game.scenes.contents) {
   if (!game.user.isActiveGM) return;
-  const darknessLevel = darknessAt(game.time.worldTime);
+  const darknessLevel = darknessAt(game.time.worldTime, currentMisery().sunless);
   const updates = [];
   for (const scene of scenes) {
     if (!follows(scene)) continue;

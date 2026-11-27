@@ -83,9 +83,9 @@ test("roll tables (no type, a formula and results) go into the Roll Tables pack,
   assert.equal(packFor({ type: "relic", results: [] }).name, "relics", "an item with a results field is still an item");
 });
 
-test("foes are hidden from players; other packs can be read by players", () => {
+test("foes and hazards are hidden from players; other packs can be read by players", () => {
   for (const entry of manifestPacks()) {
-    assert.equal(entry.ownership.PLAYER, entry.name === "foes" ? "NONE" : "OBSERVER", entry.name);
+    assert.equal(entry.ownership.PLAYER, ["foes", "hazards"].includes(entry.name) ? "NONE" : "OBSERVER", entry.name);
   }
 });
 

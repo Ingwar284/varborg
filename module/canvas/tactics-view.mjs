@@ -11,6 +11,7 @@
  */
 
 import { tacticsTransform, figureFor, FIGURES, LIFT_PER_SQUARE, toMap, setQuarters } from "../rules/tactics-view.mjs";
+import { refreshSideMenus } from "./side-menus.mjs";
 
 const SYSTEM = "var-borg";
 /** The client setting that switches the tactics view on or off. */
@@ -90,26 +91,6 @@ export function tiltStage() {
     stage.rotation = 0;
     stage.skew.set(0, 0);
   }
-}
-
-/**
- * The view switch in the token controls. Turning the board and showcase
- * mode fold out beside it on hover (module/canvas/tactics-controls.mjs).
- */
-function addTacticsButton(controls) {
-  const tools = controls.tokens?.tools;
-  if (!tools) return;
-  const order = Object.keys(tools).length;
-  tools.varBorgTacticsView = {
-    name: "varBorgTacticsView",
-    title: "VARBORG.TacticsView.Button",
-    icon: "fa-solid fa-cube",
-    order,
-    toggle: true,
-    active: tacticsViewOn(),
-    visible: true,
-    onChange: (event, toggled) => game.settings.set(SYSTEM, TACTICS_VIEW, toggled)
-  };
 }
 
 /** The figure and standing art fields, on the Appearance tab of Token config and Prototype Token config. */
@@ -259,10 +240,8 @@ export function registerTacticsView() {
     default: true,
     onChange: () => {
       applyTacticsView();
-      // Keep the button in step when the setting is changed from the settings window.
-      const tool = ui.controls?.controls?.tokens?.tools?.varBorgTacticsView;
-      if (tool) tool.active = tacticsViewOn();
-      ui.controls?.render();
+      // Keep the switch in the control column in step (module/canvas/side-menus.mjs).
+      refreshSideMenus();
     }
   });
   game.settings.register(SYSTEM, TACTICS_QUARTERS, {
@@ -300,7 +279,6 @@ export function registerTacticsView() {
   });
   CONFIG.Token.hudClass = tacticsTokenHUD(CONFIG.Token.hudClass);
   panAlongScreen();
-  Hooks.on("getSceneControlButtons", addTacticsButton);
   Hooks.on("renderTokenConfig", addTokenFields);
   Hooks.on("renderPrototypeTokenConfig", addTokenFields);
   Hooks.on("updateToken", onTokenUpdate);

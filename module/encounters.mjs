@@ -2,7 +2,7 @@
  * The encounter builder (rules 2. Building Encounters, Combat Tables;
  * GAPS 267 to 269).
  *
- * The Dark Master's Build encounter button in the token controls opens a
+ * The Build encounter button in the Dark Master tools opens a
  * window: party size, difficulty and the Bestiary categories to draw from
  * (ticked by hand, or rolled on the d10 Type of creature table). Build
  * rolls the d6 encounter type for that difficulty, fits it to the party's
@@ -49,27 +49,14 @@ const last = { players: null, difficulty: "standard", categories: [] };
 /* -------------------------------------------- */
 
 export function registerEncounters() {
-  Hooks.on("getSceneControlButtons", addBuilderButton);
   Hooks.on("renderChatMessageHTML", addEncounterCardListeners);
 }
 
-/** The Dark Master's Build encounter button in the token controls. */
-function addBuilderButton(controls) {
-  const tools = controls.tokens?.tools;
-  if (!tools || !game.user.isGM) return;
-  tools.varBorgEncounter = {
-    name: "varBorgEncounter",
-    title: "VARBORG.Encounter.Open",
-    icon: "fa-solid fa-skull-crossbones",
-    order: Object.keys(tools).length,
-    button: true,
-    visible: true,
-    onChange: () => {
-      const app = foundry.applications.instances.get(EncounterBuilder.DEFAULT_OPTIONS.id);
-      if (app) app.close();
-      else new EncounterBuilder().render({ force: true });
-    }
-  };
+/** Open the encounter builder, or close it if it is open (from the Dark Master tools). */
+export function toggleEncounterBuilder() {
+  const app = foundry.applications.instances.get(EncounterBuilder.DEFAULT_OPTIONS.id);
+  if (app) app.close();
+  else new EncounterBuilder().render({ force: true });
 }
 
 /* -------------------------------------------- */

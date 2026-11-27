@@ -66,3 +66,31 @@ export function removeCells(keys, less) {
   const gone = new Set(less);
   return keys.filter(key => !gone.has(key));
 }
+
+/**
+ * The squares a painted Region covers now, from its shapes, on a square grid
+ * (row i = y / square height, column j = x / square width): every rectangle
+ * on whole squares (as the painter makes them, and as they are after the
+ * Region is dragged with snapping), less those in hole rectangles. Null when a
+ * shape is not such a rectangle (it was reshaped by hand): the painter's
+ * record of squares no longer fits, and the shape itself is used.
+ */
+export function squareCellsOf(shapes, sizeX, sizeY) {
+  const whole = (value, size) => Math.abs((value / size) - Math.round(value / size)) < 1e-6;
+  const filled = [], holes = new Set();
+  for (const shape of shapes ?? []) {
+    if (shape?.type !== "rectangle" || (shape.rotation ?? 0) !== 0) return null;
+    const { x, y, width, height } = shape;
+    if (![x, width].every(value => whole(value, sizeX)) || ![y, height].every(value => whole(value, sizeY))) return null;
+    if (width <= 0 || height <= 0) return null;
+    const i0 = Math.round(y / sizeY), j0 = Math.round(x / sizeX);
+    for (let i = i0; i < i0 + Math.round(height / sizeY); i++) {
+      for (let j = j0; j < j0 + Math.round(width / sizeX); j++) {
+        const key = cellKey({ i, j });
+        if (shape.hole) holes.add(key);
+        else filled.push(key);
+      }
+    }
+  }
+  return [...new Set(filled)].filter(key => !holes.has(key));
+}

@@ -33,6 +33,7 @@ import { withDamagedBy } from "./rules/foe-hooks.mjs";
 import { resistedDamage } from "./rules/item-effects.mjs";
 import { VB_DIALOG_CLASSES } from "./dialog.mjs";
 import { postSmallCard } from "./chat-card.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -172,7 +173,7 @@ export async function tickPersistentDamage(actor) {
   for (const { type, formula, effect } of effects) {
     await tickOne(actor, type, formula, effect);
   }
-  if (effects.length && actor.type === "foe" && actor.system.hp.value === 0) await markDefeated(actor);
+  if (effects.length && fightsAsFoe(actor) && actor.system.hp.value === 0) await markDefeated(actor);
 }
 
 /** One effect deals its damage, and for a foe the d20 says whether it ends. */
@@ -194,12 +195,12 @@ async function tickOne(actor, type, formula, effect) {
   // At 0 HP a character gains a wound; fire and bleeding suggest their column of the Table of Agony.
   // A foe remembers the damage types it took since its last turn (Regeneration, GAPS 238).
   const changes = { "system.hp.value": to };
-  if (actor.type === "foe") changes[`flags.var-borg.${DAMAGED_BY_FLAG}`] = withDamagedBy(actor.getFlag("var-borg", DAMAGED_BY_FLAG), type, from - to);
+  if (fightsAsFoe(actor)) changes[`flags.var-borg.${DAMAGED_BY_FLAG}`] = withDamagedBy(actor.getFlag("var-borg", DAMAGED_BY_FLAG), type, from - to);
   await actor.update(changes, { [AGONY_TYPE_OPTION]: agonyTypeForPersistent(type) });
 
   let foeLine = null;
   let ends = false;
-  const isFoe = actor.type === "foe";
+  const isFoe = fightsAsFoe(actor);
   if (isFoe && actor.system.mook) {
     foeLine = i18n.localize("VARBORG.Persistent.MookFails");
   } else if (isFoe) {

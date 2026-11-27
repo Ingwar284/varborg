@@ -87,7 +87,7 @@ class EquipmentSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Gear and containers are carried, never equipped.
     context.canEquip = "equipped" in this.document.system;
     // A foe's or minion's attack has no price, traits or expendable die, and is not carried.
-    context.forFoe = ["foe", "minion"].includes(this.document.actor?.type);
+    context.forFoe = ["foe", "npc", "minion"].includes(this.document.actor?.type);
     // How the item is worn (GAPS 287): the Equipment tab's slots.
     context.wornAsChoices = Object.fromEntries(WORN_AS_CHOICES.map(key => [key, `VARBORG.Equipment.WornAs.${key || "none"}`]));
     return Object.assign(context, effectsContext(this.document));
@@ -114,7 +114,7 @@ export class WeaponSheet extends EquipmentSheet {
   /** Only a weapon that can be thrown (a grenade) has an area; a foe's attack never does. */
   get showsArea() {
     const system = this.document.system;
-    return !["foe", "minion"].includes(this.document.actor?.type) && (system.kind === "throw" || system.thrown > 0);
+    return !["foe", "npc", "minion"].includes(this.document.actor?.type) && (system.kind === "throw" || system.thrown > 0);
   }
 
   /** @override */
@@ -230,7 +230,7 @@ export class FeatSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     Object.assign(context, belongingContext(this.document.system));
     // Foes, minions and vehicles never improve, so their passives can't be
     // gained through Improving; nor can difficulty feats (rules 4.6).
-    context.canImprove = !["foe", "minion", "vehicle"].includes(this.document.actor?.type) && canBeImproving(this.document.system.source);
+    context.canImprove = !["foe", "npc", "minion", "vehicle"].includes(this.document.actor?.type) && canBeImproving(this.document.system.source);
     context.frequencies = FREQUENCY_LABELS;
     return Object.assign(context, effectsContext(this.document));
   }

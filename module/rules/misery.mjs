@@ -125,9 +125,11 @@ export function miseryAfterDawn(state, results) {
  * - Omen (new), travel 11-12: roll the newest Misery's d6 (a result
  *   already started is rolled again) and start that omen at stage 1. If
  *   all six have started, a live omen picked by a roll moves one stage on.
- * - The next Misery is due once any omen of the newest Misery has reached
- *   the stage set by "Omens before the next Misery" (1 to 6). The next
- *   Omen (new) then brings it, with its first omen (rolled) at stage 1.
+ * - The next Misery is due once as many omens of the newest Misery as
+ *   "Omens before the next Misery" (1 to 6) are complete (stage 6;
+ *   GAPS 349, changes GAPS 309). The next Omen (new) then brings it, with
+ *   its first omen (rolled) at stage 1. Older omens stay live and can
+ *   still move on.
  *   With no Misery yet, the first Omen (new) brings Misery I.
  * - When VI is due, the next Omen (new) brings VII and the world ends
  *   (GAPS 167, 306).
@@ -149,10 +151,10 @@ export const STAGES = 6;
 /** Every Misery has six omens (its d6 table). */
 export const OMENS_PER_MISERY = 6;
 
-/** The stage that makes the next Misery due when none is set. */
-export const DEFAULT_PER_MISERY = 4;
+/** How many complete omens make the next Misery due when none is set (GAPS 349). */
+export const DEFAULT_PER_MISERY = 2;
 
-/** The setting "Omens before the next Misery" made safe: 1 to 6. */
+/** The setting "Omens before the next Misery" (complete omens) made safe: 1 to 6. */
 export function cleanPerMisery(value) {
   const n = Number(value);
   return Number.isInteger(n) && n >= 1 && n <= STAGES ? n : DEFAULT_PER_MISERY;
@@ -202,12 +204,17 @@ export function newestLevel(track) {
   return clean.ended ? END_LEVEL : clean.miseries.length;
 }
 
-/** Whether the next Misery is due: none yet, or an omen of the newest has reached the set stage. */
+/** How many omens of the newest Misery are complete (stage 6). */
+export function completeCount(track) {
+  const newest = cleanTrack(track).miseries.at(-1);
+  return newest ? newest.omens.filter(omen => omen.stage >= STAGES).length : 0;
+}
+
+/** Whether the next Misery is due: none yet, or the set number of omens of the newest are complete (GAPS 349). */
 export function isDue(track, perMisery) {
   const clean = cleanTrack(track);
   if (clean.ended) return false;
-  const newest = clean.miseries.at(-1);
-  return !newest || newest.omens.some(omen => omen.stage >= cleanPerMisery(perMisery));
+  return !clean.miseries.length || completeCount(clean) >= cleanPerMisery(perMisery);
 }
 
 /** The d6 results of the newest Misery not started yet. */

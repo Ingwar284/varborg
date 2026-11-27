@@ -34,6 +34,7 @@ import { foeDamageAfterResists } from "../rules/resistance.mjs";
 import { withDamagedBy, isMoraleEffect, moraleEffectCounts, moraleAfterEffects } from "../rules/foe-hooks.mjs";
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
 import { withAnimation } from "../token-animations.mjs";
+import { fightsAsFoe } from "../rules/foe.mjs";
 
 const { renderTemplate } = foundry.applications.handlebars;
 const { DialogV2 } = foundry.applications.api;
@@ -269,7 +270,7 @@ function tokenGap(one, two, radius) {
 function moraleChanges(foe) {
   const own = sceneToken(foe);
   const others = own
-    ? canvas.tokens.placeables.filter(token => token !== own && token.actor?.type === "foe"
+    ? canvas.tokens.placeables.filter(token => token !== own && fightsAsFoe(token.actor)
       && token.actor.system.hp.value > 0 && !token.actor.statuses?.has(CONFIG.specialStatusEffects.DEFEATED))
     : [];
   const found = [];
@@ -305,7 +306,7 @@ function foeGroup(foe) {
     morale: actor.system.morale,
     mook: actor.system.mook
   });
-  const combatants = game.combat?.combatants.filter(c => c.actor?.type === "foe") ?? [];
+  const combatants = game.combat?.combatants.filter(c => fightsAsFoe(c.actor)) ?? [];
   if (!combatants.some(c => c.actor.uuid === foe.uuid)) return [facts(foe, false)];
   const group = new Map();
   for (const combatant of combatants) {
@@ -341,7 +342,7 @@ export function addMoraleCardListeners(message, html) {
     else inflict.addEventListener("click", async () => {
       // The foe targeted when the attack was rolled, or else the one targeted now.
       const stored = inflict.dataset.foeUuid ? await fromUuid(inflict.dataset.foeUuid) : null;
-      const foe = stored ?? [...game.user.targets].map(token => token.actor).find(actor => actor?.type === "foe");
+      const foe = stored ?? [...game.user.targets].map(token => token.actor).find(actor => fightsAsFoe(actor));
       if (!foe) {
         ui.notifications.warn(game.i18n.localize("VARBORG.FoeDamage.NoFoe"));
         return;

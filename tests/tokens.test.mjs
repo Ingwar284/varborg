@@ -78,6 +78,14 @@ test("chests: not linked, neutral, no bars", () => {
   assert.equal(c.bar1.attribute, null);
 });
 
+test("hazards: not linked, neutral, no bars, no vision", () => {
+  const h = TOKEN_DEFAULTS.hazard;
+  assert.equal(h.actorLink, false);
+  assert.equal(h.disposition, DISPOSITION.NEUTRAL);
+  assert.equal(h.displayBars, DISPLAY.NONE);
+  assert.equal(h.sight.enabled, false);
+});
+
 test("every token but a chest has vision, range 0 (sees only lit areas)", () => {
   for (const type of ["character", "foe", "minion", "vehicle"]) assert.deepEqual(TOKEN_DEFAULTS[type].sight, { enabled: true, range: 0 });
   assert.equal(TOKEN_DEFAULTS.chest.sight.enabled, false);

@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz009000000000",
+  "name": "Dart wall",
+  "type": "hazard",
+  "img": "icons/svg/poison.svg",
+  "prototypeToken": {
+    "name": "Dart wall",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/poison.svg"
+    }
+  },
+  "system": {
+    "description": "Rows of small holes in the walls, fed by spring tubes and set off by a pressure plate. The darts are tipped with a sticky black poison.",
+    "damage": {
+      "formula": "d4",
+      "type": "piercing",
+      "condition": "",
+      "lasts": {
+        "kind": "",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "d4",
+      "type": "poison"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 14
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 14,
+      "method": "Wedge the pressure plate, or stop the holes with wax."
+    },
+    "area": {
+      "shape": "square",
+      "size": 10
+    },
+    "frequency": "round",
+    "after": "stay",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

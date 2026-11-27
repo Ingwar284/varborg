@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz010000000000",
+  "name": "Collapsing ceiling",
+  "type": "hazard",
+  "img": "icons/svg/stoned.svg",
+  "prototypeToken": {
+    "name": "Collapsing ceiling",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/stoned.svg"
+    }
+  },
+  "system": {
+    "description": "Cracked beams and loose stone held up by habit. A tread on the wrong board brings it down. Dust trickles from the cracks.",
+    "damage": {
+      "formula": "3d6",
+      "type": "bludgeoning",
+      "condition": "prone",
+      "lasts": {
+        "kind": "",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 14
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 14
+    },
+    "disable": {
+      "ability": "strength",
+      "dr": 14,
+      "method": "Prop the beams before anyone crosses."
+    },
+    "area": {
+      "shape": "square",
+      "size": 10
+    },
+    "frequency": "once",
+    "after": "show",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

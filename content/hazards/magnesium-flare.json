@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz015000000000",
+  "name": "Magnesium flare",
+  "type": "hazard",
+  "img": "icons/svg/blind.svg",
+  "prototypeToken": {
+    "name": "Magnesium flare",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/blind.svg"
+    }
+  },
+  "system": {
+    "description": "A charge of flash powder under a tripwire. It goes off with a crack and a blinding white light that leaves the eyes swimming.",
+    "damage": {
+      "formula": "d4",
+      "type": "fire",
+      "condition": "blinded",
+      "lasts": {
+        "kind": "rounds",
+        "rounds": "d4"
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 14
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 12,
+      "method": "Pinch out the fuse."
+    },
+    "area": {
+      "shape": "circle",
+      "size": 10
+    },
+    "frequency": "once",
+    "after": "show",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

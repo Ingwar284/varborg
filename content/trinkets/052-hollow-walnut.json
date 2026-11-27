@@ -5,7 +5,7 @@
   "img": "icons/commodities/treasure/egg-ornate-green-gold.webp",
   "system": {
     "description": "<p>A hollow walnut shell holding a folded scrap that reads \"no\".</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 6,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,

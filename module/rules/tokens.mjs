@@ -12,11 +12,17 @@
  *   the HP bar always shown (step 42).
  * - Vehicles are neutral and linked to their actor, with the HP bar shown
  *   on hover (step 44).
+ * - NPCs (step 95) are neutral and linked to their actor (one affinity
+ *   wherever they appear, GAPS 344). Everyone sees the HP bar on hover,
+ *   as for a foe (step 95c).
  * - Chests are neutral and not linked, so each chest placed on a map holds
  *   its own items. They have no bars.
+ * - Hazards (step 96) are neutral and not linked, so each hazard placed on
+ *   a map remembers its own state. No bars and no vision; a hazard's token
+ *   is hidden from players when placed (module/hazards.mjs).
  * - A party (step 91) is friendly and linked, with no bars: one token that
  *   stands for the whole party on a map.
- * - Every token but a chest has vision (playtest feedback). Its range is 0:
+ * - Every token but a chest or hazard has vision (playtest feedback). Its range is 0:
  *   there is no darkvision in the rules, so a token sees only lit areas
  *   (rules 3.15).
  */
@@ -74,7 +80,25 @@ export const TOKEN_DEFAULTS = {
     bar2: { attribute: null },
     sight: { enabled: true, range: 0 }
   },
+  npc: {
+    actorLink: true,
+    disposition: DISPOSITION.NEUTRAL,
+    displayName: DISPLAY.HOVER,
+    displayBars: DISPLAY.HOVER,
+    bar1: { attribute: "hp" },
+    bar2: { attribute: null },
+    sight: { enabled: true, range: 0 }
+  },
   chest: {
+    actorLink: false,
+    disposition: DISPOSITION.NEUTRAL,
+    displayName: DISPLAY.HOVER,
+    displayBars: DISPLAY.NONE,
+    bar1: { attribute: null },
+    bar2: { attribute: null },
+    sight: { enabled: false }
+  },
+  hazard: {
     actorLink: false,
     disposition: DISPOSITION.NEUTRAL,
     displayName: DISPLAY.HOVER,

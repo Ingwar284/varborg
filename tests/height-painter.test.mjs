@@ -5,7 +5,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cellKey, cellRuns, heightHue, parseCellKey, addCells, removeCells } from "../module/rules/height-painter.mjs";
+import { cellKey, cellRuns, heightHue, parseCellKey, addCells, removeCells, squareCellsOf } from "../module/rules/height-painter.mjs";
 
 test("a square's key", () => {
   assert.equal(cellKey({ i: 3, j: -2 }), "3,-2");
@@ -38,4 +38,19 @@ test("a square's key reads back to its offset", () => {
 test("painting adds squares once; erasing takes them out", () => {
   assert.deepEqual(addCells(["0,0", "0,1"], ["0,1", "0,2"]), ["0,0", "0,1", "0,2"]);
   assert.deepEqual(removeCells(["0,0", "0,1", "0,2"], ["0,1", "5,5"]), ["0,0", "0,2"]);
+});
+
+test("squareCellsOf reads the squares of whole-square rectangles, less holes", () => {
+  const shapes = [
+    { type: "rectangle", x: 200, y: 100, width: 300, height: 100 },
+    { type: "rectangle", x: 200, y: 200, width: 100, height: 100 },
+    { type: "rectangle", x: 300, y: 100, width: 100, height: 100, hole: true }
+  ];
+  assert.deepEqual(squareCellsOf(shapes, 100, 100), ["1,2", "1,4", "2,2"]);
+});
+
+test("squareCellsOf gives null for a shape not on whole squares", () => {
+  assert.equal(squareCellsOf([{ type: "rectangle", x: 250, y: 100, width: 100, height: 100 }], 100, 100), null);
+  assert.equal(squareCellsOf([{ type: "polygon", points: [0, 0, 100, 0, 100, 100] }], 100, 100), null);
+  assert.equal(squareCellsOf([{ type: "rectangle", x: 200, y: 100, width: 100, height: 100, rotation: 45 }], 100, 100), null);
 });

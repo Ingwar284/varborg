@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz016000000000",
+  "name": "Thunder chimes",
+  "type": "hazard",
+  "img": "icons/svg/deaf.svg",
+  "prototypeToken": {
+    "name": "Thunder chimes",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/deaf.svg"
+    }
+  },
+  "system": {
+    "description": "Brass chimes on a wire, tuned by a gnome to ring loud enough to burst an ear. Everything nearby hears them.",
+    "damage": {
+      "formula": "d6",
+      "type": "sonic",
+      "condition": "deafened",
+      "lasts": {
+        "kind": "encounter",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 12
+    },
+    "defend": {
+      "ability": "toughness",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 12,
+      "method": "Muffle the chimes with cloth, one by one."
+    },
+    "area": {
+      "shape": "square",
+      "size": 10
+    },
+    "frequency": "round",
+    "after": "stay",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

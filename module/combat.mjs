@@ -45,6 +45,7 @@ import { heldWhileInside } from "./lasting.mjs";
 import { recordStudied } from "./field-journal.mjs";
 import { shuffleDecksAfterCombat } from "./cards.mjs";
 import { thirteenthAtEndOfTurn } from "./reading.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 const SYSTEM = "var-borg";
 
@@ -131,7 +132,7 @@ export class VarBorgCombat extends foundry.documents.Combat {
     if (actor) await endAdrenaline(actor);
     if (actor) await runItemHooks(actor, "turnStart");
     // A foe's "since its last turn" starts again (Regeneration, GAPS 238).
-    if (actor?.type === "foe" && actor.getFlag(SYSTEM, DAMAGED_BY_FLAG)?.length) await actor.unsetFlag(SYSTEM, DAMAGED_BY_FLAG);
+    if (fightsAsFoe(actor) && actor.getFlag(SYSTEM, DAMAGED_BY_FLAG)?.length) await actor.unsetFlag(SYSTEM, DAMAGED_BY_FLAG);
     // Auras of other creatures that reach this one (Primal Conduit, GAPS 207).
     await runAuras(this, combatant);
   }
@@ -164,7 +165,7 @@ export class VarBorgCombat extends foundry.documents.Combat {
     // Foes' passives at the start of each round, after the pools fill
     // (Cold Heart, Master Mechanism: step 52b, GAPS 238).
     if (game.user.isActiveGM) {
-      const foes = new Set(this.combatants.map(combatant => combatant.actor).filter(actor => actor?.type === "foe"));
+      const foes = new Set(this.combatants.map(combatant => combatant.actor).filter(actor => fightsAsFoe(actor)));
       for (const foe of foes) await runItemHooks(foe, "roundStart");
     }
   }

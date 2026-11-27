@@ -9,6 +9,9 @@
  *   (GAPS 158). So Morning starts fully light and Night fully dark, even
  *   when Next phase jumps the clock straight there (player feedback,
  *   19 November 2026; it was centred on 6 and 18 before).
+ * - On a day when no sun rises (the Misery's sunrise die, rules 1.5),
+ *   the scene stays at full night all day (GAPS 350), until a dawn with
+ *   a sun.
  * - The darkness is a look. Whether night counts as darkness for the rules
  *   (the In Darkness marker) is up to each scene's Global Illumination
  *   setting in Foundry, as for any scene.
@@ -25,8 +28,10 @@ const STEP = 100;
 /**
  * The scene darkness at a world time: 0 (day) to 1 (night).
  * @param {number} time  World time in seconds.
+ * @param {boolean} [sunless]  No sun rose today: full night all day (GAPS 350).
  */
-export function darknessAt(time) {
+export function darknessAt(time, sunless = false) {
+  if (sunless) return 1;
   const hour = dayFraction(time) * HOURS_PER_DAY;
   let darkness;
   if (hour < DAWN - TWILIGHT_HOURS) darkness = 1;

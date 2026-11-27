@@ -18,6 +18,7 @@ import { auraReaches } from "./rules/item-effects.mjs";
 import { itemHooks } from "./effects.mjs";
 import { isDead } from "./deaths-door.mjs";
 import { inflictDamage } from "./dice/morale.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 /** Who an aura's heal reaches: the players' side. */
 const ALLY_TYPES = ["character", "minion"];
@@ -47,13 +48,13 @@ export async function runAuras(combat, combatant) {
   const target = combatant.actor;
   if (!target || !game.user.isGM) return;
   const isAlly = ALLY_TYPES.includes(target.type);
-  const isFoe = target.type === "foe";
+  const isFoe = fightsAsFoe(target);
   if (!isAlly && !isFoe) return;
   for (const source of combat.combatants) {
     const owner = source.actor;
     if (!owner || source === combatant || owner === target) continue;
-    if (owner.type === "character" ? isDead(owner) : !(owner.type === "foe" && owner.system.hp.value > 0)) continue;
-    const hooks = owner.type === "foe"
+    if (owner.type === "character" ? isDead(owner) : !(fightsAsFoe(owner) && owner.system.hp.value > 0)) continue;
+    const hooks = fightsAsFoe(owner)
       // A foe's aura reaches the players' side (step 52b).
       ? (isAlly ? itemHooks(owner, "aura").filter(hook => ["reminder", "roll"].includes(hook.action)) : [])
       : itemHooks(owner, "aura").filter(hook => (isAlly ? hook.action === "auraHeal" : hook.action === "auraHurt"));

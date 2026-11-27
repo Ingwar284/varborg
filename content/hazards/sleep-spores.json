@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz014000000000",
+  "name": "Sleep spores",
+  "type": "hazard",
+  "img": "icons/svg/sleep.svg",
+  "prototypeToken": {
+    "name": "Sleep spores",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/sleep.svg"
+    }
+  },
+  "system": {
+    "description": "Pale fungus on the walls of a damp cellar. Brush it and it puffs out a cloud of spores that fogs the mind.",
+    "damage": {
+      "formula": "",
+      "type": "",
+      "condition": "stupefied",
+      "lasts": {
+        "kind": "rounds",
+        "rounds": "d4"
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 14
+    },
+    "defend": {
+      "ability": "toughness",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 12,
+      "method": "Burn the fungus, or cover it with wet sacking."
+    },
+    "area": {
+      "shape": "circle",
+      "size": 5
+    },
+    "frequency": "entry",
+    "after": "stay",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

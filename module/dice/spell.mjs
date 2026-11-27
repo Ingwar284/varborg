@@ -54,6 +54,7 @@ import {
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
 import { aimArea, keepArea } from "../areas.mjs";
 import { withAnimation } from "../token-animations.mjs";
+import { fightsAsFoe } from "../rules/foe.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -264,7 +265,7 @@ export async function castSpell(actor, spell, { prayer = null } = {}) {
   const pipNote = await spendPowerActions(turn, use);
 
   const damage = powerDamageDice(spell);
-  const foe = target?.type === "foe" ? target : null;
+  const foe = fightsAsFoe(target) ? target : null;
   const title = i18n.format("VARBORG.Power.CardTitle", { name: spell.name });
   const castingNotes = [
     !scroll && options.outsideList ? i18n.format("VARBORG.Spell.OutsideListNote", { list: spellListLabel }) : null,

@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz005000000000",
+  "name": "Scything blade",
+  "type": "hazard",
+  "img": "icons/svg/thrust.svg",
+  "prototypeToken": {
+    "name": "Scything blade",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/thrust.svg"
+    }
+  },
+  "system": {
+    "description": "A crescent blade on a pendulum, hidden in a slot in the wall and released by a loose flagstone. Fresh scratches mark the floor where it swings.",
+    "damage": {
+      "formula": "2d6",
+      "type": "slashing",
+      "condition": "",
+      "lasts": {
+        "kind": "",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 12
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 14
+    },
+    "disable": {
+      "ability": "strength",
+      "dr": 14,
+      "method": "Jam the pendulum's hinge with a spike or a crowbar."
+    },
+    "area": {
+      "shape": "square",
+      "size": 5
+    },
+    "frequency": "entry",
+    "after": "stay",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

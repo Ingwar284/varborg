@@ -24,6 +24,7 @@ import { addPersistentDamage, persistentEffects } from "./persistent.mjs";
 import { stepDownArmourDie } from "./rules/attack.mjs";
 import { removeSustainedAreas } from "./areas.mjs";
 import { withStudied, withoutStudied } from "./rules/item-effects.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 const SYSTEM = "var-borg";
 const QUERY = "var-borg.outcome";
@@ -64,7 +65,7 @@ export function outcomeInputs(actor, power) {
     source: `${actor.uuid}|${power.id}`,
     targets: [...game.user.targets].map(token => token.actor?.uuid).filter(Boolean),
     allyTargets: [...game.user.targets].map(token => token.actor).filter(other => ["character", "minion"].includes(other?.type)).map(other => other.uuid),
-    foeTargets: [...game.user.targets].map(token => token.actor).filter(other => other?.type === "foe").map(other => other.uuid),
+    foeTargets: [...game.user.targets].map(token => token.actor).filter(other => fightsAsFoe(other)).map(other => other.uuid),
     user: actor.uuid,
     // The dance partner named this encounter (GAPS 222), and the options chosen in the dialog (GAPS 224).
     partner: partnerOf(actor)?.uuid ?? "",
@@ -288,7 +289,7 @@ async function runOp51d(actor, op) {
       let amount = op.amount ?? 0;
       // Armour soaks it only when the entry says so; a hit still deals 1.
       if (entry.soaked && amount > 0) {
-        const die = actor.type === "foe" ? actor.system.armour : (await import("./dice/defence.mjs")).defenceModifiers(actor).soakDie;
+        const die = fightsAsFoe(actor) ? actor.system.armour : (await import("./dice/defence.mjs")).defenceModifiers(actor).soakDie;
         if (die) amount = Math.max(1, amount - (await new Roll(die).evaluate()).total);
       }
       const { killedByDamage } = await import("./deaths-door.mjs");
@@ -300,7 +301,7 @@ async function runOp51d(actor, op) {
       const saved = actor.system.hp.value;
       // A foe brought to 0 HP is defeated, as a weapon attack does it (GAPS 71; the step vehicles.mjs also uses).
       let defeatedCombatants = null;
-      if (actor.type === "foe" && saved === 0 && from > 0) {
+      if (fightsAsFoe(actor) && saved === 0 && from > 0) {
         defeatedCombatants = (game.combat?.combatants ?? []).filter(c => c.actor?.uuid === actor.uuid && !c.defeated).map(c => c.id);
         const { markDefeated } = await import("./dice/morale.mjs");
         await markDefeated(actor);
@@ -308,7 +309,7 @@ async function runOp51d(actor, op) {
       return { dealt: from - saved, defeated: defeatedCombatants !== null, defeatedCombatants: defeatedCombatants ?? [], line: noted(i18n.format("VARBORG.Outcome.Damaged", { name: actor.name, amount, from, to: saved }), entry.note) };
     }
     case "lowerArmour": {
-      if (actor.type !== "foe" || !actor.system.armour) return { line: "" };
+      if (!fightsAsFoe(actor) || !actor.system.armour) return { line: "" };
       const from = actor.system.armour;
       const to = stepDownArmourDie(from);
       if (!actor.getFlag(SYSTEM, "armourBefore")) await actor.setFlag(SYSTEM, "armourBefore", { combat: game.combat?.id ?? "", die: from });

@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz012000000000",
+  "name": "Acid drip",
+  "type": "hazard",
+  "img": "icons/svg/acid.svg",
+  "prototypeToken": {
+    "name": "Acid drip",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/acid.svg"
+    }
+  },
+  "system": {
+    "description": "A rusted vat in the floor above weeps acid through the boards. The floor below is pitted and stained yellow.",
+    "damage": {
+      "formula": "d6",
+      "type": "acid",
+      "condition": "",
+      "lasts": {
+        "kind": "",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "d4",
+      "type": "acid"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 14
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 12,
+      "method": "Plug the cracks in the vat with wax and rags."
+    },
+    "area": {
+      "shape": "square",
+      "size": 5
+    },
+    "frequency": "round",
+    "after": "stay",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

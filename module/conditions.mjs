@@ -23,6 +23,7 @@ import { sheetDeathsDoor, activateDeathsDoorControls } from "./deaths-door.mjs";
 import { conditionEffect } from "./timers.mjs";
 import { collectEffects, immuneConditions, immunityTo } from "./rules/item-effects.mjs";
 import { fatigueBlocked } from "./rules/resistance.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 const SYSTEM = "var-borg";
 
@@ -210,7 +211,7 @@ function sourceLine(source) {
  */
 export function conditionDetails(actor, id, effect = null) {
   const i18n = game.i18n;
-  const isFoe = actor.type === "foe";
+  const isFoe = fightsAsFoe(actor);
   const textKey = `VARBORG.Condition.${isFoe && FOE_LINE_CONDITIONS.includes(id) ? "FoeText" : "Text"}.${id}`;
   return {
     img: ICONS[id] ?? effect?.img ?? "",

@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz011000000000",
+  "name": "Gas leak",
+  "type": "hazard",
+  "img": "icons/svg/fire.svg",
+  "prototypeToken": {
+    "name": "Gas leak",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/fire.svg"
+    }
+  },
+  "system": {
+    "description": "A cracked gas main behind the plaster, filling the room with a sweet, heavy smell. Any spark or flame sets it roaring.",
+    "damage": {
+      "formula": "d6",
+      "type": "fire",
+      "condition": "",
+      "lasts": {
+        "kind": "",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "d4",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 12
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 12,
+      "method": "Find the valve and close it, or let it burn off from a safe distance."
+    },
+    "area": {
+      "shape": "square",
+      "size": 10
+    },
+    "frequency": "round",
+    "after": "stay",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

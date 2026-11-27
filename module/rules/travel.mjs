@@ -34,6 +34,7 @@
  */
 
 import { MODE, diceFormula } from "./test-roll.mjs";
+import { BUDGETS, DEFAULT_PARTY } from "./encounters.mjs";
 
 /** The travel methods and their speed, in hexes per phase. */
 export const METHODS = { trek: 1, gallop: 2, cruise: 3 };
@@ -56,8 +57,13 @@ export const ENCOUNTERS = [
   { upTo: 20, key: "hard" }
 ];
 
-/** Threat points of each encounter (Combat Tables, a party of four). */
-export const ENCOUNTER_POINTS = { easy: 3, standard: 4, hard: 6 };
+/**
+ * Threat points of each encounter (Combat Tables, a party of four), taken
+ * from the encounter budgets so they never drift apart (GAPS 352).
+ */
+export const ENCOUNTER_POINTS = Object.fromEntries(
+  ["easy", "standard", "hard"].map(key => [key, BUDGETS[DEFAULT_PARTY][key]])
+);
 
 /**
  * The d20 Travel hardship table, in order (1 to 20), with the place each

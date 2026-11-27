@@ -42,7 +42,7 @@ export class OngoingPanel extends HandlebarsApplicationMixin(ApplicationV2) {
   /** The creature shown: the selected token's, or else the user's character. Vehicles have no conditions. */
   static currentActor() {
     const actor = canvas?.tokens?.controlled?.[0]?.actor ?? game.user.character ?? null;
-    return ["character", "foe", "minion"].includes(actor?.type) ? actor : null;
+    return ["character", "foe", "npc", "minion"].includes(actor?.type) ? actor : null;
   }
 
   /** @override */

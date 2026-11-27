@@ -37,7 +37,7 @@
     "passengerSeats": 3,
     "cargoLimit": 8,
     "fuel": "A sack of coal runs it for 4 hours (expendable d6 for a day's travel). Out of coal, it stops.",
-    "price": 0,
+    "price": 150,
     "occupants": [],
     "driveBoon": false
   },

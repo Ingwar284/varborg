@@ -7,41 +7,39 @@
     <div class="foe-title">
       {{#if isGM}}
       <input class="actor-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'VARBORG.Sheet.Name'}}">
+      <label class="chest-silver-line">
+        <i class="fa-solid fa-coins"></i>
+        <span>{{localize "VARBORG.Chest.Silver"}}</span>
+        <input type="number" name="system.silver" value="{{silver}}" min="0" step="1">
+      </label>
       {{else}}
       <h1 class="actor-name">{{actor.name}}</h1>
+      <span class="chest-silver-line">
+        <i class="fa-solid fa-coins"></i>
+        {{localize "VARBORG.Chest.Silver"}}: <strong>{{localize "VARBORG.Chest.SilverAmount" silver=silver}}</strong>
+      </span>
       {{/if}}
     </div>
   </header>
 
-  <section class="details chest-silver">
-    {{#if isGM}}
-    <label>
-      <span>{{localize "VARBORG.Chest.Silver"}}</span>
-      <input type="number" name="system.silver" value="{{silver}}" min="0" step="1">
-    </label>
-    {{else}}
-    <span>{{localize "VARBORG.Chest.Silver"}}: {{localize "VARBORG.Chest.SilverAmount" silver=silver}}</span>
-    {{/if}}
-    {{#if silver}}
-    <div class="chest-silver-buttons">
-      {{#unless isGM}}
-      <button type="button" data-action="takeSilver"><i class="fa-solid fa-coins"></i> {{localize "VARBORG.Chest.TakeSilver"}}</button>
-      <button type="button" data-action="takeSomeSilver"><i class="fa-solid fa-hand-holding-dollar"></i> {{localize "VARBORG.Chest.TakeAmount"}}</button>
-      {{/unless}}
-      <button type="button" data-action="splitSilver" data-tooltip="{{localize 'VARBORG.Chest.SplitHint'}}"><i class="fa-solid fa-scale-balanced"></i> {{localize "VARBORG.Chest.SplitEvenly"}}</button>
-    </div>
-    {{/if}}
-  </section>
+  {{#if silver}}
+  <div class="chest-silver-buttons">
+    {{#unless isGM}}
+    <button type="button" data-action="takeSilver"><i class="fa-solid fa-coins"></i> {{localize "VARBORG.Chest.TakeSilver"}}</button>
+    <button type="button" data-action="takeSomeSilver"><i class="fa-solid fa-hand-holding-dollar"></i> {{localize "VARBORG.Chest.TakeAmount"}}</button>
+    {{/unless}}
+    <button type="button" data-action="splitSilver" data-tooltip="{{localize 'VARBORG.Chest.SplitHint'}}"><i class="fa-solid fa-scale-balanced"></i> {{localize "VARBORG.Chest.SplitEvenly"}}</button>
+  </div>
+  {{/if}}
 
-  <section class="inventory-section">
+  <section class="inventory-section chest-contents">
     <h2 data-tooltip="{{localize 'VARBORG.Chest.ContentsHint'}}">{{localize "VARBORG.Chest.Contents"}}</h2>
     <ul class="item-list">
       {{#each contents}}
       <li class="item-row draggable" data-item-id="{{item.id}}">
         <button type="button" class="item-icon" data-action="postItem" data-tooltip="{{localize 'VARBORG.Sheet.PostItem'}}" aria-label="{{localize 'VARBORG.Sheet.PostItem'}}"><img src="{{item.img}}" alt=""></button>
-        {{#if quantity}}<span class="item-summary">×{{quantity}}</span>{{/if}}
-        <span class="item-name">{{item.name}}</span>
-        <span class="item-summary">{{localize typeLabel}}</span>
+        <span class="item-name">{{item.name}}{{#if quantity}} <span class="chest-quantity">×{{quantity}}</span>{{/if}}</span>
+        <span class="chest-type">{{localize typeLabel}}</span>
         {{#if @root.isGM}}
         <button type="button" class="icon-button" data-action="editItem"
                 data-tooltip="{{localize 'VARBORG.Sheet.Equipment.Edit'}}" aria-label="{{localize 'VARBORG.Sheet.Equipment.Edit'}}">
@@ -51,6 +49,8 @@
                 data-tooltip="{{localize 'VARBORG.Sheet.Equipment.Delete'}}" aria-label="{{localize 'VARBORG.Sheet.Equipment.Delete'}}">
           <i class="fa-solid fa-trash"></i>
         </button>
+        {{else}}
+        <button type="button" class="chest-take" data-action="takeItem" data-tooltip="{{localize 'VARBORG.Chest.TakeItemHint'}}">{{localize "VARBORG.Chest.TakeItem"}}</button>
         {{/if}}
       </li>
       {{else}}

@@ -1,0 +1,118 @@
+<section class="var-borg-sheet foe-sheet hazard-sheet{{#if system.disabled}} is-disabled{{/if}}">
+  <header class="sheet-header">
+    <div class="portrait-frame">
+      <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+      {{> "systems/var-borg/templates/actor/portrait-cutout.hbs"}}
+    </div>
+    <div class="foe-title">
+      {{#if editable}}
+      <input class="actor-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'VARBORG.Sheet.Name'}}">
+      {{else}}
+      <h1 class="actor-name">{{actor.name}}</h1>
+      {{/if}}
+      <p class="hazard-summary">{{summary}}</p>
+      {{#if editable}}{{#unless system.disabled}}
+      <button type="button" class="hazard-disable" data-action="tryDisable" data-tooltip="{{localize 'VARBORG.Hazard.TryDisableHint'}}">
+        <i class="fa-solid fa-screwdriver-wrench"></i> {{localize "VARBORG.Hazard.TryDisable"}}
+      </button>
+      {{/unless}}{{/if}}
+    </div>
+  </header>
+
+  <section class="details">
+    {{#if editable}}
+    <label>
+      <span>{{localize "VARBORG.Hazard.Description"}}</span>
+      <textarea name="system.description" rows="4" placeholder="{{localize 'VARBORG.Hazard.DescriptionPlaceholder'}}">{{system.description}}</textarea>
+    </label>
+    {{else}}
+    <h2>{{localize "VARBORG.Hazard.Description"}}</h2>
+    <p class="npc-description">{{system.description}}</p>
+    {{/if}}
+  </section>
+
+  <h2 data-tooltip="{{localize 'VARBORG.Hazard.DamageHint'}}">{{localize "VARBORG.Hazard.Damage"}}</h2>
+  <section class="resources foe-stats hazard-stats">
+    <label class="resource">
+      <span>{{localize "VARBORG.Hazard.Dice"}}</span>
+      <input type="text" name="system.damage.formula" value="{{system.damage.formula}}" placeholder="d6" {{disabled readonly}}>
+    </label>
+    <label class="resource">
+      <span>{{localize "VARBORG.Hazard.DamageType"}}</span>
+      <select name="system.damage.type" {{disabled readonly}}>{{selectOptions damageTypes selected=system.damage.type localize=true}}</select>
+    </label>
+    <label class="resource" data-tooltip="{{localize 'VARBORG.Hazard.ConditionHint'}}">
+      <span>{{localize "VARBORG.Hazard.Condition"}}</span>
+      <select name="system.damage.condition" {{disabled readonly}}>{{selectOptions conditions selected=system.damage.condition localize=true}}</select>
+    </label>
+    {{#if system.damage.condition}}
+    <label class="resource" data-tooltip="{{localize 'VARBORG.Timer.FieldHint'}}">
+      <span>{{localize "VARBORG.Hazard.Lasts"}}</span>
+      <select name="system.damage.lasts.kind" {{disabled readonly}}>{{selectOptions timerKinds selected=system.damage.lasts.kind localize=true}}</select>
+    </label>
+    {{#if lastsValue}}
+    <label class="resource" data-tooltip="{{localize 'VARBORG.Timer.RoundsHint'}}">
+      <span>{{localize lastsValue}}</span>
+      <input type="text" name="system.damage.lasts.rounds" value="{{system.damage.lasts.rounds}}" placeholder="d4" {{disabled readonly}}>
+    </label>
+    {{/if}}
+    {{/if}}
+    <label class="resource" data-tooltip="{{localize 'VARBORG.Hazard.PersistentHint'}}">
+      <span>{{localize "VARBORG.Hazard.Persistent"}}</span>
+      <input type="text" name="system.persistent.formula" value="{{system.persistent.formula}}" placeholder="d4" {{disabled readonly}}>
+    </label>
+    {{#if system.persistent.formula}}
+    <label class="resource">
+      <span>{{localize "VARBORG.Hazard.PersistentType"}}</span>
+      <select name="system.persistent.type" {{disabled readonly}}>{{selectOptions persistentTypes selected=system.persistent.type localize=true}}</select>
+    </label>
+    {{/if}}
+  </section>
+
+  <h2 data-tooltip="{{localize 'VARBORG.Hazard.TestsHint'}}">{{localize "VARBORG.Hazard.Tests"}}</h2>
+  <section class="resources foe-stats hazard-stats">
+    {{#each tests}}
+    <div class="resource" data-tooltip="{{localize hint}}">
+      <span>{{localize label}}</span>
+      <select name="system.{{key}}.ability" aria-label="{{localize label}}: {{localize 'VARBORG.Hazard.Ability'}}" {{disabled @root.readonly}}>{{selectOptions @root.abilities selected=ability localize=true}}</select>
+      <select name="system.{{key}}.dr" aria-label="{{localize label}}: DR" {{disabled @root.readonly}}>{{selectOptions @root.drs selected=dr}}</select>
+    </div>
+    {{/each}}
+  </section>
+  <section class="details">
+    <label>
+      <span>{{localize "VARBORG.Hazard.Method"}}</span>
+      <input type="text" name="system.disable.method" value="{{system.disable.method}}" placeholder="{{localize 'VARBORG.Hazard.MethodPlaceholder'}}" {{disabled readonly}}>
+    </label>
+  </section>
+
+  <h2 data-tooltip="{{localize 'VARBORG.Hazard.TriggerHint'}}">{{localize "VARBORG.Hazard.Trigger"}}</h2>
+  <section class="resources foe-stats hazard-stats">
+    <label class="resource">
+      <span>{{localize "VARBORG.Hazard.Shape"}}</span>
+      <select name="system.area.shape" {{disabled readonly}}>{{selectOptions shapes selected=system.area.shape localize=true}}</select>
+    </label>
+    <label class="resource" data-tooltip="{{localize 'VARBORG.Hazard.SizeHint'}}">
+      <span>{{localize "VARBORG.Hazard.Size"}}</span>
+      <input type="number" name="system.area.size" value="{{system.area.size}}" min="5" step="5" {{disabled readonly}}>
+    </label>
+    <label class="resource">
+      <span>{{localize "VARBORG.Hazard.Frequency"}}</span>
+      <select name="system.frequency" {{disabled readonly}}>{{selectOptions frequencies selected=system.frequency localize=true}}</select>
+    </label>
+    <label class="resource">
+      <span>{{localize "VARBORG.Hazard.After"}}</span>
+      <select name="system.after" {{disabled readonly}}>{{selectOptions afters selected=system.after localize=true}}</select>
+    </label>
+  </section>
+  <section class="details hazard-flags">
+    <label class="checkbox" data-tooltip="{{localize 'VARBORG.Hazard.FoesKnowHint'}}">
+      <input type="checkbox" name="system.foesKnow" {{checked system.foesKnow}} {{disabled readonly}}>
+      <span>{{localize "VARBORG.Hazard.FoesKnow"}}</span>
+    </label>
+    <label class="checkbox" data-tooltip="{{localize 'VARBORG.Hazard.DisabledHint'}}">
+      <input type="checkbox" name="system.disabled" {{checked system.disabled}} {{disabled readonly}}>
+      <span>{{localize "VARBORG.Hazard.Disabled"}}</span>
+    </label>
+  </section>
+</section>

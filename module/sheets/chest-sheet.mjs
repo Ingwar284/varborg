@@ -8,21 +8,25 @@
  * sidebar or a compendium. The Dark Master also has a gem button in the
  * title bar that rolls treasure into the chest (module/treasure.mjs).
  * Players take the chest's silver with the Take the silver button, or part
- * of it with Take an amount; anyone
- * can share it with Split evenly.
+ * of it with Take an amount, and an item with its Take button; anyone
+ * can share the silver with Split evenly.
  */
 
 import { onPostItem } from "../item-chat.mjs";
 import { canCutOut, cutOutTokenAction } from "../cutout-dialog.mjs";
 import { activatePortraitDrag } from "../portrait-drag.mjs";
 import { canHold } from "../rules/chests.mjs";
-import { splitChestSilver, takeSilver, takeSomeSilver } from "../chests.mjs";
+import { splitChestSilver, takeItem, takeSilver, takeSomeSilver } from "../chests.mjs";
 import { openTreasureDialog } from "../treasure.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
 const TEMPLATES = "systems/var-borg/templates/actor";
+
+/** The buttons a player may use on a chest they do not own. */
+const PLAYER_BUTTONS = ["takeSilver", "takeSomeSilver", "splitSilver", "takeItem", "postItem"]
+  .map(action => `button[data-action="${action}"]`).join(", ");
 
 export default class ChestSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
@@ -40,6 +44,7 @@ export default class ChestSheet extends HandlebarsApplicationMixin(ActorSheetV2)
       rollTreasure: ChestSheet.#onRollTreasure,
       takeSilver: ChestSheet.#onTakeSilver,
       takeSomeSilver: ChestSheet.#onTakeSomeSilver,
+      takeItem: ChestSheet.#onTakeItem,
       splitSilver: ChestSheet.#onSplitSilver
     }
   };
@@ -55,6 +60,18 @@ export default class ChestSheet extends HandlebarsApplicationMixin(ActorSheetV2)
     activatePortraitDrag(this);
   }
 
+  /**
+   * Players do not own the chest, so Foundry greys out every button on it.
+   * The buttons a player may use stay live: the Dark Master's Foundry makes
+   * the change for them (module/chests.mjs).
+   * @override
+   */
+  _toggleDisabled(disabled) {
+    super._toggleDisabled(disabled);
+    if (!disabled) return;
+    for (const button of this.element.querySelectorAll(PLAYER_BUTTONS)) button.disabled = false;
+  }
+
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const actor = this.document;
@@ -67,7 +84,7 @@ export default class ChestSheet extends HandlebarsApplicationMixin(ActorSheetV2)
       .map(item => ({
         item,
         typeLabel: `TYPES.Item.${item.type}`,
-        quantity: item.type === "gear" ? item.system.quantity : null
+        quantity: item.system.quantity > 1 ? item.system.quantity : null
       }));
     context.canCutOut = this.isEditable && canCutOut(this.actor);
     return context;
@@ -145,6 +162,11 @@ export default class ChestSheet extends HandlebarsApplicationMixin(ActorSheetV2)
   /** A player takes an amount of the chest's silver, asked in a dialog. */
   static #onTakeSomeSilver(event, button) {
     takeSomeSilver(this.document);
+  }
+
+  /** A player's Take button on an item: it goes to their token next to the chest. */
+  static #onTakeItem(event, button) {
+    takeItem(this.document, this.#itemFor(button));
   }
 
   /** Split evenly: the silver goes to the characters of the players logged in. */

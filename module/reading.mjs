@@ -26,6 +26,7 @@ import { settleOutcomes } from "./outcomes.mjs";
 import {
   arcanaStacks, drawReadingCards, drawFreshCards, turnArcanaCard, reshuffleArcana, thirteenthIntoHand
 } from "./arcana-cards.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 const SYSTEM = "var-borg";
 const FLAG = "reading";
@@ -164,7 +165,7 @@ async function giveEntries(actor, target, { entries, buffs = [], name }) {
     inputs: { outcomes: {
       entries, buffEffects: buffs, name, morph: false, sustained: false,
       source: `${actor.uuid}|reading`, targets: [target.uuid],
-      allyTargets: [], foeTargets: target.type === "foe" ? [target.uuid] : [],
+      allyTargets: [], foeTargets: fightsAsFoe(target) ? [target.uuid] : [],
       user: actor.uuid, partner: "", chosen: []
     } },
     applied: {}
@@ -239,7 +240,7 @@ export async function reverseReadingCard(actor, index) {
   const i18n = game.i18n;
   const reading = readingOf(actor);
   if (!canTurn(reading, index)) return;
-  const foe = targetedOthers(actor).find(other => other.type === "foe");
+  const foe = targetedOthers(actor).find(other => fightsAsFoe(other));
   if (!foe) return void ui.notifications.warn(i18n.localize("VARBORG.Arcana.ReverseNoFoe"));
   const spent = await spendTurn(actor);
   if (!spent.ok) return;
@@ -398,7 +399,7 @@ export async function cartomancerPower(actor, kind, tier) {
     }
   }
   if (kind === "thirteenth") {
-    const foe = targets.find(other => other.type === "foe");
+    const foe = targets.find(other => fightsAsFoe(other));
     if (hit && foe) {
       await actor.setFlag(SYSTEM, "thirteenthDoom", { uuid: foe.uuid, combat: game.combat?.id ?? "" });
       lines.push(i18n.format("VARBORG.Arcana.Doomed", { name: foe.name }));
@@ -417,7 +418,7 @@ export async function cartomancerPower(actor, kind, tier) {
  * @param {Combat} combat
  */
 export async function thirteenthAtEndOfTurn(foe, combat) {
-  if (!foe || foe.type !== "foe" || !game.user.isActiveGM) return;
+  if (!foe || !fightsAsFoe(foe) || !game.user.isActiveGM) return;
   const marked = combat.combatants.map(combatant => combatant.actor).filter(Boolean).some(actor => {
     const doom = actor.getFlag(SYSTEM, "thirteenthDoom");
     return doom?.uuid === foe.uuid && doom.combat === combat.id;

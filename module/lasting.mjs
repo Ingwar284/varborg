@@ -26,6 +26,7 @@ import { inflictDamage } from "./dice/morale.mjs";
 import { addPersistentDamage } from "./persistent.mjs";
 import { rollAbilityTest } from "./dice/ability-test.mjs";
 import { isClaimed, claimOnce } from "./card-once.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 /** The Defend against a lasting area's persistent damage: Agility DR12, as for lasting damage (GAPS 284, 316). */
 const PERSISTENT_DEFEND_DR = 12;
@@ -292,16 +293,17 @@ async function applyEffect(behavior, token, effect) {
     return true;
   }
   // Damage: a foe takes it with Inflict damage (its armour soaks); a
-  // character or minion defends at Agility DR12 (GAPS 284).
+  // character or minion defends at Agility DR12: Triumph none, Success
+  // half, Failure full, Ruin double (GAPS 284; rules 3, Defending against areas).
   const type = effect.damageType || behavior.damageType || "";
-  if (actor.type === "foe") {
+  if (fightsAsFoe(actor)) {
     await inflictDamage(actor, roll.total, actor.system.armour ?? "", name, type, ["area"]);
     return true;
   }
   if (!["character", "minion"].includes(actor.type)) return false;
   const userActor = behavior.userUuid ? fromUuidSync(behavior.userUuid) : null;
   const button = `<button type="button" data-action="areaDefend" data-actor-uuid="${actor.uuid}" data-damage="${roll.total}" data-name="${esc(name)}"`
-    + ` data-caster-uuid="${userActor?.uuid ?? ""}" data-damage-type="${type}">`
+    + ` data-caster-uuid="${userActor?.uuid ?? ""}" data-damage-type="${type}" data-half-on-success="true">`
     + `<i class="fa-solid fa-shield-halved"></i> ${esc(i18n.format("VARBORG.Area.DefendAs", { name: actor.name, damage: roll.total }))}</button>`;
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),

@@ -125,12 +125,19 @@ export function shieldCover(shield, raised) {
 
 /**
  * What the defence's outcome does (rules 3.4).
+ * Against an area (a lingering area or a grenade, GAPS 284; a hazard,
+ * GAPS 347) a Success takes half instead of missing (rules 3, Defending
+ * against areas).
  * @param {string} tier  "triumph", "success", "failure" or "ruin".
+ * @param {object} [options]
+ * @param {boolean} [options.halfOnSuccess]  A Success takes half (an area).
  */
-export function defenceOutcome(tier) {
+export function defenceOutcome(tier, { halfOnSuccess = false } = {}) {
   switch (tier) {
     case "triumph": return { hit: false, multiplier: 0, lowerArmour: false };
-    case "success": return { hit: false, multiplier: 0, lowerArmour: false };
+    case "success": return halfOnSuccess
+      ? { hit: true, multiplier: 0.5, lowerArmour: false }
+      : { hit: false, multiplier: 0, lowerArmour: false };
     case "failure": return { hit: true, multiplier: 1, lowerArmour: false };
     case "ruin": return { hit: true, multiplier: 2, lowerArmour: true };
   }
@@ -143,15 +150,21 @@ export function defenceOutcome(tier) {
  * @param {number} rolled  The attack's damage roll.
  * @param {string} tier    The defence's result.
  * @param {number} soak    The armour's soak roll (0 without armour).
+ * @param {object} [options]  As defenceOutcome: halfOnSuccess for an area.
+ *   Half rounds down, and still deals at least 1, as gloom areas do
+ *   (GAPS 122–128); an area with no damage (a hazard that only gives a
+ *   condition) deals none.
  * @returns {{before: number, taken: number}}  Damage before and after soak.
  */
-export function damageTaken(rolled, tier, soak = 0) {
+export function damageTaken(rolled, tier, soak = 0, options = {}) {
   for (const [name, value] of [["Damage", rolled], ["Soak", soak]]) {
     if (!Number.isInteger(value) || value < 0) throw new RangeError(`${name} must be a whole number of 0 or more, got ${value}`);
   }
-  const outcome = defenceOutcome(tier);
+  const outcome = defenceOutcome(tier, options);
   if (!outcome.hit) return { before: 0, taken: 0 };
-  const before = rolled * outcome.multiplier;
+  const before = Math.floor(rolled * outcome.multiplier);
+  // An area with no damage (a hazard that only gives a condition).
+  if (rolled === 0 && options.halfOnSuccess) return { before: 0, taken: 0 };
   return { before, taken: Math.max(MINIMUM_DAMAGE, before - soak) };
 }
 

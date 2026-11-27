@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz008000000000",
+  "name": "Razor wire",
+  "type": "hazard",
+  "img": "icons/svg/net.svg",
+  "prototypeToken": {
+    "name": "Razor wire",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/net.svg"
+    }
+  },
+  "system": {
+    "description": "Fine wire strung across a dark passage at throat or shin height. It does not snap; it cuts.",
+    "damage": {
+      "formula": "d6",
+      "type": "slashing",
+      "condition": "",
+      "lasts": {
+        "kind": "",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "d4",
+      "type": "bleed"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 16
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 10,
+      "method": "Find the anchors and cut the wire there."
+    },
+    "area": {
+      "shape": "line",
+      "size": 15
+    },
+    "frequency": "entry",
+    "after": "show",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

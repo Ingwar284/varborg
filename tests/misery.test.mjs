@@ -9,7 +9,7 @@ import {
   NUMERALS, LIGHT_DICE, SUNRISE_DICE, END_LEVEL, numeral, sunriseDie, isEnd,
   cleanMisery, afterLightDie, miseryAfterDawn,
   cleanPerMisery, cleanTrack, newestLevel, liveOmens, isDue, unstartedResults, stageOf, newOmenOutcome, ongoingOutcome,
-  bringNext, startOmen, advanceOmen, miseryFromTrack
+  bringNext, startOmen, advanceOmen, miseryFromTrack, completeCount
 } from "../module/rules/misery.mjs";
 
 test("the dice match rules 1.5", () => {
@@ -77,12 +77,12 @@ test("at VI a 1 on the light die ends the world; nothing is rolled after", () =>
 
 /* Omens of Misery (GAPS 307, 309) */
 
-test("omens before the next Misery: 1 to 6, else 4", () => {
+test("omens before the next Misery: 1 to 6, else 2", () => {
   assert.equal(cleanPerMisery(1), 1);
   assert.equal(cleanPerMisery("6"), 6);
-  assert.equal(cleanPerMisery(0), 4);
-  assert.equal(cleanPerMisery(7), 4);
-  assert.equal(cleanPerMisery("x"), 4);
+  assert.equal(cleanPerMisery(0), 2);
+  assert.equal(cleanPerMisery(7), 2);
+  assert.equal(cleanPerMisery("x"), 2);
 });
 
 test("a new world has no Misery: the first Omen (new) brings Misery I", () => {
@@ -138,16 +138,34 @@ test("with all six omens started, Omen (new) moves a live omen instead", () => {
   assert.deepEqual(outcome.choices.map(c => c.result), [1, 2, 3, 4, 5, 6]);
 });
 
-test("the next Misery is due once an omen of the newest reaches the set stage", () => {
-  for (const per of [1, 4, 6]) {
+test("the next Misery is due once the set number of omens of the newest are complete (GAPS 349)", () => {
+  const complete = (track, result) => {
+    for (let i = 0; i < 6; i++) track = advanceOmen(track, 1, result);
+    return track;
+  };
+  for (const per of [1, 2, 6]) {
     let track = bringNext(undefined, 1);
-    for (let stage = 1; stage < per; stage++) {
-      assert.equal(isDue(track, per), false, `per ${per}, stage ${stage}`);
-      track = advanceOmen(track, 1, 1);
+    for (let r = 2; r <= 6; r++) track = startOmen(track, r);
+    for (let result = 1; result <= per; result++) {
+      assert.equal(isDue(track, per), false, `per ${per}, ${result - 1} complete`);
+      assert.equal(completeCount(track), result - 1);
+      track = complete(track, result);
     }
     assert.equal(isDue(track, per), true);
     assert.deepEqual(newOmenOutcome(track, per), { kind: "comes", level: 2 });
   }
+});
+
+test("the designer's example: set to 2, I:1, I:3 and I:5 begun; II is due once I:1 and I:3 are complete", () => {
+  const track = { miseries: [{ omens: [{ result: 1, stage: 6 }, { result: 3, stage: 5 }, { result: 5, stage: 4 }] }] };
+  // A single omen at stage 6 is not enough with the setting on 2.
+  assert.equal(isDue(track, 2), false);
+  assert.equal(newOmenOutcome(track, 2).kind, "start");
+  const after = advanceOmen(track, 1, 3);
+  assert.equal(isDue(after, 2), true);
+  assert.deepEqual(newOmenOutcome(after, 2), { kind: "comes", level: 2 });
+  // I:5 is still live and can move on after II comes.
+  assert.deepEqual(liveOmens(bringNext(after, 4)), [{ level: 1, result: 5 }, { level: 2, result: 4 }]);
 });
 
 test("Omen (ongoing) can move any live omen of any Misery, never past stage 6", () => {
@@ -162,8 +180,9 @@ test("Omen (ongoing) can move any live omen of any Misery, never past stage 6", 
 });
 
 test("after VI the next Omen (new) brings VII: the world ends and nothing moves after", () => {
-  const six = { miseries: [1, 2, 3, 4, 5, 6].map(result => ({ omens: [{ result, stage: 2 }] })) };
-  assert.deepEqual(newOmenOutcome(six, 2), { kind: "ends" });
+  const six = { miseries: [1, 2, 3, 4, 5, 6].map(result => ({ omens: [{ result, stage: 6 }] })) };
+  assert.deepEqual(newOmenOutcome(six, 2).kind, "start");
+  assert.deepEqual(newOmenOutcome(six, 1), { kind: "ends" });
   const end = bringNext(six);
   assert.equal(end.ended, true);
   assert.equal(newestLevel(end), 7);

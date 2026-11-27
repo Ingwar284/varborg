@@ -24,6 +24,7 @@
  */
 
 import { ABILITIES } from "./abilities.mjs";
+import { fightsAsFoe } from "./foe.mjs";
 
 /**
  * The tokens an area power or spell reaches (GAPS 141, 218): with two or
@@ -37,7 +38,7 @@ import { ABILITIES } from "./abilities.mjs";
  */
 export function areaTargets(targets, userUuid) {
   const list = (targets ?? []).filter(target => target && target.uuid !== userUuid);
-  const foes = list.filter(target => target.type === "foe").map(({ uuid, name, armour }) => ({ uuid, name, armour: armour ?? "" }));
+  const foes = list.filter(target => fightsAsFoe(target)).map(({ uuid, name, armour }) => ({ uuid, name, armour: armour ?? "" }));
   const defenders = list.filter(target => ["character", "minion"].includes(target.type)).map(({ uuid, name }) => ({ uuid, name }));
   return foes.length + defenders.length >= 2 ? { foes, defenders } : null;
 }

@@ -5,7 +5,7 @@
   "img": "icons/sundries/misc/admission-ticket-grey.webp",
   "system": {
     "description": "<p>A ticket to a play at the Seven Visages, for a performance forty years ago.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 1,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,

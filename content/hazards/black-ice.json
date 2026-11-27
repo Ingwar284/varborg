@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz018000000000",
+  "name": "Black ice",
+  "type": "hazard",
+  "img": "icons/svg/ice-aura.svg",
+  "prototypeToken": {
+    "name": "Black ice",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/ice-aura.svg"
+    }
+  },
+  "system": {
+    "description": "A glaze of ice on the cobbles, a stair or a roof, invisible in the dark.",
+    "damage": {
+      "formula": "d4",
+      "type": "bludgeoning",
+      "condition": "prone",
+      "lasts": {
+        "kind": "",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 10
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 6,
+      "method": "Scatter ash, grit or salt on it."
+    },
+    "area": {
+      "shape": "square",
+      "size": 10
+    },
+    "frequency": "entry",
+    "after": "show",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

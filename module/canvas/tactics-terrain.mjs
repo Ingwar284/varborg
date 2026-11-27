@@ -18,7 +18,7 @@
  */
 
 import { tacticsViewOn, heightScale } from "./tactics-view.mjs";
-import { screenUp, liftFor, cliffFaces, uniqueEdges, hatchLines, toScreen, depthKey, facesViewer, SORT_NUDGE } from "../rules/tactics-view.mjs";
+import { screenUp, liftFor, cliffFaces, uniqueEdges, hatchLines, toScreen, depthKey, facesViewer, SORT_NUDGE, polygonArea, groundSpotUnder, pointUnderLift } from "../rules/tactics-view.mjs";
 import { cellKey, parseCellKey } from "../rules/height-painter.mjs";
 import { shadeColour, wallPattern, CLIFF_STYLES } from "../rules/tactics-walls.mjs";
 
@@ -58,7 +58,7 @@ function drawCliffPattern(graphics, style, a, b, low, high) {
   }
   graphics.lineStyle(0);
 }
-import { terrainHeight, raisedRegionsOf, groundHeightAt, surroundingHeight, levelFloor } from "../terrain-elevation.mjs";
+import { terrainHeight, raisedRegionsOf, groundHeightAt, surroundingHeight, levelFloor, pointInside, regionArea } from "../terrain-elevation.mjs";
 
 /** Colours used when the scene has no map picture. */
 const PLAIN_TOP = 0x6a6458;
@@ -86,6 +86,31 @@ let groundPatches = [];
 /** The patches of raised or sunken ground drawn now (for light and sight, module/canvas/tactics-walls.mjs). */
 export function raisedGroundPatches() {
   return groundPatches;
+}
+
+/**
+ * The tops of raised and sunken Regions drawn now: their outlines (and holes)
+ * on the flat map, how far their top is drawn up (or down) the screen, how far
+ * the ground around them is (`baseLift`), and whether they are raised. Sight
+ * and light are cut to these outlines and lifted, so their edges on raised
+ * ground follow the real edge of what is seen instead of stepping square by
+ * square; the flat sight where a block is drawn on screen is taken away.
+ * @type {Array<{outlines: number[][], holes: number[][], lift: {x: number, y: number}, baseLift: {x: number, y: number}, raised: boolean}>}
+ */
+let raisedTopList = [];
+
+/** The raised and sunken tops drawn now. */
+export function raisedTops() {
+  return raisedTopList;
+}
+
+/** Remember a Region's top for sight and light, with the lift of the ground around it. */
+function rememberTop(nodes, lift, baseLift, raised) {
+  const outlines = nodes.filter(node => !node.isHole && node.points?.length >= 6).map(node => [...node.points]);
+  const holes = nodes.filter(node => node.isHole && node.points?.length >= 6).map(node => [...node.points]);
+  if (outlines.length && ((lift.x !== baseLift.x) || (lift.y !== baseLift.y))) {
+    raisedTopList.push({ outlines, holes, lift, baseLift, raised });
+  }
 }
 
 /** A hand-drawn Region with more squares than this is drawn whole instead of square by square. */
@@ -130,6 +155,19 @@ export function liftOffset(height) {
   return { x: up.x * lift, y: up.y * lift };
 }
 
+/**
+ * The map spot whose ground is drawn under the mouse (the flat map point under
+ * it): of the spots that would be drawn there at each ground height of the
+ * scene, the one in front (module/rules/tactics-view.mjs). On a cliff face,
+ * where no ground is drawn, the nearest spot found by stepping down by the lift.
+ */
+export function groundSpotAt(pointer) {
+  if (!tacticsViewOn()) return { x: pointer.x, y: pointer.y };
+  const heights = [viewFloor(), ...raisedRegions().map(region => terrainHeight(region))];
+  return groundSpotUnder(pointer, heights, groundAt, liftOffset, point => depthKey(point))
+    ?? pointUnderLift(pointer, point => liftOffset(groundAt(point)));
+}
+
 /** The scene's map picture and the matrix from its pixels to map points, or null. */
 export function mapPicture() {
   const mesh = canvas.primary?.background;
@@ -150,6 +188,7 @@ export function clearTerrain() {
   for (const piece of cellPieces) if (!piece.destroyed) piece.destroy();
   cellPieces = [];
   groundPatches = [];
+  raisedTopList = [];
   const mesh = canvas?.interface?.grid?.mesh;
   if (mesh && !mesh.destroyed && mesh.mask === gridMask) mesh.mask = null;
   if (gridMask && !gridMask.destroyed) gridMask.destroy({ texture: true, baseTexture: true });
@@ -433,6 +472,7 @@ function drawBlock(region, picture, shapes) {
   const from = offsetFor(base);
   const to = offsetFor(height);
 
+  rememberTop(nodes, to, from, height > base);
   if (height > base) {
     // A raised block: cliffs, then its top with the grid and a light edge.
     const block = new PIXI.Container();
@@ -442,7 +482,7 @@ function drawBlock(region, picture, shapes) {
       if (node.isHole) continue;
       const lifted = moved(node.points, to.x, to.y);
       shapes.push(lifted);
-      groundPatches.push({ face: lifted, feet: outlineFeet(node.points, height) });
+      groundPatches.push({ face: lifted, feet: outlineFeet(node.points, height), top: true });
     }
     const top = new PIXI.LegacyGraphics();
     drawPatch(top, picture, nodes, to);
@@ -469,7 +509,7 @@ function drawBlock(region, picture, shapes) {
     const centre = canvas.grid.getCenterPoint(cell);
     if (groundAt(centre) !== height) continue;
     const lowered = canvas.grid.getVertices(cell).flatMap(point => [point.x + to.x, point.y + to.y]);
-    groundPatches.push({ face: lowered, feet: [{ x: centre.x, y: centre.y, elevation: height }] });
+    groundPatches.push({ face: lowered, feet: [{ x: centre.x, y: centre.y, elevation: height }], top: true });
   }
   drawRaisedGrid(floor, region, nodes, to.x, to.y);
   pit.addChild(floor);
@@ -492,8 +532,23 @@ function drawBlock(region, picture, shapes) {
 function regionCells(region) {
   const grid = canvas.grid;
   if (!grid || grid.isGridless) return null;
+  const cells = cellsOf(region, grid);
+  if (!cells?.length) return cells;
+  // Only when its squares fill it exactly: a Region off the grid (dragged half a square, or drawn by hand
+  // across squares) is drawn whole instead, so no part of it is lost between squares.
+  const cellArea = Math.abs(polygonArea(grid.getVertices(cells[0]).flatMap(point => [point.x, point.y])));
+  const area = regionArea(region);
+  return Math.abs((cells.length * cellArea) - area) <= Math.max(1, area * 0.005) ? cells : null;
+}
+
+/** The squares of a Region: the painter's record while it fits, else those whose centre is inside it. */
+function cellsOf(region, grid) {
+  // The painter's record, while it still fits the Region's shape (else the shape is used).
   const painted = region.getFlag?.("var-borg", "paintedCells");
-  if (Array.isArray(painted)) return painted.map(parseCellKey);
+  if (Array.isArray(painted)) {
+    const cells = painted.map(parseCellKey);
+    if (cells.every(cell => region.polygonTree?.testPoint(grid.getCenterPoint(cell)))) return cells;
+  }
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
   for (const node of region.polygonTree ?? []) {
     const points = node.points ?? [];
@@ -601,6 +656,7 @@ function drawCellBlock(region, picture, shapes) {
   const grid = canvas.grid;
   const height = terrainHeight(region);
   const top = offsetFor(height);
+  rememberTop([...region.polygonTree], top, offsetFor(surroundingHeight(canvas.scene, region, canvas.level)), true);
   const style = gridStyle();
   const showGrid = canvas.scene.grid.alpha > 0;
   const line = Math.max(1, grid.size * 0.02);
@@ -613,7 +669,7 @@ function drawCellBlock(region, picture, shapes) {
     fillWith(tile, picture, PLAIN_TOP, top.x, top.y);
     tile.drawPolygon(lifted).endFill();
     shapes.push(lifted);
-    groundPatches.push({ face: lifted, feet: [{ x: centre.x, y: centre.y, elevation: height }] });
+    groundPatches.push({ face: lifted, feet: [{ x: centre.x, y: centre.y, elevation: height }], top: true });
     const key = cellKey(cell);
     for (let index = 0; index < corners.length; index++) {
       const a = corners[index], b = corners[(index + 1) % corners.length];
@@ -734,6 +790,31 @@ function liftGridHighlights() {
 }
 
 /**
+ * Darkness Regions (Foundry's "Adjust Darkness Level" behaviour) on raised
+ * ground: Foundry draws their darkness flat on the map, so on a raised block
+ * it would show further down the screen than the block. In the tactics view
+ * each is drawn lifted to the ground it covers (taken at a point inside it).
+ */
+function liftDarknessRegions() {
+  const container = canvas?.effects?.illumination?.darknessLevelMeshes;
+  if (!container) return;
+  let changed = false;
+  for (const mesh of container.children) {
+    const region = mesh.region?.document ?? null;
+    let lift = null;
+    if (tacticsViewOn() && region) {
+      const point = pointInside(region);
+      if (point) lift = liftOffset(groundAt(point));
+    }
+    const x = lift?.x ?? 0, y = lift?.y ?? 0;
+    if (mesh.position.x === x && mesh.position.y === y) continue;
+    mesh.position.set(x, y);
+    changed = true;
+  }
+  if (changed) canvas.effects.illumination.invalidateDarknessLevelContainer?.(true);
+}
+
+/**
  * Lights standing on raised ground (or in a pit): Foundry draws each light as
  * one piece at its spot on the flat map, so its colour and animation would
  * show further down the screen than the block it stands on. In the tactics
@@ -774,10 +855,9 @@ function showRaisedThings() {
     try {
       return original.apply(this, args);
     } finally {
-      if (tacticsViewOn()) {
-        try { Hooks.callAll("varBorgTacticsVisibility", this); }
-        catch (error) { console.error("VÅR BORG | Showing raised ground failed", error); }
-      }
+      // Also with the view off, so what the tactics view added to sight is taken away.
+      try { Hooks.callAll("varBorgTacticsVisibility", this); }
+      catch (error) { console.error("VÅR BORG | Showing raised ground failed", error); }
     }
   };
 }
@@ -906,6 +986,9 @@ export function registerTacticsTerrain() {
   Hooks.on("varBorgTacticsView", drawTerrain);
   Hooks.on("canvasTearDown", () => { terrain = null; gridMask = null; cellPieces = []; colourReader = colourReaderFor = null; });
   // While the board turns smoothly the raised ground is hidden; it is redrawn for the new side.
+  // Darkness Regions stand on the ground they cover (after the ground or the lighting is drawn again).
+  Hooks.on("varBorgTacticsGround", liftDarknessRegions);
+  Hooks.on("lightingRefresh", liftDarknessRegions);
   // The scene's cliff style changed: draw the ground again.
   Hooks.on("updateScene", (scene, changes) => {
     if (scene === canvas?.scene && (CLIFF_STYLE in (changes.flags?.["var-borg"] ?? {}))) queueTerrain();

@@ -5,7 +5,7 @@
   "img": "icons/equipment/neck/choker-carved-bone.webp",
   "system": {
     "description": "<p>A necklace of milk teeth on a string.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 3,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,

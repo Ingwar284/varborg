@@ -39,6 +39,7 @@ import { killedByDamage } from "./deaths-door.mjs";
 import { markDefeated } from "./dice/morale.mjs";
 import { VB_DIALOG_CLASSES } from "./dialog.mjs";
 import { oneAtATime } from "./busy.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 
@@ -49,7 +50,7 @@ const DONE_FLAG = "vehicleCards";
 const DONE_KEEP = 30;
 
 /** Actor types that can be aboard. */
-export const OCCUPANT_TYPES = ["character", "minion", "foe"];
+export const OCCUPANT_TYPES = ["character", "minion", "foe", "npc"];
 
 /** Actor types that roll their own Agility test to stay on their feet (foes do not roll). */
 const ROLLERS = ["character", "minion"];
@@ -368,7 +369,7 @@ async function takeCollision(actor, damage) {
   const to = hpAfterDamage(from, damage);
   // At 0 HP a character gains a wound (module/agony.mjs); a minion dies (module/minions.mjs).
   await actor.update({ "system.hp.value": to });
-  if (actor.type === "foe" && to === 0 && from > 0) await markDefeated(actor);
+  if (fightsAsFoe(actor) && to === 0 && from > 0) await markDefeated(actor);
   return { from, to };
 }
 

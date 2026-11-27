@@ -6,12 +6,15 @@
  * optional standing art (a side-on picture with its foot at the bottom edge),
  * else the tile's own picture. It stands on the ground at the tile's centre
  * (up on raised ground), as wide as the tile, and sorts back to front with
- * figures and walls. Purely visual; the tile is unchanged.
+ * figures and walls. Like a wall, a prop standing in front of a token and
+ * hiding it is cut down to a stump or faded to see-through, as this user's
+ * "in front of tokens" setting says (module/canvas/tactics-walls.mjs).
+ * Purely visual; the tile is unchanged.
  */
 
 import { tacticsViewOn, STANDING_ART } from "./tactics-view.mjs";
 import { groundAt, liftOffset, viewFloor } from "./tactics-terrain.mjs";
-import { uprightTransform, uprightOutline, depthKey, SORT_NUDGE } from "../rules/tactics-view.mjs";
+import { uprightTransform, uprightOutline, depthKey, SORT_NUDGE, tileCentre } from "../rules/tactics-view.mjs";
 
 /**
  * The props standing now: their outline as drawn (flat list of map points) and
@@ -39,6 +42,29 @@ function propSize(tile) {
   return Number.isFinite(size) && size > 0 ? size : 1;
 }
 
+/** The client setting shared with walls: in front of a token, cut down ("cut") or faded ("fade"). */
+const CUTAWAY = "tacticsWallCutaway";
+/** How much of a cut-down prop is left (from its foot up), and how see-through a faded one is. */
+const CUT_SHOWN = 0.2;
+const FADED = 0.3;
+
+/** How this user's props clear the view of a token: "cut" or "fade" (as walls do). */
+function cutaway() {
+  try { return game.settings.get(SYSTEM, CUTAWAY) === "fade" ? "fade" : "cut"; }
+  catch { return "cut"; }
+}
+
+/** The bottom part of a picture (a prop cut down to a stump), made once per picture. */
+const stumps = new WeakMap();
+function stumpOf(texture) {
+  if (stumps.has(texture)) return stumps.get(texture);
+  const frame = texture.frame;
+  const height = Math.max(1, Math.round(frame.height * CUT_SHOWN));
+  const stump = new PIXI.Texture(texture.baseTexture, new PIXI.Rectangle(frame.x, frame.y + frame.height - height, frame.width, height));
+  stumps.set(texture, stump);
+  return stump;
+}
+
 /** Whether a tile stands up in the tactics view now. */
 function standsUp(tile) {
   return tacticsViewOn() && Boolean(tile.document?.getFlag?.(SYSTEM, PROP_FLAG));
@@ -55,6 +81,9 @@ function propTile(Base) {
 
     /** The standing art: its path and, once loaded, its texture. */
     #standing = null;
+
+    /** How it clears the view of a token behind it now: "cut", "fade" or null (module/canvas/tactics-props.mjs). */
+    varBorgClear = null;
 
     /** @inheritDoc  In the tactics view, stand the tile up after every redraw. */
     _applyRenderFlags(flags) {
@@ -96,13 +125,19 @@ function propTile(Base) {
       }
       this.#standOn = true;
       const picture = this.#standingTexture() ?? this.texture;
-      if (picture && mesh.texture !== picture) mesh.texture = picture;
-      const texture = mesh.texture;
+      // Its whole picture (for its size and outline), and what is shown: cut down to a stump in front of a token.
+      const texture = picture ?? mesh.texture;
       if (!texture?.valid || !texture.width) return;
+      const shown = this.varBorgClear === "cut" ? stumpOf(texture) : texture;
+      if (mesh.texture !== shown) mesh.texture = shown;
+      // Faded in front of a token (Foundry sets its own see-through again on each state refresh).
+      if (this.varBorgClear === "fade") mesh.alpha = Math.min(mesh.alpha, FADED);
 
       // As wide as the tile, its height in proportion; its foot on the ground at the tile's centre.
       const document = this.document;
-      const centre = { x: document.x + (document.width / 2), y: document.y + (document.height / 2) };
+      // Foundry v14: a tile's x and y are its anchor point (its middle by default).
+      const centre = tileCentre({ x: document.x, y: document.y, width: document.width, height: document.height,
+        anchorX: document.texture?.anchorX, anchorY: document.texture?.anchorY });
       // As wide as the tile, times its standing size (Tile config).
       const width = Math.abs(document.width) * propSize(this);
       const scale = width / texture.width;
@@ -116,6 +151,7 @@ function propTile(Base) {
       // Its outline as drawn, and the spot it stands on, for light and sight.
       const foot = { x: centre.x + lift.x, y: centre.y + lift.y };
       const outline = uprightOutline(foot, width, texture.height * scale);
+      this.varBorgPropDepth = depthKey(centre);
       this.varBorgPropOutline = {
         face: outline.flatMap(point => [point.x, point.y]),
         feet: [{ x: centre.x, y: centre.y, elevation: groundAt(centre) }]
@@ -128,6 +164,60 @@ function propTile(Base) {
       mesh.zIndex = depthKey(centre) + SORT_NUDGE.figure - 0.001;
     }
   };
+}
+
+/** Where a prop's whole outline is on screen (even while it is cut down), as a rectangle. */
+function screenBounds(face) {
+  const transform = canvas.stage.worldTransform;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (let i = 0; i < face.length; i += 2) {
+    const point = transform.apply({ x: face[i], y: face[i + 1] });
+    minX = Math.min(minX, point.x); maxX = Math.max(maxX, point.x);
+    minY = Math.min(minY, point.y); maxY = Math.max(maxY, point.y);
+  }
+  return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
+}
+
+/** Whether two screen rectangles overlap. */
+function overlaps(a, b) {
+  return (a.x < b.x + b.width) && (b.x < a.x + a.width) && (a.y < b.y + b.height) && (b.y < a.y + a.height);
+}
+
+/** A check of which props hide a token is waiting for the next frame. */
+let clearQueued = false;
+
+/**
+ * Props standing in front of a token and covering it on screen are cut down
+ * to a stump or faded (this user's choice, as for walls), so nobody is lost
+ * behind a tree or a statue.
+ */
+function refreshPropClear() {
+  clearQueued = false;
+  if (!canvas?.ready) return;
+  const props = (canvas.tiles?.placeables ?? []).filter(tile => tile.varBorgPropOutline || tile.varBorgClear);
+  if (!props.length) return;
+  const mode = cutaway();
+  const figures = tacticsViewOn() ? (canvas.tokens?.placeables ?? [])
+    .filter(token => token.visible && token.mesh && !token.mesh.destroyed)
+    .map(token => ({ depth: depthKey(token.center), bounds: token.mesh.getBounds() })) : [];
+  for (const tile of props) {
+    let next = null;
+    if (tile.varBorgPropOutline && figures.length) {
+      const bounds = screenBounds(tile.varBorgPropOutline.face);
+      const depth = tile.varBorgPropDepth ?? -Infinity;
+      if (figures.some(figure => depth > figure.depth && overlaps(bounds, figure.bounds))) next = mode;
+    }
+    if (tile.varBorgClear === next) continue;
+    tile.varBorgClear = next;
+    tile.renderFlags.set({ refreshState: true });
+  }
+}
+
+/** Check the props on the next frame (once, however many tokens moved). */
+function queuePropClear() {
+  if (clearQueued) return;
+  clearQueued = true;
+  requestAnimationFrame(refreshPropClear);
 }
 
 /** Redraw the tiles that stand up (or stood up): the view, its turn or the ground changed. */
@@ -180,6 +270,14 @@ export function registerTacticsProps() {
   Hooks.on("varBorgTacticsGround", refreshProps);
   // While the board turns smoothly, props turn with it (module/canvas/tactics-controls.mjs).
   Hooks.on("varBorgTacticsTurnStep", refreshProps);
+  // A token moved, the view moved or turned, or this user's choice changed: which props hide a token.
+  Hooks.on("refreshToken", queuePropClear);
+  Hooks.on("canvasPan", queuePropClear);
+  Hooks.on("varBorgTacticsTurnStep", queuePropClear);
+  Hooks.on("varBorgTacticsView", queuePropClear);
+  Hooks.on("varBorgTacticsGround", queuePropClear);
+  Hooks.on("varBorgTacticsCutaway", queuePropClear);
+  Hooks.on("canvasTearDown", () => { clearQueued = false; });
   // A tile's prop setting or art changed.
   Hooks.on("updateTile", (document, changes) => {
     if (!changes.flags?.[SYSTEM] || !document.object) return;

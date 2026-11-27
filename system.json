@@ -41,9 +41,11 @@
     "Actor": {
       "character": {},
       "foe": {},
+      "npc": {},
       "minion": {},
       "vehicle": {},
       "chest": {},
+      "hazard": {},
       "party": {}
     },
     "Item": {
@@ -63,7 +65,8 @@
     },
     "RegionBehavior": {
       "lasting": {},
-      "terrainElevation": {}
+      "terrainElevation": {},
+      "hazard": {}
     },
     "JournalEntryPage": {
       "document": {}
@@ -243,6 +246,17 @@
       }
     },
     {
+      "name": "hazards",
+      "label": "Hazards",
+      "system": "var-borg",
+      "path": "packs/hazards",
+      "type": "Actor",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
       "name": "tables",
       "label": "Roll Tables",
       "system": "var-borg",
@@ -275,6 +289,7 @@
         "foes",
         "minions",
         "vehicles",
+        "hazards",
         "tables"
       ]
     }

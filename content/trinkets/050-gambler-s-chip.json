@@ -5,7 +5,7 @@
   "img": "icons/sundries/gaming/gaming-set-chips.webp",
   "system": {
     "description": "<p>A bone gambling chip from the Unseen Deanery, its value worn away.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 8,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,

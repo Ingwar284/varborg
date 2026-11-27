@@ -1,0 +1,166 @@
+{{!-- Shared by the foe sheet and the NPC sheet (step 95c). --}}
+<section class="resources foe-stats">
+  <label class="resource">
+    <span>{{localize "VARBORG.Sheet.HP"}}</span>
+    <span class="pair">
+      <input type="number" name="system.hp.value" value="{{system.hp.value}}" min="0" step="1">
+      <span>/</span>
+      {{#if system.mook}}
+      <input type="number" value="{{system.hp.max}}" disabled data-tooltip="{{localize 'VARBORG.Foe.MookHint'}}">
+      {{else}}
+      <input type="number" name="system.hp.max" value="{{system.hp.max}}" min="0" step="1">
+      {{/if}}
+    </span>
+  </label>
+  <label class="resource" data-tooltip="{{localize 'VARBORG.Foe.MoraleHint'}}">
+    <span>{{localize "VARBORG.Foe.MoraleLabel"}}</span>
+    <select name="system.morale">{{selectOptions moraleOptions selected=morale}}</select>
+    <button type="button" class="morale-button" data-action="rollMorale" {{#unless canRollMorale}}disabled{{/unless}}
+            data-tooltip="{{moraleTooltip}}">
+      <i class="fa-solid fa-person-running"></i> {{localize "VARBORG.MoraleRoll.Button"}}
+    </button>
+  </label>
+  <label class="resource" data-tooltip="{{localize 'VARBORG.Foe.ArmourHint'}}">
+    <span>{{localize "VARBORG.Foe.ArmourLabel"}}</span>
+    <select name="system.armour">{{selectOptions armourDice selected=system.armour localize=true}}</select>
+    <input type="text" class="armour-name" name="system.armourName" value="{{system.armourName}}"
+           placeholder="{{localize 'VARBORG.Foe.ArmourNamePlaceholder'}}" aria-label="{{localize 'VARBORG.Foe.ArmourName'}}">
+  </label>
+  <label class="resource" data-tooltip="{{localize 'VARBORG.Foe.InitiativeHint'}}">
+    <span>{{localize "VARBORG.Foe.Initiative"}}</span>
+    <input type="number" name="system.initiative" value="{{system.initiative}}" step="1">
+  </label>
+</section>
+
+{{> "systems/var-borg/templates/actor/speeds.hbs"}}
+
+{{> "systems/var-borg/templates/actor/conditions.hbs"}}
+
+<section class="inventory-section">
+  <h2>{{localize "VARBORG.Foe.Attacks"}}</h2>
+  <ul class="item-list">
+    {{#each attacks}}
+    <li class="item-row" data-item-id="{{item.id}}">
+      <span class="attack-mark" aria-hidden="true">⚔</span>
+      <button type="button" class="item-icon" data-action="postItem" data-tooltip="{{localize 'VARBORG.Sheet.PostItem'}}" aria-label="{{localize 'VARBORG.Sheet.PostItem'}}"><img src="{{item.img}}" alt=""></button>
+      <span class="item-name">{{item.name}}</span>
+      <span class="item-summary">{{summary}}</span>
+      <button type="button" class="icon-button" data-action="attack"
+              data-tooltip="{{localize 'VARBORG.Defence.FoeAttackTooltip'}}" aria-label="{{localize 'VARBORG.Defence.FoeAttackTooltip'}}">
+        <i class="fa-solid fa-khanda"></i>
+      </button>
+      <button type="button" class="icon-button" data-action="editItem"
+              data-tooltip="{{localize 'VARBORG.Sheet.Equipment.Edit'}}" aria-label="{{localize 'VARBORG.Sheet.Equipment.Edit'}}">
+        <i class="fa-solid fa-pen"></i>
+      </button>
+      <button type="button" class="icon-button" data-action="deleteItem"
+              data-tooltip="{{localize 'VARBORG.Sheet.Equipment.Delete'}}" aria-label="{{localize 'VARBORG.Sheet.Equipment.Delete'}}">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </li>
+    {{else}}
+    <li class="empty">{{localize "VARBORG.Sheet.Equipment.None"}}</li>
+    {{/each}}
+  </ul>
+  <button type="button" class="add-item" data-action="createItem" data-type="weapon">
+    <i class="fa-solid fa-plus"></i> {{localize "VARBORG.Foe.AddAttack"}}
+  </button>
+</section>
+
+<section class="inventory-section gloom-abilities">
+  <h2>{{localize "VARBORG.Gloom.Abilities"}}</h2>
+  <ul class="item-list">
+    {{#each gloomAbilities}}
+    <li class="item-row" data-item-id="{{item.id}}">
+      <span class="attack-mark" aria-hidden="true">☾</span>
+      <button type="button" class="item-icon" data-action="postItem" data-tooltip="{{localize 'VARBORG.Sheet.PostItem'}}" aria-label="{{localize 'VARBORG.Sheet.PostItem'}}"><img src="{{item.img}}" alt=""></button>
+      <button type="button" class="link-button item-name" data-action="toggleDescription">{{item.name}}</button>
+      <span class="item-summary">{{cost}}{{#unless isGloom}} · {{localize "VARBORG.Gloom.NotGloom"}}{{/unless}}</span>
+      {{#if isGloom}}
+      <button type="button" class="icon-button" data-action="useGloom"
+              data-tooltip="{{localize 'VARBORG.Gloom.UseTooltip'}}" aria-label="{{localize 'VARBORG.Gloom.UseTooltip'}}">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      {{/if}}
+      <button type="button" class="icon-button" data-action="editItem"
+              data-tooltip="{{localize 'VARBORG.Sheet.Equipment.Edit'}}" aria-label="{{localize 'VARBORG.Sheet.Equipment.Edit'}}">
+        <i class="fa-solid fa-pen"></i>
+      </button>
+      <button type="button" class="icon-button" data-action="deleteItem"
+              data-tooltip="{{localize 'VARBORG.Sheet.Equipment.Delete'}}" aria-label="{{localize 'VARBORG.Sheet.Equipment.Delete'}}">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </li>
+    {{> "systems/var-borg/templates/actor/item-description-row.hbs"}}
+    {{else}}
+    <li class="empty">{{localize "VARBORG.Sheet.Equipment.None"}}</li>
+    {{/each}}
+  </ul>
+  <button type="button" class="add-item" data-action="createItem" data-type="power">
+    <i class="fa-solid fa-plus"></i> {{localize "VARBORG.Gloom.Add"}}
+  </button>
+</section>
+
+<section class="inventory-section">
+  <h2>{{localize "VARBORG.Foe.Passives"}}</h2>
+  <ul class="item-list">
+    {{#each passives}}
+    <li class="item-row feat-row" data-item-id="{{item.id}}">
+      <button type="button" class="item-icon" data-action="postItem" data-tooltip="{{localize 'VARBORG.Sheet.PostItem'}}" aria-label="{{localize 'VARBORG.Sheet.PostItem'}}"><img src="{{item.img}}" alt=""></button>
+      <span class="feat-text"><strong>{{item.name}}</strong> {{#if frequency}}<span class="item-summary">{{frequency}}</span>{{/if}}
+        {{#if item.system.frequencyUsed}}<span class="item-state used">{{localize "VARBORG.Uses.Used"}}</span>{{/if}}
+        {{item.system.description}}</span>
+      {{> "systems/var-borg/templates/actor/use-button.hbs"}}
+      <button type="button" class="icon-button" data-action="editItem"
+              data-tooltip="{{localize 'VARBORG.Sheet.Equipment.Edit'}}" aria-label="{{localize 'VARBORG.Sheet.Equipment.Edit'}}">
+        <i class="fa-solid fa-pen"></i>
+      </button>
+      <button type="button" class="icon-button" data-action="deleteItem"
+              data-tooltip="{{localize 'VARBORG.Sheet.Equipment.Delete'}}" aria-label="{{localize 'VARBORG.Sheet.Equipment.Delete'}}">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </li>
+    {{else}}
+    <li class="empty">{{localize "VARBORG.Sheet.Equipment.None"}}</li>
+    {{/each}}
+  </ul>
+  <button type="button" class="add-item" data-action="createItem" data-type="feat">
+    <i class="fa-solid fa-plus"></i> {{localize "VARBORG.Foe.AddPassive"}}
+  </button>
+</section>
+<section class="inventory-section foe-loot">
+  <h2 data-tooltip="{{localize lootText.hint}}">{{localize lootText.heading}}</h2>
+  <div class="foe-loot-bar">
+    <label>
+      <span>{{localize lootText.silver}}</span>
+      <input type="number" name="system.silver" value="{{system.silver}}" min="0" step="1">
+    </label>
+    {{#if isGM}}
+    <button type="button" data-action="searchFoe" data-tooltip="{{localize 'VARBORG.FoeLoot.SpoilsTooltip'}}">
+      <i class="fa-solid fa-sack-dollar"></i> {{localize "VARBORG.FoeLoot.Spoils"}}
+    </button>
+    {{/if}}
+  </div>
+  <ul class="item-list">
+    {{#each loot}}
+    <li class="item-row draggable" data-item-id="{{item.id}}">
+      <button type="button" class="item-icon" data-action="postItem" data-tooltip="{{localize 'VARBORG.Sheet.PostItem'}}" aria-label="{{localize 'VARBORG.Sheet.PostItem'}}"><img src="{{item.img}}" alt=""></button>
+      {{#if quantity}}<span class="item-summary">×{{quantity}}</span>{{/if}}
+      <span class="item-name">{{item.name}}</span>
+      {{#if price}}<span class="item-summary">{{price}}</span>{{/if}}
+      <button type="button" class="icon-button" data-action="editItem"
+              data-tooltip="{{localize 'VARBORG.Sheet.Equipment.Edit'}}" aria-label="{{localize 'VARBORG.Sheet.Equipment.Edit'}}">
+        <i class="fa-solid fa-pen"></i>
+      </button>
+      <button type="button" class="icon-button" data-action="deleteItem"
+              data-tooltip="{{localize 'VARBORG.Sheet.Equipment.Delete'}}" aria-label="{{localize 'VARBORG.Sheet.Equipment.Delete'}}">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </li>
+    {{else}}
+    <li class="empty">{{localize lootText.empty}}</li>
+    {{/each}}
+  </ul>
+  <p class="hint">{{localize lootText.dropHint}}</p>
+</section>
+<p class="hint">{{localize "VARBORG.Foe.DropHint"}}</p>

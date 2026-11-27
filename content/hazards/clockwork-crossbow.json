@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz020000000000",
+  "name": "Clockwork crossbow",
+  "type": "hazard",
+  "img": "icons/svg/dice-target.svg",
+  "prototypeToken": {
+    "name": "Clockwork crossbow",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/dice-target.svg"
+    }
+  },
+  "system": {
+    "description": "A wound-spring crossbow hidden in a niche, set to shoot whatever crosses its tripwire. Its owners know where to step.",
+    "damage": {
+      "formula": "2d6",
+      "type": "piercing",
+      "condition": "",
+      "lasts": {
+        "kind": "",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 14
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 14,
+      "method": "Jam the winding key, or turn it to face the wall."
+    },
+    "area": {
+      "shape": "square",
+      "size": 10
+    },
+    "frequency": "round",
+    "after": "stay",
+    "foesKnow": true,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

@@ -17,6 +17,7 @@
 import { followGround, groundStepDistance, OFF_GROUND_ACTIONS, offGround } from "./rules/raised-ground.mjs";
 import { groundHeightAt, raisedRegionsOf, registerTerrainElevation } from "./terrain-elevation.mjs";
 import { speedFor } from "./rules/movement.mjs";
+import { tileCentre } from "./rules/tactics-view.mjs";
 import { actorSpeeds } from "./movement.mjs";
 
 const SYSTEM = "var-borg";
@@ -228,7 +229,9 @@ async function landAfterFlying(document, changes, options, userId) {
 
 /** The middle of a placed thing (a tile, drawing, light, sound or note) from its data. */
 const PLACED_CENTRES = {
-  Tile: data => ({ x: (data.x ?? 0) + (data.width ?? 0) / 2, y: (data.y ?? 0) + (data.height ?? 0) / 2 }),
+  // Foundry v14: a tile's x and y are its anchor point (its middle by default).
+  Tile: data => tileCentre({ x: data.x, y: data.y, width: data.width, height: data.height,
+    anchorX: data.texture?.anchorX, anchorY: data.texture?.anchorY }),
   Drawing: data => ({ x: (data.x ?? 0) + (data.shape?.width ?? 0) / 2, y: (data.y ?? 0) + (data.shape?.height ?? 0) / 2 }),
   AmbientLight: data => ({ x: data.x ?? 0, y: data.y ?? 0 }),
   AmbientSound: data => ({ x: data.x ?? 0, y: data.y ?? 0 }),

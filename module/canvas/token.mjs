@@ -31,7 +31,8 @@ import { actionPose, ACTION_DURATION, ACTION_COLOUR, DOWN_ALPHA, PRONE_ANGLE } f
 import { lastingMarks, hasMarks, marksMove, sustainAngle, fireFlicker, MARK_COLOUR } from "./lasting-marks.mjs";
 import { strongestShield, shieldCover, takenCover } from "../rules/defence.mjs";
 import { tacticsViewOn, tokenFigure, standingArtOf, heightScale } from "./tactics-view.mjs";
-import { groundAt, viewFloor, liftOffset } from "./tactics-terrain.mjs";
+import { groundAt, viewFloor, liftOffset, groundSpotAt } from "./tactics-terrain.mjs";
+import { flatDepthUnder } from "./tactics-placeables.mjs";
 import { groundHeightAt } from "../terrain-elevation.mjs";
 import { groundedWaypoint } from "../raised-ground.mjs";
 import { tokenRank, hoverStack, unhoverStack, closeFan, queueStackCycle, cancelStackCycle } from "./token-stacks.mjs";
@@ -89,7 +90,7 @@ export function registerActionAnimations() {
 }
 
 /** The actors whose tokens stay dimmer at 0 HP. */
-const FALLING_TYPES = ["character", "foe", "minion"];
+const FALLING_TYPES = ["character", "foe", "npc", "minion"];
 
 /** Whether an actor's tokens fall and stay dimmer at 0 HP. */
 export function canFall(actor) {
@@ -222,28 +223,20 @@ export default class VarBorgToken extends ChestAwareToken {
   }
 
   /**
-   * Where to drop the token so that, drawn at the height it will have there,
-   * it stands under the mouse pointer. Foundry measures a drag from the
-   * token's own flat spot, so it proposes the flat map point under the
-   * pointer; but raised ground and raised figures are drawn further up the
-   * screen. The token's spot is found by stepping back down by the lift of
-   * its height there, a few times until it settles. A token standing on the
-   * ground follows the ground (GAPS 338), so its height there is the
-   * ground's; a flying or lifted token keeps its own (never below the ground).
+   * Where to drop the token so that its square on the ground stands under the
+   * mouse pointer. Foundry measures a drag from the token's own flat spot, so
+   * it proposes the flat map point under the pointer; but raised ground is
+   * drawn further up the screen (a pit, further down). The token's spot is
+   * the one whose ground is drawn under the pointer (the one seen, where a
+   * block hides lower ground behind it). A token on the ground is carried by its figure there; a
+   * flying token by its square on the ground below it (not by its figure up
+   * in the air), so it is placed where it will hover.
    */
   #underPointer(current, changes) {
     const { width, height } = this.document.getSize();
     const x = changes.x ?? current.x, y = changes.y ?? current.y;
     const pointer = { x: x + width / 2, y: y + height / 2 };
-    const source = this.document._source;
-    const sourceElevation = Number(source.elevation) || 0;
-    const onGround = Math.abs(sourceElevation - groundAt({ x: source.x + width / 2, y: source.y + height / 2 })) < 0.001;
-    const heightAt = spot => (onGround ? groundAt(spot) : standingHeight(sourceElevation, groundAt(spot)));
-    let centre = pointer;
-    for (let i = 0; i < 4; i++) {
-      const lift = liftOffset(heightAt(centre)) ?? { x: 0, y: 0 };
-      centre = { x: pointer.x - lift.x, y: pointer.y - lift.y };
-    }
+    const centre = groundSpotAt(pointer);
     return { ...changes, x: centre.x - width / 2, y: centre.y - height / 2 };
   }
 
@@ -788,7 +781,12 @@ export default class VarBorgToken extends ChestAwareToken {
     const foot = { x: centre.x + dx * size + up.x * raised, y: centre.y + dy * size + up.y * raised };
     // The token's square on the ground it stands on (up on raised ground, down in a pit).
     const standing = () => this.#square(up.x * groundLift, up.y * groundLift);
-    const depth = depthKey(centre);
+    // Flying (above the ground under it): its square on the ground gives way to tokens standing there.
+    const flying = (raised - groundLift) > 0.5;
+    this.varBorgGroundSquare = flying ? null : new PIXI.Polygon(standing().flatMap(point => [point.x, point.y]));
+    // Standing on a lifted tile or drawing (a rug on a raised floor): drawn above it.
+    const under = flatDepthUnder(realCentre, standingHeight(this.document.elevation, ground));
+    const depth = under === null ? depthKey(centre) : Math.max(depthKey(centre), under + 0.0005);
     let top;
 
     if (coin) {
@@ -810,7 +808,7 @@ export default class VarBorgToken extends ChestAwareToken {
       this.hitArea = this.#hitOutline([
         ...standing(),
         ...this.#square(face.x - centre.x, face.y - centre.y)
-      ]);
+      ], flying ? this.#square(face.x - centre.x, face.y - centre.y) : null);
       top = thickness;
     } else {
       // A standee: the picture upright, feet on the centre, facing the way it last went.
@@ -830,7 +828,8 @@ export default class VarBorgToken extends ChestAwareToken {
       mesh.position.set(foot.x, foot.y);
       const figureWidth = Math.abs(mesh.texture.width * scaleX);
       const figureHeight = Math.abs(mesh.texture.height * scaleY);
-      this.hitArea = this.#hitOutline([...standing(), ...uprightOutline(foot, figureWidth, figureHeight)]);
+      const figure = uprightOutline(foot, figureWidth, figureHeight);
+      this.hitArea = this.#hitOutline([...standing(), ...figure], flying ? figure : null);
       top = figureHeight;
     }
 
@@ -938,10 +937,28 @@ export default class VarBorgToken extends ChestAwareToken {
     ];
   }
 
-  /** Where the token can be clicked: around its square and its figure, in its own coordinates. */
-  #hitOutline(points) {
+  /**
+   * Where the token can be clicked: around its square and its figure, in its
+   * own coordinates. A flying token (`figure` given: its figure's outline)
+   * is clicked by its figure anywhere, but below it (its square on the ground
+   * and up to the figure) only where no token stands on the ground: a token
+   * underneath a flyer can still be selected and dragged.
+   */
+  #hitOutline(points, figure = null) {
     const { x, y } = this.position;
-    return new PIXI.Polygon(convexHull(points).flatMap(point => [point.x - x, point.y - y]));
+    const outline = convexHull(points).flatMap(point => [point.x - x, point.y - y]);
+    if (!figure) return new PIXI.Polygon(outline);
+    const token = this;
+    const own = new PIXI.Polygon(convexHull(figure).flatMap(point => [point.x - x, point.y - y]));
+    return new (class FlyingHitArea extends PIXI.Polygon {
+      contains(px, py) {
+        if (!super.contains(px, py)) return false;
+        if (own.contains(px, py)) return true;
+        const at = { x: px + token.position.x, y: py + token.position.y };
+        return !(token.layer?.placeables ?? []).some(other => (other !== token) && other.visible
+          && other.varBorgGroundSquare?.contains(at.x, at.y));
+      }
+    })(outline);
   }
 
   /** A coin's edge (the band between its bottom and its face, with ridges) and its rim around the picture. */

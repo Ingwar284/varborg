@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz004000000000",
+  "name": "Rotten floor",
+  "type": "hazard",
+  "img": "icons/svg/downgrade.svg",
+  "prototypeToken": {
+    "name": "Rotten floor",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/downgrade.svg"
+    }
+  },
+  "system": {
+    "description": "Boards or flagstones over the cellar, the sewer or the Undercity, eaten through from below. The floor sounds hollow underfoot.",
+    "damage": {
+      "formula": "2d6",
+      "type": "bludgeoning",
+      "condition": "prone",
+      "lasts": {
+        "kind": "",
+        "rounds": ""
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 14
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 14
+    },
+    "disable": {
+      "ability": "strength",
+      "dr": 14,
+      "method": "Shore it up with beams, or test every board with a pole."
+    },
+    "area": {
+      "shape": "square",
+      "size": 10
+    },
+    "frequency": "once",
+    "after": "show",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

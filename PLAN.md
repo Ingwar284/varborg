@@ -1899,7 +1899,17 @@ item names its GAPS ruling where there is one.
     switch with turn buttons and showcase mode; smooth turning; soft shadows
     at the foot of cliffs and walls; tiles that stand up as props; the
     height painter (Regions controls) and Terrain elevation on Foundry Levels
-    (module/canvas/tactics-*.mjs, module/canvas/height-painter.mjs).
+    (module/canvas/tactics-*.mjs, module/canvas/height-painter.mjs). On raised
+    ground, everything Foundry draws flat is drawn on the ground under it:
+    lights, darkness Regions, rulers, square highlights, and (24 November 2026)
+    flat tiles, drawings, journal pins, light and sound icons, templates and
+    Regions (module/canvas/tactics-placeables.mjs): lifted only when all of
+    it is on one height (else flat), at its own elevation when that is above
+    the ground (roofs); new things, pasting, shape handles, box-select and the
+    tile and drawing right-click buttons follow what is drawn. Lifted tiles and
+    drawings are sorted in with the raised ground (a figure on one is drawn
+    above it). The flat sight under raised ground and past the map edge is
+    taken away before the lifted sight is drawn.
 
 90. **Valuables and Trinkets compendiums** (built, to be tested; GAPS 341;
     designer's request, 22 November 2026). Two new Item compendiums of 100
@@ -1996,3 +2006,116 @@ item names its GAPS ruling where there is one.
     phasesToCross with its test). The maps and the landing scene are black
     around the art and open with the crosshatch transition; scenes made
     earlier get this once, if still at Foundry's defaults.
+95. **NPC sheet** (built, to be tested; designer's request, 25 November 2026; GAPS
+    343–346). A new actor type, npc, built in small steps, each tested
+    in Foundry before the next:
+    a. (Built, to be tested.) The NPC actor and sheet: name, art,
+       description, personality traits, physical mark and idiosyncrasy.
+       Rolled when the NPC is made (mark and idiosyncrasy each only on a
+       d6 of 1–2); a dice button rerolls one straight on its table, shown
+       to the Dark Master only (module/data/npc.mjs, sheets/npc-sheet.mjs,
+       rules/npc.mjs with its test).
+       Tokens are neutral and linked. Players with Limited permission see
+       the name, art and description only. No NPC compendium yet.
+    b. (Built, to be tested.) The affinity bar: 2d6 on creation, five
+       coloured bands with their names and meanings (the result-tier
+       colours: Kill as a Ruin, Helpful as a Triumph). Click a number to
+       set it, or reroll the 2d6 privately (Dark Master only). NPCs made
+       before this start at 7, Indifferent.
+    c. (Built, to be tested.) Foe statistics: the NPC's data builds on
+       the foe's, and the NPC sheet on the foe sheet (shared partials
+       foe-meta.hbs and foe-body.hbs). Everywhere a fight checked for a
+       foe it now asks fightsAsFoe (rules/foe.mjs: foe or npc): attacks,
+       defence, damage and armour, Morale, Gloom, conditions, persistent
+       damage, auras, readings, loot at 0 HP. Dropping a foe on the sheet
+       copies its statistics, attacks, gloom abilities and passives
+       (rules/npc.mjs foeStatsUpdate, with its test). NPCs are not
+       searched for spoils when placed and never come from the encounter
+       builder.
+    d. (Built, to be tested.) Merchant toggle, stock and purse: a
+       Merchant box on the NPC sheet. A merchant's loot is its Stock
+       (with prices) and its silver its Purse; stock drops in a chest at
+       0 HP like loot. A player whose token stands next to the
+       merchant's double clicks it to open the shop window (stock,
+       prices, purse, their own silver); the Dark Master opens the sheet,
+       and sees the shop from its title bar (module/merchant.mjs,
+       templates/apps/merchant-shop.hbs).
+    e. (Built, to be tested.) Buying and selling at the rules prices
+       (rules/trade.mjs with its test): Buy on the stock, Sell on the
+       customer's things, a box asking how many for a stack, trinkets
+       offered first (a d10 each, accept or not). The Dark Master's
+       Foundry makes each trade, working the price out again and refusing
+       one either side cannot pay; a chat line for each. Haggler: a Haggle
+       button in the shop tests Presence DR12 once per visit and keeps the
+       result on the character (a Success asks buy or sell); the visit's
+       deal ends with the once-per-visit reset, a Ruin at Downtime
+       (module/trade.mjs).
+96. **Hazards and traps** (all built, to be tested; designer's request, 25 November 2026;
+    GAPS 347). A new actor type, hazard, placed on the map as a token
+    with its own trigger area. One sub-step at a time, each tested in
+    Foundry before the next.
+    a. The hazard actor and its sheet: description, damage (dice and
+       type, optional condition), Spot (ability and DR, Presence DR14 by
+       default), Defend (ability and DR, Agility DR12 by default),
+       Disable (ability, DR and method), trigger area (a square of N
+       tiles or a radius), how often (each entry, once, once per round,
+       once per day), after it triggers (stays, shown, removed), Foes
+       know it, and Disabled. Tokens are hidden when placed.
+    b. (Built, to be tested.) The trigger area: placing the token makes
+       a Region attached to it (it moves with the token, leaves with it,
+       and only the Dark Master sees it) with the system's Hazard trigger
+       behaviour. A square is centred on the token; a circle reaches its
+       radius beyond the token's edge. Changing the area on the sheet
+       redraws it. A creature moving in (not the hazard placed or moved
+       onto it) sets it off: a chat card with the damage and a Defend
+       button for characters and minions, using the hazard's ability and
+       DR (Triumph none, Success half, Failure full, Ruin double, armour
+       soaks, the condition on a Failure or Ruin); a foe takes it with
+       Inflict damage and gets the condition. How often is kept on each
+       token; After it goes off shows or removes the token
+       (module/hazards.mjs; module/dice/defence.mjs and
+       rules/defence.mjs learn halfOnSuccess, with tests). The same
+       Success-half now also applies to the Defend against a lingering
+       area and a grenade, as GAPS 284 always said (designer, 25 November
+       2026).
+       Fix (25 November 2026): the area is no longer attached to the
+       token the Foundry way, because Foundry v14 hides a hidden token's
+       attached Regions and a hidden Region never fires, so hidden
+       hazards never went off. The system moves the area with the token
+       instead, and frees areas made the old way when the scene loads.
+    c. (Built, to be tested.) Disabling: a player double clicks a
+       revealed hazard while their character's token stands next to it;
+       the Dark Master presses Disable on the hazard token's sheet with
+       the character's token selected. The character tests the hazard's
+       Disable ability and DR (the usual test dialog and card): Triumph or
+       Success ticks Disabled, Failure does nothing, Ruin sets it off on
+       them (rules/hazards.mjs disableOutcome, with a test). The Dark
+       Master's Foundry makes the change through the system's socket
+       (module/hazards.mjs; the double click in module/chests.mjs).
+    d. (Built, to be tested.) Passive spotting: the first time each
+       character's token can see a hidden hazard (line of sight, same
+       level, light on it when the scene uses token vision), the active
+       Dark Master's Foundry rolls a secret Presence test against its Spot
+       DR, once per character, whispered to the Dark Master; on a Success
+       the card has a Reveal button (shows the token to everyone; to
+       ignore it, do nothing). Once revealed, a character moved into it by
+       hand is stopped and its mover asked "Step in" or "Stay back"
+       (preMoveToken; Step in makes the same move again). Rules maths in
+       rules/hazards.mjs (spotsHazard, needsSpotTest, asksBeforeEntering).
+    e. (Built, to be tested; designer's request, 25 November 2026.)
+       Twenty common hazards in a Hazards compendium (Dark Master only,
+       as Foes), also written up on the new Dark Master's Guide page
+       Subsystem: Hazards (LegendKeeper, and the rules document after
+       Subsystem: Vehicles). One list, tools/hazards-data.mjs, builds
+       both: `node tools/build-hazards.mjs` writes content/hazards/, and
+       tests/hazard-content.test.mjs checks the content and the rules
+       document against it. For them the hazard sheet gained how long
+       its condition lasts (the condition timers, an escape DR for
+       Restrained) and persistent damage on a Failure or Ruin (a foe
+       always takes it); the Defend card's Take damage button applies
+       both. The Bear trap gear item stays as it is.
+    f. (Built, to be tested; designer's request, 25 November 2026.) Line
+       areas: the hazard sheet's Area gains Line (length in feet, 5'
+       wide), drawn from the edge of the token's square the way the token
+       is turned (unturned, to the right); turning the token turns the
+       line. The Razor wire is now a 15' line.

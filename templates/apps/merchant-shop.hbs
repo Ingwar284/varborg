@@ -1,0 +1,67 @@
+<section class="var-borg-sheet merchant-shop-body">
+  <header class="shop-header">
+    <img class="shop-portrait" src="{{merchant.img}}" alt="{{merchant.name}}">
+    <div class="shop-title">
+      <h1>{{merchant.name}}</h1>
+      {{#if description}}<p class="shop-description">{{description}}</p>{{/if}}
+    </div>
+  </header>
+
+  <section class="shop-purses">
+    <span data-tooltip="{{localize 'VARBORG.Merchant.PurseHint'}}">{{localize "VARBORG.Merchant.Purse"}}: <strong>{{localize "VARBORG.Chest.SilverAmount" silver=purse}}</strong></span>
+    {{#if customer}}
+    <span>{{customer.name}}: <strong>{{#if hasCustomerSilver}}{{localize "VARBORG.Chest.SilverAmount" silver=customerSilver}}{{else}}–{{/if}}</strong></span>
+    {{/if}}
+  </section>
+
+  {{#if showHaggle}}
+  <section class="shop-haggle">
+    {{#if deal}}<span class="shop-deal">{{deal}}</span>{{/if}}
+    {{#if canHaggle}}
+    <button type="button" data-action="haggle" data-tooltip="{{localize 'VARBORG.Trade.HaggleTooltip'}}">
+      <i class="fa-solid fa-handshake"></i> {{localize "VARBORG.Trade.Haggle"}}
+    </button>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  <div class="shop-lists">
+    <section class="inventory-section shop-stock">
+      <h2 data-tooltip="{{localize 'VARBORG.Trade.StockHint'}}">{{localize "VARBORG.Merchant.Stock"}}</h2>
+      <ul class="item-list">
+        {{#each stock}}
+        <li class="item-row" data-item-id="{{item.id}}">
+          <img class="shop-icon" src="{{item.img}}" alt="">
+          <span class="item-name">{{item.name}}{{#if quantity}} <span class="shop-quantity">×{{quantity}}</span>{{/if}}</span>
+          <span class="shop-price">{{price}}</span>
+          {{#if @root.canTrade}}
+          <button type="button" class="shop-trade" data-action="buy" {{#if soldOut}}disabled{{/if}}>{{localize "VARBORG.Trade.Buy"}}</button>
+          {{/if}}
+        </li>
+        {{else}}
+        <li class="empty">{{localize "VARBORG.Merchant.NoStock"}}</li>
+        {{/each}}
+      </ul>
+    </section>
+
+    {{#if canTrade}}
+    <section class="inventory-section shop-wares">
+      <h2 data-tooltip="{{localize 'VARBORG.Trade.WaresHint'}}">{{localize "VARBORG.Trade.Wares" name=customer.name}}</h2>
+      <ul class="item-list">
+        {{#each wares}}
+        <li class="item-row" data-item-id="{{item.id}}">
+          <img class="shop-icon" src="{{item.img}}" alt="">
+          <span class="item-name">{{item.name}}{{#if quantity}} <span class="shop-quantity">×{{quantity}}</span>{{/if}}</span>
+          <span class="shop-price">{{price}}</span>
+          <button type="button" class="shop-trade" data-action="sell" {{#if soldOut}}disabled{{/if}}>{{localize "VARBORG.Trade.Sell"}}</button>
+        </li>
+        {{else}}
+        <li class="empty">{{localize "VARBORG.Trade.NothingToSell"}}</li>
+        {{/each}}
+      </ul>
+    </section>
+    {{else}}
+    <p class="hint">{{localize "VARBORG.Trade.NoCustomerHint"}}</p>
+    {{/if}}
+  </div>
+</section>

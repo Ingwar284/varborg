@@ -5,7 +5,7 @@
   "img": "icons/commodities/cloth/cloth-scraps-plain.webp",
   "system": {
     "description": "<p>A single doll's shoe, beautifully stitched.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 1,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,

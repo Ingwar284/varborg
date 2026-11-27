@@ -57,3 +57,8 @@ test("darkness is kept to two decimals", () => {
   const value = darknessAt(at(5, 0) + 7);
   assert.equal(value, Math.round(value * 100) / 100);
 });
+
+test("a day with no sun stays fully dark, even at noon (GAPS 350)", () => {
+  for (const hour of [0, 5, 6, 12, 16, 17, 18]) assert.equal(darknessAt(at(hour), true), 1, `hour ${hour}`);
+  assert.equal(darknessAt(at(12), false), 0);
+});

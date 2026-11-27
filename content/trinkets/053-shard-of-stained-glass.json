@@ -5,7 +5,7 @@
   "img": "icons/commodities/gems/gem-fragments-teal.webp",
   "system": {
     "description": "<p>A shard of stained glass from a chapel of Sol, the yellow of a sun no one remembers.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 9,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,

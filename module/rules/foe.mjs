@@ -45,3 +45,21 @@ export function moraleChoices() {
 export function foeMaxHp(max, mook) {
   return mook ? MOOK_HP : max;
 }
+
+/**
+ * The actor types that fight as foes: foes themselves, and NPCs, who have
+ * a foe's statistics and are a foe in every way in a fight (GAPS 346).
+ */
+export const FOE_TYPES = ["foe", "npc"];
+
+/**
+ * Whether an actor (or an actor type) fights as a foe: it adds nothing to
+ * its d20, has armour dice, Morale and Gloom abilities, and drops its loot
+ * at 0 HP.
+ * @param {{type: string}|string|null|undefined} actor  An actor, or its type.
+ * @returns {boolean}
+ */
+export function fightsAsFoe(actor) {
+  const type = typeof actor === "string" ? actor : actor?.type;
+  return FOE_TYPES.includes(type);
+}

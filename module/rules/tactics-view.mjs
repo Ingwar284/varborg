@@ -381,3 +381,105 @@ export function faceToward(screenDx, current = 1, threshold = 0.5) {
   if (screenDx < -threshold) return -1;
   return current;
 }
+
+/**
+ * Points spread over a rectangle on the map (x, y, width, height; a negative
+ * width or height is flipped), to read the ground under all of it: one per
+ * `step` in each direction, kept `inset` in from the edges (so a thing whose
+ * edge just touches a cliff still counts as on one height), at most
+ * `maxPerSide` along each side. A rectangle too small for that gives its centre.
+ */
+export function footprintPoints(rect, step, inset = 0, maxPerSide = 12) {
+  let { x, y, width, height } = rect;
+  if (width < 0) { x += width; width = -width; }
+  if (height < 0) { y += height; height = -height; }
+  const spread = (start, length) => {
+    const from = start + Math.min(inset, length / 2);
+    const to = start + length - Math.min(inset, length / 2);
+    const count = Math.min(maxPerSide, Math.max(1, Math.ceil((to - from) / step) + 1));
+    if (count === 1) return [(from + to) / 2];
+    return Array.from({ length: count }, (_, i) => from + ((to - from) * i / (count - 1)));
+  };
+  const points = [];
+  for (const py of spread(y, height)) for (const px of spread(x, width)) points.push({ x: px, y: py });
+  return points;
+}
+
+/** The one height all of a list share, or null when they differ (or the list is empty). */
+export function commonHeight(heights) {
+  if (!heights.length) return null;
+  const first = heights[0];
+  return heights.every(height => Math.abs(height - first) < 0.001) ? first : null;
+}
+
+/**
+ * The map point that, drawn lifted, shows under the mouse: step back down by
+ * the lift there, a few times until it settles. `liftAt(point)` gives the
+ * lift ({x, y}, or null for none) of something at a map point.
+ */
+export function pointUnderLift(pointer, liftAt, steps = 4) {
+  let point = { x: pointer.x, y: pointer.y };
+  for (let i = 0; i < steps; i++) {
+    const lift = liftAt(point) ?? { x: 0, y: 0 };
+    point = { x: pointer.x - lift.x, y: pointer.y - lift.y };
+  }
+  return point;
+}
+
+/**
+ * The height a flat thing (tile, drawing, pin, Region) is drawn at in the
+ * tactics view, from the ground heights under it and its own elevation:
+ * - its own elevation, when that is above all the ground under it (a roof,
+ *   a canopy, a banner on a wall);
+ * - else the ground, when all of it is on one height;
+ * - else null: it spans a cliff edge or ground of several heights, so it is
+ *   drawn flat.
+ */
+export function drawnHeight(groundHeights, ownElevation = null) {
+  if (Number.isFinite(ownElevation) && groundHeights.length
+    && groundHeights.every(height => ownElevation > height + 0.001)) return ownElevation;
+  return commonHeight(groundHeights);
+}
+
+/**
+ * A tile's area on the map (Foundry v14): its x and y are its anchor point
+ * (the middle by default, anchor 0.5), not its top-left corner. Width or
+ * height may be negative (a flipped tile). Rotation is not taken into account.
+ */
+export function tileRect({ x = 0, y = 0, width = 0, height = 0, anchorX = 0.5, anchorY = 0.5 } = {}) {
+  const w = Math.abs(width), h = Math.abs(height);
+  return { x: x - (anchorX * w), y: y - (anchorY * h), width: w, height: h };
+}
+
+/** A tile's middle on the map (from its anchor point). */
+export function tileCentre(tile) {
+  const rect = tileRect(tile);
+  return { x: rect.x + (rect.width / 2), y: rect.y + (rect.height / 2) };
+}
+
+
+/**
+ * The map spot whose ground is drawn under the mouse. Raised ground is drawn
+ * further up the screen, so behind a block two spots can be drawn under the
+ * same point (the block's top, and lower ground hidden behind it). Each ground
+ * height of the scene is tried: the spot that would be drawn under the mouse
+ * at that height, kept if its ground really is that height. Of those, the one
+ * drawn in front (the one seen) wins. Null when there is none (the mouse is
+ * on a cliff face).
+ * @param {{x: number, y: number}} pointer    The flat map point under the mouse.
+ * @param {number[]} heights                  The scene's ground heights.
+ * @param {(point) => number} groundAt         The ground height at a map point.
+ * @param {(height: number) => ({x: number, y: number}|null)} liftOf  How far a height is drawn up the screen.
+ * @param {(point) => number} depthOf          Back-to-front order (bigger is in front).
+ */
+export function groundSpotUnder(pointer, heights, groundAt, liftOf, depthOf) {
+  let best = null;
+  for (const height of new Set(heights)) {
+    const lift = liftOf(height) ?? { x: 0, y: 0 };
+    const spot = { x: pointer.x - lift.x, y: pointer.y - lift.y };
+    if (Math.abs(groundAt(spot) - height) > 0.001) continue;
+    const depth = depthOf(spot);
+    if (!best || depth > best.depth) best = { spot, depth };
+  }
+  return best?.spot ?? null;
+}

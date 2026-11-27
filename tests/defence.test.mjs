@@ -193,3 +193,23 @@ test("the armour die list and the minimum damage are written once (REVIEW S10)",
   // A vehicle's collision uses the same floor: armour cannot soak a hit down to nothing.
   assert.deepEqual(collisionDamage(1, { soak: 5 }), { before: 1, taken: MINIMUM_DAMAGE, minimum: true });
 });
+
+test("an area or hazard halves on a Success (GAPS 284, 347), rounding down, at least 1", () => {
+  const half = { halfOnSuccess: true };
+  assert.deepEqual(defenceOutcome("success", half), { hit: true, multiplier: 0.5, lowerArmour: false });
+  assert.deepEqual(defenceOutcome("triumph", half), { hit: false, multiplier: 0, lowerArmour: false });
+  assert.deepEqual(damageTaken(7, "success", 0, half), { before: 3, taken: 3 });
+  assert.deepEqual(damageTaken(7, "success", 5, half), { before: 3, taken: 1 });
+  assert.deepEqual(damageTaken(1, "success", 0, half), { before: 0, taken: 1 });
+  assert.deepEqual(damageTaken(7, "failure", 0, half), { before: 7, taken: 7 });
+  assert.deepEqual(damageTaken(7, "ruin", 2, half), { before: 14, taken: 12 });
+});
+
+test("a hazard with only a condition does no damage on a Failure", () => {
+  assert.deepEqual(damageTaken(0, "failure", 0, { halfOnSuccess: true }), { before: 0, taken: 0 });
+});
+
+test("an attack still misses on a Success and keeps its 1-damage minimum", () => {
+  assert.deepEqual(damageTaken(7, "success", 0), { before: 0, taken: 0 });
+  assert.deepEqual(damageTaken(2, "failure", 5), { before: 2, taken: 1 });
+});

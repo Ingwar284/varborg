@@ -24,6 +24,7 @@ import { rollAbilityTest } from "./dice/ability-test.mjs";
 import { turnState } from "./combat.mjs";
 import { postSmallCard } from "./chat-card.mjs";
 import { oneAtATime } from "./busy.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 /**
  * Whether this actor tosses this item instead of attacking or using it:
@@ -129,14 +130,14 @@ async function postGrenadeDamage(actor, item, caught, lines) {
   const type = item.system.damageType ?? "";
   const actors = [...new Set(caught.map(doc => doc.actor).filter(Boolean))];
   const buttons = actors.map(target => {
-    if (target.type === "foe") {
+    if (fightsAsFoe(target)) {
       return `<button type="button" data-action="inflictDamage" data-key="${target.uuid}" data-damage="${damage}" data-foe-uuid="${target.uuid}"`
         + ` data-armour="${esc(target.system.armour ?? "")}" data-attack="${esc(item.name)}" data-damage-type="${type}" data-weapon-tags="area" data-melee="false" data-triumph="false">`
         + `<i class="fa-solid fa-droplet"></i> ${esc(i18n.format("VARBORG.FoeDamage.InflictOn", { damage, name: target.name }))}</button>`;
     }
     if (["character", "minion"].includes(target.type)) {
       return `<button type="button" data-action="areaDefend" data-actor-uuid="${target.uuid}" data-damage="${damage}" data-name="${esc(item.name)}"`
-        + ` data-caster-uuid="${actor.uuid}" data-damage-type="${type}">`
+        + ` data-caster-uuid="${actor.uuid}" data-damage-type="${type}" data-half-on-success="true">`
         + `<i class="fa-solid fa-shield-halved"></i> ${esc(i18n.format("VARBORG.Area.DefendAs", { name: target.name, damage }))}</button>`;
     }
     return "";

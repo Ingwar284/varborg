@@ -459,6 +459,18 @@ body[data-vb-mood="dark"] .var-borg-card .action-symbols {
   border-top: 1px solid var(--vb-line-soft);
 }
 
+/* The prophecy of a new omen, set as an epigraph (GAPS 349). */
+.var-borg-card:is(.misery-card, .travel-card) .misery-prophecy {
+  margin: 0.25rem 0;
+  padding-left: 0.55rem;
+  border-left: 2px solid var(--vb-accent);
+  font-style: italic;
+  color: var(--vb-text-soft);
+}
+
+.var-borg-card:is(.misery-card, .travel-card) .misery-prophecy::before { content: "“"; }
+.var-borg-card:is(.misery-card, .travel-card) .misery-prophecy::after { content: "”"; }
+
 .var-borg-card.misery-card .misery-sun.sunless {
   color: var(--vb-alert);
   font-weight: bold;

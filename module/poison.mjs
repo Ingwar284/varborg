@@ -27,6 +27,7 @@ import { rollResists, takenWithResists } from "./effects.mjs";
 import { VB_DIALOG_CLASSES } from "./dialog.mjs";
 import { isClaimed, claimOnce } from "./card-once.mjs";
 import { addTimedCondition } from "./timers.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 const SYSTEM = "var-borg";
 const COAT_FLAG = "poisonCoat";
@@ -195,7 +196,7 @@ export async function resistPoison(target, id, poisonName) {
   if (result.damage) {
     const roll = await new Roll(result.damage).evaluate();
     rolls.push(roll);
-    if (target.type === "foe") {
+    if (fightsAsFoe(target)) {
       // Armour does not soak it; the foe's poison immunities and resistances count.
       killed = await inflictDamage(target, roll.total, "", poisonName, POISON_DAMAGE_TYPE, null);
       lines.push(i18n.format("VARBORG.Poison.DamageRolled", { formula: result.damage, damage: roll.total }));

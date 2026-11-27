@@ -1,0 +1,65 @@
+{
+  "_id": "vbHz007000000000",
+  "name": "Rope snare",
+  "type": "hazard",
+  "img": "icons/svg/net.svg",
+  "prototypeToken": {
+    "name": "Rope snare",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 30,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": false
+    },
+    "texture": {
+      "src": "icons/svg/net.svg"
+    }
+  },
+  "system": {
+    "description": "A noose of greased rope tied to a bent sapling or a counterweight. It snatches a foot and hauls its victim off the ground.",
+    "damage": {
+      "formula": "d4",
+      "type": "bludgeoning",
+      "condition": "restrained",
+      "lasts": {
+        "kind": "escapeEnd",
+        "rounds": "12"
+      }
+    },
+    "persistent": {
+      "formula": "",
+      "type": "fire"
+    },
+    "spot": {
+      "ability": "presence",
+      "dr": 14
+    },
+    "defend": {
+      "ability": "agility",
+      "dr": 12
+    },
+    "disable": {
+      "ability": "agility",
+      "dr": 10,
+      "method": "Spring it with a stick, or cut the noose."
+    },
+    "area": {
+      "shape": "square",
+      "size": 5
+    },
+    "frequency": "once",
+    "after": "show",
+    "foesKnow": false,
+    "disabled": false
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

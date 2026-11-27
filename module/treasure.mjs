@@ -7,7 +7,7 @@
  * posts a card to the Dark Master only.
  *
  * Two ways in:
- * - the Roll treasure button in the token controls: the card lists the
+ * - the Roll treasure button in the Dark Master tools: the card lists the
  *   treasure, with a Place treasure button that puts one chest token
  *   holding all of it (items and silver) in the middle of the view;
  * - the gem button in a chest's title bar: the items are put in that
@@ -58,24 +58,9 @@ export function weaponList() {
   return lootWeapons([...game.packs.get(WEAPONS_PACK)?.index ?? []]);
 }
 
-/** Set up the Dark Master's button in the token controls. */
+/** Set up the treasure cards (the Roll treasure button is in the Dark Master tools). */
 export function registerTreasure() {
-  Hooks.on("getSceneControlButtons", addTreasureButton);
   Hooks.on("renderChatMessageHTML", addTreasureCardListeners);
-}
-
-function addTreasureButton(controls) {
-  const tools = controls.tokens?.tools;
-  if (!tools || !game.user.isGM) return;
-  tools.varBorgTreasure = {
-    name: "varBorgTreasure",
-    title: "VARBORG.Treasure.Open",
-    icon: "fa-solid fa-gem",
-    order: Object.keys(tools).length,
-    button: true,
-    visible: true,
-    onChange: () => openTreasureDialog()
-  };
 }
 
 /* -------------------------------------------- */

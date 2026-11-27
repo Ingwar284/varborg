@@ -5,7 +5,7 @@
   "img": "icons/sundries/misc/pipe-bone.webp",
   "system": {
     "description": "<p>A bone pipe carved like a screaming face, never smoked.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 1,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,

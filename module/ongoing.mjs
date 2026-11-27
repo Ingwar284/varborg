@@ -41,6 +41,7 @@ import { stepAbility } from "./rules/origins.mjs";
 import { signed } from "./dice/ability-test.mjs";
 import { descriptionText } from "./rules/random.mjs";
 import { lowerShield } from "./dice/defence.mjs";
+import { fightsAsFoe } from "./rules/foe.mjs";
 
 const SYSTEM = "var-borg";
 
@@ -175,7 +176,7 @@ function effectRows(actor) {
         break;
       }
       case "persistent":
-        rows.push({ img: effect.img, label: effect.name, detail: i18n.localize(`VARBORG.Condition.${actor.type === "foe" ? "FoeText" : "Text"}.persistentDamage`), kind: "persistent", ref: effect.id, down: true });
+        rows.push({ img: effect.img, label: effect.name, detail: i18n.localize(`VARBORG.Condition.${fightsAsFoe(actor) ? "FoeText" : "Text"}.persistentDamage`), kind: "persistent", ref: effect.id, down: true });
         break;
       case "panic":
         // A Panic result and an injury: their rules text, as on the card (hover, playtest feedback).

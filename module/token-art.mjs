@@ -32,7 +32,7 @@ const OLD_IMG_OPTION = "varBorgOldImg";
 /** An update that changes the art but makes the token itself (the Cut out token dialog). */
 export const NO_TOKEN_OPTION = "varBorgNoToken";
 /** Every actor type (designer request, 22 November 2026). */
-const TYPES = new Set(["character", "foe", "minion", "vehicle", "chest", "party"]);
+const TYPES = new Set(["character", "foe", "npc", "minion", "vehicle", "chest", "hazard", "party"]);
 const RING_ID = "varBorgEtched";
 
 /** Called from the init hook. */
@@ -282,19 +282,31 @@ function paperCircle() {
 
 /** Save a token picture in the world's folder; its path, or null. */
 export async function save(canvasEl, actor) {
-  const FilePicker = foundry.applications.apps.FilePicker.implementation;
-  const folder = `worlds/${game.world.id}/var-borg-tokens`;
   try {
     const blob = await new Promise(resolve => canvasEl.toBlob(resolve, "image/webp", 0.9));
     if (!blob) return null;
+    // A new name each time, so no computer shows an old copy.
+    return await uploadToWorld(new File([blob], `${actor.id}-${Date.now()}.webp`, { type: "image/webp" }));
+  } catch (error) {
+    console.warn("VÅR BORG | Could not save a token picture", error);
+    return null;
+  }
+}
+
+/**
+ * Upload a file to the world's var-borg-tokens folder (made when missing),
+ * such as art pasted into the Cut out token dialog; its path, or null.
+ */
+export async function uploadToWorld(file) {
+  const FilePicker = foundry.applications.apps.FilePicker.implementation;
+  const folder = `worlds/${game.world.id}/var-borg-tokens`;
+  try {
     try { await FilePicker.browse("data", folder); }
     catch { await FilePicker.createDirectory("data", folder, { notify: false }); }
-    // A new name each time, so no computer shows an old copy.
-    const file = new File([blob], `${actor.id}-${Date.now()}.webp`, { type: "image/webp" });
     const result = await FilePicker.upload("data", folder, file, {}, { notify: false });
     return result?.path ?? null;
   } catch (error) {
-    console.warn("VÅR BORG | Could not save a token picture", error);
+    console.warn("VÅR BORG | Could not upload a picture", error);
     return null;
   }
 }

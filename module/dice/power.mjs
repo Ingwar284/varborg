@@ -63,6 +63,7 @@ import { deckWeaponOf, deckCount, throwPowerCards, loseFromDeck, suitChoices } f
 import { ARCANA_POWERS } from "../rules/cards.mjs";
 import { cartomancerPower } from "../reading.mjs";
 import { withAnimation } from "../token-animations.mjs";
+import { fightsAsFoe } from "../rules/foe.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -464,7 +465,7 @@ async function rollPowerTest(actor, power) {
   const damage = cardResult ? { formula: cardFormula, text: cardFormula ?? "", invalid: false } : powerDamageDice(power, weapon?.dice);
   // Destroyed thralls add their damage (Charnel Charge, Flesh Tide).
   if (thrallExtra && damage.formula) damage.formula = `${damage.formula} + ${thrallExtra}`;
-  const foe = target?.type === "foe" ? target : null;
+  const foe = fightsAsFoe(target) ? target : null;
   const title = i18n.format("VARBORG.Power.CardTitle", { name: power.name });
   const inputs = {
     formula,

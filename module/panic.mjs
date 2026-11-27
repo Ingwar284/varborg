@@ -250,21 +250,6 @@ async function groupPanicRow(actor) {
   return row;
 }
 
-/** The Dark Master's Group Panic test button in the token controls. */
-function addGroupPanicButton(controls) {
-  const tools = controls.tokens?.tools;
-  if (!tools || !game.user.isGM) return;
-  tools.varBorgGroupPanic = {
-    name: "varBorgGroupPanic",
-    title: "VARBORG.Panic.Group.Button",
-    icon: "fa-solid fa-face-dizzy",
-    order: Object.keys(tools).length,
-    button: true,
-    visible: true,
-    onChange: () => rollGroupPanic()
-  };
-}
-
 /**
  * The Steady nerves buttons on a group Panic card: each character's owner
  * chooses once, remembered per character on the message.
@@ -294,9 +279,8 @@ function activateGroupPanicButtons(message, html) {
   }
 }
 
-/** Watch the buttons on Steady nerves cards (step 50a3), and add the group Panic button. */
+/** Watch the buttons on Steady nerves cards (step 50a3), (the group Panic test is in the Dark Master tools, module/dark-master-tools.mjs). */
 export function registerPanicButtons() {
-  Hooks.on("getSceneControlButtons", addGroupPanicButton);
   Hooks.on("renderChatMessageHTML", activateGroupPanicButtons);
   Hooks.on("renderChatMessageHTML", (message, html) => {
     if (!message.getFlag(SYSTEM, "panicChoice")) return;

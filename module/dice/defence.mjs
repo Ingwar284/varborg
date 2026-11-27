@@ -47,6 +47,7 @@ import { useUpNextTest } from "../panic.mjs";
 import { AGONY_TYPE_OPTION } from "../agony.mjs";
 import { agonyColumnFor } from "../rules/agony.mjs";
 import { addTimedCondition } from "../timers.mjs";
+import { addPersistentDamage } from "../persistent.mjs";
 import { itemRollMods, itemReminderNotes, itemOptionalMods, optionalEffectsField, tickedMods } from "../effects.mjs";
 import { withStat, statDrMods, masteredArmourDr } from "../rules/item-effects.mjs";
 import { rollResists, resistLines, takenWithResists, runItemHooks } from "../effects.mjs";
@@ -56,6 +57,7 @@ import { riffledDamage } from "../rules/cards.mjs";
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
 import { withAnimation } from "../token-animations.mjs";
 import { defenceAnimation } from "../canvas/action-pose.mjs";
+import { fightsAsFoe } from "../rules/foe.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -132,7 +134,9 @@ export async function rollDefence(actor, attack) {
     baneFlags: [options.bane, paid.bane, automatic.encumberedBane],
     counts: [fromConditions]
   });
-  const abilityScore = actor.system.abilities[DEFENCE_ABILITY];
+  // A hazard can be defended with another ability (GAPS 347).
+  const defenceAbility = attack.system.defenceAbility || DEFENCE_ABILITY;
+  const abilityScore = actor.system.abilities[defenceAbility];
   const uncoveredDr = modifiedDr(options.dr, automatic.armourDr + fromConditions.dr);
   const dr = modifiedDr(options.dr, automatic.armourDr + fromConditions.dr - automatic.cover);
 
@@ -142,9 +146,9 @@ export async function rollDefence(actor, attack) {
   // "Next roll only" buffs are used up (GAPS 235).
   await useUpNextRollBuffs(actor, ["defence"]);
   // A mark for the foe's next attack only is used up (Needle-Spray, GAPS 223).
-  if (foe?.type === "foe") await useUpNextAttackMarks(foe);
+  if (fightsAsFoe(foe)) await useUpNextAttackMarks(foe);
 
-  const abilityLabel = i18n.localize(`VARBORG.Ability.${DEFENCE_ABILITY}`);
+  const abilityLabel = i18n.localize(`VARBORG.Ability.${defenceAbility}`);
   const title = i18n.format("VARBORG.Defence.CardTitle", { name: attack.name });
   const notes = [
     automatic.armourDr ? i18n.format("VARBORG.Defence.ArmourNote", { dr: signed(automatic.armourDr), name: automatic.armourName }) : null,
@@ -169,9 +173,16 @@ export async function rollDefence(actor, attack) {
     ranged: attack.system.kind === "ranged",
     // The attack's damage type, for resistances and immunities (GAPS 289).
     damageType: attack.system.damageType ?? "",
+    // An area (GAPS 284) or hazard (GAPS 347): half on a Success; a hazard's condition on a Failure or Ruin.
+    halfOnSuccess: Boolean(attack.system.halfOnSuccess),
+    condition: attack.system.condition ?? "",
+    // A hazard's: how long its condition lasts, and its persistent damage
+    // on a Failure or Ruin (GAPS 347).
+    conditionTimer: attack.system.conditionTimer ?? null,
+    persistent: attack.system.persistent ?? null,
     // The attacking foe, for its "when its attack hits" passives (step 52f),
     // and the attack's name (Needle Teeth: only that weapon, step 52h).
-    foeUuid: foe?.type === "foe" ? foe.uuid : "",
+    foeUuid: fightsAsFoe(foe) ? foe.uuid : "",
     attackName: attack.name,
     // The armour and shield as they were before this attack.
     armour: automatic.armour ? { id: automatic.armour.id, tier: automatic.armour.tier, originalTier: automatic.armour.originalTier } : null,
@@ -232,7 +243,8 @@ export async function settleDefenceCard(actor, data) {
   const result = resolveTest({ dice: state.dice.map(die => die.value), mode: inputs.diceRule, ability: inputs.abilityScore, dr: inputs.dr, flipped: Boolean(state.flipped) });
   const tier = fortuneTier(result.tier, state.softened);
   state.tier = tier;
-  const outcome = defenceOutcome(tier);
+  const halfOnSuccess = { halfOnSuccess: Boolean(inputs.halfOnSuccess) };
+  const outcome = defenceOutcome(tier, halfOnSuccess);
 
   // Hit: the foe's damage and the armour's soak die (GAPS 64). A damage
   // reroll keeps the soak roll.
@@ -252,7 +264,7 @@ export async function settleDefenceCard(actor, data) {
         state.soak = soakRoll.total;
       }
     }
-    const { before, taken: usual } = damageTaken(state.damage, tier, state.soak);
+    const { before, taken: usual } = damageTaken(state.damage, tier, state.soak, halfOnSuccess);
     // Resists by damage type, before armour (step 50b3b).
     const resist = await rollResists(actor, inputs.damageType ?? "", state.resist);
     state.resist = resist.kept;
@@ -360,7 +372,11 @@ export async function settleDefenceCard(actor, data) {
     shieldNote,
     takeLabel: damage && !damage.invalid ? i18n.format("VARBORG.Defence.TakeDamage", { damage: damage.taken }) : null,
     takeDamage: damage && !damage.invalid ? damage.taken : 0,
-    takeCondition: "",
+    // A hazard's condition, on a Failure or Ruin (GAPS 347).
+    takeCondition: inputs.condition && ["failure", "ruin"].includes(tier) ? inputs.condition : "",
+    takeTimer: inputs.condition && inputs.conditionTimer?.kind ? inputs.conditionTimer : null,
+    // A hazard's persistent damage, on a Failure or Ruin (GAPS 347).
+    takePersistent: inputs.persistent?.formula && ["failure", "ruin"].includes(tier) ? inputs.persistent : null,
     // The defence result, for "a creature that Ruins its defence" (step 52g).
     takeTier: tier,
     fortune: await fortuneSection(data, { tier, natural: result.natural, damage: Boolean(damage && !damage.invalid), taken: damage?.taken ?? 0 })
@@ -464,7 +480,7 @@ function defenceConditions(actor, attack) {
   const foe = attack.parent;
   const kind = attack.system.kind;
   const own = conditionsOf(actor);
-  const theirs = foe?.type === "foe" ? conditionsOf(foe) : null;
+  const theirs = fightsAsFoe(foe) ? conditionsOf(foe) : null;
   return {
     own: [
       ...defenderConditions(own.conditions, own.fatigue, kind),
@@ -489,7 +505,8 @@ async function askDefenceOptions(actor, attack, automatic, conditions, optionalE
   const soak = automatic.soakDie;
   // Afterimage: a ranged defence starts at DR10 (GAPS 189).
   const ranged = actor.system.statBonuses?.rangedDefenceDr;
-  const startDr = startingDefenceDr(attack.system.kind, ranged);
+  // A hazard sets its own DR (GAPS 347).
+  const startDr = attack.system.defenceDr || startingDefenceDr(attack.system.kind, ranged);
   const startNote = startDr !== DEFENCE_DR
     ? i18n.format("VARBORG.Effects.StartingDr", { items: ranged.sources.map(source => source.item).join(", "), dr: startDr })
     : null;
@@ -511,7 +528,7 @@ async function askDefenceOptions(actor, attack, automatic, conditions, optionalE
       ...conditionNotes(conditions.own),
       ...conditionNotes(conditions.foe, foe?.name)
     ].filter(Boolean),
-    reminders: [...reminderNotes(actor, "defence"), ...itemReminderNotes(actor, { roll: "defence" }), ...(foe?.type === "foe" ? foeReminders(foe) : [])],
+    reminders: [...reminderNotes(actor, "defence"), ...itemReminderNotes(actor, { roll: "defence" }), ...(fightsAsFoe(foe) ? foeReminders(foe) : [])],
     optionalEffects,
     fortuneFields: await fortuneFields(actor, "defence")
   });
@@ -662,11 +679,23 @@ export function addDefenceCardListeners(message, html) {
       }
       const caster = button.dataset.casterUuid ? await fromUuid(button.dataset.casterUuid) : null;
       const damage = Number(button.dataset.damage) || 0;
-      // The power as an attack with a set damage, from its user.
+      // The power as an attack with a set damage, from its user. A lingering
+      // area or grenade halves on a Success (GAPS 284). A hazard
+      // (GAPS 347) also sets the ability and DR, halves on a Success and
+      // may give a condition on a Failure or Ruin.
+      const {
+        defenceAbility = "", defenceDr = "", halfOnSuccess = "", condition = "",
+        timerKind = "", timerRounds = "", persistentFormula = "", persistentType = ""
+      } = button.dataset;
       await rollDefence(actor, {
         name: button.dataset.name,
         parent: caster,
-        system: { kind: "", damage: String(damage), fixedDamage: damage, damageType: button.dataset.damageType || "" }
+        system: {
+          kind: "", damage: String(damage), fixedDamage: damage, damageType: button.dataset.damageType || "",
+          defenceAbility, defenceDr: Number(defenceDr) || 0, halfOnSuccess: halfOnSuccess === "true", condition,
+          conditionTimer: timerKind ? { kind: timerKind, rounds: timerRounds } : null,
+          persistent: persistentFormula ? { formula: persistentFormula, type: persistentType } : null
+        }
       });
     });
   }
@@ -688,7 +717,15 @@ export function addDefenceCardListeners(message, html) {
     const condition = take.dataset.condition || null;
     // A gloom ability's condition, with its timer (module/timers.mjs).
     const timer = take.dataset.timerKind ? { kind: take.dataset.timerKind, rounds: take.dataset.timerRounds } : null;
-    const conditionLine = condition ? await addTimedCondition(actor, condition, timer) : null;
+    let conditionLine = condition ? await addTimedCondition(actor, condition, timer) : null;
+    // A hazard's persistent damage (GAPS 347).
+    const { persistentFormula, persistentType } = take.dataset;
+    if (persistentFormula && await addPersistentDamage(actor, persistentType, persistentFormula)) {
+      const line = game.i18n.format("VARBORG.Hazard.PersistentTaken", {
+        name: actor.name, formula: persistentFormula, type: game.i18n.localize(`VARBORG.DamageType.${persistentType}`).toLowerCase()
+      });
+      conditionLine = conditionLine ? `${conditionLine} ${line}` : line;
+    }
     // A gloom ability's "What it gives" for this result (step 52c).
     const gives = take.dataset.tier
       ? await giveGloomOutcomes(actor, message.getFlag(SYSTEM, "fortune")?.inputs?.gives, take.dataset.tier)
@@ -736,7 +773,7 @@ export function addDefenceCardListeners(message, html) {
 
 /** Reminders about the attacking foe's conditions, such as Frightened (GAPS 75). */
 function foeReminders(foe) {
-  if (foe?.type !== "foe") return [];
+  if (!fightsAsFoe(foe)) return [];
   return reminderNotes(foe, "foeAttack").map(text => game.i18n.format("VARBORG.Condition.TheirReminder", { name: foe.name, text }));
 }
 

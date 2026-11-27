@@ -19,7 +19,8 @@
  * of rules 1.5 (the default), or by the Omens of Misery, where the Omen
  * results on the road start each Misery's omens and move them through
  * their six stages. With Omens, "Omens before the next Misery" (1 to 6) is
- * the stage an omen of the newest Misery must reach before the next is due.
+ * how many omens of the newest Misery must be complete (stage 6) before the
+ * next is due (GAPS 349).
  *
  * Improving feat group (player feedback; rules 2.8 "choose or roll"):
  * "roll" rolls the d3 for general / ancestry / class; "choose" lets whoever
@@ -126,7 +127,7 @@ export function registerSettings() {
     config: true,
     type: Number,
     range: { min: 1, max: 6, step: 1 },
-    default: 4,
+    default: 2,
     onChange: redrawTablePanels
   });
 

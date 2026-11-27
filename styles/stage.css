@@ -921,10 +921,10 @@ body.vb-mood-to-light::after { background: var(--vb-atmosphere-light-flourish); 
 }
 
 /* -------------------------------------------- */
-/*  Tactics view controls (module/canvas/tactics-controls.mjs, DESIGN.md 8.16) */
+/*  Side menus: tactics view and Dark Master tools (module/canvas/side-menus.mjs, DESIGN.md 8.16) */
 /* -------------------------------------------- */
 
-/* The fold-out beside the view switch: its own panel on the page (placed by script beside the cube), shown while open. */
+/* The fold-out beside a side-menu button: its own panel on the page (placed by script beside the button), shown while open. */
 .vb-tactics-flyout {
   position: fixed;
   z-index: 100;
@@ -949,6 +949,20 @@ body.vb-mood-to-light::after { background: var(--vb-atmosphere-light-flourish); 
 .vb-tactics-flyout__button:hover { background: linear-gradient(var(--vb-hud-hover), var(--vb-hud-hover)), var(--vb-hud-bg); }
 .vb-tactics-flyout__button:focus-visible { outline: 2px solid var(--vb-focus-on-band); outline-offset: 2px; }
 .vb-tactics-flyout__button.is-active { color: var(--vb-band-hover); border-color: var(--vb-band-hover); }
+/* A menu of tools (Dark Master tools): a column of buttons with their names. */
+.vb-tactics-flyout--labels { flex-direction: column; }
+.vb-tactics-flyout--labels .vb-tactics-flyout__button {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;
+  width: auto;
+  padding: 0 12px 0 10px;
+  font-size: var(--font-size-14, 14px);
+  white-space: nowrap;
+}
+.vb-tactics-flyout--labels .vb-tactics-flyout__button i { width: 18px; text-align: center; }
+/* The side-menu buttons sit a little apart from Foundry's own at the foot of the leftmost column. */
+#scene-controls-layers .vb-side-first { margin-top: 8px; }
 
 /* The height tag that follows the mouse over raised or sunken ground (module/canvas/flat-relief.mjs). */
 .vb-height-tag {
@@ -966,6 +980,14 @@ body.vb-mood-to-light::after { background: var(--vb-atmosphere-light-flourish); 
   white-space: nowrap;
 }
 .vb-height-tag.is-shown { display: block; }
+
+/* Smooth turning in the tactics view: a picture of the board as it was, laid over it while the new side
+   swings in (module/canvas/tactics-controls.mjs). Never in the way of the mouse. */
+.vb-turn-picture {
+  position: fixed;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
 
 /* Showcase mode: the interface steps aside; a short hint says how to leave, then fades. */
 body.vb-showcase #interface { display: none !important; }

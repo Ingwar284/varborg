@@ -5,7 +5,7 @@
   "img": "icons/commodities/metal/fragments-steel-ring.webp",
   "system": {
     "description": "<p>A bent nail from the Bent Nail tavern, kept for luck by someone it failed.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
-    "price": 0,
+    "price": 1,
     "cumbersome": false,
     "storedIn": "",
     "quantity": 1,
