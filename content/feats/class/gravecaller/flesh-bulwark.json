@@ -12,9 +12,9 @@
     "frequencyUsed": false,
     "effects": [
       {
-        "kind": "reminder",
+        "kind": "use",
         "target": "hpMax",
-        "op": "add",
+        "op": "set",
         "value": 0,
         "roll": "defence",
         "ability": "",
@@ -33,7 +33,7 @@
         "chosen": "",
         "chosenName": "",
         "event": "turnStart",
-        "action": "reminder",
+        "action": "bulwark",
         "amount": "",
         "condition": "",
         "keep": "better",
@@ -42,10 +42,18 @@
         "resist": "half",
         "gift": "",
         "setDamage": "",
-        "note": "↻ if a hit lands while a thrall is adjacent: it is destroyed and you take half the damage"
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": "↻ when an attack hits you while one of your thralls is adjacent"
       }
     ],
-    "automation": "partial",
-    "activation": "reaction"
+    "automation": "auto",
+    "activation": ""
   }
 }

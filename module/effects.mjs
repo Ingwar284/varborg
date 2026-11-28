@@ -21,7 +21,7 @@ import { currentPersistentType } from "./rules/persistent.mjs";
 import { gainEmber, adjustPoolBy, runningCombat } from "./pools.mjs";
 import { isDead, killedByDamage } from "./deaths-door.mjs";
 import { rollChanceDie } from "./dice/chance-die.mjs";
-import { makeItemMinion, makeCompanion, raiseThrall, ownedThralls } from "./minions.mjs";
+import { makeItemMinion, makeCompanion, raiseThrall, ownedThralls, fuseThralls } from "./minions.mjs";
 import { VB_DIALOG_CLASSES } from "./dialog.mjs";
 import { isClaimed, claimOnce } from "./card-once.mjs";
 import { addFieldJournalEntry, writeKindOnFeat } from "./field-journal.mjs";
@@ -487,6 +487,8 @@ export async function doEffectAction(actor, effect, context = {}) {
   // Step 51a3: the Destrier, Raider-Beast or rig (GAPS 211), and thralls (GAPS 213).
   if (effect.action === "makeCompanion") return makeCompanion(actor, effect);
   if (effect.action === "raiseThrall") return raiseThrall(actor, effect);
+  // Knit Together: thralls fuse into the stat block in `gift` (step 99 B1).
+  if (effect.action === "fuseThralls") return fuseThralls(actor, effect);
   if (effect.action === "thrallAttack") {
     if (!ownedThralls(actor).length) {
       ui.notifications.warn(i18n.format("VARBORG.Thrall.None", { name: actor.name }));

@@ -282,7 +282,8 @@ export async function settleDefenceCard(actor, data) {
     // Feats that lower damage taken (step 50d), then Fortune.
     // Riffle parry: a face card or an ace halves it (step 69b3c, GAPS 324).
     const lowered0 = featLoweredDamage(resistedTaken, state.featLowered);
-    const taken = state.riffled ? riffledDamage(lowered0) : lowered0;
+    // Flesh Bulwark halves it the same way (step 99 B1).
+    const taken = state.riffled || state.bulwark ? riffledDamage(lowered0) : lowered0;
     const featLowered = resistedTaken - taken;
     const lowered = taken - lowerDamage(taken, state.lowered);
     // For a protector taking it instead (GAPS 229).

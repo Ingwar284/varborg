@@ -46,7 +46,7 @@
         "note": ""
       },
       {
-        "kind": "reminder",
+        "kind": "endPersistent",
         "who": "target",
         "tiers": {
           "triumph": true,
@@ -60,14 +60,38 @@
           "rounds": "1"
         },
         "amount": "",
-        "option": "",
+        "option": "Persistent Damage",
         "when": "result",
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
         "test": false,
         "whileSustained": false,
-        "note": "it also ends one Persistent Damage or the Infected condition"
+        "note": ""
+      },
+      {
+        "kind": "cure",
+        "who": "target",
+        "tiers": {
+          "triumph": true,
+          "success": false,
+          "failure": false,
+          "ruin": false
+        },
+        "condition": "infected",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "Infected",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "test": false,
+        "whileSustained": false,
+        "note": ""
       },
       {
         "kind": "reminder",

@@ -46,7 +46,7 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "the line is difficult terrain until the end of the encounter"
+        "note": ""
       },
       {
         "kind": "damage",
@@ -97,7 +97,7 @@
     "thrallDamage": "d6",
     "thrallMax": 3,
     "thrallSkip": 1,
-    "automation": "partial",
+    "automation": "auto",
     "area": {
       "shape": "line",
       "size": 60,

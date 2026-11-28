@@ -1,0 +1,89 @@
+{
+  "_id": "vbFoeCarrionHulk",
+  "name": "Carrion Hulk",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "pitiful",
+    "category": "duskborn",
+    "description": "Three thralls sewn into one by the dirge: a heap of borrowed limbs that walks. It is still a mook, but it is destroyed only at 0 HP (Knit Together).",
+    "hp": {
+      "value": 12,
+      "max": 12
+    },
+    "morale": null,
+    "armour": "d2",
+    "armourName": "",
+    "initiative": 0,
+    "mook": true
+  },
+  "items": [
+    {
+      "_id": "vbFoeCarrionIt01",
+      "name": "Heavy limbs",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 10,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFoeCarrionIt02",
+      "name": "Fused dead",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It is commanded like a thrall and collapses when the encounter ends. As a mook it fails every test it would make, but it is destroyed only at 0 HP.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ],
+  "flags": {
+    "var-borg": {
+      "fuse": {
+        "min": 3,
+        "max": 3
+      }
+    }
+  }
+}

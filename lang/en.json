@@ -4601,6 +4601,7 @@
         "markedSuit": "Card deck: a card of the suit chosen on this item leaves its mark (1 = yes)",
         "reading": "Reads the Dusk Arcana: a reading on the Feats tab (1 = yes)",
         "readingSize": "Cards in the Dusk Arcana reading (normally 3)",
+        "thrallHp": "HP of each thrall you raise (normally 1)",
         "reversed": "Reading: a card can be turned against a foe (Reversed) (1 = yes)",
         "foreseen": "Reading: the first card in each combat uses no reaction (Foreseen) (1 = yes)",
         "shuffleFates": "Reading: Shuffle the fates button, once per Long Rest (1 = yes)",
@@ -5035,7 +5036,10 @@
       "HitWeaponLabel": "Only this attack",
       "HitWeaponHint": "The name of one of its attacks, such as Needle teeth. Empty: any of its attacks.",
       "RiffleButton": "{item}: draw a card (↻); a face card or an ace halves the damage",
-      "RiffleLog": "{name} uses {item}: {value}"
+      "RiffleLog": "{name} uses {item}: {value}",
+      "BulwarkButton": "{item}: a thrall next to you takes the blow (↻); you take half",
+      "BulwarkNoThrall": "no thrall of yours stands next to you",
+      "BulwarkDone": "a thrall throws itself into the blow and is destroyed; the damage is halved"
     },
     "Companion": {
       "AskDmAgain": "{item}: your last companion is gone. Ask the Dark Master to press Use to make a new one.",
@@ -5043,6 +5047,9 @@
       "MadeVehicle": "{item}: {name} is made, with {owner} aboard as its driver. Drag it onto the scene."
     },
     "Thrall": {
+      "TooFew": "{item} needs at least {count} of your thralls.",
+      "HowMany": "How many thralls?",
+      "Fused": "{count} thralls fuse into a {name} ({hp} HP).",
       "Name": "Thrall",
       "Attack": "Grasping hands and teeth",
       "None": "{name} has no thrall to attack with.",
@@ -5224,7 +5231,9 @@
         "wound": "A wound",
         "noReactions": "No reactions for the user (for the time below)",
         "lockPower": "This power locked for the user (for the time below)",
-        "push": "Pushed away from the user (feet; −10 pulls 10' toward)"
+        "push": "Pushed away from the user (feet; −10 pulls 10' toward)",
+        "fuseThralls": "The user's thralls fuse into one (amount: the foe stat block's id)",
+        "endPersistent": "One Persistent Damage ends (the worst)"
       },
       "Who": {
         "target": "Each target",
@@ -5240,6 +5249,8 @@
       "BuffEffectsHint": "The effects a buff gives the creature while it lasts, as a temporary item named after the power.",
       "NoGM": "No Dark Master is connected to change a creature you do not own.",
       "Healed": "{name} regains {amount} HP ({from} → {to}).",
+      "PersistentEnded": "{name}'s persistent {effect} damage ends.",
+      "NoPersistent": "{name} has no Persistent Damage to end.",
       "BuffName": "{power} (buff)",
       "BuffNameOption": "{power}: {option} (buff)",
       "SourceOption": "{power}: {option}",

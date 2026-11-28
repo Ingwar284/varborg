@@ -2226,3 +2226,30 @@ item names its GAPS ruling where there is one.
        (Scramble, Parry and the other defence reactions, counter-attacks,
        the reading, spellcasting) are left as they are.
     Phase A done. Next: batch B1 (Gravecaller, Scholar, Skullrider).
+    B1. Gravecaller, Scholar, Skullrider (built, to be tested; data
+       version 29).
+       Gravecaller: Rawhide Dead gives thralls 3 HP (stat thrallHp);
+       Flesh Bulwark is a button on a defence card that is hit: a thrall
+       next to you is destroyed, the damage is halved and the reaction is
+       spent; Knit Together fuses three thralls into a Carrion Hulk and
+       The Charnel Colossus three to six into a Colossus (6 HP each, up
+       to 36), which collapses when the power ends. Both stat blocks are
+       new in the foes compendium and in the rules document under the
+       Thrall; each says how many thralls it takes (flags.var-borg.fuse,
+       module/rules/minions.mjs fuseResult). The Dead Return raises a
+       thrall with its Use button; Burst the Bloated's Ruin gives Bane on
+       the next test; Flesh Tide is fully automated.
+       Scholar: a new outcome kind ends one Persistent Damage (the one
+       that deals most): Field dressing, Cards on the wound (a choice:
+       Frightened, Stupefied or Persistent Damage) and Unwilling
+       Mending's Triumph (Persistent Damage or Infected). Recite the
+       binding asks which kind of creature (Restrained, or Stupefied);
+       Lecture on tactics' Failure Quickens one ally; Point out the
+       flaw's Ruin has a reminder.
+       Skullrider: Howling Charge and Hurl and Wheel now add the weapon's
+       damage (they are attacks); Howling Charge's melee d6 is a tick and
+       its Ruin gives Bane on the next driving test; Hang from the Flank
+       is a -4 DR tick on a defence.
+       Left as text or reminders: movement along a path, the beast's own
+       stats while a power lasts, Morale tests from feats, thrall
+       commands (Shambling Horde), Wall of the Dead, Borrowed Eyes.

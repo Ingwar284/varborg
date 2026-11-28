@@ -48,6 +48,28 @@
         "note": "up to three allies; the extra action only to Strike your subject or move toward it"
       },
       {
+        "kind": "condition",
+        "who": "target",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": true,
+          "ruin": false
+        },
+        "condition": "quickened",
+        "duration": {
+          "kind": "rounds",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": "one ally only; the extra action only to Strike your subject or move toward it"
+      },
+      {
         "kind": "noReactions",
         "who": "self",
         "tiers": {

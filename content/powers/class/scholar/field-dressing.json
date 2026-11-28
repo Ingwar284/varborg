@@ -45,7 +45,29 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "and end one Persistent Damage on them by hand"
+        "note": ""
+      },
+      {
+        "kind": "endPersistent",
+        "who": "target",
+        "tiers": {
+          "triumph": true,
+          "success": true,
+          "failure": false,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       },
       {
         "kind": "heal",
@@ -70,6 +92,6 @@
         "note": ""
       }
     ],
-    "automation": "partial"
+    "automation": "auto"
   }
 }

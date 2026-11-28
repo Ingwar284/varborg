@@ -301,7 +301,10 @@ export const USE_ACTIONS = ["roll", "heal", "gainEmber", "addCondition", "reroll
   // Step 53a: a button on the owner's d20 test cards turns the kept die
   // over, 21 minus the roll (Vex's loaded die); the party's next rest
   // cannot be interrupted (Hearth-tallow of Anashe).
-  "flip", "guardRest", "riffle"];
+  "flip", "guardRest", "riffle",
+  // Step 99 B1: Flesh Bulwark's card button; thralls fused into the
+  // stat block in `gift` (Knit Together).
+  "bulwark", "fuseThralls"];
 
 /**
  * Use actions that are done on their own: an item with one of these and
@@ -396,7 +399,9 @@ export const CARD_ACTIONS = ["reroll", "success", "lowerDamage",
   // (Vex's loaded die, step 53a).
   "flip",
   // A card is drawn; a face card or an ace halves a ranged hit (Riffle parry, step 69b3c).
-  "riffle"];
+  "riffle",
+  // A thrall next to the character is destroyed and the hit is halved (Flesh Bulwark, step 99 B1).
+  "bulwark"];
 
 /**
  * The damage a protector takes for an ally (GAPS 229): all of it, or half
@@ -596,7 +601,9 @@ export const STAT_TARGETS = [
   // the reading holds (Wider spread: 4).
   "reading", "readingSize",
   // Step 69c2: Reversed, Foreseen, Shuffle the fates, Black sector.
-  "reversed", "foreseen", "shuffleFates", "blackSector"
+  "reversed", "foreseen", "shuffleFates", "blackSector",
+  // Step 99 B1: a raised thrall's HP (Rawhide Dead sets 3).
+  "thrallHp"
 ];
 
 /**
@@ -1282,6 +1289,8 @@ export function cardButtons(effects, rollKind, card = {}) {
     if (effect.action === "intercept" && !(card.taken > 0)) continue;
     // Riffle parry: only a ranged hit that deals damage (step 69b3c).
     if (effect.action === "riffle" && !(card.taken > 0 && card.ranged)) continue;
+    // Flesh Bulwark: a hit that deals damage (step 99 B1).
+    if (effect.action === "bulwark" && !(card.taken > 0)) continue;
     if (effect.frequency && effect.used) continue;
     if ((card.used ?? []).includes(effect.itemId)) continue;
     if (effect.ability && effect.ability !== card.ability) continue;

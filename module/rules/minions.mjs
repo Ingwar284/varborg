@@ -23,6 +23,50 @@
 
 import { withStat } from "./item-effects.mjs";
 
+/** A thrall's HP (the Thrall stat block): 1, unless Rawhide Dead sets 3 (stat "thrallHp", step 99 B1). */
+export const THRALL_HP = 1;
+
+/** A raised thrall's HP after stat effects. */
+export function thrallHp(bonus) {
+  return Math.max(1, withStat(THRALL_HP, bonus));
+}
+
+/**
+ * Do two tokens stand next to each other (or overlap)? Positions are top
+ * left corners in pixels, sizes in squares (Flesh Bulwark, step 99 B1).
+ * @param {{x: number, y: number, width: number, height: number}} a
+ * @param {{x: number, y: number, width: number, height: number}} b
+ * @param {number} size  Pixels per square.
+ */
+export function tokensAdjacent(a, b, size) {
+  if (!(size > 0)) return false;
+  const gapX = Math.max(0, Math.max(a.x, b.x) - Math.min(a.x + a.width * size, b.x + b.width * size));
+  const gapY = Math.max(0, Math.max(a.y, b.y) - Math.min(a.y + a.height * size, b.y + b.height * size));
+  // Touching edges or corners: a gap of under half a square both ways.
+  return gapX < size / 2 && gapY < size / 2;
+}
+
+/**
+ * Fusing thralls (Knit Together, The Charnel Colossus, step 99 B1): the
+ * stat block it makes says how many thralls it takes
+ * (flags.var-borg.fuse = { min, max, hpPer }). The HP: hpPer for each
+ * thrall used, at most the stat block's own HP; without hpPer, the stat
+ * block's HP.
+ * @param {number} owned   Living thralls the character has.
+ * @param {object} fuse    { min, max, hpPer }.
+ * @param {number} statHp  The stat block's HP.
+ * @param {number} [wanted]  How many the player chose; the fewest when not given.
+ * @returns {{count: number, hp: number}|null}  null when there are too few thralls.
+ */
+export function fuseResult(owned, fuse, statHp, wanted = null) {
+  const min = Math.max(1, Math.trunc(fuse?.min ?? 1));
+  const max = Math.max(min, Math.trunc(fuse?.max ?? min));
+  if (!(owned >= min)) return null;
+  const count = Math.min(max, owned, Math.max(min, Number.isFinite(wanted) ? Math.trunc(wanted) : (wanted === Infinity ? max : min)));
+  const hp = fuse?.hpPer > 0 ? Math.min(statHp > 0 ? statHp : Infinity, fuse.hpPer * count) : statHp;
+  return { count, hp: Math.max(1, hp) };
+}
+
 /** The minion tiers, weakest first (rules 3.14). */
 export const MINION_TIERS = ["pitiful", "weak", "moderate"];
 

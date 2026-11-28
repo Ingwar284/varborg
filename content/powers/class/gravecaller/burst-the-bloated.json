@@ -27,7 +27,7 @@
     "usedOutside": false,
     "outcomeEffects": [
       {
-        "kind": "reminder",
+        "kind": "buff",
         "who": "self",
         "tiers": {
           "triumph": false,
@@ -37,7 +37,7 @@
         },
         "condition": "",
         "duration": {
-          "kind": "",
+          "kind": "encounter",
           "rounds": "1"
         },
         "amount": "",
@@ -45,12 +45,12 @@
         "when": "result",
         "damageType": "",
         "soaked": false,
-        "nextOnly": false,
+        "nextOnly": true,
         "note": "the stench clings to you: Bane on your next test"
       }
     ],
     "thrallDestroy": "one",
-    "automation": "partial",
+    "automation": "auto",
     "area": {
       "shape": "burst",
       "size": 10,
@@ -58,6 +58,49 @@
       "width": 5,
       "affects": "all",
       "includesUser": false
-    }
+    },
+    "buffEffects": [
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "test",
+        "ability": "",
+        "against": "",
+        "weapon": "",
+        "vs": "",
+        "damageType": "",
+        "mode": "auto",
+        "grant": "bane",
+        "dr": 0,
+        "damage": "",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": ""
+      }
+    ]
   }
 }

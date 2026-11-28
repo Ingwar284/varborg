@@ -14,7 +14,7 @@
  * The maths lives in module/rules/minions.mjs.
  */
 
-import { minionLimit, canTakeMinion, minionTurn, COMMAND_ACTIONS, MINION_TIER_STATS, vehiclesMadeFor } from "./rules/minions.mjs";
+import { minionLimit, canTakeMinion, minionTurn, COMMAND_ACTIONS, MINION_TIER_STATS, vehiclesMadeFor, thrallHp, tokensAdjacent, fuseResult } from "./rules/minions.mjs";
 import { minionTierFor } from "./rules/item-effects.mjs";
 import { turnState } from "./combat.mjs";
 import { markDefeated } from "./dice/morale.mjs";
@@ -271,19 +271,21 @@ export async function raiseThrall(owner, effect) {
     return nothing;
   }
   const stat = source.toObject();
+  // Rawhide Dead: 3 HP instead of 1; a fused thrall has its own (step 99 B1).
+  const hp = effect.hp > 0 ? effect.hp : thrallHp(owner.system.statBonuses?.thrallHp);
   const actor = await Actor.create({
     name: stat.name,
     type: "minion",
     img: stat.img,
     ownership: ownershipFromOwner(owner.id, { default: 0 }),
     prototypeToken: { actorLink: true, disposition: 1, bar1: { attribute: "hp" } },
-    flags: { [SYSTEM]: { thrall: true, fromItem: `${owner.id}.${effect.itemId}` } },
+    flags: { [SYSTEM]: { thrall: true, fromItem: `${owner.id}.${effect.itemId}`, ...(effect.sustainedBy ? { sustainedBy: effect.sustainedBy } : {}) } },
     _stats: { compendiumSource: effect.gift },
     system: {
       tier: stat.system.tier,
       description: stat.system.description,
       owner: owner.id,
-      hp: { value: 1, max: 1 },
+      hp: { value: hp, max: hp },
       morale: null,
       armour: stat.system.armour ?? "",
       armourName: stat.system.armourName ?? ""
@@ -304,6 +306,66 @@ export async function raiseThrall(owner, effect) {
     }
   }
   return { lines: [i18n.format("VARBORG.Thrall.Raised", { item: effect.item, owner: owner.name })], rolls: [], acted: true, thrallId: actor.id };
+}
+
+/**
+ * One of the character's thralls standing next to it on its scene, or null
+ * (Flesh Bulwark, step 99 B1).
+ */
+export function adjacentThrall(character) {
+  const own = character.getActiveTokens(true, true)[0] ?? null;
+  if (!own) return null;
+  const size = own.parent.grid.size;
+  for (const thrall of ownedThralls(character)) {
+    const token = thrall.getActiveTokens(true, true).find(other => other.parent === own.parent);
+    if (token && tokensAdjacent(own, token, size)) return thrall;
+  }
+  return null;
+}
+
+/**
+ * Fuse thralls into one (Knit Together's Carrion Hulk, The Charnel
+ * Colossus, step 99 B1). The stat block in `gift` says how many it takes
+ * (flags.var-borg.fuse); when it may take more than the fewest, the player
+ * is asked how many. The thralls used are destroyed and the new one rises
+ * next to the character.
+ * @param {Actor} owner
+ * @param {object} effect  { gift, item, itemId, sustainedBy }
+ */
+export async function fuseThralls(owner, effect) {
+  const i18n = game.i18n;
+  const nothing = { lines: [], rolls: [], acted: false };
+  const source = await fromUuid(effect.gift);
+  if (!source) {
+    ui.notifications.warn(i18n.format("VARBORG.Effects.GiftMissing", { item: effect.item }));
+    return nothing;
+  }
+  const fuse = source.getFlag(SYSTEM, "fuse") ?? {};
+  const thralls = ownedThralls(owner);
+  const statHp = source.system.hp?.max ?? 1;
+  const fewest = fuseResult(thralls.length, fuse, statHp);
+  if (!fewest) {
+    ui.notifications.warn(i18n.format("VARBORG.Thrall.TooFew", { item: effect.item, count: Math.max(1, fuse.min ?? 1) }));
+    return nothing;
+  }
+  const most = fuseResult(thralls.length, fuse, statHp, Infinity);
+  let wanted = fewest.count;
+  if (most.count > fewest.count) {
+    const choices = Array.from({ length: most.count - fewest.count + 1 }, (_, i) => fewest.count + i)
+      .map(count => `<option value="${count}">${count}</option>`).join("");
+    wanted = await foundry.applications.api.DialogV2.prompt({
+      window: { title: effect.item },
+      content: `<label>${foundry.utils.escapeHTML(i18n.localize("VARBORG.Thrall.HowMany"))} <select name="count">${choices}</select></label>`,
+      ok: { callback: (event, button) => Number(button.form.elements.count.value) },
+      rejectClose: false
+    });
+    if (!wanted) return nothing;
+  }
+  const { count, hp } = fuseResult(thralls.length, fuse, statHp, wanted);
+  await deleteThralls(thralls.slice(0, count));
+  const done = await raiseThrall(owner, { ...effect, hp });
+  if (!done.thrallId) return done;
+  return { ...done, lines: [i18n.format("VARBORG.Thrall.Fused", { count, name: source.name, hp })] };
 }
 
 /** Delete thralls and their tokens. */

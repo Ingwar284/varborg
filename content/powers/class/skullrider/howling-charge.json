@@ -11,8 +11,8 @@
     "cost": 1,
     "actions": 2,
     "ability": "usual",
-    "damage": "d6",
-    "addsWeaponDamage": false,
+    "damage": "",
+    "addsWeaponDamage": true,
     "sustained": false,
     "reaction": false,
     "outcomes": {
@@ -46,10 +46,10 @@
         "soaked": false,
         "nextOnly": false,
         "test": false,
-        "note": "while riding: ride up to 40' and make one melee or thrown attack along the way; a melee attack deals an extra d6; a Pitiful or Weak foe hit tests Morale"
+        "note": "while riding: ride up to 40' and attack at any point along the way; a Pitiful or Weak foe hit tests Morale"
       },
       {
-        "kind": "reminder",
+        "kind": "buff",
         "who": "self",
         "tiers": {
           "triumph": false,
@@ -59,7 +59,7 @@
         },
         "condition": "",
         "duration": {
-          "kind": "",
+          "kind": "encounter",
           "rounds": "1"
         },
         "amount": "",
@@ -67,11 +67,97 @@
         "when": "result",
         "damageType": "",
         "soaked": false,
-        "nextOnly": false,
+        "nextOnly": true,
         "test": false,
-        "note": "your beast bucks: your next driving test this encounter has Bane"
+        "note": "your beast bucks: you stop where you are"
       }
     ],
-    "automation": "partial"
+    "automation": "partial",
+    "effects": [
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "power",
+        "ability": "",
+        "against": "",
+        "weapon": "",
+        "vs": "",
+        "damageType": "",
+        "mode": "optional",
+        "grant": "",
+        "dr": 0,
+        "damage": "d6",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "Howling Charge",
+        "option": "",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": "a melee attack: extra d6 damage"
+      }
+    ],
+    "buffEffects": [
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "driving",
+        "ability": "",
+        "against": "",
+        "weapon": "",
+        "vs": "",
+        "damageType": "",
+        "mode": "auto",
+        "grant": "bane",
+        "dr": 0,
+        "damage": "",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": ""
+      }
+    ]
   }
 }

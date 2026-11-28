@@ -45,7 +45,8 @@ const FLIP = "flip";
 /** Item buttons whose kind is written after the item id ("item:<id>:<kind>"). */
 // Riffle parry: a card is drawn; a face card or an ace halves a ranged hit (step 69b3c).
 const RIFFLE = "riffle";
-const NAMED_KINDS = [SUCCESS, LOWER, BEND, INTERCEPT, FLIP, RIFFLE];
+const BULWARK = "bulwark";
+const NAMED_KINDS = [SUCCESS, LOWER, BEND, INTERCEPT, FLIP, RIFFLE, BULWARK];
 
 /**
  * The item id and action of an item button, and the actor whose item it is
@@ -178,8 +179,8 @@ export async function fortuneSection(data, shown) {
     buttons: data.offered.map(action => (action.startsWith(ITEM_PREFIX)
       ? {
         action,
-        icon: { [SUCCESS]: "fa-solid fa-screwdriver-wrench", [LOWER]: ICONS[SPEND.LOWER_DAMAGE], [BEND]: ICONS[SPEND.REROLL], [INTERCEPT]: "fa-solid fa-shield-heart", [FLIP]: "fa-solid fa-arrows-up-down", [RIFFLE]: "fa-solid fa-shuffle" }[itemAction(action).kind] ?? ICONS[SPEND.REROLL],
-        label: i18n.format({ [SUCCESS]: "VARBORG.Effects.SuccessButton", [LOWER]: "VARBORG.Effects.LowerButton", [BEND]: "VARBORG.Effects.BendButton", [INTERCEPT]: "VARBORG.Effects.InterceptButton", [FLIP]: "VARBORG.Effects.FlipButton", [RIFFLE]: "VARBORG.Effects.RiffleButton" }[itemAction(action).kind] ?? "VARBORG.Effects.RerollButton",
+        icon: { [SUCCESS]: "fa-solid fa-screwdriver-wrench", [LOWER]: ICONS[SPEND.LOWER_DAMAGE], [BEND]: ICONS[SPEND.REROLL], [INTERCEPT]: "fa-solid fa-shield-heart", [FLIP]: "fa-solid fa-arrows-up-down", [RIFFLE]: "fa-solid fa-shuffle", [BULWARK]: "fa-solid fa-skull" }[itemAction(action).kind] ?? ICONS[SPEND.REROLL],
+        label: i18n.format({ [SUCCESS]: "VARBORG.Effects.SuccessButton", [LOWER]: "VARBORG.Effects.LowerButton", [BEND]: "VARBORG.Effects.BendButton", [INTERCEPT]: "VARBORG.Effects.InterceptButton", [FLIP]: "VARBORG.Effects.FlipButton", [RIFFLE]: "VARBORG.Effects.RiffleButton", [BULWARK]: "VARBORG.Effects.BulwarkButton" }[itemAction(action).kind] ?? "VARBORG.Effects.RerollButton",
           { item: items.find(entry => action === keyOf(entry))?.item ?? "", amount: items.find(entry => action === keyOf(entry))?.amount ?? "" })
       }
       : {
@@ -193,7 +194,7 @@ export async function fortuneSection(data, shown) {
     log: data.state.log.map(entry => (entry.failedAgain
       ? i18n.format("VARBORG.Effects.FailedAgain", { item: entry.item, note: entry.note || i18n.localize("VARBORG.Effects.SeeText") })
       : entry.item
-      ? i18n.format({ [SUCCESS]: "VARBORG.Effects.SuccessLog", [LOWER]: "VARBORG.Effects.LowerLog", [BEND]: "VARBORG.Effects.BendLog", [INTERCEPT]: "VARBORG.Effects.InterceptLog", [FLIP]: "VARBORG.Effects.FlipLog", [RIFFLE]: "VARBORG.Effects.RiffleLog" }[entry.action] ?? "VARBORG.Effects.RerollLog", { name: entry.name, item: entry.item, value: entry.value ?? "" })
+      ? i18n.format({ [SUCCESS]: "VARBORG.Effects.SuccessLog", [LOWER]: "VARBORG.Effects.LowerLog", [BEND]: "VARBORG.Effects.BendLog", [INTERCEPT]: "VARBORG.Effects.InterceptLog", [FLIP]: "VARBORG.Effects.FlipLog", [RIFFLE]: "VARBORG.Effects.RiffleLog", [BULWARK]: "VARBORG.Effects.RiffleLog" }[entry.action] ?? "VARBORG.Effects.RerollLog", { name: entry.name, item: entry.item, value: entry.value ?? "" })
       : i18n.format("VARBORG.Fortune.Spent", {
         name: entry.name,
         use: i18n.localize(entry.action === SPEND.SOFTEN ? `VARBORG.Fortune.Soften.${entry.tier}` : `VARBORG.Fortune.Use.${entry.action}`)
@@ -428,6 +429,26 @@ async function applyFortuneNow({ messageId, action, spenderUuid }) {
       }
       state.riffled = parriesMissile(card);
       entry.value = game.i18n.format(state.riffled ? "VARBORG.Cards.RiffleHalf" : "VARBORG.Cards.RiffleMiss", { card: cardName(card) });
+      break;
+    }
+    case BULWARK: {
+      // Flesh Bulwark (step 99 B1): a thrall next to the character throws
+      // itself into the blow and is destroyed; the damage is halved. It
+      // uses the reaction. Once per card.
+      if (state.bulwarkTried) break;
+      const { adjacentThrall, deleteThralls } = await import("./minions.mjs");
+      const thrall = adjacentThrall(actor);
+      if (!thrall) {
+        entry.value = game.i18n.localize("VARBORG.Effects.BulwarkNoThrall");
+        break;
+      }
+      state.bulwarkTried = true;
+      const { turnState } = await import("./combat.mjs");
+      const turn = turnState(actor);
+      if (turn.combatant) await turn.combatant.adjustPips("reactions", -1);
+      await deleteThralls([thrall]);
+      state.bulwark = true;
+      entry.value = game.i18n.localize("VARBORG.Effects.BulwarkDone");
       break;
     }
     case SPEND.SOFTEN:

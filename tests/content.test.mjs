@@ -500,8 +500,8 @@ const flatNoMarks = flatRules.replace(/⚔ /g, "");
 /** Text made safe to put inside a regular expression. */
 const escapeRe = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-test("the rules' 149 foe stat blocks outside the adventures, the Gravecaller's Thrall and 2 minion stat blocks are there", () => {
-  assert.equal(foeActors.length, 150);
+test("the rules' 149 foe stat blocks outside the adventures, the Gravecaller's Thrall, Carrion Hulk and Charnel Colossus, and 2 minion stat blocks are there", () => {
+  assert.equal(foeActors.length, 152);
   assert.deepEqual(minionActors.map(m => m.name).sort(), ["Destrier", "Raider-Beast"]);
 });
 

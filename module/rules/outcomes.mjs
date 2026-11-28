@@ -50,7 +50,14 @@ export const OUTCOME_KINDS = ["condition", "heal", "buff", "reminder", "persiste
   "noReactions", "lockPower",
   // Step 99d: the creature is pushed `amount` feet straight away from the
   // user, or pulled toward it with a minus sign (module/rules/push.mjs).
-  "push"];
+  "push",
+  // Step 99 B1: the user's thralls fuse into the foe stat block whose id
+  // is the amount (The Charnel Colossus); on a Sustained power it
+  // collapses when the power ends.
+  "fuseThralls",
+  // Step 99 B1: the creature's Persistent Damage ends, one of them
+  // (Field dressing, Cards on the wound, Unwilling Mending).
+  "endPersistent"];
 
 /**
  * Ember amounts that follow the user's own damage from the same power
@@ -179,6 +186,7 @@ export function outcomeProblems(entry) {
   if (["noReactions", "lockPower"].includes(entry?.kind) && entry.who !== "self") problems.push(`${entry.kind}: only the user`);
   if (entry?.kind === "push" && !isPushAmount(entry.amount)) problems.push(`push feet: ${entry.amount}`);
   if (entry?.kind === "push" && entry.who === "self") problems.push("push: not the user");
+  if (entry?.kind === "fuseThralls" && (entry.who !== "self" || !/^vbFoe\w{11}$/.test(String(entry.amount ?? "")))) problems.push(`fuseThralls: ${entry.amount}`);
   const duration = entry?.duration ?? {};
   if (duration.kind && !TIMER_KINDS.includes(duration.kind)) problems.push(`duration: ${duration.kind}`);
   if (duration.kind === "rounds" && !isRoundsFormula(duration.rounds)) problems.push(`rounds: ${duration.rounds}`);

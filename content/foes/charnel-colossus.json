@@ -1,0 +1,105 @@
+{
+  "_id": "vbFoeCharnelColo",
+  "name": "Charnel Colossus",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "pitiful",
+    "category": "duskborn",
+    "description": "Three or more thralls crawled into one another (The Charnel Colossus): 6 HP for each thrall consumed, up to 36. It is destroyed only at 0 HP.",
+    "hp": {
+      "value": 36,
+      "max": 36
+    },
+    "morale": null,
+    "armour": "d2",
+    "armourName": "",
+    "initiative": 0,
+    "mook": true
+  },
+  "items": [
+    {
+      "_id": "vbFoeCharnelIt01",
+      "name": "Crushing arms",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 10,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "2d8",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFoeCharnelIt02",
+      "name": "Sweep ◈◈",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "Everyone in a 10' cone takes 3d6 damage.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    },
+    {
+      "_id": "vbFoeCharnelIt03",
+      "name": "Collapse",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "When the power ends or the Colossus drops to 0 HP, it collapses into difficult terrain 20' across. It is commanded like a thrall.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ],
+  "flags": {
+    "var-borg": {
+      "fuse": {
+        "min": 3,
+        "max": 6,
+        "hpPer": 6
+      }
+    }
+  }
+}

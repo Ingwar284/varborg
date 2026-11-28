@@ -10,6 +10,7 @@ import {
   MINION_TIERS, MINION_TIER_STATS, MINION_ACTIONS, MINION_REACTIONS, COMMAND_ACTIONS,
   tierStats, minionLimit, canTakeMinion, minionTurn, minionAbilities
 } from "../module/rules/minions.mjs";
+import { thrallHp, tokensAdjacent, fuseResult } from "../module/rules/minions.mjs";
 import { ABILITIES } from "../module/rules/abilities.mjs";
 import {
   MINION_INITIATIVE_FORMULA, initiativeFormula, isPlayerSide, compareTurnOrder
@@ -115,4 +116,31 @@ test("the vehicles made for a character: flagged, from their items, or an old mu
   ];
   assert.deepEqual(vehiclesMadeFor(actors, { id: "ada", oldNames: ["Ada’s Mule", "Ada’s Handcart"] }), ["m1", "r1", "m0"]);
   assert.deepEqual(vehiclesMadeFor(actors, { id: "" }), []);
+});
+
+test("thrall HP: 1, or what Rawhide Dead sets (step 99 B1)", () => {
+  assert.equal(thrallHp(undefined), 1);
+  assert.equal(thrallHp({ set: 3, add: 0, times: 1, min: null }), 3);
+});
+
+test("tokens next to each other, corners included (Flesh Bulwark)", () => {
+  const at = (x, y, width = 1) => ({ x, y, width, height: width });
+  assert.equal(tokensAdjacent(at(0, 0), at(100, 0), 100), true);
+  assert.equal(tokensAdjacent(at(0, 0), at(100, 100), 100), true);
+  assert.equal(tokensAdjacent(at(0, 0), at(200, 0), 100), false);
+  // A large token: next to any of its squares.
+  assert.equal(tokensAdjacent(at(0, 0, 2), at(200, 100), 100), true);
+  assert.equal(tokensAdjacent(at(0, 0), at(100, 0), 0), false);
+});
+
+test("fusing thralls: how many, and the HP (Knit Together, The Charnel Colossus)", () => {
+  // Carrion Hulk: exactly three, its own 12 HP.
+  assert.deepEqual(fuseResult(4, { min: 3, max: 3 }, 12), { count: 3, hp: 12 });
+  assert.equal(fuseResult(2, { min: 3, max: 3 }, 12), null);
+  // Colossus: three or more, 6 HP each, up to 36.
+  assert.deepEqual(fuseResult(5, { min: 3, max: 6, hpPer: 6 }, 36), { count: 3, hp: 18 });
+  assert.deepEqual(fuseResult(5, { min: 3, max: 6, hpPer: 6 }, 36, 5), { count: 5, hp: 30 });
+  assert.deepEqual(fuseResult(8, { min: 3, max: 6, hpPer: 6 }, 36, Infinity), { count: 6, hp: 36 });
+  // Never more than the thralls there are.
+  assert.deepEqual(fuseResult(4, { min: 3, max: 6, hpPer: 6 }, 36, Infinity), { count: 4, hp: 24 });
 });

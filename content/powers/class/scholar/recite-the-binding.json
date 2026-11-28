@@ -62,7 +62,7 @@
           "rounds": "1"
         },
         "amount": "",
-        "option": "Any other creature",
+        "option": "Another creature",
         "when": "result",
         "damageType": "",
         "soaked": false,
@@ -92,6 +92,6 @@
         "note": "the name you read was yours: of the target"
       }
     ],
-    "automation": "partial"
+    "automation": "auto"
   }
 }

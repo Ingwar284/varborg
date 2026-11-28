@@ -12,7 +12,7 @@
     "actions": 2,
     "ability": "usual",
     "damage": "d4",
-    "addsWeaponDamage": false,
+    "addsWeaponDamage": true,
     "sustained": false,
     "reaction": false,
     "outcomes": {

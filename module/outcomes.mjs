@@ -346,6 +346,26 @@ async function runOp51d(actor, op) {
       }
       return { thrallIds: ids, line: noted(i18n.format("VARBORG.Outcome.ThrallsRaised", { name: actor.name, count: ids.length }), entry.note) };
     }
+    case "endPersistent": {
+      // One Persistent Damage ends (Field dressing, step 99 B1): the one
+      // that deals the most, as a player would pick it.
+      const effects = persistentEffects(actor);
+      if (!effects.length) return { line: noted(i18n.format("VARBORG.Outcome.NoPersistent", { name: actor.name }), entry.note) };
+      const worst = [...effects].sort((a, b) => persistentWeight(b.formula) - persistentWeight(a.formula))[0];
+      const saved = worst.effect.toObject();
+      await worst.effect.delete();
+      const effect = `${worst.formula} ${i18n.localize(`VARBORG.DamageType.${worst.type}`)}`.trim();
+      return { restore: saved, line: noted(i18n.format("VARBORG.Outcome.PersistentEnded", { name: actor.name, effect }), entry.note) };
+    }
+    case "fuseThralls": {
+      // Thralls fuse into one (The Charnel Colossus, step 99 B1).
+      const { fuseThralls } = await import("./minions.mjs");
+      const done = await fuseThralls(actor, {
+        gift: `Compendium.var-borg.foes.Actor.${entry.amount}`, item: op.name, itemId: "",
+        sustainedBy: op.sustained ? op.source : ""
+      });
+      return { thrallIds: done.thrallId ? [done.thrallId] : [], line: noted(done.lines?.[0] ?? "", entry.note) };
+    }
     case "rigDamage": {
       // The rig the user is aboard (GAPS 228).
       const rig = game.actors.find(other => other.type === "vehicle" && (other.system.occupants ?? []).some(occupant => occupant.uuid === actor.uuid));
@@ -509,6 +529,14 @@ async function pushCreature(actor, op) {
   return { tokenUuid: target.uuid, before, line: noted(i18n.format(key, words), entry.note) };
 }
 
+/** How much a Persistent Damage effect deals at most, to pick the worst ("2d6" > "d4"). */
+function persistentWeight(formula) {
+  const text = String(formula ?? "");
+  const match = /(\d*)d(\d+)/i.exec(text);
+  if (!match) return Number.parseInt(text, 10) || 0;
+  return (Number(match[1]) || 1) * Number(match[2]);
+}
+
 /** "Ghoul is Prone. (it is knocked back 10')" */
 function noted(line, note) {
   return note ? `${line} (${note})` : line;
@@ -529,6 +557,12 @@ async function undoOutcome(done) {
     await actor.update({ "system.hp.value": Math.max(0, actor.system.hp.value - done.healed) });
   }
   if (done.kind === "buff" && done.itemId) await actor.items.get(done.itemId)?.delete();
+  // Persistent Damage that ended comes back (step 99 B1).
+  if (done.kind === "endPersistent" && done.restore) {
+    const data = foundry.utils.deepClone(done.restore);
+    delete data._id;
+    await actor.createEmbeddedDocuments("ActiveEffect", [data]);
+  }
   // A push or pull (step 99d): the token goes back where it stood.
   if (done.kind === "push" && done.tokenUuid && done.before) {
     const token = await fromUuid(done.tokenUuid);
@@ -681,6 +715,13 @@ export async function endSustainedOutcomes(power) {
       await doOp({ op: "undo", done: { actorUuid: actor.uuid, kind: "condition", condition: mark.condition, had: false, clearMark: source } });
       ended.push(i18n.format("VARBORG.Outcome.ConditionOf", { name: actor.name, condition: i18n.localize(`VARBORG.Condition.${mark.condition}`) }));
     }
+  }
+  // A thrall it fused collapses (The Charnel Colossus, step 99 B1).
+  const fused = game.actors.filter(actor => actor.getFlag(SYSTEM, "sustainedBy") === source);
+  if (fused.length) {
+    const { deleteThralls } = await import("./minions.mjs");
+    for (const thrall of fused) ended.push(thrall.name);
+    await deleteThralls(fused);
   }
   for (const actor of actorsWithBuffs()) {
     for (const item of actor.items.filter(other => other.getFlag(SYSTEM, "buff")?.source === source && other.getFlag(SYSTEM, "buff")?.sustained)) {

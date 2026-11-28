@@ -111,7 +111,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 28;
+export const DATA_VERSION = 29;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -222,6 +222,15 @@ const AUTOMATION_REFRESH = Object.freeze({
     "Priest|Curse of wrath", "Priest|Shield of piety", "Rogue|Opportunist", "Rogue|Quick hands",
     "Scholar|Footnote", "Skullrider|Blood-Bond", "Skullrider|No One Outruns the Clan",
     "Warrior|Shield-brother", "Witch Hunter|Hammer and Flint"
+  ],
+  // Batch B1: Gravecaller, Scholar, Skullrider, and the items that end Persistent Damage.
+  29: [
+    "Gravecaller|Rawhide Dead", "Gravecaller|Flesh Bulwark", "Gravecaller|Knit Together",
+    "Gravecaller|The Dead Return", "Gravecaller|Burst the Bloated", "Gravecaller|The Charnel Colossus",
+    "Gravecaller|Flesh Tide", "Scholar|Field dressing", "Scholar|Recite the binding",
+    "Scholar|Lecture on tactics", "Scholar|Point out the flaw", "Cartomancer|Cards on the wound",
+    "|Unwilling Mending", "Skullrider|Howling Charge", "Skullrider|Hurl and Wheel",
+    "Skullrider|Hang from the Flank"
   ]
 });
 

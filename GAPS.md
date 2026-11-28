@@ -15,6 +15,7 @@ a "Provisional" ruling is what the system does until then.
 
 | # | Question | Ruling | Status |
 |---|---|---|---|
+| 357 | "End one Persistent Damage" (Field dressing, Cards on the wound, Unwilling Mending's Triumph): when the creature has more than one, which one ends? (Class automation pass, batch B1, 28 November 2026.) | Provisional: the one that deals the most (2d6 before d4), ended by itself; Fortune can bring it back. | Open |
 | 293 | Omens of Misery, I:4 Midnight bloom, omen 3: can sleeping outdoors in the black pollen cost Fatigue (Toughness DR12: Failure one level of Fatigued, Ruin two)? (Found while writing the 34 Misery pages for the wiki subsystem, 16 November 2026; the Foundry system does not use this subsystem, GAPS 156.) | Provisional: as on the wiki page. | Open |
 | 294 | Omens of Misery, I:5 Rust Armature, Eat Iron: can a foe weaken gear (a weapon's damage die or armour's soak die one step lower until repaired in Downtime) or destroy it on a Ruin? The rules have no item damage. | Provisional: as on the wiki page. | Open |
 | 295 | Omens of Misery, I:5 Rust-Pilgrim and Weeping Colossus: can a metal weapon break when its attack against them rolls a natural 1? | Provisional: as on the wiki page. | Open |

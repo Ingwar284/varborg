@@ -68,6 +68,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": ""
+      },
+      {
+        "kind": "reminder",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": "you point out the wrong place: attacks against your subject have Bane until the end of your next turn"
       }
     ],
     "buffEffects": [
