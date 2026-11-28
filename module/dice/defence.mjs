@@ -252,7 +252,8 @@ export async function settleDefenceCard(actor, data) {
   const result = resolveTest({ dice: state.dice.map(die => die.value), mode: inputs.diceRule, ability: inputs.abilityScore, dr: inputs.dr, flipped: Boolean(state.flipped) });
   const tier = fortuneTier(result.tier, state.softened);
   state.tier = tier;
-  const halfOnSuccess = { halfOnSuccess: Boolean(inputs.halfOnSuccess) };
+  // Evasion: against an area, a Success takes nothing (step 99 B2).
+  const halfOnSuccess = { halfOnSuccess: Boolean(inputs.halfOnSuccess), evasion: Boolean(actor.system.statBonuses?.evasion?.set) };
   const outcome = defenceOutcome(tier, halfOnSuccess);
 
   // Hit: the foe's damage and the armour's soak die (GAPS 64). A damage

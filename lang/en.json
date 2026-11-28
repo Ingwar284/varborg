@@ -4602,6 +4602,8 @@
         "reading": "Reads the Dusk Arcana: a reading on the Feats tab (1 = yes)",
         "readingSize": "Cards in the Dusk Arcana reading (normally 3)",
         "thrallHp": "HP of each thrall you raise (normally 1)",
+        "evasion": "A Success on a defence against an area takes no damage instead of half (1 = yes)",
+        "pressTheAdvantage": "While you have Adrenaline, the multiple-attack Bane starts one attack later (1 = yes)",
         "reversed": "Reading: a card can be turned against a foe (Reversed) (1 = yes)",
         "foreseen": "Reading: the first card in each combat uses no reaction (Foreseen) (1 = yes)",
         "shuffleFates": "Reading: Shuffle the fates button, once per Long Rest (1 = yes)",

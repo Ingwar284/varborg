@@ -131,11 +131,12 @@ export function shieldCover(shield, raised) {
  * @param {string} tier  "triumph", "success", "failure" or "ruin".
  * @param {object} [options]
  * @param {boolean} [options.halfOnSuccess]  A Success takes half (an area).
+ * @param {boolean} [options.evasion]  Evasion: a Success against an area takes none (step 99 B2).
  */
-export function defenceOutcome(tier, { halfOnSuccess = false } = {}) {
+export function defenceOutcome(tier, { halfOnSuccess = false, evasion = false } = {}) {
   switch (tier) {
     case "triumph": return { hit: false, multiplier: 0, lowerArmour: false };
-    case "success": return halfOnSuccess
+    case "success": return halfOnSuccess && !evasion
       ? { hit: true, multiplier: 0.5, lowerArmour: false }
       : { hit: false, multiplier: 0, lowerArmour: false };
     case "failure": return { hit: true, multiplier: 1, lowerArmour: false };

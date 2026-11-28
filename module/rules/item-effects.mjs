@@ -603,7 +603,11 @@ export const STAT_TARGETS = [
   // Step 69c2: Reversed, Foreseen, Shuffle the fates, Black sector.
   "reversed", "foreseen", "shuffleFates", "blackSector",
   // Step 99 B1: a raised thrall's HP (Rawhide Dead sets 3).
-  "thrallHp"
+  "thrallHp",
+  // Step 99 B2: a Success on a defence against an area takes no damage
+  // instead of half (Evasion); one attack more before the multiple-attack
+  // Bane while the character has Adrenaline (Press the Advantage).
+  "evasion", "pressTheAdvantage"
 ];
 
 /**

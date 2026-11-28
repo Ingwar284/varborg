@@ -251,6 +251,8 @@ export async function rollGloomTest(actor, power, { shared = null } = {}) {
     rollData: { ability: abilityScore },
     diceRule, abilityScore, dr,
     own: test.own,
+    // An area ability (Evasion, step 99 B2).
+    area: Boolean(system.area?.shape),
     formulas,
     // The damage rolled once for all targets (GAPS 141).
     shared,
@@ -311,7 +313,8 @@ export async function settleGloomCard(actor, data) {
   const result = resolveTest({ dice: state.dice.map(die => die.value), mode: inputs.diceRule, ability: inputs.abilityScore, dr: inputs.dr, flipped: Boolean(state.flipped) });
   const tier = fortuneTier(result.tier, state.softened);
   state.tier = tier;
-  const outcome = gloomOutcome(tier, inputs.own);
+  // Evasion: against an area ability, a Success takes nothing (step 99 B2).
+  const outcome = gloomOutcome(tier, inputs.own, Boolean(inputs.area) && Boolean(actor.system.statBonuses?.evasion?.set));
 
   // The damage for this result. An own test's Failure and Ruin have
   // different dice, so a new result may need a new roll.

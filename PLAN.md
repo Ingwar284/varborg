@@ -2253,3 +2253,26 @@ item names its GAPS ruling where there is one.
        Left as text or reminders: movement along a path, the beast's own
        stats while a power lasts, Morale tests from feats, thrall
        commands (Shambling Horde), Wall of the Dead, Borrowed Eyes.
+    B2. Rogue, Brinkwalker, Charioteer (built, to be tested; data version
+       30).
+       Rogue: Evasion is a stat (evasion): a Success on a defence against
+       an area attack, or on the Agility defence against an area gloom
+       ability, takes nothing instead of half. Backstab now adds the
+       weapon's damage (it dealt none) and has its Boon; a Success becomes
+       a Triumph with a tick (the target is surprised, Restrained, Blinded
+       or next to an ally). Cheap shot's Ruin gives Bane on the next
+       defence; Cunning feint's Ruin has a reminder.
+       Brinkwalker: Press the Advantage is a stat (pressTheAdvantage):
+       with Adrenaline the multiple-attack Bane starts one attack later.
+       Dead Man's Gamble's Ruin gives Bane on that defence; Vault the
+       Brute's next melee attack has Boon; Brickwork Kiss keeps the foe
+       Restrained until the end of the next turn, or frees it on a
+       Failure or Ruin.
+       Charioteer: Ramming Speed's damage by speed is two ticks (+d6
+       normal, +2d6 fast); Drive-By's Triumph gives the targeted crew
+       Boon on their attack.
+       Left as text or reminders: the user's own movement (leaps, swaps,
+       rides), Bottle and Brick, Opening Gambit, Kick Off the Wall,
+       Assassinate's instant kill, hiding, and the vehicle subsystem's
+       moving-attack penalty (shown on the vehicle sheet, not applied to
+       attacks, so Ride or Die stays a reminder).

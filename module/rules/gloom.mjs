@@ -73,8 +73,10 @@ export function gloomTest(power) {
  * Ruin as the ability says.
  * @param {string} tier  "triumph", "success", "failure" or "ruin".
  * @param {boolean} own  The ability names its own test.
+ * @param {boolean} [evasion]  Evasion against an area ability: a Success
+ *   on the Agility defence takes no damage instead of half (step 99 B2).
  */
-export function gloomOutcome(tier, own) {
+export function gloomOutcome(tier, own, evasion = false) {
   const none = { damage: null, multiplier: 0, condition: null };
   if (own) {
     switch (tier) {
@@ -86,7 +88,7 @@ export function gloomOutcome(tier, own) {
   } else {
     switch (tier) {
       case "triumph": return none;
-      case "success": return { damage: "damage", multiplier: 0.5, condition: null };
+      case "success": return evasion ? none : { damage: "damage", multiplier: 0.5, condition: null };
       case "failure": return { damage: "damage", multiplier: 1, condition: "failure" };
       case "ruin": return { damage: "damage", multiplier: 2, condition: "ruin" };
     }

@@ -102,3 +102,9 @@ test("an ability can give any 3.13 condition except Death's Door and Dark Vessel
   assert.ok(!GLOOM_CONDITIONS.includes("deathsDoor"));
   assert.ok(!GLOOM_CONDITIONS.includes("darkVessel"));
 });
+
+test("Evasion against an area ability: a Success on the Agility defence takes nothing (step 99 B2)", () => {
+  assert.deepEqual(gloomOutcome("success", false, true), { damage: null, multiplier: 0, condition: null });
+  assert.deepEqual(gloomOutcome("success", false, false), { damage: "damage", multiplier: 0.5, condition: null });
+  assert.deepEqual(gloomOutcome("failure", false, true), { damage: "damage", multiplier: 1, condition: "failure" });
+});

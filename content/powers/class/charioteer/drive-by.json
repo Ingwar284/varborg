@@ -48,8 +48,8 @@
         "note": "drive up to the rig's speed; each ally aboard may ↻ make one attack along the way without the moving-vehicle penalty"
       },
       {
-        "kind": "reminder",
-        "who": "self",
+        "kind": "buff",
+        "who": "allies",
         "tiers": {
           "triumph": true,
           "success": false,
@@ -58,7 +58,7 @@
         },
         "condition": "",
         "duration": {
-          "kind": "",
+          "kind": "startOfTurn",
           "rounds": "1"
         },
         "amount": "",
@@ -66,8 +66,8 @@
         "when": "result",
         "damageType": "",
         "soaked": false,
-        "nextOnly": false,
-        "note": "their attacks have Boon"
+        "nextOnly": true,
+        "note": "their attack along the way has Boon (target the allies aboard)"
       },
       {
         "kind": "reminder",
@@ -114,6 +114,49 @@
         "note": "you lose control as on a driving test Failure: use the rig's Drive card"
       }
     ],
-    "automation": "partial"
+    "automation": "partial",
+    "buffEffects": [
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "attack",
+        "ability": "",
+        "against": "",
+        "weapon": "",
+        "vs": "",
+        "damageType": "",
+        "mode": "auto",
+        "grant": "boon",
+        "dr": 0,
+        "damage": "",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": ""
+      }
+    ]
   }
 }

@@ -221,3 +221,11 @@ test("counter-attack: a character's Triumph against a foe's attack", () => {
   assert.equal(offersCounterAttack({ tier: "triumph", defenderType: "character", hasAttacker: false }), false);
   assert.equal(offersCounterAttack({ tier: "triumph", defenderType: "character", hasAttacker: true, area: true }), false);
 });
+
+test("Evasion: a Success against an area takes nothing instead of half (step 99 B2)", () => {
+  assert.deepEqual(defenceOutcome("success", { halfOnSuccess: true, evasion: true }), { hit: false, multiplier: 0, lowerArmour: false });
+  assert.deepEqual(damageTaken(8, "success", 0, { halfOnSuccess: true, evasion: true }), { before: 0, taken: 0 });
+  // Not an area: as usual. A Failure still hits.
+  assert.deepEqual(defenceOutcome("success", { evasion: true }), { hit: false, multiplier: 0, lowerArmour: false });
+  assert.deepEqual(damageTaken(8, "failure", 0, { halfOnSuccess: true, evasion: true }), { before: 8, taken: 8 });
+});

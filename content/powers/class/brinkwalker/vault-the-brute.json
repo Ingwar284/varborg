@@ -45,7 +45,7 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "you swap places without provoking Opportune Attacks; your next melee attack against it this turn has Boon"
+        "note": "you swap places with it without provoking Opportune Attacks"
       },
       {
         "kind": "condition",
@@ -112,8 +112,74 @@
         "soaked": false,
         "nextOnly": false,
         "note": "you provoke its Opportune Attack"
+      },
+      {
+        "kind": "buff",
+        "who": "self",
+        "tiers": {
+          "triumph": true,
+          "success": true,
+          "failure": false,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "startOfTurn",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": true,
+        "test": false,
+        "note": "your next melee attack against it this turn has Boon"
       }
     ],
-    "automation": "partial"
+    "automation": "partial",
+    "buffEffects": [
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "attack",
+        "ability": "",
+        "against": "",
+        "weapon": "melee",
+        "vs": "",
+        "damageType": "",
+        "mode": "auto",
+        "grant": "boon",
+        "dr": 0,
+        "damage": "",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": ""
+      }
+    ]
   }
 }

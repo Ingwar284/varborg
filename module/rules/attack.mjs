@@ -106,12 +106,14 @@ export function countsAsTurnAttack(onOwnTurn) {
  * from the 3rd with an agile weapon.
  * @param {number} attacksBefore  Attacks already made this turn.
  * @param {boolean} agile         Whether the weapon used now is agile.
+ * @param {number} [free]          Attacks more before the Bane starts
+ *   (Press the Advantage with Adrenaline: 1, step 99 B2).
  */
-export function multipleAttackBane(attacksBefore, agile = false) {
+export function multipleAttackBane(attacksBefore, agile = false, free = 0) {
   if (!Number.isInteger(attacksBefore) || attacksBefore < 0) {
     throw new RangeError(`Attacks must be a whole number of 0 or more, got ${attacksBefore}`);
   }
-  return attacksBefore >= (agile ? 2 : 1);
+  return attacksBefore >= (agile ? 2 : 1) + Math.max(0, Math.trunc(free || 0));
 }
 
 /**
@@ -123,11 +125,12 @@ export function multipleAttackBane(attacksBefore, agile = false) {
  * @param {boolean} options.onOwnTurn     Whether it is the attacker's turn.
  * @param {boolean} options.beyondRange   The target is farther than the weapon's distance.
  * @param {boolean} options.ruined        An earlier Ruin not yet recovered from.
+ * @param {number} [options.freeAttacks]   Attacks more before the multiple-attack Bane (Press the Advantage).
  * @returns {{multiple: boolean, range: boolean, ruin: boolean}}
  */
-export function attackBanes({ weapon, mode, attacksBefore = 0, onOwnTurn = false, beyondRange = false, ruined = false }) {
+export function attackBanes({ weapon, mode, attacksBefore = 0, onOwnTurn = false, beyondRange = false, ruined = false, freeAttacks = 0 }) {
   return {
-    multiple: countsAsTurnAttack(onOwnTurn) && multipleAttackBane(attacksBefore, weapon.agile),
+    multiple: countsAsTurnAttack(onOwnTurn) && multipleAttackBane(attacksBefore, weapon.agile, freeAttacks),
     range: Boolean(beyondRange) && attackDistance(weapon, mode) > 0,
     ruin: Boolean(ruined)
   };

@@ -135,3 +135,10 @@ test("a weapon's own ability, and thrown attacks with Strength (step 51a3)", () 
   assert.deepEqual(attackAbilities({ kind: "melee", attackAbility: "presence", finesse: true }, "melee"), ["presence"]);
   assert.deepEqual(attackAbilities({ kind: "melee", thrown: 20, throwAbility: "strength" }, "throw"), ["strength"]);
 });
+
+test("Press the Advantage: the multiple-attack Bane starts one attack later (step 99 B2)", () => {
+  assert.equal(multipleAttackBane(1, false, 1), false);
+  assert.equal(multipleAttackBane(2, false, 1), true);
+  assert.equal(multipleAttackBane(2, true, 1), false);
+  assert.equal(multipleAttackBane(3, true, 1), true);
+});

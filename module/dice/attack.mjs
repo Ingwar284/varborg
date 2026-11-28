@@ -53,7 +53,7 @@ import { useUpNextTest } from "../panic.mjs";
 import { attackerConditions, attackTargetConditions, totalModifiers } from "../rules/conditions.mjs";
 import { conditionsOf, conditionNotes, reminderNotes } from "../conditions.mjs";
 import { itemRollMods, itemReminderNotes, itemOptionalMods, optionalEffectsField, tickedMods, effectiveWeapon } from "../effects.mjs";
-import { weaponTags, withExtraDamage, triumphDamage } from "../rules/item-effects.mjs";
+import { weaponTags, withExtraDamage, triumphDamage, hasAdrenaline, collectEffects } from "../rules/item-effects.mjs";
 import { powerDamage, areaTargets } from "../rules/powers.mjs";
 import { powerOutcomeText, powerOutcomeLines, applySustain, powerCardOutcome, payPowerEmber, spendPowerActions, emberNote } from "./power.mjs";
 import { settleOutcomes, outcomeInputs } from "../outcomes.mjs";
@@ -88,6 +88,15 @@ const CARD_TEMPLATE = "systems/var-borg/templates/chat/attack-card.hbs";
  *   maximum damage count, and its outcome effects follow the result.
  * @returns {Promise<boolean|undefined>}  True once the attack card is posted.
  */
+/**
+ * Attacks more before the multiple-attack Bane: Press the Advantage while
+ * the character has Adrenaline (step 99 B2).
+ */
+function freeAttacks(actor) {
+  if (!actor?.system?.statBonuses?.pressTheAdvantage?.set) return 0;
+  return hasAdrenaline(collectEffects(actor.items), game.combat?.started ? game.combat.id : "") ? 1 : 0;
+}
+
 export async function rollAttack(actor, item, { spendPips = true, power = null } = {}) {
   // A character's grenade is tossed, not attacked with (GAPS 314, module/toss.mjs).
   if (tossesItem(actor, item)) return tossItem(actor, item);
@@ -148,7 +157,7 @@ export async function rollAttack(actor, item, { spendPips = true, power = null }
 
   // Everything that changes the test.
   const automatic = actorTestModifiers(actor, ability);
-  const banes = attackBanes({ weapon, mode, attacksBefore, onOwnTurn: turn.onOwnTurn, beyondRange: options.beyondRange, ruined });
+  const banes = attackBanes({ weapon, mode, attacksBefore, onOwnTurn: turn.onOwnTurn, beyondRange: options.beyondRange, ruined, freeAttacks: freeAttacks(actor) });
   const conditions = attackConditions(actor, target, mode, ability, item);
   conditions.own.push(...tickedMods(optional, options.data));
   const fromConditions = totalModifiers([...conditions.own, ...conditions.target]);
@@ -621,7 +630,7 @@ async function askAttackOptions(actor, item, { turn, attacksBefore, target, ruin
     .map(d => i18n.format("VARBORG.Attack.DistanceOf", { mode: i18n.localize(`VARBORG.Weapon.Kind.${d.mode}`), feet: d.feet }));
 
   // Would the next attack have the multiple-attack Bane? Shown up front.
-  const multiple = attackBanes({ weapon, mode: modes[0], attacksBefore, onOwnTurn: turn.onOwnTurn }).multiple;
+  const multiple = attackBanes({ weapon, mode: modes[0], attacksBefore, onOwnTurn: turn.onOwnTurn, freeAttacks: freeAttacks(actor) }).multiple;
   let turnNote = null;
   if (turn.combatant) {
     turnNote = turn.onOwnTurn
