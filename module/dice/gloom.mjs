@@ -41,7 +41,6 @@ import { VB_DIALOG_CLASSES, rollInput } from "../dialog.mjs";
 import { aimArea } from "../areas.mjs";
 import { withAnimation } from "../token-animations.mjs";
 import { fightsAsFoe } from "../rules/foe.mjs";
-import { hardenedAgainst, hardenedDamage } from "../hardened.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -221,12 +220,9 @@ export async function rollGloomTest(actor, power, { shared = null } = {}) {
   conditionMods.push(...ticked);
   notes.push(...conditionNotes(ticked));
   const fromConditions = totalModifiers([...conditionMods, ...foeMods]);
-  // A Hardened foe: Bane, and damage times the character's rank (GAPS 353).
-  const hardened = hardenedAgainst(foe, actor);
-  if (hardened) notes.push(hardened.note);
   const { boons, banes, mode: diceRule } = tallyBoonsAndBanes({
     boonFlags: [options.boon, paid.boon],
-    baneFlags: [options.bane, paid.bane, automatic.encumberedBane, Boolean(hardened)],
+    baneFlags: [options.bane, paid.bane, automatic.encumberedBane],
     counts: [fromConditions]
   });
   const abilityScore = actor.system.abilities[test.ability];
@@ -256,8 +252,6 @@ export async function rollGloomTest(actor, power, { shared = null } = {}) {
     formulas,
     // The damage rolled once for all targets (GAPS 141).
     shared,
-    // A Hardened foe's damage multiplier for this character (GAPS 353).
-    hardened: hardened?.multiplier ?? 1,
     soakDie: soak?.die ?? "",
     // The ability's damage type, for resists (step 50b3b).
     damageType: system.damageType ?? "",
@@ -325,11 +319,11 @@ export async function settleGloomCard(actor, data) {
     if (state.damage === null || state.damageFormula !== part.text) {
       // The shared roll, unless Fortune asked for a new one.
       const sharedTotal = state.noShared ? undefined : inputs.shared?.[part.text];
-      if (sharedTotal !== undefined) state.damage = hardenedDamage(sharedTotal, inputs.hardened);
+      if (sharedTotal !== undefined) state.damage = sharedTotal;
       else {
         const damageRoll = await new Roll(part.text).evaluate();
         rolls.push(damageRoll);
-        state.damage = hardenedDamage(damageRoll.total, inputs.hardened);
+        state.damage = damageRoll.total;
       }
       state.damageFormula = part.text;
     }

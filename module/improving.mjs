@@ -15,7 +15,7 @@
  *      feat dropped on the sheet is marked "Gained through Improving" (only
  *      feats count for Death's Door, GAPS 16). A power dropped in its place
  *      ends the choice without a mark, as do the Skip and Roll a feat buttons;
- * III. rolls 6d10 against max HP and, if it is equal or higher, adds a d6
+ * III. rolls 3d10 against max HP and, if it is equal or higher, adds a d4
  *      to max HP and to HP;
  * IV.  rolls the find table and adds the find (GAPS 257): 3d10 s to silver,
  *      a trinket (d100 on the Trinkets compendium, GAPS 341), a weapon (d10 on the weaponry table), a

@@ -8,14 +8,16 @@
  *      (to a maximum of +6)."
  * II.  "Choose or roll for one feat or power": a general feat, or a feat or
  *      power of your Ancestry or Class.
- * III. "Roll 6d10. If the result is equal to or greater than your current
- *      maximum HP, increase your maximum HP by d6."
+ * III. Roll 3d10. If the result is equal to or greater than your current
+ *      maximum HP, increase your maximum HP by d4. (The rules said 6d10 and
+ *      d6; changed by the designer on 28 November 2026, GAPS 353, so that
+ *      improved characters do not outgrow every fight.)
  * IV.  "Roll a d6": 1 Nothing, 2 A trinket, 3 A weapon, 4 3d10 s, 5 A relic,
  *      6 A spell tome holding a random spell.
  *
  * Rulings (GAPS 179): the d6 is compared with the score in use (the rolled
  * score plus the class's +1, without Sanity lost for a while), and the
- * score in use goes up or down by 1. Current HP goes up by the same d6 as
+ * score in use goes up or down by 1. Current HP goes up by the same d4 as
  * max HP. Improving fixes max HP (GAPS 111).
  */
 
@@ -26,8 +28,8 @@ import { WEAPONRY_TABLE } from "./creation.mjs";
 export const ABILITY_DIE = "1d6";
 
 /** Step III: the roll against max HP, and the gain. */
-export const HP_ROLL = "6d10";
-export const HP_GAIN_DIE = "1d6";
+export const HP_ROLL = "3d10";
+export const HP_GAIN_DIE = "1d4";
 
 /** Step IV: the find table, its die, and the silver on a 4. */
 export const FIND_DIE = "1d6";
@@ -103,8 +105,8 @@ export function improveAbilities(rolled, keyAbility, rolls, boost = 1) {
 }
 
 /**
- * Step III: whether the 6d10 earns more HP.
- * @param {number} total  The 6d10 total.
+ * Step III: whether the 3d10 earns more HP.
+ * @param {number} total  The 3d10 total.
  * @param {number} maxHp  Current maximum HP.
  */
 export function gainsHp(total, maxHp) {

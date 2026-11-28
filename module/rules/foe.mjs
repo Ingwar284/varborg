@@ -63,3 +63,17 @@ export function fightsAsFoe(actor) {
   const type = typeof actor === "string" ? actor : actor?.type;
   return FOE_TYPES.includes(type);
 }
+
+/**
+ * HP of a foe that was marked Hardened before Hardened was removed (GAPS
+ * 353, 28 November 2026): max HP goes back to what it was before, and HP
+ * keeps the same share of it, rounded up so a living foe stays alive.
+ * @param {{value: number, max: number}} hp  Hardened HP.
+ * @param {number} baseMax  Max HP before it was hardened.
+ * @returns {{value: number, max: number}}
+ */
+export function hpBeforeHardened({ value, max }, baseMax) {
+  const base = Math.max(0, Number(baseMax) || 0);
+  if (!(max > 0) || !(value > 0)) return { max: base, value: 0 };
+  return { max: base, value: Math.min(base, Math.ceil(value * base / max)) };
+}

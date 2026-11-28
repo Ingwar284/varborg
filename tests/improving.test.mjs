@@ -13,8 +13,8 @@ import {
 
 test("the dice of rules 2.8", () => {
   assert.equal(ABILITY_DIE, "1d6");
-  assert.equal(HP_ROLL, "6d10");
-  assert.equal(HP_GAIN_DIE, "1d6");
+  assert.equal(HP_ROLL, "3d10");
+  assert.equal(HP_GAIN_DIE, "1d4");
   assert.equal(FIND_DIE, "1d6");
   assert.equal(FIND_SILVER, "3d10");
 });
@@ -78,7 +78,7 @@ test("without a class nothing is boosted", () => {
   assert.ok(improveAbilities(rolled, null, rolls).every(r => r.from === 0 && r.to === 1 && r.rolled === 1));
 });
 
-test("6d10 equal to or above max HP earns the d6", () => {
+test("3d10 equal to or above max HP earns the d4 (GAPS 353)", () => {
   assert.equal(gainsHp(10, 10), true);
   assert.equal(gainsHp(31, 12), true);
   assert.equal(gainsHp(9, 10), false);

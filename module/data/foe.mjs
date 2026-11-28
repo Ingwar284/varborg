@@ -9,14 +9,12 @@
  */
 
 import {
-  FOE_TIERS, FOE_CATEGORIES, FOE_ARMOUR_DICE, MORALE_MIN, MORALE_MAX, foeMaxHp
+  FOE_TIERS, FOE_CATEGORIES, FOE_ARMOUR_DICE, MORALE_MIN, MORALE_MAX, foeMaxHp, hpBeforeHardened
 } from "../rules/foe.mjs";
 import { capHp } from "../rules/health.mjs";
 import { missingTokenDefaults } from "../rules/tokens.mjs";
 import { collectEffects } from "../rules/item-effects.mjs";
 import { heldBackByDamage } from "../rules/foe-hooks.mjs";
-import { hardenedMultiplier, hardenHp, unhardenHp } from "../rules/rank.mjs";
-import { partyImprovements } from "../hardened.mjs";
 
 /** Passes "stayed at 1 HP instead" from _preUpdate to _onUpdate (step 52f). */
 const STAYED_OPTION = "varBorgFoeStayed";
@@ -64,13 +62,6 @@ export default class FoeData extends foundry.abstract.TypeDataModel {
       initiative: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
       // A mook has 1 HP, fails every test and never rolls Morale.
       mook: new BooleanField({ initial: false }),
-      // Hardened (GAPS 353): HP and damage multiplied by a rank's
-      // multiplier, and characters defend against it with Bane. hardenedBase
-      // is max HP before it was hardened; hardenedHp the multiplier its HP
-      // was given (the party's rank when the box was ticked).
-      hardened: new BooleanField({ initial: false }),
-      hardenedBase: wholeNumber(),
-      hardenedHp: new NumberField({ required: true, nullable: false, min: 1, initial: 1 }),
       // Coin the foe carries, as loot (GAPS 328). It drops in a chest with
       // its loot items when it drops to 0 HP (module/foe-loot.mjs).
       silver: wholeNumber(),
@@ -112,26 +103,26 @@ export default class FoeData extends foundry.abstract.TypeDataModel {
   }
 
   /**
+   * Hardened was removed (GAPS 353, 28 November 2026): a foe that was
+   * marked Hardened gets its max HP back, with the same share of HP left.
+   */
+  static migrateData(source) {
+    if (source.hardened && source.hardenedBase > 0 && source.hp) {
+      source.hp = { ...source.hp, ...hpBeforeHardened(source.hp, source.hardenedBase) };
+    }
+    delete source.hardened;
+    delete source.hardenedBase;
+    delete source.hardenedHp;
+    return super.migrateData(source);
+  }
+
+  /**
    * When HP or max HP changes, keep HP at or below max HP (GAPS 44).
    * For a mook, max HP counts as 1.
    */
   async _preUpdate(changes, options, user) {
     const allowed = await super._preUpdate(changes, options, user);
     if (allowed === false) return false;
-    // Ticking or unticking Hardened multiplies or restores HP (GAPS 353).
-    const hardened = changes.system?.hardened;
-    if (hardened !== undefined && hardened !== this.hardened) {
-      const before = { value: changes.system.hp?.value ?? this._source.hp.value, max: changes.system.hp?.max ?? this._source.hp.max };
-      if (hardened) {
-        const multiplier = hardenedMultiplier(partyImprovements());
-        changes.system.hp = hardenHp(before, multiplier);
-        changes.system.hardenedBase = before.max;
-        changes.system.hardenedHp = multiplier;
-      } else {
-        changes.system.hp = unhardenHp(before, this.hardenedBase);
-        changes.system.hardenedHp = 1;
-      }
-    }
     const hp = changes.system?.hp;
     if (!hp || !("value" in hp || "max" in hp)) return;
     const mook = changes.system.mook ?? this.mook;

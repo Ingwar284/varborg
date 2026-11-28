@@ -2119,19 +2119,17 @@ item names its GAPS ruling where there is one.
        wide), drawn from the edge of the token's square the way the token
        is turned (unturned, to the right); turning the token turns the
        line. The Razor wire is now a 15' line.
-97. **Rank and Hardened foes** (built, to be tested; designer's request, 27
-    November 2026; GAPS 353). A character counts its improvements: the
-    Improve button adds one, and the number can be edited under the name
-    on the sheet, beside the rank (every five: Rookie, Novice, Experienced,
-    Veteran, Legend). Characters made before start at their feats marked
-    "Gained through Improving" (data version 21). A foe or NPC has a
-    Hardened box: ticking it multiplies its HP by the party's rank (the
-    average of the party actors' members, or of player-owned characters
-    with no party), and unticking restores it. Against a Hardened foe a
-    character defends, and tests against its gloom abilities, with Bane,
-    and its damage is multiplied by that character's own rank (a minion
-    uses its owner's). Rules in module/rules/rank.mjs with its test;
-    Foundry side in module/hardened.mjs.
+97. **Rank, and a harder HP roll when improving** (built, to be tested;
+    designer's requests, 27 and 28 November 2026; GAPS 353). A character
+    counts its improvements: the Improve button adds one, and the Dark
+    Master can edit the number under the name on the sheet, beside the
+    rank (every five: Rookie, Novice, Experienced, Veteran, Legend).
+    Characters made before start at their feats marked "Gained through
+    Improving" (data version 21). Rules in module/rules/rank.mjs with its
+    test. A Hardened box for foes was built first and removed on 28
+    November 2026; instead, Improving rolls 3d10 against max HP and gains
+    d4 (was 6d10 and d6). A foe that was ticked Hardened gets its max HP
+    back when loaded (FoeData.migrateData).
 98. **Playtest fixes, 28 November 2026** (built, to be tested).
     a. Token stacks group by the grid's own space, so a hex grid groups
        by hex: two tokens on neighbouring hexes are no longer a stack.

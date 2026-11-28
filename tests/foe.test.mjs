@@ -7,7 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   FOE_TIERS, FOE_CATEGORIES, FOE_ARMOUR_DICE, MORALE_MIN, MORALE_MAX, MOOK_HP,
-  moraleChoices, foeMaxHp
+  moraleChoices, foeMaxHp, hpBeforeHardened
 } from "../module/rules/foe.mjs";
 import { FEAT_SOURCES } from "../module/rules/feats.mjs";
 
@@ -43,4 +43,12 @@ test("a mook has 1 HP whatever its entry says; other foes keep their HP", () => 
 
 test("feats come from an ancestry, a class (or are its feature), general training, a difficulty choice, or are a foe's passive", () => {
   assert.deepEqual(FEAT_SOURCES.toSorted(), ["ancestry", "class", "difficulty", "feature", "general", "passive"]);
+});
+
+test("a foe hardened before Hardened was removed gets its HP back (GAPS 353)", () => {
+  assert.deepEqual(hpBeforeHardened({ value: 30, max: 30 }, 15), { value: 15, max: 15 });
+  // Half its HP left stays half; a living foe stays alive.
+  assert.deepEqual(hpBeforeHardened({ value: 15, max: 30 }, 15), { value: 8, max: 15 });
+  assert.deepEqual(hpBeforeHardened({ value: 1, max: 45 }, 15), { value: 1, max: 15 });
+  assert.deepEqual(hpBeforeHardened({ value: 0, max: 30 }, 15), { value: 0, max: 15 });
 });
