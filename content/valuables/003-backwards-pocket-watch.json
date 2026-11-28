@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/tools/navigation/watch-simple-blue.webp",
   "system": {
-    "description": "<p>A brass pocket watch that runs backwards.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A brass pocket watch that runs backwards.\nA valuable: sells for its price.",
     "price": 40,
     "cumbersome": false,
     "storedIn": "",

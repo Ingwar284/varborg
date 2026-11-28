@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/containers/bags/coinpouch-gold-red.webp",
   "system": {
-    "description": "<p>A purse of gold thread, empty but for a pressed violet.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A purse of gold thread, empty but for a pressed violet.\nA valuable: sells for its price.",
     "price": 60,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/cloth/cloth-roll-worn-red.webp",
   "system": {
-    "description": "<p>A priest's stole embroidered with Brask's anvil in red thread.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A priest's stole embroidered with Brask's anvil in red thread.\nA valuable: sells for its price.",
     "price": 40,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/equipment/neck/amulet-round-silver-blue.webp",
   "system": {
-    "description": "<p>A tarnished silver locket holding a lock of grey hair.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A tarnished silver locket holding a lock of grey hair.\nA valuable: sells for its price.",
     "price": 20,
     "cumbersome": false,
     "storedIn": "",

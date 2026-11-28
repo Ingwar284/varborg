@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/consumables/potions/bottle-round-corked-yellow.webp",
   "system": {
-    "description": "<p>A jar of saffron, still sealed with Heartlands wax.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A jar of saffron, still sealed with Heartlands wax.\nA valuable: sells for its price.",
     "price": 30,
     "cumbersome": false,
     "storedIn": "",

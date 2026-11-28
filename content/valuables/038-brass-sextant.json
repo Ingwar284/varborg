@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/tools/navigation/sextant-complex-brown.webp",
   "system": {
-    "description": "<p>A Directorate surveyor's sextant, its scale marked in a forgotten unit.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A Directorate surveyor's sextant, its scale marked in a forgotten unit.\nA valuable: sells for its price.",
     "price": 50,
     "cumbersome": false,
     "storedIn": "",

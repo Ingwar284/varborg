@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/lights/lantern-iron-yellow.webp",
   "system": {
-    "description": "<p>An ember-glass lamp chimney from the Lamplighters' stores, unbroken.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "An ember-glass lamp chimney from the Lamplighters' stores, unbroken.\nA valuable: sells for its price.",
     "price": 80,
     "cumbersome": false,
     "storedIn": "",

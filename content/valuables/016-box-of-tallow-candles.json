@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/lights/candle-unlit-tan.webp",
   "system": {
-    "description": "<p>A box of twelve good tallow candles, wrapped in oilcloth, never lit.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A box of twelve good tallow candles, wrapped in oilcloth, never lit.\nA valuable: sells for its price.",
     "price": 20,
     "cumbersome": false,
     "storedIn": "",

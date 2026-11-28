@@ -36,7 +36,7 @@ import { hpAfterDamage } from "../rules/health.mjs";
 import { killedByDamage } from "../deaths-door.mjs";
 import {
   DEFENCE_DR, DEFENCE_ABILITY, armourDefenceDr, bestSoak, startingDefenceDr, strongestShield, shieldCover,
-  defenceOutcome, damageTaken, lowerArmourTier, coverStruck, damagedShield, raiseShieldCost, takenCover
+  defenceOutcome, offersCounterAttack, damageTaken, lowerArmourTier, coverStruck, damagedShield, raiseShieldCost, takenCover
 } from "../rules/defence.mjs";
 import { signed, modeLabel, naturalNote, diceOf, fortuneTier } from "./ability-test.mjs";
 import { CARD, lowerDamage } from "../rules/fortune.mjs";
@@ -56,6 +56,7 @@ import { useUpNextAttackMarks, giveGloomOutcomes } from "../outcomes.mjs";
 import { featLoweredDamage } from "../rules/item-effects.mjs";
 import { riffledDamage } from "../rules/cards.mjs";
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
+import { counterAttack } from "./counter-attack.mjs";
 import { withAnimation } from "../token-animations.mjs";
 import { defenceAnimation } from "../canvas/action-pose.mjs";
 import { fightsAsFoe } from "../rules/foe.mjs";
@@ -181,6 +182,8 @@ export async function rollDefence(actor, attack) {
     damageType: attack.system.damageType ?? "",
     // An area (GAPS 284) or hazard (GAPS 347): half on a Success; a hazard's condition on a Failure or Ruin.
     halfOnSuccess: Boolean(attack.system.halfOnSuccess),
+    // Not a foe's weapon attack (an area, a hazard): no counter-attack (GAPS 354).
+    area: !["melee", "ranged"].includes(attack.system.kind),
     condition: attack.system.condition ?? "",
     // A hazard's: how long its condition lasts, and its persistent damage
     // on a Failure or Ruin (GAPS 347).
@@ -385,6 +388,10 @@ export async function settleDefenceCard(actor, data) {
     takePersistent: inputs.persistent?.formula && ["failure", "ruin"].includes(tier) ? inputs.persistent : null,
     // The defence result, for "a creature that Ruins its defence" (step 52g).
     takeTier: tier,
+    // A Triumph: strike back at the attacking foe with the reaction (GAPS 354).
+    counterAttack: offersCounterAttack({
+      tier, defenderType: actor.type, hasAttacker: Boolean(inputs.foeUuid), area: Boolean(inputs.area)
+    }) ? inputs.foeUuid : "",
     fortune: await fortuneSection(data, { tier, natural: result.natural, damage: Boolean(damage && !damage.invalid), taken: damage?.taken ?? 0 })
   });
   return { content, rolls };
@@ -703,6 +710,23 @@ export function addDefenceCardListeners(message, html) {
           persistent: persistentFormula ? { formula: persistentFormula, type: persistentType } : null
         }
       });
+    });
+  }
+
+  // A Triumph's counter-attack (GAPS 354): once per card.
+  const counter = html.querySelector("button[data-action='counterAttack']");
+  if (counter && message.getFlag(SYSTEM, "counterUsed")) counter.disabled = true;
+  else if (counter) {
+    counter.addEventListener("click", async () => {
+      const actor = await fromUuid(counter.dataset.actorUuid);
+      if (!actor?.isOwner) {
+        ui.notifications.warn(game.i18n.format("VARBORG.Defence.NotYours", { name: actor?.name ?? "" }));
+        return;
+      }
+      counter.disabled = true;
+      const done = await counterAttack(actor, counter.dataset.foeUuid);
+      if (done) await message.setFlag(SYSTEM, "counterUsed", true);
+      else counter.disabled = false;
     });
   }
 

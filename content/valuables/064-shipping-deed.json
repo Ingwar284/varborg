@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/document-sealed-brown-red.webp",
   "system": {
-    "description": "<p>A shipping deed for a barge on the Clear that no longer floats, still worth something to the right clerk.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A shipping deed for a barge on the Clear that no longer floats, still worth something to the right clerk.\nA valuable: sells for its price.",
     "price": 90,
     "cumbersome": false,
     "storedIn": "",

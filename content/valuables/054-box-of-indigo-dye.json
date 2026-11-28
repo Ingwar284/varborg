@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/cloth/cloth-roll-violet.webp",
   "system": {
-    "description": "<p>A sealed box of indigo dye cakes, the colour of a Theatery curtain.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A sealed box of indigo dye cakes, the colour of a Theatery curtain.\nA valuable: sells for its price.",
     "price": 70,
     "cumbersome": false,
     "storedIn": "",

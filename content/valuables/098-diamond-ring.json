@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/gems/gem-faceted-diamond-silver-.webp",
   "system": {
-    "description": "<p>A ring with a small, perfect diamond, in a box from the House of Gems.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A ring with a small, perfect diamond, in a box from the House of Gems.\nA valuable: sells for its price.",
     "price": 230,
     "cumbersome": false,
     "storedIn": "",

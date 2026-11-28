@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/cloth/cloth-bolt-purple.webp",
   "system": {
-    "description": "<p>A bolt of Theatery silk in deep indigo.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A bolt of Theatery silk in deep indigo.\nA valuable: sells for its price.",
     "price": 40,
     "cumbersome": false,
     "storedIn": "",

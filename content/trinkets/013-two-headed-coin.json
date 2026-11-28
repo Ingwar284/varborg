@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/currency/coin-embossed-skull-silver.webp",
   "system": {
-    "description": "<p>A coin with two heads, both of them yours.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A coin with two heads, both of them yours.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 2,
     "cumbersome": false,
     "storedIn": "",

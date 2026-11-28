@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/currency/coin-inset-skull-copper.webp",
   "system": {
-    "description": "<p>A copper coin from a city beyond the cairns that no map names.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A copper coin from a city beyond the cairns that no map names.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 5,
     "cumbersome": false,
     "storedIn": "",

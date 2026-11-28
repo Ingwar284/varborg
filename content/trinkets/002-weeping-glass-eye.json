@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/biological/eye-simple-blue.webp",
   "system": {
-    "description": "<p>A glass eye that weeps on the day before rain.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A glass eye that weeps on the day before rain.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 8,
     "cumbersome": false,
     "storedIn": "",

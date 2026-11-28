@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/glass-cube-teal.webp",
   "system": {
-    "description": "<p>A glass marble with a twist of smoke trapped inside.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A glass marble with a twist of smoke trapped inside.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 3,
     "cumbersome": false,
     "storedIn": "",

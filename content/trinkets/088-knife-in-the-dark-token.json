@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/currency/coin-inset-one-wood.webp",
   "system": {
-    "description": "<p>A wooden token of the Knife-in-the-Dark gaming house, good for one drink that no one will pour.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A wooden token of the Knife-in-the-Dark gaming house, good for one drink that no one will pour.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 6,
     "cumbersome": false,
     "storedIn": "",

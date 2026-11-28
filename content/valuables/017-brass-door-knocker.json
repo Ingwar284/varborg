@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/statuette-gargoyle-green-gold.webp",
   "system": {
-    "description": "<p>A brass door-knocker shaped like a lion's head, wrenched from a Highrise door.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A brass door-knocker shaped like a lion's head, wrenched from a Highrise door.\nA valuable: sells for its price.",
     "price": 20,
     "cumbersome": false,
     "storedIn": "",

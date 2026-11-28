@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/misc/badge-law-sheriff.webp",
   "system": {
-    "description": "<p>A Wickguard badge with a different name on the back.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A Wickguard badge with a different name on the back.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 5,
     "cumbersome": false,
     "storedIn": "",

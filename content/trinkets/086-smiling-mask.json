@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/mask-wood-tan.webp",
   "system": {
-    "description": "<p>A papier-mâché mask from a Theatery carnival, always smiling.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A papier-mâché mask from a Theatery carnival, always smiling.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 2,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/token-carved-stone-brown.webp",
   "system": {
-    "description": "<p>The cork of a bottle drunk at the Brass Citadel, signed by a Councillor.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "The cork of a bottle drunk at the Brass Citadel, signed by a Councillor.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 7,
     "cumbersome": false,
     "storedIn": "",

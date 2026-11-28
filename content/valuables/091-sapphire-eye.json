@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/biological/eye-blue-gold.webp",
   "system": {
-    "description": "<p>A glass eye with a sapphire for a pupil, from a rich man who lost an eye and not his pride.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A glass eye with a sapphire for a pupil, from a rich man who lost an eye and not his pride.\nA valuable: sells for its price.",
     "price": 175,
     "cumbersome": false,
     "storedIn": "",

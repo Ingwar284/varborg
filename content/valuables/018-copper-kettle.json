@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/metal/ingot-hammered-copper.webp",
   "system": {
-    "description": "<p>A copper kettle from Kettlewhistle, polished bright under the soot.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A copper kettle from Kettlewhistle, polished bright under the soot.\nA valuable: sells for its price.",
     "price": 25,
     "cumbersome": false,
     "storedIn": "",

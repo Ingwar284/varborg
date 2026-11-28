@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/trinket-wing-white.webp",
   "system": {
-    "description": "<p>An ivory fan from the Theatre Infernalis, painted with dancing devils.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "An ivory fan from the Theatre Infernalis, painted with dancing devils.\nA valuable: sells for its price.",
     "price": 130,
     "cumbersome": false,
     "storedIn": "",

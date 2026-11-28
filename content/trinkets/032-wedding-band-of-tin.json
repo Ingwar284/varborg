@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/equipment/finger/ring-band-copper.webp",
   "system": {
-    "description": "<p>A tin wedding band, worn thin, with two initials scratched inside.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A tin wedding band, worn thin, with two initials scratched inside.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 9,
     "cumbersome": false,
     "storedIn": "",

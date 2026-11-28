@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/token-brass-round.webp",
   "system": {
-    "description": "<p>A rat-catcher's bell; the rats of the Undercity know its sound.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A rat-catcher's bell; the rats of the Undercity know its sound.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 3,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/consumables/potions/bottle-corked-red.webp",
   "system": {
-    "description": "<p>A bottle of Danemore red, its label older than the Gloaming.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A bottle of Danemore red, its label older than the Gloaming.\nA valuable: sells for its price.",
     "price": 30,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/bones/bone-jaw-teeth-white.webp",
   "system": {
-    "description": "<p>A tooth with a tiny map carved into it.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A tooth with a tiny map carved into it.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 6,
     "cumbersome": false,
     "storedIn": "",

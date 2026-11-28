@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/crown-gold-satin-gems-red.webp",
   "system": {
-    "description": "<p>A crown of iron wire, the right size for a mouse.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A crown of iron wire, the right size for a mouse.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 9,
     "cumbersome": false,
     "storedIn": "",

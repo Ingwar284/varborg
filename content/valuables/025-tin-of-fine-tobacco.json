@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/case-red-silver.webp",
   "system": {
-    "description": "<p>A tin of fine tobacco from the Downybeard Tobacconist, unopened.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A tin of fine tobacco from the Downybeard Tobacconist, unopened.\nA valuable: sells for its price.",
     "price": 30,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/bones/bone-jaw-teeth-beige.webp",
   "system": {
-    "description": "<p>A gold tooth, pulled with some of the jaw still on it.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A gold tooth, pulled with some of the jaw still on it.\nA valuable: sells for its price.",
     "price": 50,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/medal-ribbon-silver-blue.webp",
   "system": {
-    "description": "<p>A Wickguard medal for valour, the ribbon torn away.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A Wickguard medal for valour, the ribbon torn away.\nA valuable: sells for its price.",
     "price": 35,
     "cumbersome": false,
     "storedIn": "",

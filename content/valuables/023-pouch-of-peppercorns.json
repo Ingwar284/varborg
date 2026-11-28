@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/containers/bags/coinpouch-simple-leather-tan.webp",
   "system": {
-    "description": "<p>A pouch of black peppercorns from beyond the Sundrinker Plains.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A pouch of black peppercorns from beyond the Sundrinker Plains.\nA valuable: sells for its price.",
     "price": 30,
     "cumbersome": false,
     "storedIn": "",

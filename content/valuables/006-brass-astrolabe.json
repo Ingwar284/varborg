@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/tools/navigation/sextant-brass-brown.webp",
   "system": {
-    "description": "<p>A brass astrolabe set for stars that no longer shine.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A brass astrolabe set for stars that no longer shine.\nA valuable: sells for its price.",
     "price": 60,
     "cumbersome": false,
     "storedIn": "",

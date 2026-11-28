@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/goblet-worn-gold.webp",
   "system": {
-    "description": "<p>A silver ewer with a spout shaped like a gasping fish.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A silver ewer with a spout shaped like a gasping fish.\nA valuable: sells for its price.",
     "price": 100,
     "cumbersome": false,
     "storedIn": "",

@@ -389,7 +389,9 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       context.rank = {
         label: game.i18n.localize(`VARBORG.Rank.${rank}`),
         hint: next === null ? game.i18n.localize("VARBORG.Rank.HintTop")
-          : game.i18n.format("VARBORG.Rank.Hint", { count: next })
+          : game.i18n.format("VARBORG.Rank.Hint", { count: next }),
+        // Only the GM changes the count by hand; the Improve button still adds one.
+        editable: game.user.isGM
       };
     }
     // The box shows the score in use, such as "+3", with what is added on top

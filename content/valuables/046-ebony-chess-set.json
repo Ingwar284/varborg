@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/gaming/chess-bishop-gray.webp",
   "system": {
-    "description": "<p>An ebony and bone chess set, one bishop replaced with a thumb-bone.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "An ebony and bone chess set, one bishop replaced with a thumb-bone.\nA valuable: sells for its price.",
     "price": 60,
     "cumbersome": false,
     "storedIn": "",

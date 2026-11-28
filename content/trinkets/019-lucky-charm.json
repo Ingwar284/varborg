@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/token-engraved-question-green.webp",
   "system": {
-    "description": "<p>A lucky charm. Once ever, you may reroll one die; then it crumbles.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A lucky charm. Once ever, you may reroll one die; then it crumbles.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 5,
     "cumbersome": false,
     "storedIn": "",

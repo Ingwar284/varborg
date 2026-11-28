@@ -38,7 +38,7 @@
         <span>{{rank.label}}</span>
         <span>·</span>
         <span>{{localize "VARBORG.Rank.Improved"}}</span>
-        <input type="number" name="system.improvements" value="{{system.improvements}}" min="0" step="1">
+        <input type="number" name="system.improvements" value="{{system.improvements}}" min="0" step="1"{{#unless rank.editable}} disabled{{/unless}}>
       </label>
     </div>
     {{#if inDarkness}}<span class="vb-dark-stamp">{{localize "VARBORG.Condition.inDarkness"}}</span>{{/if}}

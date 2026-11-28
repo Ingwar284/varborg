@@ -30,6 +30,7 @@ import { movedItemData } from "./vehicles.mjs";
 import { oneAtATime, inOrder } from "./busy.mjs";
 import { isMerchant, openShop } from "./merchant.mjs";
 import { isHazard, tryDisable } from "./hazards.mjs";
+import { centreFeet } from "./canvas/token-gap.mjs";
 
 const SOCKET = "system.var-borg";
 const SYSTEM = "var-borg";
@@ -169,7 +170,7 @@ export function tokensNextTo(a, b) {
   const two = b.object;
   if (!one || !two || a.parent !== b.parent) return false;
   return isNextTo({
-    centreDistance: canvas.grid.measurePath([one.center, two.center]).distance,
+    centreDistance: centreFeet(one, two),
     sizeA: Math.max(a.width, a.height),
     sizeB: Math.max(b.width, b.height),
     gridDistance: canvas.grid.distance

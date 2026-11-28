@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/sceptre-jeweled-gold.webp",
   "system": {
-    "description": "<p>The silver head of a crozier, sawn from its staff.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "The silver head of a crozier, sawn from its staff.\nA valuable: sells for its price.",
     "price": 110,
     "cumbersome": false,
     "storedIn": "",

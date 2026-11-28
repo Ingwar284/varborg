@@ -19,6 +19,7 @@ import { itemHooks } from "./effects.mjs";
 import { isDead } from "./deaths-door.mjs";
 import { inflictDamage } from "./dice/morale.mjs";
 import { fightsAsFoe } from "./rules/foe.mjs";
+import { centreFeet } from "./canvas/token-gap.mjs";
 
 /** Who an aura's heal reaches: the players' side. */
 const ALLY_TYPES = ["character", "minion"];
@@ -32,7 +33,7 @@ function tokenFeet(a, b) {
   const two = b.token?.object;
   if (!one || !two || !canvas?.grid || a.token.parent !== b.token.parent) return null;
   return {
-    centreDistance: canvas.grid.measurePath([one.center, two.center]).distance,
+    centreDistance: centreFeet(one, two),
     sizeA: Math.max(a.token.width, a.token.height),
     sizeB: Math.max(b.token.width, b.token.height),
     gridDistance: canvas.grid.distance

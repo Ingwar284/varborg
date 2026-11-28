@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/brass-lamp-yellow.webp",
   "system": {
-    "description": "<p>A silver-chased censer of the Solar Conclave, blackened inside.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A silver-chased censer of the Solar Conclave, blackened inside.\nA valuable: sells for its price.",
     "price": 160,
     "cumbersome": false,
     "storedIn": "",

@@ -86,6 +86,7 @@ const CARD_TEMPLATE = "systems/var-borg/templates/chat/attack-card.hbs";
  *   melee attack (Colossal smash, GAPS 331), with its use from checkPowerUse:
  *   its ember and actions are paid instead of one action, its Boon and
  *   maximum damage count, and its outcome effects follow the result.
+ * @returns {Promise<boolean|undefined>}  True once the attack card is posted.
  */
 export async function rollAttack(actor, item, { spendPips = true, power = null } = {}) {
   // A character's grenade is tossed, not attacked with (GAPS 314, module/toss.mjs).
@@ -293,6 +294,7 @@ export async function rollAttack(actor, item, { spendPips = true, power = null }
   if (data.state.tier === "triumph" && triumphGlows(conditions.own)) await startGlow(actor, item);
   // A poisoned weapon: its next hit poisons the creatures hit (GAPS 283).
   if (weaponCoat(item) && attackOutcome(data.state.tier).hit) await poisonFromHit(actor, item, targets);
+  return true;
 }
 
 /**

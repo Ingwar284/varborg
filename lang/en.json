@@ -553,11 +553,6 @@
       "SuitRightAuto": "You named {suit} and it is {suit}: the foe is Slowed until the end of its next turn.",
       "ByHand": "With several foes, apply this by hand to that card's foe."
     },
-    "Ammunition": {
-      "CardTitle": "{name}: ammunition after combat",
-      "Explanation": "Ammunition was used in this combat. Roll its expendable die: on a 1 you have run out of ammunition.",
-      "Button": "{name}: roll expendable {die}"
-    },
     "Random": {
       "Tooltip": "Random character",
       "ChooseTooltip": "Choose ancestry and class, roll the rest",
@@ -1176,6 +1171,11 @@
       "RaiseNoActions": "No actions left this turn. Raising the shield anyway; the Dark Master decides.",
       "AttackGone": "That attack no longer exists.",
       "NotYours": "You do not own {name}.",
+      "CounterAttack": "Counter-attack ↻",
+      "CounterTitle": "{name}: counter-attack",
+      "CounterPick": "Strike back with",
+      "CounterNoWeapon": "{name} has no weapon to counter-attack with.",
+      "CounterNoToken": "The attacker is not on this scene.",
       "NoCharacter": "No character or minion to defend. Target one, select its token, or have a character assigned to you."
     },
     "FoeDamage": {
@@ -4276,8 +4276,8 @@
       "Improved": "Improved",
       "Count": "Improved {count} times: {rank}.",
       "Reached": "{name} is now {rank}!",
-      "Hint": "Every five improvements is a rank: Rookie, Novice, Experienced, Veteran, Legend. {count} more to the next rank. A Hardened foe's damage against this character grows with its rank.",
-      "HintTop": "Every five improvements is a rank: Rookie, Novice, Experienced, Veteran, Legend. This is the highest rank."
+      "Hint": "Every five improvements is a rank: Rookie, Novice, Experienced, Veteran, Legend. {count} more to the next rank. A Hardened foe's damage against this character grows with its rank. Only the GM can change the count; the Improve button adds one.",
+      "HintTop": "Every five improvements is a rank: Rookie, Novice, Experienced, Veteran, Legend. This is the highest rank. Only the GM can change the count; the Improve button adds one."
     },
     "Hardened": {
       "Label": "Hardened",

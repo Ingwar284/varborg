@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/document-sealed-red-tan.webp",
   "system": {
-    "description": "<p>A wax-sealed Council bond, payable at the Brass Citadel.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A wax-sealed Council bond, payable at the Brass Citadel.\nA valuable: sells for its price.",
     "price": 75,
     "cumbersome": false,
     "storedIn": "",

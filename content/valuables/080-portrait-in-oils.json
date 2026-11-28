@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/plaque-wood-tree.webp",
   "system": {
-    "description": "<p>A small portrait in oils of a Pale Regent courtier, the face scratched out.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A small portrait in oils of a Pale Regent courtier, the face scratched out.\nA valuable: sells for its price.",
     "price": 130,
     "cumbersome": false,
     "storedIn": "",

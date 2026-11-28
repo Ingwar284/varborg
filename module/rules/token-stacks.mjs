@@ -40,15 +40,18 @@ export function drawRank({ preview = false, controlled = false, mine = false } =
 }
 
 /**
- * The key of a token's place: its centre's square and its elevation.
- * @param {{cx: number, cy: number, elevation?: number}} token
+ * The key of a token's place: its centre's grid space and its elevation.
+ * The canvas gives the space (`cell`, the grid's own row and column, so a
+ * hex grid groups by hex); without it the centre's square is used.
+ * @param {{cx: number, cy: number, elevation?: number, cell?: {i: number, j: number}}} token
  * @param {number} gridSize  Pixels per square.
  * @returns {string}
  */
-export function stackKey({ cx, cy, elevation = 0 }, gridSize) {
+export function stackKey({ cx, cy, elevation = 0, cell = null }, gridSize) {
   const size = gridSize > 0 ? gridSize : 1;
-  const col = Math.floor(cx / size);
-  const row = Math.floor(cy / size);
+  const hasCell = Number.isFinite(cell?.i) && Number.isFinite(cell?.j);
+  const col = hasCell ? cell.j : Math.floor(cx / size);
+  const row = hasCell ? cell.i : Math.floor(cy / size);
   const height = Math.round((Number(elevation) || 0) * 100) / 100;
   return `${col},${row},${height}`;
 }

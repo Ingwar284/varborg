@@ -2132,3 +2132,17 @@ item names its GAPS ruling where there is one.
     and its damage is multiplied by that character's own rank (a minion
     uses its owner's). Rules in module/rules/rank.mjs with its test;
     Foundry side in module/hardened.mjs.
+98. **Playtest fixes, 28 November 2026** (built, to be tested).
+    a. Token stacks group by the grid's own space, so a hex grid groups
+       by hex: two tokens on neighbouring hexes are no longer a stack.
+    b. The hover range label, auras, chest reach, Morale distances and
+       area range count the difference in elevation, measured as Foundry's
+       ruler does (module/canvas/token-gap.mjs).
+    c. Trinkets and valuables hold plain text (their HTML tags showed on
+       the sheet and the chat card); copies in worlds are cleaned (data
+       version 22).
+    d. After a combat, ammunition rolls its expendable die by itself and
+       every empty weapon with Reload is loaded again (GAPS 39).
+    e. A character's Triumph on defence against a foe's weapon attack has
+       a Counter-attack button: pick a weapon, the foe is targeted, and
+       the attack spends the reaction (GAPS 354, provisional).

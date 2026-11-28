@@ -37,6 +37,10 @@
  * tomes and trinkets found while Improving) become plain text, since the
  * sheet and the chat card show descriptions as they are.
  *
+ * Version 22 (playtest feedback, 28 November 2026): the version 9 step
+ * again, for trinkets and valuables taken from their compendiums while
+ * those still held HTML tags.
+ *
  * Version 10 (playtest feedback): every actor but a chest, and every token
  * placed on a scene, gets vision (range 0: it sees only lit areas).
  *
@@ -102,7 +106,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 21;
+export const DATA_VERSION = 22;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -147,6 +151,7 @@ export async function migrateWorld() {
   if (version < 19) await refreshLayOnHands();
   if (version < 20) await refreshPrayerOfTheFaithful();
   if (version < 21) await countImprovements();
+  if (version < 22) await cleanDescriptions();
   await game.settings.set(SYSTEM, SETTING, DATA_VERSION);
   console.log(`VÅR BORG | World data brought up to version ${DATA_VERSION}`);
 }

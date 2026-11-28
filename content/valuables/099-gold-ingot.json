@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/metal/ingot-stamped-gold.webp",
   "system": {
-    "description": "<p>A small gold ingot stamped with the sun of the Solar Conclave.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A small gold ingot stamped with the sun of the Solar Conclave.\nA valuable: sells for its price.",
     "price": 250,
     "cumbersome": false,
     "storedIn": "",

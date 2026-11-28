@@ -145,6 +145,21 @@ export function defenceOutcome(tier, { halfOnSuccess = false } = {}) {
 }
 
 /**
+ * Whether a defence card offers a counter-attack (rules 3.4, "Triumph You
+ * dodge, and can react with an Attack"; playtest feedback, GAPS 354): a
+ * character's Triumph against a foe's attack. Not against an area, a hazard
+ * or a gloom ability (GAPS 123), which have no attacker to strike back at.
+ * @param {object} facts
+ * @param {string} facts.tier           The defence result.
+ * @param {string} facts.defenderType   The defender's actor type.
+ * @param {boolean} facts.hasAttacker   An attacking foe is known.
+ * @param {boolean} [facts.area]        The attack was an area or hazard.
+ */
+export function offersCounterAttack({ tier, defenderType, hasAttacker, area = false }) {
+  return tier === "triumph" && defenderType === "character" && Boolean(hasAttacker) && !area;
+}
+
+/**
  * The damage taken: the rolled damage, doubled on a Ruin, minus the soak
  * roll, never below 1 on a hit (GAPS 64). 0 when the defence held.
  * @param {number} rolled  The attack's damage roll.

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/figurine-idol.webp",
   "system": {
-    "description": "<p>A child's tin soldier with its face scratched off.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A child's tin soldier with its face scratched off.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 9,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/token-silver-blue.webp",
   "system": {
-    "description": "<p>A silver thimble engraved with the loom of Anashe.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A silver thimble engraved with the loom of Anashe.\nA valuable: sells for its price.",
     "price": 20,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/gems/gem-amber-insect-orange.webp",
   "system": {
-    "description": "<p>An inkmite trapped in a bead of amber, still holding its pen.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "An inkmite trapped in a bead of amber, still holding its pen.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 3,
     "cumbersome": false,
     "storedIn": "",

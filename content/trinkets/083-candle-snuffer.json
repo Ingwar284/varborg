@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/lights/candle-unlit-yellow.webp",
   "system": {
-    "description": "<p>A brass candle-snuffer shaped like a bishop's mitre.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A brass candle-snuffer shaped like a bishop's mitre.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 2,
     "cumbersome": false,
     "storedIn": "",

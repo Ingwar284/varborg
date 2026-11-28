@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/bones/beak-hooked-red.webp",
   "system": {
-    "description": "<p>A bird's skull with a bead of red glass where each eye should be.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A bird's skull with a bead of red glass where each eye should be.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 4,
     "cumbersome": false,
     "storedIn": "",

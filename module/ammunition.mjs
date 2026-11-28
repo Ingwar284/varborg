@@ -6,21 +6,17 @@
  * weapon with an expendable die during a combat (an attack, or the Fire
  * button), the weapon remembers that combat in its flags:
  *   firedIn   the id of the combat it last fired in
- * When the combat ends, the Dark Master's client posts one card per
- * character with an Expendable button for each such weapon. The
- * character's owner presses it; the roll itself is the ordinary expendable
- * roll (module/dice/expendable.mjs). The maths lives in
- * module/rules/expendable.mjs.
+ * When the combat ends, the Dark Master's client rolls the ordinary
+ * expendable roll (module/dice/expendable.mjs) for each such weapon, and
+ * then loads every empty weapon with Reload again (playtest feedback,
+ * 28 November 2026). The maths lives in module/rules/expendable.mjs.
  */
 
-import { usesAmmunition, needsAmmoRoll } from "./rules/expendable.mjs";
+import { usesAmmunition, needsAmmoRoll, canReload } from "./rules/expendable.mjs";
 import { rollExpendable } from "./dice/expendable.mjs";
 import { turnState } from "./combat.mjs";
 
-const { renderTemplate } = foundry.applications.handlebars;
-
 const SYSTEM = "var-borg";
-const CARD_TEMPLATE = "systems/var-borg/templates/chat/ammunition-card.hbs";
 
 /** Watch for Expendable buttons on ammunition cards. */
 export function registerAmmunition() {
@@ -41,39 +37,36 @@ export async function markFired(actor, item) {
 }
 
 /**
- * When a combat ends, ask for an expendable roll for each weapon whose
- * ammunition was used in it. Runs on the Dark Master's client only.
+ * When a combat ends (playtest feedback, GAPS 39 changed 28 November 2026):
+ * each weapon whose ammunition was used in it rolls its expendable die by
+ * itself, then every empty weapon with Reload is loaded again, unless its
+ * ammunition ran out. Runs on the Dark Master's client only.
  * @param {Combat} combat  The combat that has just ended.
  */
-export async function askForAmmoRolls(combat) {
+export async function ammunitionAfterCombat(combat) {
   const actors = new Map();
   for (const combatant of combat.combatants) {
     const actor = combatant.actor;
-    if (actor?.type === "character") actors.set(actor.uuid, actor);
+    if (actor) actors.set(actor.uuid, actor);
   }
-
-  const i18n = game.i18n;
   for (const actor of actors.values()) {
-    const weapons = actor.items.filter(item =>
-      item.type === "weapon" && needsAmmoRoll(item.system, item.getFlag(SYSTEM, "firedIn"), combat.id));
-    if (!weapons.length) continue;
-
-    const title = i18n.format("VARBORG.Ammunition.CardTitle", { name: actor.name });
-    const content = await renderTemplate(CARD_TEMPLATE, {
-      title,
-      text: i18n.localize("VARBORG.Ammunition.Explanation"),
-      combatId: combat.id,
-      weapons: weapons.map(item => ({
-        uuid: item.uuid,
-        label: i18n.format("VARBORG.Ammunition.Button", { name: item.name, die: item.system.expendable })
-      }))
-    });
-    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flavor: title, content });
+    for (const item of actor.items.filter(item => item.type === "weapon")) {
+      try {
+        if (needsAmmoRoll(item.system, item.getFlag(SYSTEM, "firedIn"), combat.id)) {
+          await item.unsetFlag(SYSTEM, "firedIn");
+          await rollExpendable(actor, item);
+        }
+        if (canReload(item.system)) await item.update({ "system.loaded": true });
+      } catch (error) {
+        console.error(`VÅR BORG | Ammunition after combat failed for ${item.name}`, error);
+      }
+    }
   }
 }
 
 /**
- * An Expendable button on an ammunition card. It works once: the weapon
+ * An Expendable button on an ammunition card posted before the roll was
+ * automatic (older chat messages). It works once: the weapon
  * forgets the combat when its die is rolled, which greys the button out.
  */
 function addAmmunitionCardListeners(message, html) {

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/currency/coin-engraved-waves-copper.webp",
   "system": {
-    "description": "<p>A ferry token for a crossing of the Clear that no boat makes any more.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A ferry token for a crossing of the Clear that no boat makes any more.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 10,
     "cumbersome": false,
     "storedIn": "",

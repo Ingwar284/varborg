@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/horn-spiral-pink.webp",
   "system": {
-    "description": "<p>A lute of black pearwood from the Golden Lyre, two strings missing.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A lute of black pearwood from the Golden Lyre, two strings missing.\nA valuable: sells for its price.",
     "price": 85,
     "cumbersome": false,
     "storedIn": "",

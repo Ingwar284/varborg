@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/bones/bone-broken-brown.webp",
   "system": {
-    "description": "<p>A splinter of oak from the Hanged Man's old gallows, wrapped in a handkerchief.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A splinter of oak from the Hanged Man's old gallows, wrapped in a handkerchief.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 1,
     "cumbersome": false,
     "storedIn": "",

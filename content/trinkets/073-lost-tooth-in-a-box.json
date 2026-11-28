@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/case-red-silver.webp",
   "system": {
-    "description": "<p>A tin box holding a child's first tooth and a lock of downy hair.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A tin box holding a child's first tooth and a lock of downy hair.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 1,
     "cumbersome": false,
     "storedIn": "",

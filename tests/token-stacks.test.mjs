@@ -24,6 +24,16 @@ test("stack key: same square and elevation match, anything else does not", () =>
   assert.notEqual(a, stackKey({ cx: 150, cy: 150, elevation: 5 }, 100));
 });
 
+test("stack key: a grid space from the canvas wins over the square (hex grids)", () => {
+  // Two neighbouring hexes whose centres fall in one square are not a stack.
+  const a = stackKey({ cx: 120, cy: 150, cell: { i: 1, j: 1 } }, 100);
+  const b = stackKey({ cx: 180, cy: 110, cell: { i: 1, j: 2 } }, 100);
+  assert.notEqual(a, b);
+  // One hex whose centre sits on a square's edge is one stack.
+  assert.equal(stackKey({ cx: 99.9, cy: 150, cell: { i: 1, j: 1 } }, 100),
+    stackKey({ cx: 100.1, cy: 150, cell: { i: 1, j: 1 } }, 100));
+});
+
 test("find stacks: only two or more on one square at one elevation", () => {
   const stacks = findStacks([
     { id: "a", cx: 150, cy: 150 },

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/metal/fragments-steel-barbed.webp",
   "system": {
-    "description": "<p>A rusted spur from a Hinterlands courier.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A rusted spur from a Hinterlands courier.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 7,
     "cumbersome": false,
     "storedIn": "",

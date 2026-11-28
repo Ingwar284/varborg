@@ -30,6 +30,7 @@ import { postSmallCard } from "./chat-card.mjs";
 import { buffEffectsFor } from "./rules/outcomes.mjs";
 import { LASTING_TYPE, ENDS_FLAG } from "./lasting.mjs";
 import { AREA_COLOUR } from "./canvas/region.mjs";
+import { centreFeet } from "./canvas/token-gap.mjs";
 
 const SYSTEM = "var-borg";
 /** The flag on a Region that a Sustained power left: "actorUuid|itemId". */
@@ -219,7 +220,7 @@ function onSquares(size) {
 function withinRange(token, range) {
   return ({ shape }) => {
     const feet = tokenDistance({
-      centreDistance: canvas.grid.measurePath([token.center, { x: shape.x, y: shape.y }]).distance,
+      centreDistance: centreFeet(token, { x: shape.x, y: shape.y }, { elevationB: shape.elevation ?? token.document.elevation }),
       sizeA: Math.max(token.document.width, token.document.height),
       gridDistance: canvas.grid.distance
     });

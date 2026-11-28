@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/gems/gem-faceted-radiant-red.webp",
   "system": {
-    "description": "<p>A cut ember-glass gem that glows faintly in the dark.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A cut ember-glass gem that glows faintly in the dark.\nA valuable: sells for its price.",
     "price": 120,
     "cumbersome": false,
     "storedIn": "",

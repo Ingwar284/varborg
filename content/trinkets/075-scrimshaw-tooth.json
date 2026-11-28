@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/bones/bone-jaw-teeth-brown.webp",
   "system": {
-    "description": "<p>A whale's tooth scrimshawed with a ship sailing off the edge of the world.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A whale's tooth scrimshawed with a ship sailing off the edge of the world.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 2,
     "cumbersome": false,
     "storedIn": "",

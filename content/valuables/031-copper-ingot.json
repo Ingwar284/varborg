@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/metal/ingot-stamped-copper.webp",
   "system": {
-    "description": "<p>A rough ingot of Shale-Scrape copper, stamped with a mine number.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A rough ingot of Shale-Scrape copper, stamped with a mine number.\nA valuable: sells for its price.",
     "price": 40,
     "cumbersome": false,
     "storedIn": "",

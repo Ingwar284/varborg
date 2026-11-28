@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/document-writing-brown.webp",
   "system": {
-    "description": "<p>A page torn from the Great Archives, written in a hand you know.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A page torn from the Great Archives, written in a hand you know.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 9,
     "cumbersome": false,
     "storedIn": "",

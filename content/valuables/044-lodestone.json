@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/stone-cracked-lightning-blue.webp",
   "system": {
-    "description": "<p>A lodestone in a silver cage that always turns to face the Brass Citadel.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A lodestone in a silver cage that always turns to face the Brass Citadel.\nA valuable: sells for its price.",
     "price": 55,
     "cumbersome": false,
     "storedIn": "",

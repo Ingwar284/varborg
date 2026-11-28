@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/metal/ingot-hammered-gold.webp",
   "system": {
-    "description": "<p>A sliver of gold cut from a larger ingot, still bearing half a mint mark.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A sliver of gold cut from a larger ingot, still bearing half a mint mark.\nA valuable: sells for its price.",
     "price": 140,
     "cumbersome": false,
     "storedIn": "",

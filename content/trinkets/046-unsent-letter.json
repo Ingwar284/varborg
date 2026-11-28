@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/envelope-sealed-red-white.webp",
   "system": {
-    "description": "<p>A sealed letter addressed to \"whoever lives here now\".</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A sealed letter addressed to \"whoever lives here now\".\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 4,
     "cumbersome": false,
     "storedIn": "",

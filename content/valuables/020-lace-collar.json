@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/cloth/cloth-bolt-embroidered-pink.webp",
   "system": {
-    "description": "<p>A lace collar from the Seamstresses' Hall, yellowed at the edges.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A lace collar from the Seamstresses' Hall, yellowed at the edges.\nA valuable: sells for its price.",
     "price": 25,
     "cumbersome": false,
     "storedIn": "",

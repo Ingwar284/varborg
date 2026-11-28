@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/equipment/neck/choker-chain-thin-gold.webp",
   "system": {
-    "description": "<p>A necklace of rusted fishhooks from a Reekwater widow.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A necklace of rusted fishhooks from a Reekwater widow.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 6,
     "cumbersome": false,
     "storedIn": "",

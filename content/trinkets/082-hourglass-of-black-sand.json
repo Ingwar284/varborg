@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/tools/navigation/hourglass.webp",
   "system": {
-    "description": "<p>A tiny hourglass of black sand that takes exactly as long to empty as a prayer to Harkin.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A tiny hourglass of black sand that takes exactly as long to empty as a prayer to Harkin.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 8,
     "cumbersome": false,
     "storedIn": "",

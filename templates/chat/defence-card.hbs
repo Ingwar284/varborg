@@ -56,6 +56,11 @@
     <i class="fa-solid fa-heart-crack"></i> {{takeLabel}}
   </button>
   {{/if}}
+  {{#if counterAttack}}
+  <button type="button" data-action="counterAttack" data-actor-uuid="{{actorUuid}}" data-foe-uuid="{{counterAttack}}">
+    <i class="fa-solid fa-khanda"></i> {{localize "VARBORG.Defence.CounterAttack"}}
+  </button>
+  {{/if}}
   {{#if armourNote}}<p class="modifier">{{armourNote}}</p>{{/if}}
   {{{fortune}}}
 </div>

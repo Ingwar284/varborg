@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/survival/fire-lighter-torch.webp",
   "system": {
-    "description": "<p>The burnt-out fuse of a clay grenade, kept as a keepsake.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "The burnt-out fuse of a clay grenade, kept as a keepsake.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 6,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/mask-jeweled-gold.webp",
   "system": {
-    "description": "<p>A Council masquerade mask set with garnets and jet.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A Council masquerade mask set with garnets and jet.\nA valuable: sells for its price.",
     "price": 200,
     "cumbersome": false,
     "storedIn": "",

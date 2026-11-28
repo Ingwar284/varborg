@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/document-gold.webp",
   "system": {
-    "description": "<p>A gilt-edged invitation to a Council masked ball, the name left blank.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A gilt-edged invitation to a Council masked ball, the name left blank.\nA valuable: sells for its price.",
     "price": 80,
     "cumbersome": false,
     "storedIn": "",

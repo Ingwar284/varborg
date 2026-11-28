@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/brooch-gold-ruby.webp",
   "system": {
-    "description": "<p>A ruby brooch in the shape of a flame, the mark of a Lamplighter's widow.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A ruby brooch in the shape of a flame, the mark of a Lamplighter's widow.\nA valuable: sells for its price.",
     "price": 180,
     "cumbersome": false,
     "storedIn": "",

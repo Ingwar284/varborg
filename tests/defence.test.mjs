@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   DEFENCE_DR, DEFENCE_ABILITY, armourDefenceDr, soakDie, bestSoak, startingDefenceDr, strongestShield, shieldCover, takenCover,
-  defenceOutcome, damageTaken, lowerArmourTier, coverStruck, damagedShield, raiseShieldCost
+  defenceOutcome, offersCounterAttack, damageTaken, lowerArmourTier, coverStruck, damagedShield, raiseShieldCost
 } from "../module/rules/defence.mjs";
 import { ARMOUR_SOAK_DICE, MINIMUM_DAMAGE } from "../module/rules/defence.mjs";
 import { FOE_ARMOUR_DICE } from "../module/rules/foe.mjs";
@@ -212,4 +212,12 @@ test("a hazard with only a condition does no damage on a Failure", () => {
 test("an attack still misses on a Success and keeps its 1-damage minimum", () => {
   assert.deepEqual(damageTaken(7, "success", 0), { before: 0, taken: 0 });
   assert.deepEqual(damageTaken(2, "failure", 5), { before: 2, taken: 1 });
+});
+
+test("counter-attack: a character's Triumph against a foe's attack", () => {
+  assert.equal(offersCounterAttack({ tier: "triumph", defenderType: "character", hasAttacker: true }), true);
+  assert.equal(offersCounterAttack({ tier: "success", defenderType: "character", hasAttacker: true }), false);
+  assert.equal(offersCounterAttack({ tier: "triumph", defenderType: "minion", hasAttacker: true }), false);
+  assert.equal(offersCounterAttack({ tier: "triumph", defenderType: "character", hasAttacker: false }), false);
+  assert.equal(offersCounterAttack({ tier: "triumph", defenderType: "character", hasAttacker: true, area: true }), false);
 });

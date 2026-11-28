@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/books/book-embossed-roots-green.webp",
   "system": {
-    "description": "<p>A folio from Melnor's Scrolls and Folios: a bestiary of the Heartlands, hand-coloured.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A folio from Melnor's Scrolls and Folios: a bestiary of the Heartlands, hand-coloured.\nA valuable: sells for its price.",
     "price": 70,
     "cumbersome": false,
     "storedIn": "",

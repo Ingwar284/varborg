@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/gems/gem-amber-insect-orange.webp",
   "system": {
-    "description": "<p>A necklace of amber beads, a gnat caught in the largest.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A necklace of amber beads, a gnat caught in the largest.\nA valuable: sells for its price.",
     "price": 45,
     "cumbersome": false,
     "storedIn": "",

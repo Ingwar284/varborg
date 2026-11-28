@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/document-letter-blue.webp",
   "system": {
-    "description": "<p>A painted postcard of Emberglow by night, from before the Gloaming, when the city was dark and the sky was not.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A painted postcard of Emberglow by night, from before the Gloaming, when the city was dark and the sky was not.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 3,
     "cumbersome": false,
     "storedIn": "",

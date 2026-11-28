@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/bones/bones-rib-gold.webp",
   "system": {
-    "description": "<p>A reliquary of gilded bone, its saint long since stolen.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A reliquary of gilded bone, its saint long since stolen.\nA valuable: sells for its price.",
     "price": 80,
     "cumbersome": false,
     "storedIn": "",

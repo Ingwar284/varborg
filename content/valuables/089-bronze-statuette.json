@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/statue-runed-blue-grey.webp",
   "system": {
-    "description": "<p>A bronze statuette of Khael the Architect holding a compass.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A bronze statuette of Khael the Architect holding a compass.\nA valuable: sells for its price.",
     "price": 160,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/lights/candle-unlit-grey.webp",
   "system": {
-    "description": "<p>A pair of pewter candlesticks from a Guildforge chapel, dented but sound.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A pair of pewter candlesticks from a Guildforge chapel, dented but sound.\nA valuable: sells for its price.",
     "price": 20,
     "cumbersome": false,
     "storedIn": "",

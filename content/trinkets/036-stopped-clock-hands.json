@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/tools/navigation/watch-simple-blue.webp",
   "system": {
-    "description": "<p>The hands of a clock, both pointing to the hour of the Gloaming.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "The hands of a clock, both pointing to the hour of the Gloaming.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 8,
     "cumbersome": false,
     "storedIn": "",

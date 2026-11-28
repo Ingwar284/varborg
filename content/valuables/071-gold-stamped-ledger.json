@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/books/book-embossed-clasp-gold-brown.webp",
   "system": {
-    "description": "<p>A Countinghouse ledger bound in calfskin, its gold stamping worth more than its sums.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A Countinghouse ledger bound in calfskin, its gold stamping worth more than its sums.\nA valuable: sells for its price.",
     "price": 100,
     "cumbersome": false,
     "storedIn": "",

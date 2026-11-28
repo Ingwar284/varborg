@@ -29,7 +29,7 @@ import { countDownPanic } from "./panic.mjs";
 import { countDownWaking } from "./deaths-door.mjs";
 import { statusName } from "./conditions.mjs";
 import { postSmallCard } from "./chat-card.mjs";
-import { askForAmmoRolls } from "./ammunition.mjs";
+import { ammunitionAfterCombat } from "./ammunition.mjs";
 import { fillPools, drainPools } from "./pools.mjs";
 import { endOfTurnSustain, resetEmberAbilities } from "./dice/power.mjs";
 import { startOfTurnTimers, endOfTurnTimers, endCombatTimers } from "./timers.mjs";
@@ -199,7 +199,8 @@ export class VarBorgCombat extends foundry.documents.Combat {
   /**
    * When combat ends, both pools empty (rules 3.10), and raised shields are
    * lowered: there is no next turn. Each weapon whose ammunition was used
-   * asks for its expendable roll (rules 4.1, GAPS 39). The characters who
+   * rolls its expendable die, and empty weapons are reloaded (rules 4.1,
+   * GAPS 39). The characters who
    * fought can use each ember ability once again (rules 3.10), and their
    * timed conditions end (GAPS 130).
    */
@@ -211,7 +212,7 @@ export class VarBorgCombat extends foundry.documents.Combat {
       if (combatant.actor?.system.shieldRaised) combatant.actor.update({ "system.shieldRaised": false });
       if (combatant.actor?.system.cover) combatant.actor.update({ "system.cover": "" });
     }
-    if (this.started) askForAmmoRolls(this);
+    if (this.started) ammunitionAfterCombat(this);
     // The encounter is over: its characters' ember abilities work once
     // again outside combat (rules 3.10, GAPS 22).
     if (this.started) resetEmberAbilities(this.combatants.map(combatant => combatant.actor));

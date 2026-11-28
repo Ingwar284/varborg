@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/gaming/playing-cards-grey.webp",
   "system": {
-    "description": "<p>The Hanged Man from a deck of fortune cards, its back marked in pencil.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "The Hanged Man from a deck of fortune cards, its back marked in pencil.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 7,
     "cumbersome": false,
     "storedIn": "",

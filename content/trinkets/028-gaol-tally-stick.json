@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/bones/bone-simple-white-brown.webp",
   "system": {
-    "description": "<p>A tally stick from Sootshade Gaol with three hundred and twelve notches.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A tally stick from Sootshade Gaol with three hundred and twelve notches.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 4,
     "cumbersome": false,
     "storedIn": "",

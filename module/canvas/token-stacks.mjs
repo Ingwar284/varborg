@@ -120,10 +120,12 @@ function refreshStacks() {
   if (!canvas?.ready || !canvas.tokens) return;
   const tokens = countedTokens();
   const size = canvas.grid.size;
+  // The grid's own space (a hex on a hex grid); a gridless map uses squares.
+  const cellOf = canvas.grid.isGridless ? () => null : centre => canvas.grid.getOffset(centre);
   stacks = findStacks(tokens.map(token => {
     const centre = token.center;
     return {
-      id: token.id, cx: centre.x, cy: centre.y, elevation: token.document.elevation,
+      id: token.id, cx: centre.x, cy: centre.y, cell: cellOf(centre), elevation: token.document.elevation,
       rank: tokenRank(token), sort: token.document.sort
     };
   }), size);

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/lights/candle-unlit-bone-white.webp",
   "system": {
-    "description": "<p>A finger of white wax, perfectly made, with a real fingernail.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A finger of white wax, perfectly made, with a real fingernail.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 6,
     "cumbersome": false,
     "storedIn": "",

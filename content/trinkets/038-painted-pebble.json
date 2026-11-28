@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/token-carved-stone-brown.webp",
   "system": {
-    "description": "<p>A river pebble painted with a smiling face. The smile has been touched up many times.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A river pebble painted with a smiling face. The smile has been touched up many times.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 7,
     "cumbersome": false,
     "storedIn": "",

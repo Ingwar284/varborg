@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/envelope-sealed-red-brown.webp",
   "system": {
-    "description": "<p>A roll of black sealing wax and a brass seal of the Iron Ledger Society.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A roll of black sealing wax and a brass seal of the Iron Ledger Society.\nA valuable: sells for its price.",
     "price": 50,
     "cumbersome": false,
     "storedIn": "",

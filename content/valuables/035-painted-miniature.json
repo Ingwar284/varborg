@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/plaque-wood-leaves.webp",
   "system": {
-    "description": "<p>A painted miniature of a young woman, framed in gilt, the back inscribed \"Return\".</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A painted miniature of a young woman, framed in gilt, the back inscribed \"Return\".\nA valuable: sells for its price.",
     "price": 45,
     "cumbersome": false,
     "storedIn": "",

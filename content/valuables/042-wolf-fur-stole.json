@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/cloth/cloth-roll-worn-tan.webp",
   "system": {
-    "description": "<p>A grey wolf-fur stole from Merriden Fine Furs.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A grey wolf-fur stole from Merriden Fine Furs.\nA valuable: sells for its price.",
     "price": 55,
     "cumbersome": false,
     "storedIn": "",

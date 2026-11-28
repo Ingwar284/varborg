@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/consumables/potions/bottle-bulb-empty-glass.webp",
   "system": {
-    "description": "<p>A crystal decanter from Thackeray's Glasswares, its stopper chipped.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A crystal decanter from Thackeray's Glasswares, its stopper chipped.\nA valuable: sells for its price.",
     "price": 55,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/metal/ingot-engraved-silver.webp",
   "system": {
-    "description": "<p>An ingot of Council silver, stamped with a mask.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "An ingot of Council silver, stamped with a mask.\nA valuable: sells for its price.",
     "price": 250,
     "cumbersome": false,
     "storedIn": "",

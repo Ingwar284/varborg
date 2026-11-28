@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/flowers/buds-black-red.webp",
   "system": {
-    "description": "<p>A black rose from the Sootshade Burying-Ground, dried and pressed in a hymnal.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A black rose from the Sootshade Burying-Ground, dried and pressed in a hymnal.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 8,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/goblet-coins-gold.webp",
   "system": {
-    "description": "<p>A matched pair of silver goblets engraved with the Brotherhood of the Forge-Heart's hammer.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A matched pair of silver goblets engraved with the Brotherhood of the Forge-Heart's hammer.\nA valuable: sells for its price.",
     "price": 120,
     "cumbersome": false,
     "storedIn": "",

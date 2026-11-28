@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/document-sealed-signatures-red.webp",
   "system": {
-    "description": "<p>A contract with the Iron Ledger Society, every name on it smudged beyond reading.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A contract with the Iron Ledger Society, every name on it smudged beyond reading.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 6,
     "cumbersome": false,
     "storedIn": "",

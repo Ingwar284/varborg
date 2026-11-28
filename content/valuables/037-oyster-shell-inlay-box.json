@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/box-jade-tassel.webp",
   "system": {
-    "description": "<p>A jewellery box inlaid with oyster shell, its lock picked long ago.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A jewellery box inlaid with oyster shell, its lock picked long ago.\nA valuable: sells for its price.",
     "price": 50,
     "cumbersome": false,
     "storedIn": "",

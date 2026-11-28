@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/cloth/cloth-roll-worn-green.webp",
   "system": {
-    "description": "<p>A bracelet woven from three colours of hair.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A bracelet woven from three colours of hair.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 8,
     "cumbersome": false,
     "storedIn": "",

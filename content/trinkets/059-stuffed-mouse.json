@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/figurine-rabbit.webp",
   "system": {
-    "description": "<p>A stuffed mouse in a tiny waistcoat, its glass eyes mismatched.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A stuffed mouse in a tiny waistcoat, its glass eyes mismatched.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 6,
     "cumbersome": false,
     "storedIn": "",

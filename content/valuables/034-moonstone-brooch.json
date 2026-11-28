@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/brooch-eye-silver-teal.webp",
   "system": {
-    "description": "<p>A moonstone brooch of the Moon-Watchers, the stone gone cloudy.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A moonstone brooch of the Moon-Watchers, the stone gone cloudy.\nA valuable: sells for its price.",
     "price": 45,
     "cumbersome": false,
     "storedIn": "",

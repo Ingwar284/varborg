@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/equipment/neck/amulet-round-gold-green-blue.webp",
   "system": {
-    "description": "<p>An opal pendant that shows a different colour in lamplight and in daylight.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "An opal pendant that shows a different colour in lamplight and in daylight.\nA valuable: sells for its price.",
     "price": 110,
     "cumbersome": false,
     "storedIn": "",

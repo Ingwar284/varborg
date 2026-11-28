@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/token-silver-gem-cut.webp",
   "system": {
-    "description": "<p>A small silver bell of the Silent Fraternity, its clapper removed.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A small silver bell of the Silent Fraternity, its clapper removed.\nA valuable: sells for its price.",
     "price": 60,
     "cumbersome": false,
     "storedIn": "",

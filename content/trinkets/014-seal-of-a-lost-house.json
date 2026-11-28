@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/envelope-sealed-red-tan.webp",
   "system": {
-    "description": "<p>A wax seal of a house that no longer exists.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A wax seal of a house that no longer exists.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 7,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/crown-gold-laurel-wreath.webp",
   "system": {
-    "description": "<p>A gold laurel wreath awarded to a Seven Visages player, bent where it was sat on.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A gold laurel wreath awarded to a Seven Visages player, bent where it was sat on.\nA valuable: sells for its price.",
     "price": 200,
     "cumbersome": false,
     "storedIn": "",

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/misc/horseshoe-iron.webp",
   "system": {
-    "description": "<p>A horseshoe from Redbrindle Stables nailed to a piece of door.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A horseshoe from Redbrindle Stables nailed to a piece of door.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 3,
     "cumbersome": false,
     "storedIn": "",

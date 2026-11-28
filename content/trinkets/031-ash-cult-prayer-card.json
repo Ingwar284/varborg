@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/gaming/rune-card.webp",
   "system": {
-    "description": "<p>A prayer card of the Last Flame, a black flame printed on grey paper.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A prayer card of the Last Flame, a black flame printed on grey paper.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 6,
     "cumbersome": false,
     "storedIn": "",

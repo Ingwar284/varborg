@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/misc/admission-ticket-white.webp",
   "system": {
-    "description": "<p>A pawn ticket for \"one soul, good condition\" from a shop that closed.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A pawn ticket for \"one soul, good condition\" from a shop that closed.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 2,
     "cumbersome": false,
     "storedIn": "",

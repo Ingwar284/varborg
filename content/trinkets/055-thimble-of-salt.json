@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/token-silver-blue.webp",
   "system": {
-    "description": "<p>A thimble packed with salt and sealed with wax.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A thimble packed with salt and sealed with wax.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 2,
     "cumbersome": false,
     "storedIn": "",

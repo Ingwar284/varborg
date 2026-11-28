@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/case-red-silver.webp",
   "system": {
-    "description": "<p>A spent match in a silver case, kept as if it mattered.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A spent match in a silver case, kept as if it mattered.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 9,
     "cumbersome": false,
     "storedIn": "",

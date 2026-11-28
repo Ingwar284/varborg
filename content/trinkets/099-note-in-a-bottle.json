@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/consumables/potions/bottle-pear-corked-blue.webp",
   "system": {
-    "description": "<p>A note in a bottle: a list of names, the last one yours.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A note in a bottle: a list of names, the last one yours.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 7,
     "cumbersome": false,
     "storedIn": "",

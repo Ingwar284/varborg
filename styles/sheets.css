@@ -257,7 +257,12 @@ body[data-vb-mood="dark"] .var-borg.character .sheet-header .portrait-sun__stars
   font: inherit;
   text-align: center;
 }
-.application.var-borg.character .sheet-header .actor-rank input:hover,
+.application.var-borg.character .sheet-header .actor-rank input:disabled {
+  color: inherit;
+  opacity: 1;
+  cursor: default;
+}
+.application.var-borg.character .sheet-header .actor-rank input:hover:not(:disabled),
 .application.var-borg.character .sheet-header .actor-rank input:focus {
   outline: none;
   border-bottom-color: var(--vb-band-accent);

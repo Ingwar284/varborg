@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/treasure/cup-trophy-gold.webp",
   "system": {
-    "description": "<p>A gold chalice from a looted Divine chapel, engraved with Eres's open book.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A gold chalice from a looted Divine chapel, engraved with Eres's open book.\nA valuable: sells for its price.",
     "price": 220,
     "cumbersome": false,
     "storedIn": "",

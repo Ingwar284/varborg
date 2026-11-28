@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/cloth/cloth-bolt-gold-red.webp",
   "system": {
-    "description": "<p>A fragment of tapestry from the Hospice of the Loom-Mother, showing the first loom.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A fragment of tapestry from the Hospice of the Loom-Mother, showing the first loom.\nA valuable: sells for its price.",
     "price": 100,
     "cumbersome": false,
     "storedIn": "",

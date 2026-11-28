@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/document-official-capital.webp",
   "system": {
-    "description": "<p>A church receipt for a tithe paid in \"three years of a son\".</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A church receipt for a tithe paid in \"three years of a son\".\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 1,
     "cumbersome": false,
     "storedIn": "",

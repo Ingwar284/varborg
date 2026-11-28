@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/cloth/cloth-patterned-teal.webp",
   "system": {
-    "description": "<p>A single knitted mitten with a name tag sewn in: \"Pip\".</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A single knitted mitten with a name tag sewn in: \"Pip\".\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 2,
     "cumbersome": false,
     "storedIn": "",

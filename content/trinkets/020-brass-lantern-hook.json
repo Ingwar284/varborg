@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/biological/hand-yellow-red.webp",
   "system": {
-    "description": "<p>A small brass lantern-hook shaped like a hand. Hung on it, a lantern never blows out in wind.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A small brass lantern-hook shaped like a hand. Hung on it, a lantern never blows out in wind.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 10,
     "cumbersome": false,
     "storedIn": "",

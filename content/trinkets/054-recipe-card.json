@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/documents/document-brown.webp",
   "system": {
-    "description": "<p>A grease-stained recipe for Roasted Cat pie, which calls for no cat.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "A grease-stained recipe for Roasted Cat pie, which calls for no cat.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 5,
     "cumbersome": false,
     "storedIn": "",

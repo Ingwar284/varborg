@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/sundries/survival/razor.webp",
   "system": {
-    "description": "<p>A bone-handled razor with a Smiths' Hall maker's mark.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A bone-handled razor with a Smiths' Hall maker's mark.\nA valuable: sells for its price.",
     "price": 30,
     "cumbersome": false,
     "storedIn": "",

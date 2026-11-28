@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/commodities/metal/arrowhead-steel.webp",
   "system": {
-    "description": "<p>The iron tip of a shepherd's crook, worn smooth by a hand that is not human.</p><p><em>A trinket: fetches 1–10 s from a curious buyer.</em></p>",
+    "description": "The iron tip of a shepherd's crook, worn smooth by a hand that is not human.\nA trinket: fetches 1–10 s from a curious buyer.",
     "price": 7,
     "cumbersome": false,
     "storedIn": "",

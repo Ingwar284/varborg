@@ -35,6 +35,7 @@ import { withDamagedBy, isMoraleEffect, moraleEffectCounts, moraleAfterEffects }
 import { VB_DIALOG_CLASSES } from "../dialog.mjs";
 import { withAnimation } from "../token-animations.mjs";
 import { fightsAsFoe } from "../rules/foe.mjs";
+import { centreFeet } from "../canvas/token-gap.mjs";
 
 const { renderTemplate } = foundry.applications.handlebars;
 const { DialogV2 } = foundry.applications.api;
@@ -251,7 +252,7 @@ function sceneToken(actor) {
 /** The distance facts between two tokens, for auraReaches. */
 function tokenGap(one, two, radius) {
   return auraReaches({
-    centreDistance: canvas.grid.measurePath([one.center, two.center]).distance,
+    centreDistance: centreFeet(one, two),
     sizeA: Math.max(one.document.width, one.document.height),
     sizeB: Math.max(two.document.width, two.document.height),
     gridDistance: canvas.grid.distance,

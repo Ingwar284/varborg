@@ -2,11 +2,13 @@
  * The distance label (playtest feedback): hovering over a token shows how
  * far it is from your selected token, or, with none selected, from the
  * token whose turn it is. The distance is counted edge to edge in feet, as
- * the rules measure (two tokens in neighbouring squares are 5' apart).
+ * the rules measure (two tokens in neighbouring squares are 5' apart),
+ * and counts the difference in elevation as the ruler does.
  * Each user can switch it off.
  */
 
 import { tokenDistance } from "../rules/movement.mjs";
+import { centreFeet } from "./token-gap.mjs";
 
 const SYSTEM = "var-borg";
 /** The client setting that switches the label on or off. */
@@ -44,7 +46,7 @@ export function showHoverDistance(token) {
   const from = originToken(token);
   if (!from || !token.visible) return;
   const feet = tokenDistance({
-    centreDistance: canvas.grid.measurePath([from.center, token.center]).distance,
+    centreDistance: centreFeet(from, token),
     sizeA: Math.max(from.document.width, from.document.height),
     sizeB: Math.max(token.document.width, token.document.height),
     gridDistance: canvas.grid.distance

@@ -4,7 +4,7 @@
   "type": "gear",
   "img": "icons/tools/navigation/map-chart-tan.webp",
   "system": {
-    "description": "<p>A star chart drawn before the Gloaming, with constellations no one has seen since.</p><p><em>A valuable: sells for its price.</em></p>",
+    "description": "A star chart drawn before the Gloaming, with constellations no one has seen since.\nA valuable: sells for its price.",
     "price": 150,
     "cumbersome": false,
     "storedIn": "",
