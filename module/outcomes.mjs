@@ -18,7 +18,7 @@
  * Sustained power end with it too (GAPS 220).
  */
 
-import { wantedOutcomes, outcomeDiff, buffEffectsFor, isMorphPower } from "./rules/outcomes.mjs";
+import { wantedOutcomes, outcomeDiff, buffEffectsFor, isMorphPower, EMBER_FROM_DAMAGE, emberFromDamage } from "./rules/outcomes.mjs";
 import { addTimedCondition, rollTimer, conditionEffect } from "./timers.mjs";
 import { addPersistentDamage, persistentEffects } from "./persistent.mjs";
 import { stepDownArmourDie } from "./rules/attack.mjs";
@@ -122,6 +122,8 @@ export async function settleOutcomes(data, tier, { damage = 0 } = {}) {
     }
     // Healing and damage are rolled here, so the card shows the dice.
     if (entry.kind === "heal" && entry.amount === "damage") op.amount = damage ?? 0;
+    // Ember as much as the user's own damage from this power (Open a vein, step 99c).
+    else if (entry.kind === "ember" && EMBER_FROM_DAMAGE.includes(entry.amount)) op.amount = emberFromDamage(entry.amount, [...keep, ...added], want.actorUuid);
     else if (["heal", "damage"].includes(entry.kind) && entry.amount !== "full") {
       const roll = await new Roll(String(entry.amount || "0")).evaluate();
       rolls.push(roll);
@@ -307,7 +309,7 @@ async function runOp51d(actor, op) {
         const { markDefeated } = await import("./dice/morale.mjs");
         await markDefeated(actor);
       }
-      return { dealt: from - saved, defeated: defeatedCombatants !== null, defeatedCombatants: defeatedCombatants ?? [], line: noted(i18n.format("VARBORG.Outcome.Damaged", { name: actor.name, amount, from, to: saved }), entry.note) };
+      return { rolled: op.amount ?? 0, dealt: from - saved, defeated: defeatedCombatants !== null, defeatedCombatants: defeatedCombatants ?? [], line: noted(i18n.format("VARBORG.Outcome.Damaged", { name: actor.name, amount, from, to: saved }), entry.note) };
     }
     case "lowerArmour": {
       if (!fightsAsFoe(actor) || !actor.system.armour) return { line: "" };
@@ -383,8 +385,10 @@ async function runOp51d(actor, op) {
       const { gainEmber, loseEmber } = await import("./pools.mjs");
       if (!game.combat?.started) return { line: i18n.format("VARBORG.Effects.HookEmberNoCombat", { item: op.name }) };
       const text = String(entry.amount || "0").trim();
-      const losing = text.startsWith("-");
-      const amount = (await new Roll(losing ? text.slice(1) : text).evaluate()).total;
+      const fixed = typeof op.amount === "number";
+      const losing = !fixed && text.startsWith("-");
+      const amount = fixed ? op.amount : (await new Roll(losing ? text.slice(1) : text).evaluate()).total;
+      if (fixed && amount <= 0) return { line: "" };
       if (losing) {
         await loseEmber(amount, actor, op.name);
         return { line: noted(i18n.format("VARBORG.Outcome.EmberLost", { item: op.name, amount }), entry.note) };

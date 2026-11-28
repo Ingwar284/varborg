@@ -48,6 +48,27 @@ export const OUTCOME_KINDS = ["condition", "heal", "buff", "reminder", "persiste
   // (module/rules/lockouts.mjs).
   "noReactions", "lockPower"];
 
+/**
+ * Ember amounts that follow the user's own damage from the same power
+ * (Open a vein: "regain ember equal to the damage taken", step 99c):
+ * taken is as much as the damage rolled, halfTaken half of it, rounded down.
+ */
+export const EMBER_FROM_DAMAGE = Object.freeze(["taken", "halfTaken"]);
+
+/**
+ * The ember an entry with such an amount gains.
+ * @param {string} amount  "taken" or "halfTaken".
+ * @param {object[]} done  What this card gives: {kind, actorUuid, rolled}.
+ * @param {string} actorUuid  The creature that gains it (the user).
+ * @returns {number}
+ */
+export function emberFromDamage(amount, done, actorUuid) {
+  const taken = (done ?? [])
+    .filter(entry => entry?.kind === "damage" && entry.actorUuid === actorUuid)
+    .reduce((sum, entry) => sum + (Number(entry.rolled) || 0), 0);
+  return amount === "halfTaken" ? Math.floor(taken / 2) : taken;
+}
+
 /** Is it a Morph power ("Morph. One arm calcifies…")? Its buff replaces the last Morph's (GAPS 226). */
 export function isMorphPower(description) {
   return /^\s*Morph\b/.test(String(description ?? ""));
@@ -144,7 +165,7 @@ export function outcomeProblems(entry) {
   if (["condition", "cure"].includes(entry?.kind) && !CONDITIONS.includes(entry.condition)) problems.push(`condition: ${entry.condition}`);
   if (["persistent", "damage", "thralls", "rigDamage"].includes(entry?.kind) && !isHealFormula(entry.amount)) problems.push(`amount: ${entry.amount}`);
   // Ember: gained, or lost with a minus sign (Purge Pulse: "-1", step 52c).
-  if (entry?.kind === "ember" && !isHealFormula(String(entry.amount ?? "").trim().replace(/^-/, ""))) problems.push(`amount: ${entry.amount}`);
+  if (entry?.kind === "ember" && !EMBER_FROM_DAMAGE.includes(entry.amount) && !isHealFormula(String(entry.amount ?? "").trim().replace(/^-/, ""))) problems.push(`amount: ${entry.amount}`);
   // Healing can be "full" (Absolution, step 51e).
   // "damage": as much as the card's damage (The Rapture, step 51f).
   if (entry?.kind === "heal" && !["full", "damage"].includes(entry.amount) && !isHealFormula(entry.amount)) problems.push(`amount: ${entry.amount}`);

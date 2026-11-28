@@ -111,7 +111,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 25;
+export const DATA_VERSION = 26;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -207,7 +207,8 @@ async function updateItems(types, change) {
 const AUTOMATION_REFRESH = Object.freeze({
   24: ["Brinkwalker|Dead Man's Gamble", "Rogue|Assassinate"],
   25: ["Card Slinger|Cut the deck", "Cartomancer|Cards on the wound", "Cartomancer|Read the room",
-    "Scholar|Lecture on tactics", "Scholar|Point out the flaw", "Bard|Songs of power"]
+    "Scholar|Lecture on tactics", "Scholar|Point out the flaw", "Bard|Songs of power"],
+  26: ["Sorcerer|Open a vein"]
 });
 
 /** The settings copied: what the item does in play, not its text. */

@@ -5204,7 +5204,7 @@
         "surge": "A Photonic Surge",
         "quarry": "Becomes the quarry",
         "subject": "Becomes the subject",
-        "ember": "The Ember pool gains (amount; −1 loses 1)",
+        "ember": "The Ember pool gains (amount; −1 loses 1; taken: as much as the user's damage from this power; halfTaken: half of it)",
         "wound": "A wound",
         "noReactions": "No reactions for the user (for the time below)",
         "lockPower": "This power locked for the user (for the time below)"

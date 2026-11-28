@@ -46,9 +46,55 @@
         "soaked": false,
         "nextOnly": false,
         "test": false,
-        "note": "it cannot be reduced; the Ember pool gains as much: add it on the Ember and Gloom panel"
+        "note": "it cannot be reduced"
+      },
+      {
+        "kind": "ember",
+        "who": "self",
+        "tiers": {
+          "triumph": true,
+          "success": true,
+          "failure": false,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "taken",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "test": false,
+        "note": ""
+      },
+      {
+        "kind": "ember",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": true,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "halfTaken",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "test": false,
+        "note": ""
       }
     ],
-    "automation": "partial"
+    "automation": "auto"
   }
 }

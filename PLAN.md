@@ -2187,3 +2187,10 @@ item names its GAPS ruling where there is one.
        out the flaw lock reactions; a Ruin of Songs of power locks it
        until the end of the next turn (data version 25). Morphic Surge's
        Ruin locks every Morph power and stays a reminder for now.
+    c. Ember from damage (built, to be tested): an ember outcome's amount
+       can be "taken" (as much as the user's own damage rolled by the
+       same power) or "halfTaken" (half, rounded down), and it follows
+       Fortune. Open a vein is now automated: d4 damage that cannot be
+       reduced, that much ember on a Triumph or Success, half on a
+       Failure, none on a Ruin (data version 26). It was the only power
+       that needed it; the other ember gains were automated already.

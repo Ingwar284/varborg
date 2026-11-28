@@ -5,7 +5,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { blankOutcome, outcomeProblems, wantedOutcomes, outcomeDiff, isHealFormula, damageIsHealing } from "../module/rules/outcomes.mjs";
+import { blankOutcome, outcomeProblems, wantedOutcomes, outcomeDiff, isHealFormula, damageIsHealing, emberFromDamage } from "../module/rules/outcomes.mjs";
 
 test("a new entry works on a Triumph or Success, on the targets", () => {
   const entry = blankOutcome("condition");
@@ -102,4 +102,18 @@ test("the card's damage is healing when the chosen option heals by it (GAPS 334)
   assert.equal(damageIsHealing(entries, "triumph", ["Harm", "Heal"]), true);
   // A heal with its own dice is not the card's damage.
   assert.equal(damageIsHealing([{ ...entries[0], amount: "d8" }], "success", ["Heal"]), false);
+});
+
+test("ember as much as the user's own damage from the power (Open a vein, step 99c)", () => {
+  const done = [
+    { kind: "damage", actorUuid: "me", rolled: 3 },
+    { kind: "damage", actorUuid: "foe", rolled: 6 },
+    { kind: "condition", actorUuid: "me" }
+  ];
+  assert.equal(emberFromDamage("taken", done, "me"), 3);
+  assert.equal(emberFromDamage("halfTaken", done, "me"), 1);
+  assert.equal(emberFromDamage("taken", [], "me"), 0);
+  assert.deepEqual(outcomeProblems({ ...blankOutcome("ember"), who: "self", amount: "taken" }), []);
+  assert.deepEqual(outcomeProblems({ ...blankOutcome("ember"), who: "self", amount: "halfTaken" }), []);
+  assert.notDeepEqual(outcomeProblems({ ...blankOutcome("ember"), who: "self", amount: "lots" }), []);
 });
