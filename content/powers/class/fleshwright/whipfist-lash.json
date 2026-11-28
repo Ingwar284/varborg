@@ -27,6 +27,28 @@
     "usedOutside": false,
     "outcomeEffects": [
       {
+        "kind": "push",
+        "who": "target",
+        "tiers": {
+          "triumph": true,
+          "success": true,
+          "failure": false,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "-30",
+        "option": "Pull it",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
+      },
+      {
         "kind": "reminder",
         "who": "self",
         "tiers": {
@@ -41,12 +63,12 @@
           "rounds": "1"
         },
         "amount": "",
-        "option": "",
+        "option": "Pull yourself",
         "when": "result",
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "you pull the enemy toward you or pull yourself toward it"
+        "note": "you pull yourself toward it: move up to 30', ending beside it"
       },
       {
         "kind": "damage",

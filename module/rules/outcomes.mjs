@@ -17,6 +17,7 @@
  * (GAPS 219).
  */
 
+import { isPushAmount } from "./push.mjs";
 import { CONDITIONS } from "./conditions.mjs";
 import { PERSISTENT_TYPES } from "./persistent.mjs";
 import { TIMER_KINDS, ESCAPE_KINDS, isRoundsFormula, isEscapeDr } from "./timers.mjs";
@@ -46,7 +47,10 @@ export const OUTCOME_KINDS = ["condition", "heal", "buff", "reminder", "persiste
   "wound",
   // Step 99b: the user cannot use reactions, or this power, for a while
   // (module/rules/lockouts.mjs).
-  "noReactions", "lockPower"];
+  "noReactions", "lockPower",
+  // Step 99d: the creature is pushed `amount` feet straight away from the
+  // user, or pulled toward it with a minus sign (module/rules/push.mjs).
+  "push"];
 
 /**
  * Ember amounts that follow the user's own damage from the same power
@@ -173,6 +177,8 @@ export function outcomeProblems(entry) {
   if (entry?.when && !OUTCOME_WHEN.includes(entry.when)) problems.push(`when: ${entry.when}`);
   if (entry?.when === "end" && entry.who !== "self") problems.push("when the power ends: only the user");
   if (["noReactions", "lockPower"].includes(entry?.kind) && entry.who !== "self") problems.push(`${entry.kind}: only the user`);
+  if (entry?.kind === "push" && !isPushAmount(entry.amount)) problems.push(`push feet: ${entry.amount}`);
+  if (entry?.kind === "push" && entry.who === "self") problems.push("push: not the user");
   const duration = entry?.duration ?? {};
   if (duration.kind && !TIMER_KINDS.includes(duration.kind)) problems.push(`duration: ${duration.kind}`);
   if (duration.kind === "rounds" && !isRoundsFormula(duration.rounds)) problems.push(`rounds: ${duration.rounds}`);

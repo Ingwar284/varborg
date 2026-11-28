@@ -32,7 +32,7 @@ export function outcomesContext(document) {
         index,
         tierList: OUTCOME_TIERS.map(key => ({ key, on: Boolean(entry.tiers?.[key]), label: `VARBORG.Tier.${key}` })),
         isCondition: ["condition", "cure"].includes(entry.kind),
-        isHeal: ["heal", "persistent", "damage"].includes(entry.kind),
+        isHeal: ["heal", "persistent", "damage", "push"].includes(entry.kind),
         isPersistent: entry.kind === "persistent",
         isDamage: entry.kind === "damage",
         isBuff: entry.kind === "buff",

@@ -5172,6 +5172,12 @@
       "SuccessSize": "Size on a Success (feet)",
       "SuccessSizeHint": "The area's size on a Success or Ruin, such as a grenade's 5' burst. 0 for the same size on every result."
     },
+    "Push": {
+      "Pushed": "{name} is pushed {feet}' away from {user}.",
+      "Pulled": "{name} is pulled {feet}' toward {user}.",
+      "Blocked": "{name} cannot be moved that way: something is in the way.",
+      "ByHand": "Move {name} {feet}' by hand."
+    },
     "Lockout": {
       "ReactionsName": "{power}: no reactions",
       "PowerName": "{power}: locked",
@@ -5207,7 +5213,8 @@
         "ember": "The Ember pool gains (amount; −1 loses 1; taken: as much as the user's damage from this power; halfTaken: half of it)",
         "wound": "A wound",
         "noReactions": "No reactions for the user (for the time below)",
-        "lockPower": "This power locked for the user (for the time below)"
+        "lockPower": "This power locked for the user (for the time below)",
+        "push": "Pushed away from the user (feet; −10 pulls 10' toward)"
       },
       "Who": {
         "target": "Each target",

@@ -47,7 +47,7 @@
         "note": ""
       },
       {
-        "kind": "reminder",
+        "kind": "push",
         "who": "target",
         "tiers": {
           "triumph": true,
@@ -60,7 +60,7 @@
           "kind": "",
           "rounds": "1"
         },
-        "amount": "",
+        "amount": "-10",
         "option": "",
         "when": "result",
         "damageType": "",
@@ -68,7 +68,7 @@
         "nextOnly": false,
         "test": false,
         "whileSustained": false,
-        "note": "the beast drags the foe 10' toward you"
+        "note": "the beast drags it"
       },
       {
         "kind": "condition",

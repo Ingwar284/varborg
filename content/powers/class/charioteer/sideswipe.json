@@ -27,7 +27,7 @@
     "usedOutside": false,
     "outcomeEffects": [
       {
-        "kind": "reminder",
+        "kind": "push",
         "who": "target",
         "tiers": {
           "triumph": true,
@@ -40,13 +40,13 @@
           "kind": "",
           "rounds": "1"
         },
-        "amount": "",
+        "amount": "5",
         "option": "",
         "when": "result",
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "each creature adjacent to its path is pushed 5' away"
+        "note": "away from the rig's path"
       },
       {
         "kind": "rigDamage",

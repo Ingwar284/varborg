@@ -26,6 +26,7 @@ import { removeSustainedAreas } from "./areas.mjs";
 import { withStudied, withoutStudied } from "./rules/item-effects.mjs";
 import { fightsAsFoe } from "./rules/foe.mjs";
 import { LOCKOUT_DEFAULT_DURATION, lockoutFlags } from "./rules/lockouts.mjs";
+import { pushFeet, pushPath } from "./rules/push.mjs";
 
 const SYSTEM = "var-borg";
 const QUERY = "var-borg.outcome";
@@ -413,6 +414,8 @@ async function runOp51d(actor, op) {
     case "noReactions":
     case "lockPower":
       return giveLockout(actor, op);
+    case "push":
+      return pushCreature(actor, op);
     case "partner": {
       const user = op.user ? await fromUuid(op.user) : null;
       if (!user || user === actor) return { line: "" };
@@ -456,6 +459,56 @@ async function giveLockout(actor, op) {
   return { itemId: item?.id ?? null, reactionsTaken, combatantId, line: noted(i18n.format(key, { name: actor.name, power: op.name }), entry.note) };
 }
 
+/** A creature's token on a scene: its own (an unlinked foe), or one on the viewed scene. */
+function tokenOf(actor, scene = null) {
+  if (actor?.token) return actor.token;
+  const tokens = actor?.getActiveTokens?.(false, true) ?? [];
+  return (scene ? tokens.find(token => token.parent === scene) : tokens[0]) ?? null;
+}
+
+/** The centre of a token document, in pixels. */
+function centreOf(token, size) {
+  return { x: token.x + (token.width * size) / 2, y: token.y + (token.height * size) / 2 };
+}
+
+/**
+ * Push a creature straight away from the user, or pull it toward the user
+ * (step 99d). It stops before a wall. Without both tokens on one scene
+ * the card says to move it by hand.
+ */
+async function pushCreature(actor, op) {
+  const i18n = game.i18n;
+  const entry = op.entry;
+  const feet = pushFeet(entry.amount);
+  const user = op.user ? await fromUuid(op.user) : null;
+  const target = tokenOf(actor);
+  const from = target ? tokenOf(user, target.parent) : null;
+  const key = feet > 0 ? "VARBORG.Push.Pushed" : "VARBORG.Push.Pulled";
+  const words = { name: actor.name, feet: Math.abs(feet), user: user?.name ?? "" };
+  if (!target || !from || target === from) return { line: noted(i18n.format("VARBORG.Push.ByHand", words), entry.note) };
+  const scene = target.parent;
+  const { size, distance } = scene.grid;
+  const start = centreOf(target, size);
+  const gap = ((target.width + from.width) * size) / 2;
+  const path = pushPath(centreOf(from, size), start, feet, { size, distance }, gap);
+  // Stop before a wall, when the scene is the one on the canvas.
+  const object = canvas?.scene === scene ? target.object : null;
+  let end = null;
+  let previous = start;
+  for (const point of path) {
+    if (object?.checkCollision?.(point, { origin: previous, type: "move", mode: "any" })) break;
+    end = point;
+    previous = point;
+  }
+  if (!end) return { line: noted(i18n.format("VARBORG.Push.Blocked", words), entry.note) };
+  let position = { x: end.x - (target.width * size) / 2, y: end.y - (target.height * size) / 2 };
+  if (object?.getSnappedPosition) position = object.getSnappedPosition(position);
+  const before = { x: target.x, y: target.y };
+  if (position.x === before.x && position.y === before.y) return { line: noted(i18n.format("VARBORG.Push.Blocked", words), entry.note) };
+  await target.update(position);
+  return { tokenUuid: target.uuid, before, line: noted(i18n.format(key, words), entry.note) };
+}
+
 /** "Ghoul is Prone. (it is knocked back 10')" */
 function noted(line, note) {
   return note ? `${line} (${note})` : line;
@@ -476,6 +529,11 @@ async function undoOutcome(done) {
     await actor.update({ "system.hp.value": Math.max(0, actor.system.hp.value - done.healed) });
   }
   if (done.kind === "buff" && done.itemId) await actor.items.get(done.itemId)?.delete();
+  // A push or pull (step 99d): the token goes back where it stood.
+  if (done.kind === "push" && done.tokenUuid && done.before) {
+    const token = await fromUuid(done.tokenUuid);
+    if (token) await token.update(done.before);
+  }
   // A lock-out (step 99b): the item goes, and a reaction it took comes back.
   if (["noReactions", "lockPower"].includes(done.kind)) {
     if (done.itemId) await actor.items.get(done.itemId)?.delete();

@@ -26,7 +26,7 @@
     "usedOutside": false,
     "outcomeEffects": [
       {
-        "kind": "reminder",
+        "kind": "push",
         "who": "target",
         "tiers": {
           "triumph": true,
@@ -39,7 +39,7 @@
           "kind": "",
           "rounds": "1"
         },
-        "amount": "",
+        "amount": "10",
         "option": "Push",
         "when": "result",
         "damageType": "",
@@ -47,7 +47,7 @@
         "nextOnly": false,
         "test": false,
         "whileSustained": false,
-        "note": "push it 10' away from you"
+        "note": ""
       },
       {
         "kind": "condition",

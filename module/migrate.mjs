@@ -111,7 +111,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 26;
+export const DATA_VERSION = 27;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -200,7 +200,8 @@ async function updateItems(types, change) {
 
 /**
  * The class automation pass (PLAN step 99): for each data version, the
- * class powers, feats and features ("Class|Name") whose automation
+ * class powers, feats and features ("Class|Name"; a spell has no class:
+ * "|Name") whose automation
  * changed. World copies take those settings from the compendium again;
  * their name, description and uses so far are kept.
  */
@@ -208,7 +209,10 @@ const AUTOMATION_REFRESH = Object.freeze({
   24: ["Brinkwalker|Dead Man's Gamble", "Rogue|Assassinate"],
   25: ["Card Slinger|Cut the deck", "Cartomancer|Cards on the wound", "Cartomancer|Read the room",
     "Scholar|Lecture on tactics", "Scholar|Point out the flaw", "Bard|Songs of power"],
-  26: ["Sorcerer|Open a vein"]
+  26: ["Sorcerer|Open a vein"],
+  27: ["Warrior|Power strike", "Brinkwalker|Bootheel Kickoff", "Brinkwalker|Down Like Ninepins",
+    "Brinkwalker|Daring Stunt", "Cavalier|Unhorsing Charge", "Charioteer|Ramming Speed",
+    "Charioteer|Sideswipe", "Fleshwright|Whipfist Lash", "|Predator's Lunging Strike"]
 });
 
 /** The settings copied: what the item does in play, not its text. */
@@ -228,16 +232,16 @@ async function refreshAutomation(fromVersion) {
     .flatMap(([, names]) => names));
   if (!keys.size) return;
   const stored = new Map();
-  for (const name of ["var-borg.powers", "var-borg.feats"]) {
+  for (const name of ["var-borg.powers", "var-borg.feats", "var-borg.spells"]) {
     const pack = game.packs.get(name);
     if (!pack) continue;
     for (const doc of await pack.getDocuments()) {
-      const key = `${doc.system.belongsTo}|${doc.name}`;
+      const key = `${doc.system.belongsTo ?? ""}|${doc.name}`;
       if (keys.has(key)) stored.set(`${doc.type}|${key}`, doc.toObject().system);
     }
   }
-  await updateItems(["power", "feat"], item => {
-    const source = stored.get(`${item.type}|${item.system.belongsTo}|${item.name}`);
+  await updateItems(["power", "feat", "spell"], item => {
+    const source = stored.get(`${item.type}|${item.system.belongsTo ?? ""}|${item.name}`);
     if (!source) return null;
     const changes = {};
     for (const field of AUTOMATION_FIELDS) {

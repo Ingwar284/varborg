@@ -27,6 +27,28 @@
     "usedOutside": false,
     "outcomeEffects": [
       {
+        "kind": "push",
+        "who": "target",
+        "tiers": {
+          "triumph": true,
+          "success": true,
+          "failure": false,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "15",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
+      },
+      {
         "kind": "condition",
         "who": "target",
         "tiers": {
@@ -46,7 +68,7 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "pushed 15'; a mounted foe is thrown from its mount"
+        "note": "a mounted foe is thrown from its mount"
       },
       {
         "kind": "condition",

@@ -2194,3 +2194,17 @@ item names its GAPS ruling where there is one.
        reduced, that much ember on a Triumph or Success, half on a
        Failure, none on a Ruin (data version 26). It was the only power
        that needed it; the other ember gains were automated already.
+    d. Pushes and pulls (built, to be tested): an outcome of kind push
+       moves each target straight away from the user by its feet ("10"),
+       or toward the user with a minus sign ("-10"; a pull stops beside
+       the user). The token moves by itself when the card is posted,
+       stops before a wall, snaps to the grid, and goes back if Fortune
+       takes the result away; without both tokens on one scene the card
+       says to move it by hand. "Push or Prone" choices use the power's
+       options. Rules in module/rules/push.mjs with its test. Power
+       strike, Bootheel Kickoff, Down Like Ninepins, Daring Stunt,
+       Unhorsing Charge, Ramming Speed, Sideswipe, Whipfist Lash (now a
+       choice: pull it, or pull yourself) and Predator's Lunging Strike's
+       Triumph use it (data version 27; spells now take part in the
+       refresh too). Pushes in a chosen direction (Gale, Stormcaller) or
+       toward a point (Reality Rift) stay reminders.

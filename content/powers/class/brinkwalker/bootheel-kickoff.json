@@ -27,7 +27,7 @@
     "usedOutside": false,
     "outcomeEffects": [
       {
-        "kind": "reminder",
+        "kind": "push",
         "who": "target",
         "tiers": {
           "triumph": true,
@@ -40,13 +40,13 @@
           "kind": "",
           "rounds": "1"
         },
-        "amount": "",
+        "amount": "15",
         "option": "",
         "when": "result",
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "it is pushed 15' away and you leap 15' the other way without provoking Opportune Attacks"
+        "note": "you leap 15' the other way without provoking Opportune Attacks"
       },
       {
         "kind": "reminder",
