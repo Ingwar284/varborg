@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "No effect, and the ally makes their next Death's Door roll with Bane."
     },
     "sustaining": false,
     "kept": false,

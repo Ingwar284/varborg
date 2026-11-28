@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You collapse at 1 HP, but anyone who looks closely sees you breathe.",
+      "ruin": "No effect: you drop to 0 HP as usual."
     },
     "sustaining": false,
     "kept": false,
@@ -63,6 +63,7 @@
         "note": ""
       }
     ],
-    "automation": "auto"
+    "automation": "auto",
+    "outcomeEffects": []
   }
 }

@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You sense for one round only.",
+      "ruin": "Every heartbeat at once: you are Stupefied until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,
@@ -47,6 +47,28 @@
         "nextOnly": false,
         "test": false,
         "note": "for d10 rounds you sense every living creature within 60' by its heartbeat, even through walls and darkness"
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "stupefied",
+        "duration": {
+          "kind": "rounds",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial"

@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage; the target is not Blinded.",
+      "ruin": "It sees it coming: you defend against its next attack with Bane."
     },
     "sustaining": false,
     "kept": false,

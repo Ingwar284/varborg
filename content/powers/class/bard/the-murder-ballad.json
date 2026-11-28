@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "You sing your own end: allies within 30' are Frightened of you until the end of their next turn."
     },
     "sustaining": false,
     "kept": false,

@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You still take the wound. Your next spell gets Boon only.",
+      "ruin": "You take the wound, and nothing else."
     },
     "sustaining": false,
     "kept": false,
@@ -31,8 +31,8 @@
         "tiers": {
           "triumph": true,
           "success": true,
-          "failure": false,
-          "ruin": false
+          "failure": true,
+          "ruin": true
         },
         "condition": "",
         "duration": {

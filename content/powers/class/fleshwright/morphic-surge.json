@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "Your flesh will not hold: you cannot use a morph until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,

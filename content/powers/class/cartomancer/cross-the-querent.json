@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "The card burns in your hand: you cannot turn cards of your reading until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,

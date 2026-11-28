@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect. You still cannot use reactions.",
+      "ruin": "You point out the wrong place: attacks against your subject have Bane until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,

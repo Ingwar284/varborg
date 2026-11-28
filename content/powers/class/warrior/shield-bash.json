@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage; the target is not Stupefied.",
+      "ruin": "You overreach: you defend against its next attack with Bane."
     },
     "sustaining": false,
     "kept": false,

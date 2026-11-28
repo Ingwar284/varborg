@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You blink, but only 10'.",
+      "ruin": "You blink into the space you left: no effect, and you are Stupefied until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,
@@ -46,6 +46,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "you teleport to a random place within 30': roll a d4 for the direction"
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "stupefied",
+        "duration": {
+          "kind": "rounds",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial"

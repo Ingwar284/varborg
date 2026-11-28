@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, and the foe is not Slowed.",
+      "ruin": "You gave away your tell: you defend with +2 DR until the start of your next turn."
     },
     "sustaining": false,
     "kept": false,

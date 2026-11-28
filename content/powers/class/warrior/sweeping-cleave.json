@@ -19,12 +19,13 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, against one foe only.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,
     "usedOutside": false,
-    "automation": "auto"
+    "automation": "auto",
+    "outcomeEffects": []
   }
 }

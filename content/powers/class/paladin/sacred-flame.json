@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage; nothing is destroyed outright.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,

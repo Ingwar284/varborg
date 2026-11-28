@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "One ally becomes Quickened.",
+      "ruin": "No one listens: no effect, and you still cannot use reactions."
     },
     "sustaining": false,
     "kept": false,

@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, no one is Blinded.",
+      "ruin": "The spores blow back: you are Blinded until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,
@@ -60,6 +60,28 @@
         "condition": "infected",
         "duration": {
           "kind": "",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "blinded",
+        "duration": {
+          "kind": "rounds",
           "rounds": "1"
         },
         "amount": "",

@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, and you heal nothing.",
+      "ruin": "The filaments feed on you: you take d6 damage."
     },
     "sustaining": false,
     "kept": false,
@@ -47,6 +47,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "for every foe killed by this burst, you heal d6 HP"
+      },
+      {
+        "kind": "damage",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "d6",
+        "option": "",
+        "when": "result",
+        "damageType": "piercing",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial"

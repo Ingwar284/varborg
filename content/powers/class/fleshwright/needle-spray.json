@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage; the targets are not distracted.",
+      "ruin": "The spines grow inward: you take d4 damage."
     },
     "sustaining": false,
     "kept": false,
@@ -47,6 +47,28 @@
         "soaked": false,
         "nextOnly": true,
         "note": "d3 targets within 60'"
+      },
+      {
+        "kind": "damage",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "d4",
+        "option": "",
+        "when": "result",
+        "damageType": "piercing",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "buffEffects": [

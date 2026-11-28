@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You move once, dealing half damage; your partner is not Quickened.",
+      "ruin": "You lose your footing in the first step: you are Prone."
     },
     "sustaining": false,
     "kept": false,
@@ -38,6 +38,28 @@
         "condition": "quickened",
         "duration": {
           "kind": "rounds",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "prone",
+        "duration": {
+          "kind": "",
           "rounds": "1"
         },
         "amount": "",

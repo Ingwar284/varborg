@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage from each card that hits; no maximum damage.",
+      "ruin": "No card hits, and your hand is still empty."
     },
     "sustaining": false,
     "kept": false,

@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage; no one is pulled.",
+      "ruin": "The hook snaps back: you take d4 damage."
     },
     "sustaining": false,
     "kept": false,
@@ -47,6 +47,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "you pull the enemy toward you or pull yourself toward it"
+      },
+      {
+        "kind": "damage",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "d4",
+        "option": "",
+        "when": "result",
+        "damageType": "piercing",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial"

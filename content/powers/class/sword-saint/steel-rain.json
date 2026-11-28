@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,
@@ -33,6 +33,7 @@
       "width": 5,
       "affects": "foes",
       "includesUser": false
-    }
+    },
+    "outcomeEffects": []
   }
 }

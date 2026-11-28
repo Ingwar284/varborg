@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Allies have Boon on their next attack, but are not Quickened.",
+      "ruin": "Your voice breaks: no effect."
     },
     "sustaining": false,
     "kept": false,

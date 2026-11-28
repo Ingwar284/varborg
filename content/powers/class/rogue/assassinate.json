@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Usual damage, not tripled; armour counts.",
+      "ruin": "You are seen: you lose any hiding, and the target is no longer surprised or unaware."
     },
     "sustaining": false,
     "kept": false,

@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Heal: the ally regains 1 HP and no condition ends. Harm: half damage.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,
@@ -69,6 +69,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "a foe within 30': Inflict the damage; double damage to fiends"
+      },
+      {
+        "kind": "heal",
+        "who": "target",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": true,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "1",
+        "option": "Heal",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial"

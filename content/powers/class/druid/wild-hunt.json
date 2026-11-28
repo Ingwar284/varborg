@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "One spectral beast answers.",
+      "ruin": "Something else answers: the Dark Master adds one Weak foe to the encounter."
     },
     "sustaining": false,
     "kept": false,

@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, to the target only.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,

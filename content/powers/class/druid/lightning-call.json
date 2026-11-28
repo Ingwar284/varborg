@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, no extra damage for metal.",
+      "ruin": "The sky answers wrong: you take d6 damage."
     },
     "sustaining": false,
     "kept": false,
@@ -47,6 +47,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "+d6 damage if the foe wears tier 2 or heavier armour or carries a lot of metal"
+      },
+      {
+        "kind": "damage",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "d6",
+        "option": "",
+        "when": "result",
+        "damageType": "electricity",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial"

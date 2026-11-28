@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "The storm scatters: your deck is on the floor (an Interact action ◈ to gather it)."
     },
     "sustaining": false,
     "kept": false,

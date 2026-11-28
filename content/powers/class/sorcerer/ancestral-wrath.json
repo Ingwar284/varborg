@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, no bloodline effect.",
+      "ruin": "The bloodline turns on you: you suffer its extra effect."
     },
     "sustaining": false,
     "kept": false,

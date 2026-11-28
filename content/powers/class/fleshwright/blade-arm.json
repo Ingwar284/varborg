@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "The bone cracks as it forms: you take d6 damage."
     },
     "sustaining": false,
     "kept": false,
@@ -46,6 +46,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "if you kill an enemy with it, you may at once attack a nearby foe"
+      },
+      {
+        "kind": "damage",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "d6",
+        "option": "",
+        "when": "result",
+        "damageType": "slashing",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "buffEffects": [

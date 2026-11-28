@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "Your faith falters: you have Bane on your next attack against that foe."
     },
     "sustaining": false,
     "kept": false,

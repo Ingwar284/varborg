@@ -17,10 +17,11 @@ Below is a draft for each of them, written the way the newer classes do it:
 Triumph and Success stay the usual ones unless a line is given, Failure says
 what still happens, and Ruin costs the user something that fits the power.
 
-**Status: drafts only. Nothing is built.** Mark each line OK, change it, or
-strike it (keep the usual). Once you have ruled, the system takes the text
-into each power's Outcomes and, where the outcome does something the system
-can apply (a condition, damage to the user), an outcome entry.
+**Status: approved by the designer on 28 November 2026 and built.** Each
+text is in the power's Outcomes and in the rules document; where the outcome
+does something the system can apply (a condition, damage or healing), it is
+also an outcome entry. Backstab and Power strike are power tests, so their
+"usual attack outcomes" are written out as half damage and no effect.
 
 Colossal smash is left out: it is a weapon attack and uses the attack
 outcomes (GAPS 331).

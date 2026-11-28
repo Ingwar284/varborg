@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You move, but you are not hidden.",
+      "ruin": "The pellet bursts in your hand: you are Blinded until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,
@@ -46,6 +46,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "move up to 20' and hide, even if observed, as long as there is cover or shadow within reach"
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "blinded",
+        "duration": {
+          "kind": "rounds",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial"

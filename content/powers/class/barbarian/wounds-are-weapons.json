@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You still take the d6. Half damage, no persistent bleed.",
+      "ruin": "You take the d6, and you take the d4 persistent bleed damage instead of the foe."
     },
     "sustaining": false,
     "kept": false,
@@ -56,6 +56,28 @@
           "success": true,
           "failure": false,
           "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "d4",
+        "option": "",
+        "when": "result",
+        "damageType": "bleed",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
+      },
+      {
+        "kind": "persistent",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
         },
         "condition": "",
         "duration": {

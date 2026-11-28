@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage.",
+      "ruin": "It falls flat: the foe's allies laugh, and you have Bane on your next Presence test this encounter."
     },
     "sustaining": false,
     "kept": false,

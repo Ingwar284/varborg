@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "You lose its trail: you cannot mark this foe as your quarry this encounter."
     },
     "sustaining": false,
     "kept": false,

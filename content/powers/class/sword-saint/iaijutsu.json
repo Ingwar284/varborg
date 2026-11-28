@@ -19,12 +19,13 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage.",
+      "ruin": "You draw too soon: you have Bane on your next attack."
     },
     "sustaining": false,
     "kept": false,
     "usedOutside": false,
-    "automation": "auto"
+    "automation": "auto",
+    "outcomeEffects": []
   }
 }

@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You still lose the d4 HP. Half damage.",
+      "ruin": "You lose the d4 HP, and the bolt does nothing."
     },
     "sustaining": false,
     "kept": false,

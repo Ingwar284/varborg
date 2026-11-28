@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "Your voice cracks: you cannot use Songs of power until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,

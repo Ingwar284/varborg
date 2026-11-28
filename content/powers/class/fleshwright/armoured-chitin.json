@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "The plates erupt half-formed: you are Slowed until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,
@@ -46,6 +46,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "you are immune to being moved; your unarmed strikes deal 2d8 damage"
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "slowed",
+        "duration": {
+          "kind": "rounds",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "buffEffects": [

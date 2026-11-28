@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "You spin yourself dizzy: you have Bane on your next test."
     },
     "sustaining": false,
     "kept": false,

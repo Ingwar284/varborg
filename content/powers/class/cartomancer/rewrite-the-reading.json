@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "The result moves one step up instead of becoming a Triumph. You still lose all Fortune.",
+      "ruin": "No effect, and you lose all Fortune."
     },
     "sustaining": false,
     "kept": false,

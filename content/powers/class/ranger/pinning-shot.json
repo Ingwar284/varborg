@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage; the target is not Restrained.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,

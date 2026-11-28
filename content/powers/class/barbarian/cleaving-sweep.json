@@ -19,12 +19,36 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, to the first foe only.",
+      "ruin": "Your swing carries you round: you are Prone."
     },
     "sustaining": false,
     "kept": false,
     "usedOutside": false,
-    "automation": "auto"
+    "automation": "auto",
+    "outcomeEffects": [
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "prone",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
+      }
+    ]
   }
 }

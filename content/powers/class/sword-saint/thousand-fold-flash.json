@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You teleport and strike for half damage; no jump.",
+      "ruin": "You teleport but do not strike, and you land Prone."
     },
     "sustaining": false,
     "kept": false,
@@ -48,6 +48,28 @@
         "nextOnly": false,
         "test": false,
         "note": "you teleport to the target; if you bring it to 0 HP, you may jump to another target and repeat the attack"
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "prone",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial"

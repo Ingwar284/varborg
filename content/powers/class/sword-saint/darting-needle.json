@@ -19,12 +19,13 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "One jab only, for half damage.",
+      "ruin": "The blade's link slips: you cannot use powers with your spirit-linked sword until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,
     "usedOutside": false,
-    "automation": "auto"
+    "automation": "auto",
+    "outcomeEffects": []
   }
 }

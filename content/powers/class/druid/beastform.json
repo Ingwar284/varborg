@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "You become one with the beast: you cannot turn back into your humanoid vessel until your next Long Rest."
     },
     "sustaining": false,
     "kept": false,

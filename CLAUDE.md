@@ -30,8 +30,8 @@ language. Work in small steps and tell me how to test each one in Foundry.
 - GAPS.md: every rules question and its ruling, numbered.
 - UNTYPED_DAMAGE_REVIEW.md: the types given to untyped damage (GAPS 313,
   17 November 2026); the designer checks the judgement calls.
-- CLASS_POWER_OUTCOMES_REVIEW.md: drafted own outcomes for 104 class
-  powers (GAPS 355, 28 November 2026); nothing built until ruled.
+- CLASS_POWER_OUTCOMES_REVIEW.md: own outcomes for 103 class powers
+  (GAPS 355, approved and built 28 November 2026).
 - REVIEW.md, DAMAGE_TYPES_REVIEW.md: one-off reviews (14 and 15 November
   2026); check their status before acting on them.
 - styles/DESIGN.md: the visual spec (light and dark mood, tokens, which

@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage; the floor is still littered.",
+      "ruin": "The cards fan back at you: you take d4 slashing damage, and the deck is on the floor."
     },
     "sustaining": false,
     "kept": false,
@@ -49,6 +49,28 @@
         "test": false,
         "whileSustained": false,
         "note": "spend an Interact action ◈ gathering your deck before you can attack with it again"
+      },
+      {
+        "kind": "damage",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "d4",
+        "option": "",
+        "when": "result",
+        "damageType": "slashing",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "buffEffects": [],

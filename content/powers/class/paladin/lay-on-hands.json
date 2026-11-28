@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half the healing or damage (rounded down), no other effect.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,

@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "Fate bends the other way: the attacker rerolls its damage and you take the higher result."
     },
     "sustaining": false,
     "kept": false,
@@ -100,6 +100,7 @@
         "note": "when you are hit by an attack"
       }
     ],
-    "automation": "auto"
+    "automation": "auto",
+    "outcomeEffects": []
   }
 }

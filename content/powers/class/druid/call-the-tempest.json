@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, no one is knocked Prone; the storm does not stay.",
+      "ruin": "The storm breaks around you: you are knocked Prone and pushed 20'."
     },
     "sustaining": false,
     "kept": false,
@@ -68,6 +68,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "at the start of each round, choose: Lightning (one creature in the area takes 4d6), Gale (all pushed 20') or Downpour (fire put out, difficult terrain)"
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "prone",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial",

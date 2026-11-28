@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You detect magic, but learn nothing of its nature.",
+      "ruin": "The weave stares back: you are Stupefied until the end of your next turn."
     },
     "sustaining": false,
     "kept": false,
@@ -47,6 +47,28 @@
         "nextOnly": false,
         "test": false,
         "note": "within 60' you detect every magical effect, item and caster, and learn the nature of one of them"
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "stupefied",
+        "duration": {
+          "kind": "rounds",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial"

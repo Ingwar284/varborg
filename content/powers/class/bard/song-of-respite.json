@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Allies within 30' regain 1 HP.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,
@@ -42,6 +42,28 @@
         },
         "amount": "d8",
         "note": "allies within 30'"
+      },
+      {
+        "kind": "heal",
+        "who": "target",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": true,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "1",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "auto",

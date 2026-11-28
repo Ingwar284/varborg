@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "It reads you: you defend against its next attack with Bane."
     },
     "sustaining": false,
     "kept": false,

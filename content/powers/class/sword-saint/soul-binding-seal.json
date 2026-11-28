@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage; the target is not Restrained.",
+      "ruin": "The seal slips onto your own shadow: you are Restrained for 1 round."
     },
     "sustaining": false,
     "kept": false,
@@ -71,6 +71,28 @@
         "nextOnly": false,
         "test": false,
         "note": "while it is pinned, all attacks against it have Boon"
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "restrained",
+        "duration": {
+          "kind": "rounds",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "buffEffects": [

@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "Your theory is wrong at once: you are Frightened of its kind until your next Long Rest."
     },
     "sustaining": false,
     "kept": false,
@@ -68,6 +68,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "if the encounter ends and your subject still lives, you are Frightened of its kind until your next Long Rest"
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "frightened",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "buffEffects": [

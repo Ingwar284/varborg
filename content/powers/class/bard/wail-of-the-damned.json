@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, and no one is Deafened.",
+      "ruin": "The sound turns inward: you are Deafened for d6 rounds."
     },
     "sustaining": false,
     "kept": false,
@@ -34,6 +34,28 @@
           "success": true,
           "failure": false,
           "ruin": false
+        },
+        "condition": "deafened",
+        "duration": {
+          "kind": "rounds",
+          "rounds": "d6"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
         },
         "condition": "deafened",
         "duration": {

@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Your next spell gets Boon only.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,

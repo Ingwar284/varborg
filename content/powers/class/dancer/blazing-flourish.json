@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage, no persistent fire.",
+      "ruin": "The fire catches your sleeve: you take d4 persistent fire damage."
     },
     "sustaining": false,
     "kept": false,
@@ -34,6 +34,28 @@
           "success": true,
           "failure": false,
           "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "d4",
+        "option": "",
+        "when": "result",
+        "damageType": "fire",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
+      },
+      {
+        "kind": "persistent",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
         },
         "condition": "",
         "duration": {

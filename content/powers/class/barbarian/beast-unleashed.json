@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "The beast takes you but gives nothing: you must attack the nearest creature on your next turn, and you become Fatigued."
     },
     "sustaining": false,
     "kept": false,
@@ -124,6 +124,28 @@
         "amount": "",
         "option": "",
         "when": "end",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
+      },
+      {
+        "kind": "fatigue",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
         "damageType": "",
         "soaked": false,
         "nextOnly": false,

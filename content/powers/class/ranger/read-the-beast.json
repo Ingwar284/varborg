@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You learn its HP only.",
+      "ruin": "You misread it: you defend against its next attack with Bane."
     },
     "sustaining": false,
     "kept": false,

@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You still take the d4, and regain half that ember (rounded down).",
+      "ruin": "You take the d4 and regain no ember."
     },
     "sustaining": false,
     "kept": false,
@@ -31,8 +31,8 @@
         "tiers": {
           "triumph": true,
           "success": true,
-          "failure": false,
-          "ruin": false
+          "failure": true,
+          "ruin": true
         },
         "condition": "",
         "duration": {

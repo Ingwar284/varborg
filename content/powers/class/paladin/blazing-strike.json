@@ -18,13 +18,14 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,
     "usedOutside": false,
     "damageType": "light",
-    "automation": "auto"
+    "automation": "auto",
+    "outcomeEffects": []
   }
 }

@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "The ally regains 1 HP; no condition ends.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,
@@ -73,6 +73,28 @@
         "test": false,
         "whileSustained": false,
         "note": "you cannot use reactions until the start of your next turn"
+      },
+      {
+        "kind": "heal",
+        "who": "target",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": true,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "1",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "buffEffects": [],

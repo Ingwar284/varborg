@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You still gain the wound. Regain half your HP and 1 ember.",
+      "ruin": "You gain the wound, and nothing else."
     },
     "sustaining": false,
     "kept": false,
@@ -31,8 +31,8 @@
         "tiers": {
           "triumph": true,
           "success": true,
-          "failure": false,
-          "ruin": false
+          "failure": true,
+          "ruin": true
         },
         "condition": "",
         "duration": {
@@ -92,6 +92,28 @@
         "soaked": false,
         "nextOnly": false,
         "test": false,
+        "note": ""
+      },
+      {
+        "kind": "ember",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": true,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "1",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
         "note": ""
       }
     ],

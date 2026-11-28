@@ -41,6 +41,11 @@
  * again, for trinkets and valuables taken from their compendiums while
  * those still held HTML tags.
  *
+ * Version 23 (playtest feedback, GAPS 355): class powers get their own
+ * outcomes. A class power in the world whose outcome texts are all empty
+ * takes the compendium power's texts and outcome entries (matched by
+ * name and class).
+ *
  * Version 10 (playtest feedback): every actor but a chest, and every token
  * placed on a scene, gets vision (range 0: it sees only lit areas).
  *
@@ -106,7 +111,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 22;
+export const DATA_VERSION = 23;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -152,6 +157,12 @@ export async function migrateWorld() {
   if (version < 20) await refreshPrayerOfTheFaithful();
   if (version < 21) await countImprovements();
   if (version < 22) await cleanDescriptions();
+  // The compendium may not be rebuilt yet: then try again next time.
+  if (version < 23 && !(await takeClassPowerOutcomes())) {
+    await game.settings.set(SYSTEM, SETTING, 22);
+    console.warn("VÅR BORG | The powers compendium has no class power outcomes yet; version 23 waits for it.");
+    return;
+  }
   await game.settings.set(SYSTEM, SETTING, DATA_VERSION);
   console.log(`VÅR BORG | World data brought up to version ${DATA_VERSION}`);
 }
@@ -213,6 +224,32 @@ async function refreshPrayerOfTheFaithful() {
   return updateItems(["power"], item => item.name === source.name && !item.system.faithfulPrayer
     ? { "system.faithfulPrayer": true, "system.outcomeEffects": [], "system.automation": stored.automation }
     : null);
+}
+
+/**
+ * Version 23: class powers take their own outcomes from the compendium
+ * (GAPS 355). False when the compendium is not rebuilt yet.
+ * @returns {Promise<boolean>}
+ */
+async function takeClassPowerOutcomes() {
+  const pack = game.packs.get("var-borg.powers");
+  if (!pack) return false;
+  const docs = await pack.getDocuments();
+  const byKey = new Map(docs.filter(doc => doc.system.source === "class")
+    .map(doc => [`${doc.system.belongsTo}|${doc.name}`, doc.toObject().system]));
+  // A compendium built before GAPS 355 (Savage Leap has no outcomes yet).
+  if (!byKey.get("Barbarian|Savage Leap")?.outcomes?.ruin) return false;
+  await updateItems(["power"], item => {
+    if (item.system.source !== "class") return null;
+    if (Object.values(item.system.outcomes ?? {}).some(Boolean)) return null;
+    const stored = byKey.get(`${item.system.belongsTo}|${item.name}`);
+    if (!stored || !Object.values(stored.outcomes ?? {}).some(Boolean)) return null;
+    return {
+      "system.outcomes": foundry.utils.deepClone(stored.outcomes),
+      "system.outcomeEffects": foundry.utils.deepClone(stored.outcomeEffects)
+    };
+  });
+  return true;
 }
 
 /** Version 19: Lay on hands heals with the card's d8 (GAPS 334). */

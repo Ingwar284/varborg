@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "You move, but cannot take the damage.",
+      "ruin": "No effect."
     },
     "sustaining": false,
     "kept": false,
@@ -100,6 +100,7 @@
         "note": "an ally within reach is hit"
       }
     ],
-    "automation": "auto"
+    "automation": "auto",
+    "outcomeEffects": []
   }
 }

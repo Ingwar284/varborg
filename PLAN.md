@@ -2146,3 +2146,8 @@ item names its GAPS ruling where there is one.
     e. A character's Triumph on defence against a foe's weapon attack has
        a Counter-attack button: pick a weapon, the foe is targeted, and
        the attack spends the reaction (GAPS 354, provisional).
+    f. Class powers have their own outcomes (GAPS 355): 103 powers take
+       the approved Failure and Ruin texts from
+       CLASS_POWER_OUTCOMES_REVIEW.md, with outcome entries for what the
+       system can apply; the rules document lists them under each power.
+       World copies take them (data version 23).

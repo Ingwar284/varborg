@@ -19,8 +19,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "Half damage; no one is Restrained.",
+      "ruin": "The trap springs as you set it: you take 2d6 damage and are Restrained (Strength DR12 to escape)."
     },
     "sustaining": false,
     "kept": false,
@@ -47,6 +47,50 @@
         "soaked": false,
         "nextOnly": false,
         "note": "until it succeeds on a Strength test (DR12): remove it by hand"
+      },
+      {
+        "kind": "damage",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "2d6",
+        "option": "",
+        "when": "result",
+        "damageType": "piercing",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
+      },
+      {
+        "kind": "condition",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "restrained",
+        "duration": {
+          "kind": "escapeStart",
+          "rounds": "12"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "automation": "partial",

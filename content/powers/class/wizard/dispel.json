@@ -18,8 +18,8 @@
     "outcomes": {
       "triumph": "",
       "success": "",
-      "failure": "",
-      "ruin": ""
+      "failure": "No effect.",
+      "ruin": "The knot tightens: the effect cannot be dispelled until the end of the encounter."
     },
     "sustaining": false,
     "kept": false,
