@@ -12,9 +12,9 @@
     "frequencyUsed": false,
     "effects": [
       {
-        "kind": "use",
+        "kind": "hook",
         "target": "hpMax",
-        "op": "add",
+        "op": "set",
         "value": 0,
         "roll": "test",
         "ability": "",
@@ -32,7 +32,7 @@
         "from": "any",
         "chosen": "",
         "chosenName": "",
-        "event": "turnStart",
+        "event": "cast",
         "action": "roll",
         "amount": "d10",
         "condition": "",
@@ -42,7 +42,15 @@
         "resist": "half",
         "gift": "",
         "setDamage": "",
-        "note": "on a 10, the spell's ember is not consumed"
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": "Lucky Break: on a 10, the spell's ember is not consumed (give it back on the Ember and Gloom panel)"
       }
     ],
     "automation": "partial"

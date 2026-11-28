@@ -4605,6 +4605,7 @@
         "evasion": "A Success on a defence against an area takes no damage instead of half (1 = yes)",
         "pressTheAdvantage": "While you have Adrenaline, the multiple-attack Bane starts one attack later (1 = yes)",
         "healingDie": "Allies you heal with a power or spell recover an extra die of this size (4 = d4)",
+        "signatureSpell": "The spell chosen on this item is cast with one action fewer, at least one (1 = yes)",
         "reversed": "Reading: a card can be turned against a foe (Reversed) (1 = yes)",
         "foreseen": "Reading: the first card in each combat uses no reaction (Foreseen) (1 = yes)",
         "shuffleFates": "Reading: Shuffle the fates button, once per Long Rest (1 = yes)",

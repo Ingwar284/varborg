@@ -47,6 +47,29 @@
         "nextOnly": true,
         "test": false,
         "note": "your next spell this turn; its DR is still set by its listed cost"
+      },
+      {
+        "kind": "buff",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": true,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "startOfTurn",
+          "rounds": "1"
+        },
+        "amount": "boonOnly",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": true,
+        "test": false,
+        "note": "your next spell gets Boon only"
       }
     ],
     "buffEffects": [
@@ -159,6 +182,47 @@
         "armour": "",
         "power": "",
         "option": "",
+        "note": ""
+      },
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "spell",
+        "ability": "",
+        "against": "",
+        "weapon": "",
+        "vs": "",
+        "damageType": "",
+        "mode": "auto",
+        "grant": "boon",
+        "dr": 0,
+        "damage": "",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "boonOnly",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
         "note": ""
       }
     ],

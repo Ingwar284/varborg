@@ -2328,3 +2328,18 @@ item names its GAPS ruling where there is one.
        changes the aura), Beastform, Wild Hunt, Call the Tempest's
        round choice, Primal Blast's half damage to neighbours, Beacon of
        hope, Encore, Harmonic resonance.
+    B6. Wizard, Hedge Mage, Fleshwright, Cartomancer (built, to be
+       tested; data version 34).
+       Wizard: Signature spell is a stat (signatureSpell): the spell
+       chosen on the feat is cast with one action fewer, at least one;
+       Perfect casting's Failure gives the next spell Boon. Cantrip
+       mastery waits for a ruling (GAPS 358: no spell costs 1 ember).
+       Hedge Mage: Lucky Break rolls its d10 by itself on every cast (the
+       cast hook also fires for magic-themed powers).
+       Fleshwright: Tendril Barrage now has its 20' area (it had none, so
+       nobody was targeted); Morphic Surge's Ruin has a reminder.
+       Cartomancer: Ill omen was already complete.
+       Left: Contingency, Dispel, Twin casting, Spell turning, Read the
+       weave, Polymorphic Burst, Reality Rift, Erratic Blink, Entropic
+       Shield's retaliation, Armoured Chitin's 2d8 unarmed strikes,
+       Sensory Overload, Rewrite the reading, Not your card.

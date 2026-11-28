@@ -111,7 +111,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 33;
+export const DATA_VERSION = 34;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -255,6 +255,11 @@ const AUTOMATION_REFRESH = Object.freeze({
     "Bard|Understudy", "Bard|Shattering roast", "Bard|The murder ballad", "Sword Saint|Iaijutsu",
     "Sword Saint|Guardian's Orbit", "Paladin|Hallowed ground", "Paladin|Mark of judgement",
     "Druid|Healing Bloom", "Druid|Lightning Call"
+  ],
+  // Batch B6: Wizard, Hedge Mage, Fleshwright, Cartomancer.
+  34: [
+    "Wizard|Signature spell", "Wizard|Perfect casting", "Hedge Mage|Lucky Break",
+    "Fleshwright|Tendril Barrage", "Fleshwright|Morphic Surge", "Cartomancer|Ill omen"
   ]
 });
 

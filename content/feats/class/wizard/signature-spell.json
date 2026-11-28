@@ -45,11 +45,11 @@
         "note": ""
       },
       {
-        "kind": "reminder",
-        "target": "hpMax",
-        "op": "add",
-        "value": 0,
-        "roll": "spell",
+        "kind": "stat",
+        "target": "signatureSpell",
+        "op": "set",
+        "value": 1,
+        "roll": "test",
         "ability": "",
         "against": "",
         "weapon": "",
@@ -75,9 +75,17 @@
         "resist": "half",
         "gift": "",
         "setDamage": "",
-        "note": "your signature spell is cast with one action fewer (minimum ◈)"
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": ""
       }
     ],
-    "automation": "partial"
+    "automation": "auto"
   }
 }

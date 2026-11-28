@@ -610,7 +610,10 @@ export const STAT_TARGETS = [
   "evasion", "pressTheAdvantage",
   // Step 99 B4: the die allies the character heals with a power or spell
   // recover on top (Healing hands: 4, a d4).
-  "healingDie"
+  "healingDie",
+  // Step 99 B6: the spell chosen on the same item is cast with one action
+  // fewer, at least one (Signature spell).
+  "signatureSpell"
 ];
 
 /**

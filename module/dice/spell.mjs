@@ -135,6 +135,12 @@ function diceShown(roll) {
  *   the faithful (GAPS 332): the prayer's use (from checkPowerUse) pays
  *   instead of the spell's cost, and its free use outside combat is marked.
  */
+/** Is this the spell the character chose for Signature spell (stat "signatureSpell", step 99 B6)? */
+function isSignatureSpell(actor, spell) {
+  return collectEffects(actor.items).some(effect => effect.kind === "stat" && effect.target === "signatureSpell"
+    && Number(effect.value) > 0 && effect.choices?.spell === spell.id);
+}
+
 export async function castSpell(actor, spell, { prayer = null } = {}) {
   const i18n = game.i18n;
   const scroll = spell.type === "scroll";
@@ -144,6 +150,8 @@ export async function castSpell(actor, spell, { prayer = null } = {}) {
   const free = actor.system.statBonuses?.spellFree?.set > 0;
   const use = prayer ? prayer.use : scroll ? checkScrollUse(spell, turn) : ritual ? checkRitualUse(spell, turn) : checkPowerUse(actor, spell, turn, { free });
   if (!use) return;
+  // Signature spell: the chosen spell takes one action fewer, at least one (step 99 B6).
+  if (use.actions > 1 && isSignatureSpell(actor, spell)) use.actions -= 1;
   // An area of effect: aim it, and every creature it catches is targeted (playtest feedback).
   let aimed = await aimArea(actor, spell);
   if (!aimed.go) return;
