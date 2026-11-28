@@ -55,7 +55,7 @@ import { rollResists, resistLines, takenWithResists, runItemHooks } from "../eff
 import { useUpNextAttackMarks, giveGloomOutcomes } from "../outcomes.mjs";
 import { featLoweredDamage } from "../rules/item-effects.mjs";
 import { riffledDamage } from "../rules/cards.mjs";
-import { VB_DIALOG_CLASSES } from "../dialog.mjs";
+import { VB_DIALOG_CLASSES, rollInput } from "../dialog.mjs";
 import { counterAttack } from "./counter-attack.mjs";
 import { withAnimation } from "../token-animations.mjs";
 import { defenceAnimation } from "../canvas/action-pose.mjs";
@@ -548,7 +548,7 @@ async function askDefenceOptions(actor, attack, automatic, conditions, optionalE
     fortuneFields: await fortuneFields(actor, "defence")
   });
 
-  const data = await DialogV2.input({
+  const data = await rollInput({
     classes: VB_DIALOG_CLASSES,
     window: { title: i18n.format("VARBORG.Defence.DialogTitle", { name: actor.name }) },
     content,

@@ -29,7 +29,7 @@ import { useUpNextTest } from "../panic.mjs";
 import { newFortuneData, fortuneFlags, fortuneSection, fortuneFields, payDialogFortune } from "../fortune.mjs";
 import { itemRollMods, itemReminderNotes, itemOptionalMods, optionalEffectsField, tickedMods } from "../effects.mjs";
 import { cappedArmourDr, masteredArmourDr } from "../rules/item-effects.mjs";
-import { VB_DIALOG_CLASSES } from "../dialog.mjs";
+import { VB_DIALOG_CLASSES, rollInput } from "../dialog.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -263,13 +263,14 @@ async function askTestOptions(actor, abilityLabel, automatic, conditionNotes = [
     fortuneFields: await fortuneFields(actor, "test")
   });
 
-  const data = await DialogV2.input({
+  // The DR is the choice of an ability test: it opens unless the DR menu is not offered (Phase C).
+  const data = await rollInput({
     classes: VB_DIALOG_CLASSES,
     window: { title: game.i18n.format("VARBORG.Test.DialogTitle", { ability: abilityLabel }) },
     content,
     ok: { label: "VARBORG.Test.Roll", icon: "fa-solid fa-dice-d20" },
     rejectClose: false
-  });
+  }, { drIsChoice: true });
   if (!data) return null;
 
   return {

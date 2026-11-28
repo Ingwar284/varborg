@@ -37,7 +37,7 @@ import { statDrMods } from "../rules/item-effects.mjs";
 import { rollResists, resistLines, takenWithResists } from "../effects.mjs";
 import { useUpNextAttackMarks, outcomeInputs, gloomGivesText } from "../outcomes.mjs";
 import { featLoweredDamage } from "../rules/item-effects.mjs";
-import { VB_DIALOG_CLASSES } from "../dialog.mjs";
+import { VB_DIALOG_CLASSES, rollInput } from "../dialog.mjs";
 import { aimArea } from "../areas.mjs";
 import { withAnimation } from "../token-animations.mjs";
 import { fightsAsFoe } from "../rules/foe.mjs";
@@ -204,7 +204,7 @@ export async function rollGloomTest(actor, power, { shared = null } = {}) {
     automaticHint: i18n.localize(test.own ? "VARBORG.Gloom.OwnHint" : "VARBORG.Gloom.DefenceHint"),
     fortuneFields: await fortuneFields(actor, "gloom")
   });
-  const options = await DialogV2.input({
+  const options = await rollInput({
     classes: VB_DIALOG_CLASSES,
     window: { title: i18n.format("VARBORG.Gloom.DialogTitle", { name: actor.name, ability: power.name }) },
     content,

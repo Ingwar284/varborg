@@ -2359,3 +2359,15 @@ item names its GAPS ruling where there is one.
     Phase B done. Still open: Phase C (play-flow tweaks; the first
     candidate is skipping a power or feat dialog when there is nothing to
     decide), GAPS 357 and 358, and a test of steps 99a to B7 in Foundry.
+    C1. Roll dialogs skip themselves (built, to be tested; designer's
+       choice, 28 November 2026). A click on a power, spell, weapon
+       attack, defence or gloom defence rolls at once when its dialog has
+       nothing to pick, with the dialog's defaults (the DR as set, no
+       Boon or Bane bought). A shift-click always opens the dialog, to
+       change the DR or buy Boon or Bane with Fortune. "Something to
+       pick": a menu with more than one choice, an optional tick, a
+       number to enter (not the aid counts), or a reminder line to read.
+       For an ability test the DR menu counts as a choice, so it still
+       opens whenever the DR can be changed. Rule in
+       module/rules/dialog-skip.mjs with its test; rollInput in
+       module/dialog.mjs replaces DialogV2.input in the six roll dialogs.

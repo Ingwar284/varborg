@@ -1,5 +1,6 @@
 import { aidModifier, tallyBoonsAndBanes, MODE } from "./rules/test-roll.mjs";
 import { dialogCost } from "./rules/fortune.mjs";
+import { dialogHasChoices } from "./rules/dialog-skip.mjs";
 
 /**
  * Classes for every VÅR BORG dialog window (roll dialogs, confirmations, pickers).
@@ -9,6 +10,28 @@ import { dialogCost } from "./rules/fortune.mjs";
  * when the interface mood is dark.
  */
 export const VB_DIALOG_CLASSES = ["var-borg", "themed", "theme-light", "var-borg-dialog"];
+
+/** The last click: whether it held Shift, and when. */
+let lastClick = { shift: false, time: 0 };
+
+/**
+ * Open a roll dialog, or skip it (PLAN step 99, Phase C): when the click
+ * did not hold Shift and the dialog has nothing to pick, the roll goes
+ * ahead with the dialog's defaults, as if Roll were pressed at once.
+ * @param {object} config  As for DialogV2.input.
+ * @param {object} [options]
+ * @param {boolean} [options.drIsChoice]  The DR menu counts as a choice (an ability test).
+ * @returns {Promise<object|null>}  The form's values, or null if closed.
+ */
+export async function rollInput(config, { drIsChoice = false } = {}) {
+  const shift = lastClick.shift && Date.now() - lastClick.time < 5000;
+  if (!shift) {
+    const form = document.createElement("form");
+    form.innerHTML = config.content ?? "";
+    if (!dialogHasChoices(form, { drIsChoice })) return new foundry.applications.ux.FormDataExtended(form).object;
+  }
+  return foundry.applications.api.DialogV2.input(config);
+}
 
 /** The Boon and Bane toggle buttons, shared by every roll dialog. */
 const BOON_BANE_PARTIAL = "systems/var-borg/templates/dice/boon-bane.hbs";
@@ -21,6 +44,8 @@ const BOON_BANE_PARTIAL = "systems/var-borg/templates/dice/boon-bane.hbs";
  */
 export function registerDialogControls() {
   foundry.applications.handlebars.loadTemplates([BOON_BANE_PARTIAL]);
+  // Remember whether the last click held Shift: a shift-click always opens a roll dialog (Phase C).
+  document.addEventListener("click", event => { lastClick = { shift: event.shiftKey, time: Date.now() }; }, true);
   Hooks.on("renderDialogV2", (app, element) => {
     if (!element.classList.contains("var-borg-dialog") || element.dataset.vbControls) return;
     element.dataset.vbControls = "true";

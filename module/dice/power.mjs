@@ -58,7 +58,7 @@ import { newFortuneData, fortuneFlags, fortuneFields, payDialogFortune } from ".
 import { settleAttackCard, rollAttack } from "./attack.mjs";
 import { usePrayer } from "../prayer.mjs";
 import { actorTestModifiers, signed, modeLabel, diceOf } from "./ability-test.mjs";
-import { VB_DIALOG_CLASSES } from "../dialog.mjs";
+import { VB_DIALOG_CLASSES, rollInput } from "../dialog.mjs";
 import { aimArea, keepArea } from "../areas.mjs";
 import { deckWeaponOf, deckCount, throwPowerCards, loseFromDeck, suitChoices } from "../cards.mjs";
 import { ARCANA_POWERS } from "../rules/cards.mjs";
@@ -406,7 +406,7 @@ async function rollPowerTest(actor, power) {
       checked: power.system.source === "class" && belongsTo(power.system.belongsTo, actor.itemTypes.class?.[0]?.name ?? "")
     } : null
   });
-  const options = await DialogV2.input({
+  const options = await rollInput({
     classes: VB_DIALOG_CLASSES,
     window: { title: i18n.format("VARBORG.Power.DialogTitle", { name: power.name }) },
     content,

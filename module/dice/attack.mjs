@@ -60,7 +60,7 @@ import { settleOutcomes, outcomeInputs } from "../outcomes.mjs";
 import { damageIsHealing } from "../rules/outcomes.mjs";
 import { triumphGlows } from "../rules/glow.mjs";
 import { startGlow } from "../glow.mjs";
-import { VB_DIALOG_CLASSES } from "../dialog.mjs";
+import { VB_DIALOG_CLASSES, rollInput } from "../dialog.mjs";
 import { weaponCoat, poisonFromHit } from "../poison.mjs";
 import { tossesItem, tossItem } from "../toss.mjs";
 import { isDeckWeapon, deckCount, drawFromDeck, cardName, jokerBite, cardFeats, useSleeveAce, askWildCard, cardOutcomeEntries, cardAttackOutcomes } from "../cards.mjs";
@@ -670,7 +670,7 @@ async function askAttackOptions(actor, item, { turn, attacksBefore, target, ruin
     fortuneFields: await fortuneFields(actor, "attack")
   });
 
-  const data = await DialogV2.input({
+  const data = await rollInput({
     classes: VB_DIALOG_CLASSES,
     window: { title: i18n.format("VARBORG.Attack.DialogTitle", { name: item.name }) },
     content,
