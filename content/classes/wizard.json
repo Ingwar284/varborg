@@ -10,6 +10,7 @@
     "maxWounds": 1,
     "spellList": "arcane",
     "startingDie": "d6",
-    "startingWeapons": []
+    "startingWeapons": [],
+    "automation": "auto"
   }
 }

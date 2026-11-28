@@ -10,6 +10,7 @@
     "maxWounds": 1,
     "spellList": "profane",
     "startingDie": "d6",
-    "startingWeapons": []
+    "startingWeapons": [],
+    "automation": "auto"
   }
 }

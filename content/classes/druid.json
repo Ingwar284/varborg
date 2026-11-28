@@ -10,6 +10,7 @@
     "maxWounds": 1,
     "spellList": "primal",
     "startingDie": "d6",
-    "startingWeapons": []
+    "startingWeapons": [],
+    "automation": "auto"
   }
 }

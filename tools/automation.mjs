@@ -36,12 +36,15 @@ export function automationEntries(files) {
     const ownUse = item.type === "power" && (item.system?.weaponAttack || item.system?.faithfulPrayer) ? 1 : 0;
     // A lasting area's effects, which the area gives each round (Healing Bloom, step 99 B5).
     const ownArea = (item.system?.area?.lasting?.effects ?? []).length;
+    // A class does its work when it is dropped on a character: boosted
+    // ability, HP, wounds, its feature and power, starting weapons (step 99 B7).
+    const ownClass = item.type === "class" ? 1 : 0;
     entries.push({
       folder,
       name: owner ? `${owner}: ${item.name}` : item.name,
       type: item.type,
       status: item.system?.automation ?? "",
-      effects: effects.length + outcomes.length + ownDamage + ownConditions + ownEmber + ownCards + ownUse + ownArea,
+      effects: effects.length + outcomes.length + ownDamage + ownConditions + ownEmber + ownCards + ownUse + ownArea + ownClass,
       rawEffects: effects
     });
   };

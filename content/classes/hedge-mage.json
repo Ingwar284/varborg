@@ -10,6 +10,7 @@
     "maxWounds": 1,
     "spellList": "choose",
     "startingDie": "d6",
-    "startingWeapons": []
+    "startingWeapons": [],
+    "automation": "auto"
   }
 }

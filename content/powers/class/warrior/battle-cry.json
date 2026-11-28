@@ -55,7 +55,7 @@
         "tiers": {
           "triumph": true,
           "success": true,
-          "failure": false,
+          "failure": true,
           "ruin": false
         },
         "condition": "",

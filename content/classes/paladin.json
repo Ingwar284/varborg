@@ -10,6 +10,7 @@
     "maxWounds": 2,
     "spellList": "divine",
     "startingDie": "d8",
-    "startingWeapons": []
+    "startingWeapons": [],
+    "automation": "auto"
   }
 }

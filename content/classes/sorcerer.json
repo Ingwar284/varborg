@@ -10,6 +10,7 @@
     "maxWounds": 3,
     "spellList": "bloodline",
     "startingDie": "d6",
-    "startingWeapons": []
+    "startingWeapons": [],
+    "automation": "auto"
   }
 }

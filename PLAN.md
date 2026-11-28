@@ -2343,3 +2343,19 @@ item names its GAPS ruling where there is one.
        weave, Polymorphic Burst, Reality Rift, Erratic Blink, Entropic
        Shield's retaliation, Armoured Chitin's 2d8 unarmed strikes,
        Sensory Overload, Rewrite the reading, Not your card.
+    B7. Warrior, Barbarian, Sorcerer and the class items (built, to be
+       tested; data version 35).
+       Warrior: Battle cry's Failure still gives Boon on the next attack;
+       Shield bash's Ruin gives Bane on the next defence; Shield wall's
+       allies keep their cover while it is sustained, and a heavy
+       shield's heavy cover is a tick.
+       Barbarian: Beast Unleashed no longer deals 2d8 when it is used
+       (its 2d8 is on melee attacks while it lasts, and only melee now).
+       Sorcerer: Ancestral wrath's Ruin gives the user the chosen
+       bloodline's effect; Overcharge's Failure gives the next spell Boon.
+       The 23 class items are marked automated: dropping a class applies
+       its boosted ability, HP, wounds, feature, power and starting
+       weapons (the report now counts that).
+    Phase B done. Still open: Phase C (play-flow tweaks; the first
+    candidate is skipping a power or feat dialog when there is nothing to
+    decide), GAPS 357 and 358, and a test of steps 99a to B7 in Foundry.
