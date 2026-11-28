@@ -2208,3 +2208,21 @@ item names its GAPS ruling where there is one.
        Triumph use it (data version 27; spells now take part in the
        refresh too). Pushes in a chosen direction (Gale, Stormcaller) or
        toward a point (Reality Rift) stay reminders.
+    e. Splash and extra damage by target: not built as an engine piece.
+       It is five different one-off rules, each on one power (Killing
+       shot's 3d10/4d10, Lightning Call against metal, Primal Blast's
+       half damage to neighbours, Cleansing flame against fiends, Sacred
+       flame against weak undead); each is looked at in its class batch.
+    f. Feats used as activities (built, to be tested): a feat or class
+       feature can say how it is used ("Used as": free action ◇,
+       reaction ↻, or one to three actions ◈). It then has a Use button
+       even without a frequency; pressing it posts its text, ticks off a
+       use, and in combat spends the actions (on the user's own turn
+       only) or the reaction (with a warning when none is left or a power
+       forbids it). Rules in module/rules/uses.mjs (activationCost).
+       Set on 23 class feats that are activities of their own, from
+       Dirge-singer and Understudy to Shield-brother and Hammer and Flint
+       (data version 28); feats whose cost is already spent elsewhere
+       (Scramble, Parry and the other defence reactions, counter-attacks,
+       the reading, spellcasting) are left as they are.
+    Phase A done. Next: batch B1 (Gravecaller, Scholar, Skullrider).

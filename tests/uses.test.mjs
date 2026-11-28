@@ -4,7 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FREQUENCIES, frequencyFromText, hasFrequency, canUseOnce, resetsOn, itemsToReset } from "../module/rules/uses.mjs";
+import { FREQUENCIES, frequencyFromText, hasFrequency, canUseOnce, resetsOn, itemsToReset, ACTIVATIONS, activationCost } from "../module/rules/uses.mjs";
 
 test("the frequency is read from the item's text", () => {
   assert.equal(frequencyFromText("Once per day, you may treat a failed test as a success."), "day");
@@ -64,4 +64,13 @@ test("the new frequencies are read from text and come back at their moments (GAP
   assert.equal(resetsOn("visit", "visit"), true);
   assert.equal(resetsOn("visit", "newDay"), false);
   assert.equal(resetsOn("day", "longRest"), false);
+});
+
+test("a feat used as an activity costs its actions or reaction (step 99f)", () => {
+  assert.deepEqual([...ACTIVATIONS], ["", "free", "reaction", "action1", "action2", "action3"]);
+  assert.deepEqual(activationCost("action2"), { actions: 2, reactions: 0, ownTurn: true });
+  assert.deepEqual(activationCost("reaction"), { actions: 0, reactions: 1, ownTurn: false });
+  assert.deepEqual(activationCost("free"), { actions: 0, reactions: 0, ownTurn: false });
+  assert.deepEqual(activationCost(""), { actions: 0, reactions: 0, ownTurn: false });
+  assert.deepEqual(activationCost(undefined), { actions: 0, reactions: 0, ownTurn: false });
 });

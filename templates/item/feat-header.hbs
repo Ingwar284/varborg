@@ -19,6 +19,12 @@
         <span>{{localize "VARBORG.Feat.Improving"}}</span>
       </label>
       {{/if}}
+      {{#if activations}}
+      <label data-tooltip="{{localize 'VARBORG.Uses.ActivationHint'}}">
+        <span>{{localize "VARBORG.Uses.ActivationLabel"}}</span>
+        <select name="system.activation">{{selectOptions activations selected=system.activation localize=true}}</select>
+      </label>
+      {{/if}}
       {{#if frequencies}}
       <label data-tooltip="{{localize 'VARBORG.Uses.FrequencyHint'}}">
         <span>{{localize "VARBORG.Uses.FrequencyLabel"}}</span>

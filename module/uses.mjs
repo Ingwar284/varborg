@@ -15,7 +15,7 @@
  * The maths lives in module/rules/uses.mjs.
  */
 
-import { canUseOnce, hasFrequency, itemsToReset } from "./rules/uses.mjs";
+import { canUseOnce, hasFrequency, itemsToReset, activationCost } from "./rules/uses.mjs";
 import { collectEffects, useEffects } from "./rules/item-effects.mjs";
 import { doEffectAction } from "./effects.mjs";
 import { useChoices } from "./rules/item-effects.mjs";
@@ -60,7 +60,7 @@ export function isConsumable(item) {
  * or Use effects (step 49g).
  */
 export function hasLimitedUse(item) {
-  return TYPES.includes(item.type) && (hasFrequency(item.system) || itemUseEffects(item).length > 0 || isConsumable(item) || isTossed(item.system));
+  return TYPES.includes(item.type) && (hasFrequency(item.system) || itemUseEffects(item).length > 0 || isConsumable(item) || isTossed(item.system) || Boolean(item.system.activation));
 }
 
 /** Whether the Use button can be pressed now: unspent, or with no limit. */
@@ -69,7 +69,7 @@ export function canUseItem(item) {
   // A bomb (Fire pot, Smoke bomb): while one is left (GAPS 314).
   if (isTossed(item.system)) return canToss(item.system);
   if (isConsumable(item)) return !item.system.usedUp && (!hasFrequency(item.system) || canUseOnce(item.system));
-  return hasFrequency(item.system) ? canUseOnce(item.system) : itemUseEffects(item).length > 0;
+  return hasFrequency(item.system) ? canUseOnce(item.system) : itemUseEffects(item).length > 0 || Boolean(item.system.activation);
 }
 
 /** "Once per day". */
@@ -203,8 +203,11 @@ async function useLimitedItemNow(actor, item) {
   }
   // A consumable is used with Interact ◈: in combat on your own turn only (GAPS 260).
   const consumable = isConsumable(item);
-  const turn = consumable ? turnState(actor) : { combatant: null };
-  if (turn.combatant && !turn.onOwnTurn) {
+  // A feat used as an activity costs its actions or reaction (step 99f).
+  const cost = consumable ? null : activationCost(item.system.activation);
+  const costs = Boolean(cost && (cost.actions || cost.reactions));
+  const turn = consumable || costs ? turnState(actor) : { combatant: null };
+  if (turn.combatant && (consumable || cost?.ownTurn) && !turn.onOwnTurn) {
     ui.notifications.warn(i18n.localize("VARBORG.Manual.NotYourTurn"));
     return;
   }
@@ -217,9 +220,21 @@ async function useLimitedItemNow(actor, item) {
   // Several Use actions that are done on their own: ask which (step 51a3).
   const effects = await pickUseEffects(item);
   if (!effects) return;
-  if (turn.combatant) {
+  if (turn.combatant && consumable) {
     if (turn.combatant.actionsLeft < CONSUME_ACTIONS) ui.notifications.warn(i18n.localize("VARBORG.Manual.NoActions"));
     await turn.combatant.adjustPips("actions", -CONSUME_ACTIONS);
+  }
+  let costLine = "";
+  if (turn.combatant && costs) {
+    if (cost.actions) {
+      if (turn.combatant.actionsLeft < cost.actions) ui.notifications.warn(i18n.localize("VARBORG.Manual.NoActions"));
+      await turn.combatant.adjustPips("actions", -cost.actions);
+      costLine = i18n.format("VARBORG.Power.UsedActions", { count: cost.actions });
+    } else {
+      if (turn.combatant.reactionsLeft < cost.reactions) ui.notifications.warn(i18n.localize("VARBORG.Power.NoReaction"));
+      await turn.combatant.adjustPips("reactions", -cost.reactions);
+      costLine = i18n.localize("VARBORG.Power.UsedReaction");
+    }
   }
   const limited = hasFrequency(item.system);
   if (limited) await item.update({ "system.frequencyUsed": true });
@@ -239,6 +254,7 @@ async function useLimitedItemNow(actor, item) {
     content: `<div class="var-borg-card uses-card"><h3>${i18n.format("VARBORG.Uses.CardTitle", { name: esc(actor.name), item: esc(item.name) })}</h3>`
       + (limited ? `<p class="sum">${i18n.format("VARBORG.Uses.CardLine", { frequency: frequencyLabel(item) })}</p>` : "")
       + (consumable ? `<p class="sum">${esc(i18n.localize("VARBORG.Uses.InteractLine"))}</p>` : "")
+      + (costLine ? `<p class="sum">${esc(costLine)}</p>` : "")
       + lines.map(line => `<p class="sum">${esc(line)}</p>`).join("")
       + (text ? `<p>${text}</p>` : "") + `</div>`,
     rolls,

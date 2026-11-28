@@ -9,6 +9,7 @@
 
 import { FEAT_SOURCES } from "../rules/feats.mjs";
 import { frequencyFields, presetFrequency } from "./uses.mjs";
+import { ACTIVATIONS } from "../rules/uses.mjs";
 import { markImprovingFeat, endChoiceWith } from "../improving.mjs";
 import { effectFields } from "./effects.mjs";
 import { migrateDamageTypes } from "../rules/equipment.mjs";
@@ -33,6 +34,8 @@ export default class FeatData extends foundry.abstract.TypeDataModel {
       improving: new BooleanField({ initial: false }),
       // Once per round, encounter or day, and whether it is used (GAPS 161).
       ...frequencyFields(),
+      // How it is used when it is an activity of its own: ◇, ↻ or ◈ (step 99f).
+      activation: new StringField({ required: true, blank: true, choices: ACTIVATIONS, initial: "" }),
       // What it does, and how far it is automated (PLAN Milestone 9).
       ...effectFields()
     };
@@ -57,4 +60,6 @@ export default class FeatData extends foundry.abstract.TypeDataModel {
   }
 
   static SOURCES = Object.fromEntries(FEAT_SOURCES.map(key => [key, `VARBORG.Feat.Source.${key}`]));
+
+  static ACTIVATIONS = Object.fromEntries(ACTIVATIONS.map(key => [key, `VARBORG.Uses.Activation.${key || "none"}`]));
 }

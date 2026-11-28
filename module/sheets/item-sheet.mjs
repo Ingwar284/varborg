@@ -232,6 +232,7 @@ export class FeatSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     // gained through Improving; nor can difficulty feats (rules 4.6).
     context.canImprove = !["foe", "npc", "minion", "vehicle"].includes(this.document.actor?.type) && canBeImproving(this.document.system.source);
     context.frequencies = FREQUENCY_LABELS;
+    context.activations = FeatData.ACTIVATIONS;
     return Object.assign(context, effectsContext(this.document));
   }
 

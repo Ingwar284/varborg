@@ -45,6 +45,7 @@
         "note": "↻ if a hit lands while a thrall is adjacent: it is destroyed and you take half the damage"
       }
     ],
-    "automation": "partial"
+    "automation": "partial",
+    "activation": "reaction"
   }
 }

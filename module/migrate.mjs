@@ -111,7 +111,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 27;
+export const DATA_VERSION = 28;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -212,12 +212,22 @@ const AUTOMATION_REFRESH = Object.freeze({
   26: ["Sorcerer|Open a vein"],
   27: ["Warrior|Power strike", "Brinkwalker|Bootheel Kickoff", "Brinkwalker|Down Like Ninepins",
     "Brinkwalker|Daring Stunt", "Cavalier|Unhorsing Charge", "Charioteer|Ramming Speed",
-    "Charioteer|Sideswipe", "Fleshwright|Whipfist Lash", "|Predator's Lunging Strike"]
+    "Charioteer|Sideswipe", "Fleshwright|Whipfist Lash", "|Predator's Lunging Strike"],
+  28: [
+    "Bard|Dirge-singer", "Bard|Understudy", "Brinkwalker|Laugh in Its Face",
+    "Card Slinger|Card through the keyhole", "Cartomancer|Shuffle the fates",
+    "Charioteer|Grease Monkey", "Dancer|Lead the Waltz", "Dancer|Mirrored Waltz",
+    "Dancer|Showstopper", "Gravecaller|Borrowed Eyes", "Gravecaller|Flesh Bulwark",
+    "Gravecaller|Knit Together", "Gravecaller|The Dead Return", "Gravecaller|Wick in the Mouth",
+    "Priest|Curse of wrath", "Priest|Shield of piety", "Rogue|Opportunist", "Rogue|Quick hands",
+    "Scholar|Footnote", "Skullrider|Blood-Bond", "Skullrider|No One Outruns the Clan",
+    "Warrior|Shield-brother", "Witch Hunter|Hammer and Flint"
+  ]
 });
 
 /** The settings copied: what the item does in play, not its text. */
 const AUTOMATION_FIELDS = Object.freeze([
-  "effects", "outcomeEffects", "buffEffects", "automation", "frequency",
+  "effects", "outcomeEffects", "buffEffects", "automation", "frequency", "activation",
   "damage", "damageType", "damageTimes", "addsWeaponDamage", "weaponAttack",
   "attackBoon", "maximumDamage", "ignoresArmour", "armourOnFailure", "area"
 ]);

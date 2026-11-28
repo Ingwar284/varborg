@@ -47,6 +47,7 @@
         "note": ""
       }
     ],
-    "automation": "auto"
+    "automation": "auto",
+    "activation": "action2"
   }
 }

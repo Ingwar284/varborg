@@ -23,6 +23,28 @@
  * "The first time in a round" is once per round.
  */
 
+/**
+ * How a feat is used, when it is an activity of its own (PLAN step 99f):
+ * "" not one; free (◇), reaction (↻), or one to three actions (◈).
+ * Such a feat has a Use button even without a frequency: pressing it posts
+ * its text and, in combat, spends what it costs.
+ */
+export const ACTIVATIONS = ["", "free", "reaction", "action1", "action2", "action3"];
+
+/**
+ * What an activation costs in combat.
+ * @param {string} activation  One of ACTIVATIONS.
+ * @returns {{actions: number, reactions: number, ownTurn: boolean}}
+ *   ownTurn: only on the user's own turn (actions); a reaction or a free
+ *   action can be used on any turn.
+ */
+export function activationCost(activation) {
+  const match = /^action([1-3])$/.exec(activation ?? "");
+  if (match) return { actions: Number(match[1]), reactions: 0, ownTurn: true };
+  if (activation === "reaction") return { actions: 0, reactions: 1, ownTurn: false };
+  return { actions: 0, reactions: 0, ownTurn: false };
+}
+
 /** The frequencies. "" means the item has no limited use. */
 export const FREQUENCIES = ["", "round", "turn", "encounter", "day", "longRest", "downtime", "visit"];
 

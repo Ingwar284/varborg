@@ -11,6 +11,7 @@
     "frequency": "round",
     "frequencyUsed": false,
     "effects": [],
-    "automation": "text"
+    "automation": "text",
+    "activation": "reaction"
   }
 }

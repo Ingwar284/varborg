@@ -1328,6 +1328,16 @@
       "BleedingEnds": "{name}'s persistent bleeding ends."
     },
     "Uses": {
+      "ActivationLabel": "Used as",
+      "ActivationHint": "When the feat is an activity of its own: a free action, a reaction or actions. It then has a Use button that posts its text and, in combat, spends what it costs (actions only on your own turn).",
+      "Activation": {
+        "none": "Not an activity",
+        "free": "Free action ◇",
+        "reaction": "Reaction ↻",
+        "action1": "Action ◈",
+        "action2": "Two actions ◈◈",
+        "action3": "Three actions ◈◈◈"
+      },
       "FrequencyLabel": "Use",
       "FrequencyHint": "How often it can be used. Once used, its Use button is off until it comes back: once per round at the start of each round and when combat ends, once per turn at the start of the character’s turn and when combat ends, once per encounter when combat ends, once per day at each new day, once per Long Rest at a Long Rest or Downtime, once per Downtime at Downtime, once per visit when the Dark Master presses Reset visit uses. New items take this from “once per …” in their text.",
       "Frequency": {
