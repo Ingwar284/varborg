@@ -68,6 +68,29 @@
         "soaked": false,
         "nextOnly": false,
         "note": "allies within 30' when it is cast"
+      },
+      {
+        "kind": "condition",
+        "who": "allies",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "frightened",
+        "duration": {
+          "kind": "rounds",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "test": false,
+        "note": "you sing your own end: Frightened of you"
       }
     ],
     "buffEffects": [

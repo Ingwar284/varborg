@@ -2310,3 +2310,21 @@ item names its GAPS ruling where there is one.
        filled in.
        Also with the new buff groups: Cunning feint, Knight's Challenge
        and Point out the flaw's Ruins are buffs now.
+    B5. Bard, Sword Saint, Paladin, Druid (built, to be tested; data
+       version 33).
+       Bard: Understudy is a reroll button on an ally's failed Presence
+       test; Shattering roast's Ruin gives Bane on the next Presence
+       test; The murder ballad's Ruin frightens the targeted allies.
+       Sword Saint: Iaijutsu's Ruin gives Bane on the next attack;
+       Guardian's Orbit is Sustained, as its text says (its buff never
+       ended before), with heavy cover as a -4 DR tick.
+       Paladin: Hallowed ground's area was already complete; Mark of
+       judgement's +d8 is a tick against the marked foe (it counted
+       against every foe), and its Ruin gives Bane on the next attack.
+       Druid: Healing Bloom's area was already complete; Lightning
+       Call's +d6 is a tick (set before the roll, so a ticked Failure
+       halves 2d8+d6 instead of 2d8).
+       Left: the Druid's stances (they would need a stance switch that
+       changes the aura), Beastform, Wild Hunt, Call the Tempest's
+       round choice, Primal Blast's half damage to neighbours, Beacon of
+       hope, Encore, Harmonic resonance.

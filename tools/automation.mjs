@@ -34,12 +34,14 @@ export function automationEntries(files) {
     // A power whose Use button does its own work: a melee weapon attack
     // (Colossal smash, GAPS 331) or Prayer of the faithful (GAPS 332).
     const ownUse = item.type === "power" && (item.system?.weaponAttack || item.system?.faithfulPrayer) ? 1 : 0;
+    // A lasting area's effects, which the area gives each round (Healing Bloom, step 99 B5).
+    const ownArea = (item.system?.area?.lasting?.effects ?? []).length;
     entries.push({
       folder,
       name: owner ? `${owner}: ${item.name}` : item.name,
       type: item.type,
       status: item.system?.automation ?? "",
-      effects: effects.length + outcomes.length + ownDamage + ownConditions + ownEmber + ownCards + ownUse,
+      effects: effects.length + outcomes.length + ownDamage + ownConditions + ownEmber + ownCards + ownUse + ownArea,
       rawEffects: effects
     });
   };

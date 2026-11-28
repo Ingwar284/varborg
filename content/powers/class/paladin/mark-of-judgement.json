@@ -47,6 +47,29 @@
         "soaked": false,
         "nextOnly": false,
         "note": "the marked foe cannot hide: it stays visible even if invisible or in darkness"
+      },
+      {
+        "kind": "buff",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "encounter",
+          "rounds": "1"
+        },
+        "amount": "ruin",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": true,
+        "test": false,
+        "note": "your faith falters: Bane on your next attack against that foe"
       }
     ],
     "buffEffects": [
@@ -85,7 +108,48 @@
         "armour": "",
         "power": "",
         "option": "",
-        "note": "against the marked foe"
+        "note": "against the foe you marked with Mark of judgement: +d8 light"
+      },
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "attack",
+        "ability": "",
+        "against": "",
+        "weapon": "",
+        "vs": "",
+        "damageType": "",
+        "mode": "auto",
+        "grant": "bane",
+        "dr": 0,
+        "damage": "",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "ruin",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": ""
       }
     ],
     "automation": "partial"

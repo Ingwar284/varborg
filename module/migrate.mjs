@@ -111,7 +111,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 32;
+export const DATA_VERSION = 33;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -249,6 +249,12 @@ const AUTOMATION_REFRESH = Object.freeze({
     "Priest|Word of life", "Dancer|Cascade", "Dancer|Shield Samba", "Rogue|Cunning feint",
     "Cavalier|Knight's Challenge", "Scholar|Point out the flaw", "Ranger|Killing shot", "Ranger|Pinning shot",
     "Ranger|Grand snare", "Ranger|Snare field", "Ranger|Read the beast"
+  ],
+  // Batch B5: Bard, Sword Saint, Paladin, Druid.
+  33: [
+    "Bard|Understudy", "Bard|Shattering roast", "Bard|The murder ballad", "Sword Saint|Iaijutsu",
+    "Sword Saint|Guardian's Orbit", "Paladin|Hallowed ground", "Paladin|Mark of judgement",
+    "Druid|Healing Bloom", "Druid|Lightning Call"
   ]
 });
 
