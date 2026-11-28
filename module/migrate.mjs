@@ -111,7 +111,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 30;
+export const DATA_VERSION = 31;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -237,6 +237,11 @@ const AUTOMATION_REFRESH = Object.freeze({
     "Rogue|Evasion", "Rogue|Backstab", "Rogue|Cheap shot", "Rogue|Cunning feint",
     "Brinkwalker|Press the Advantage", "Brinkwalker|Dead Man's Gamble", "Brinkwalker|Vault the Brute",
     "Brinkwalker|Brickwork Kiss", "Charioteer|Ramming Speed", "Charioteer|Drive-By"
+  ],
+  // Batch B3: Cavalier, Witch Hunter, Card Slinger.
+  31: [
+    "Cavalier|Couched Charge", "Cavalier|Ride Down", "Cavalier|Hold the Road", "Cavalier|Unhorsing Charge",
+    "Cavalier|The Hawk Descends", "Card Slinger|Call the suit"
   ]
 });
 

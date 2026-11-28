@@ -49,6 +49,29 @@
         "note": ""
       },
       {
+        "kind": "push",
+        "who": "target",
+        "tiers": {
+          "triumph": true,
+          "success": true,
+          "failure": false,
+          "ruin": false
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "20",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "test": false,
+        "note": ""
+      },
+      {
         "kind": "condition",
         "who": "target",
         "tiers": {
@@ -68,7 +91,7 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "thrown 20'; if this kills it, ride 40' further and attack the next foe"
+        "note": "if this kills it, ride 40' further and attack the next foe"
       },
       {
         "kind": "damage",

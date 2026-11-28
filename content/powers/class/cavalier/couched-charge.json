@@ -13,7 +13,7 @@
     "ability": "usual",
     "damage": "d6",
     "damageType": "piercing",
-    "addsWeaponDamage": false,
+    "addsWeaponDamage": true,
     "sustained": false,
     "reaction": false,
     "outcomes": {
@@ -49,7 +49,7 @@
         "note": "while riding: ride up to 40' in a straight line; the foe cannot make an Opportune Attack against you this turn"
       },
       {
-        "kind": "reminder",
+        "kind": "buff",
         "who": "self",
         "tiers": {
           "triumph": false,
@@ -59,7 +59,7 @@
         },
         "condition": "",
         "duration": {
-          "kind": "",
+          "kind": "encounter",
           "rounds": "1"
         },
         "amount": "",
@@ -67,10 +67,54 @@
         "when": "result",
         "damageType": "",
         "soaked": false,
-        "nextOnly": false,
-        "note": "your destrier balks: your next driving test this encounter has Bane"
+        "nextOnly": true,
+        "test": false,
+        "note": "your destrier balks: you stop where you are"
       }
     ],
-    "automation": "partial"
+    "automation": "partial",
+    "buffEffects": [
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "driving",
+        "ability": "",
+        "against": "",
+        "weapon": "",
+        "vs": "",
+        "damageType": "",
+        "mode": "auto",
+        "grant": "bane",
+        "dr": 0,
+        "damage": "",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": ""
+      }
+    ]
   }
 }

@@ -11,8 +11,8 @@
     "cost": 3,
     "actions": 2,
     "ability": "usual",
-    "damage": "",
-    "addsWeaponDamage": true,
+    "damage": "d10",
+    "addsWeaponDamage": false,
     "sustained": false,
     "reaction": false,
     "outcomes": {
@@ -45,7 +45,7 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "ride up to 40'; the test has Boon if the foe is Prone or fleeing"
+        "note": "ride up to 40' and attack at the end"
       },
       {
         "kind": "reminder",
@@ -70,6 +70,49 @@
         "note": "your destrier carries you 10' past the foe"
       }
     ],
-    "automation": "partial"
+    "automation": "partial",
+    "effects": [
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "power",
+        "ability": "",
+        "against": "",
+        "weapon": "",
+        "vs": "",
+        "damageType": "",
+        "mode": "optional",
+        "grant": "boon",
+        "dr": 0,
+        "damage": "",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "Ride Down",
+        "option": "",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": "the foe is Prone or fleeing"
+      }
+    ]
   }
 }

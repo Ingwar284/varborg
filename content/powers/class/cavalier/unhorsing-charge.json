@@ -13,7 +13,7 @@
     "ability": "usual",
     "damage": "d12",
     "damageType": "bludgeoning",
-    "addsWeaponDamage": true,
+    "addsWeaponDamage": false,
     "sustained": false,
     "reaction": false,
     "outcomes": {

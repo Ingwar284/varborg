@@ -2276,3 +2276,17 @@ item names its GAPS ruling where there is one.
        Assassinate's instant kill, hiding, and the vehicle subsystem's
        moving-attack penalty (shown on the vehicle sheet, not applied to
        attacks, so Ride or Die stays a reminder).
+    B3. Cavalier, Witch Hunter, Card Slinger (built, to be tested; data
+       version 31).
+       Cavalier: damage fixed to match the text. Couched Charge now adds
+       the weapon's damage to its d6; Ride Down (d10), Hold the Road (d12)
+       and Unhorsing Charge (d12) deal their own die instead of the
+       weapon's, as written. Couched Charge's Ruin gives Bane on the next
+       driving test; Ride Down's Boon against a Prone or fleeing foe is a
+       tick; The Hawk Descends throws the foe 20' (a push).
+       Card Slinger: Call the suit's Ruin gives +2 DR on defence until the
+       start of the next turn. The rest runs through the card code.
+       Witch Hunter: no changes; what is left is a judgement call (which
+       weapon you alternate with for Steel and Shot, a foe that cannot
+       heal) or covered elsewhere (Answering Steel by the counter-attack
+       of GAPS 354).

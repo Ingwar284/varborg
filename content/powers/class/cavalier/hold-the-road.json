@@ -11,8 +11,8 @@
     "cost": 5,
     "actions": 2,
     "ability": "usual",
-    "damage": "",
-    "addsWeaponDamage": true,
+    "damage": "d12",
+    "addsWeaponDamage": false,
     "sustained": true,
     "reaction": false,
     "outcomes": {
