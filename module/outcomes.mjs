@@ -117,7 +117,7 @@ export async function settleOutcomes(data, tier, { damage = 0 } = {}) {
     const op = { op: "give", actorUuid: want.actorUuid, entry, name: inputs.name, source: inputs.source, sustained: inputs.sustained && (entry.who === "self" || entry.whileSustained), user: inputs.user };
     if (entry.kind === "buff") {
       // Only this option's buff effects (Morphic Surge), and Morph replaces Morph (GAPS 226).
-      op.effects = buffEffectsFor(inputs.buffEffects, entry.option);
+      op.effects = buffEffectsFor(inputs.buffEffects, entry.option, entry.amount);
       op.morph = Boolean(inputs.morph);
       op.sustained = inputs.sustained;
     }
@@ -126,7 +126,9 @@ export async function settleOutcomes(data, tier, { damage = 0 } = {}) {
     // Ember as much as the user's own damage from this power (Open a vein, step 99c).
     else if (entry.kind === "ember" && EMBER_FROM_DAMAGE.includes(entry.amount)) op.amount = emberFromDamage(entry.amount, [...keep, ...added], want.actorUuid);
     else if (["heal", "damage"].includes(entry.kind) && entry.amount !== "full") {
-      const roll = await new Roll(String(entry.amount || "0")).evaluate();
+      // Healing hands: allies the user heals recover an extra die (step 99 B4).
+      const formula = entry.kind === "heal" ? withHealingDie(String(entry.amount || "0"), inputs.user, want.actorUuid) : String(entry.amount || "0");
+      const roll = await new Roll(formula).evaluate();
       rolls.push(roll);
       op.amount = roll.total;
     }
@@ -158,7 +160,7 @@ export async function giveGloomOutcomes(actor, gives, tier) {
   for (const want of wanted) {
     const entry = entries[want.index];
     const op = { op: "give", actorUuid: actor.uuid, entry, name: gives.name, source: gives.source, sustained: false, user: gives.user };
-    if (entry.kind === "buff") op.effects = buffEffectsFor(gives.buffEffects, entry.option);
+    if (entry.kind === "buff") op.effects = buffEffectsFor(gives.buffEffects, entry.option, entry.amount);
     if (["heal", "damage"].includes(entry.kind) && !["full", "damage"].includes(entry.amount)) {
       const roll = await new Roll(String(entry.amount || "0")).evaluate();
       rolls.push(roll);
@@ -535,6 +537,17 @@ function persistentWeight(formula) {
   const match = /(\d*)d(\d+)/i.exec(text);
   if (!match) return Number.parseInt(text, 10) || 0;
   return (Number(match[1]) || 1) * Number(match[2]);
+}
+
+/**
+ * A healing amount with the healer's extra die added when it heals an ally
+ * (Healing hands: +d4, stat "healingDie", step 99 B4). Not on the healer.
+ */
+function withHealingDie(formula, userUuid, targetUuid) {
+  if (!userUuid || userUuid === targetUuid) return formula;
+  const user = fromUuidSync(userUuid);
+  const faces = user?.system?.statBonuses?.healingDie?.set;
+  return faces > 0 ? `${formula} + 1d${faces}` : formula;
 }
 
 /** "Ghoul is Prone. (it is knocked back 10')" */

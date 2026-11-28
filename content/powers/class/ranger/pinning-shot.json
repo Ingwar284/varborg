@@ -37,8 +37,8 @@
         },
         "condition": "restrained",
         "duration": {
-          "kind": "",
-          "rounds": "1"
+          "kind": "escapeStart",
+          "rounds": "12"
         },
         "amount": "",
         "option": "",
@@ -46,9 +46,9 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "until it succeeds on a Strength test (DR12): remove it by hand"
+        "note": ""
       }
     ],
-    "automation": "partial"
+    "automation": "auto"
   }
 }

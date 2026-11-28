@@ -70,7 +70,7 @@
         "note": ""
       },
       {
-        "kind": "reminder",
+        "kind": "buff",
         "who": "self",
         "tiers": {
           "triumph": false,
@@ -80,15 +80,15 @@
         },
         "condition": "",
         "duration": {
-          "kind": "",
+          "kind": "encounter",
           "rounds": "1"
         },
-        "amount": "",
+        "amount": "ruin",
         "option": "",
         "when": "result",
         "damageType": "",
         "soaked": false,
-        "nextOnly": false,
+        "nextOnly": true,
         "test": false,
         "note": "it reads you: you defend against its next attack with Bane"
       }
@@ -130,8 +130,49 @@
         "power": "",
         "option": "",
         "note": "against the feinted foe"
+      },
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "defence",
+        "ability": "",
+        "against": "",
+        "weapon": "",
+        "vs": "",
+        "damageType": "",
+        "mode": "auto",
+        "grant": "bane",
+        "dr": 0,
+        "damage": "",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "ruin",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
+        "note": ""
       }
     ],
-    "automation": "partial"
+    "automation": "auto"
   }
 }

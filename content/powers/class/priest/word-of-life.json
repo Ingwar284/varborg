@@ -46,6 +46,29 @@
         "soaked": false,
         "nextOnly": false,
         "note": "an ally at Death's Door wakes"
+      },
+      {
+        "kind": "reminder",
+        "who": "target",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "test": false,
+        "note": "the ally makes their next Death's Door roll with Bane"
       }
     ],
     "automation": "auto"

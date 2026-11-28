@@ -111,7 +111,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 31;
+export const DATA_VERSION = 32;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -242,6 +242,13 @@ const AUTOMATION_REFRESH = Object.freeze({
   31: [
     "Cavalier|Couched Charge", "Cavalier|Ride Down", "Cavalier|Hold the Road", "Cavalier|Unhorsing Charge",
     "Cavalier|The Hawk Descends", "Card Slinger|Call the suit"
+  ],
+  // Batch B4: Priest, Dancer, Ranger, and Ruin buffs with their own effects.
+  32: [
+    "Priest|Healing hands", "Priest|Curse of wrath", "Priest|Cleansing flame", "Priest|Sanctuary of light",
+    "Priest|Word of life", "Dancer|Cascade", "Dancer|Shield Samba", "Rogue|Cunning feint",
+    "Cavalier|Knight's Challenge", "Scholar|Point out the flaw", "Ranger|Killing shot", "Ranger|Pinning shot",
+    "Ranger|Grand snare", "Ranger|Snare field", "Ranger|Read the beast"
   ]
 });
 

@@ -68,6 +68,29 @@
         "soaked": false,
         "nextOnly": false,
         "note": "you learn its HP, armour and abilities: the Dark Master tells you"
+      },
+      {
+        "kind": "buff",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "encounter",
+          "rounds": "1"
+        },
+        "amount": "ruin",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": true,
+        "test": false,
+        "note": "you misread it: you defend against its next attack with Bane"
       }
     ],
     "buffEffects": [
@@ -106,6 +129,47 @@
         "armour": "",
         "power": "",
         "option": "",
+        "note": ""
+      },
+      {
+        "kind": "roll",
+        "target": "hpMax",
+        "op": "set",
+        "value": 0,
+        "roll": "defence",
+        "ability": "",
+        "against": "",
+        "weapon": "",
+        "vs": "",
+        "damageType": "",
+        "mode": "auto",
+        "grant": "bane",
+        "dr": 0,
+        "damage": "",
+        "per": "",
+        "rerollOnes": false,
+        "choose": "weapon",
+        "from": "any",
+        "chosen": "",
+        "chosenName": "",
+        "event": "turnStart",
+        "action": "reminder",
+        "amount": "",
+        "condition": "",
+        "keep": "better",
+        "requires": "",
+        "failAgain": "",
+        "resist": "half",
+        "gift": "",
+        "setDamage": "",
+        "companion": "minion",
+        "armour": "",
+        "power": "",
+        "option": "ruin",
+        "radius": 0,
+        "allyCount": 0,
+        "unlessDamaged": "",
+        "loseArmour": false,
         "note": ""
       }
     ],

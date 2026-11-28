@@ -12,7 +12,7 @@
     "actions": 2,
     "ability": "usual",
     "damage": "",
-    "addsWeaponDamage": false,
+    "addsWeaponDamage": true,
     "sustained": false,
     "reaction": false,
     "outcomes": {
@@ -31,8 +31,8 @@
         "tiers": {
           "triumph": true,
           "success": true,
-          "failure": true,
-          "ruin": true
+          "failure": false,
+          "ruin": false
         },
         "condition": "",
         "duration": {
@@ -45,7 +45,7 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "make an attack with your weapon; on a hit, you and your dance partner may move up to 10' without drawing Opportune Attacks"
+        "note": "on a hit, you and your dance partner may move up to 10' without drawing Opportune Attacks"
       },
       {
         "kind": "condition",

@@ -91,7 +91,12 @@ export function isMorphPower(description) {
  * @param {object[]} effects  The power's buffEffects.
  * @param {string} option     The entry's option, or "".
  */
-export function buffEffectsFor(effects, option = "") {
+export function buffEffectsFor(effects, option = "", group = "") {
+  // A buff entry can name its own group of effects in its amount (step 99
+  // B4): Shield Samba's cover for the partner, and its Ruin's Bane for the
+  // user. Then only the effects of that group (their option) count, and no
+  // option is asked for in the dialog.
+  if (group) return (effects ?? []).filter(effect => effect.option === group);
   return (effects ?? []).filter(effect => !effect.option || effect.option === option);
 }
 

@@ -5,7 +5,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { blankOutcome, outcomeProblems, wantedOutcomes, outcomeDiff, isHealFormula, damageIsHealing, emberFromDamage } from "../module/rules/outcomes.mjs";
+import { blankOutcome, outcomeProblems, wantedOutcomes, outcomeDiff, isHealFormula, damageIsHealing, emberFromDamage, buffEffectsFor } from "../module/rules/outcomes.mjs";
 
 test("a new entry works on a Triumph or Success, on the targets", () => {
   const entry = blankOutcome("condition");
@@ -116,4 +116,11 @@ test("ember as much as the user's own damage from the power (Open a vein, step 9
   assert.deepEqual(outcomeProblems({ ...blankOutcome("ember"), who: "self", amount: "taken" }), []);
   assert.deepEqual(outcomeProblems({ ...blankOutcome("ember"), who: "self", amount: "halfTaken" }), []);
   assert.notDeepEqual(outcomeProblems({ ...blankOutcome("ember"), who: "self", amount: "lots" }), []);
+});
+
+test("a buff entry can name its own group of effects (step 99 B4)", () => {
+  const effects = [{ id: "cover" }, { id: "bane", option: "ruin" }, { id: "allegro", option: "Allegro" }];
+  assert.deepEqual(buffEffectsFor(effects, "", "ruin").map(e => e.id), ["bane"]);
+  assert.deepEqual(buffEffectsFor(effects, "").map(e => e.id), ["cover"]);
+  assert.deepEqual(buffEffectsFor(effects, "Allegro").map(e => e.id), ["cover", "allegro"]);
 });

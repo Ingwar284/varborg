@@ -40,7 +40,7 @@
           "kind": "",
           "rounds": "1"
         },
-        "amount": "d6",
+        "amount": "damage",
         "option": "Heal",
         "when": "result",
         "damageType": "",

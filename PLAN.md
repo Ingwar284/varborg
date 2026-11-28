@@ -2290,3 +2290,23 @@ item names its GAPS ruling where there is one.
        weapon you alternate with for Steel and Shot, a foe that cannot
        heal) or covered elsewhere (Answering Steel by the counter-attack
        of GAPS 354).
+    B4. Priest, Dancer, Ranger (built, to be tested; data version 32).
+       Engine: a stat healingDie (Healing hands: allies healed by the
+       character's powers and spells recover +d4); a buff entry can name
+       its own group of buff effects in its amount (their option), so a
+       Ruin's "Bane on your next test" can sit beside the power's own
+       buff without the dialog asking for an option.
+       Priest: Healing hands as above; Curse of wrath is a reroll button
+       on an ally's defence card once per encounter; Cleansing flame's
+       Heal uses the power's d6 as healing (as Lay on hands); Sanctuary
+       of light keeps allies with its buff at 1 HP; Word of life's Ruin
+       has a reminder.
+       Dancer: Cascade now adds the weapon's damage (it dealt none);
+       Shield Samba gives the partner light cover while sustained, and
+       its Ruin Bane on the next test.
+       Ranger: Killing shot deals +2d10 against the quarry by itself and
+       +d10 with a tick at half HP; Pinning shot and Grand snare restrain
+       with an escape roll (DR12); Snare field and Read the beast are
+       filled in.
+       Also with the new buff groups: Cunning feint, Knight's Challenge
+       and Point out the flaw's Ruins are buffs now.

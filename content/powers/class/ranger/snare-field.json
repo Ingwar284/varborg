@@ -27,28 +27,6 @@
     "usedOutside": false,
     "outcomeEffects": [
       {
-        "kind": "reminder",
-        "who": "self",
-        "tiers": {
-          "triumph": true,
-          "success": true,
-          "failure": false,
-          "ruin": false
-        },
-        "condition": "",
-        "duration": {
-          "kind": "",
-          "rounds": "1"
-        },
-        "amount": "",
-        "option": "",
-        "when": "result",
-        "damageType": "",
-        "soaked": false,
-        "nextOnly": false,
-        "note": "foes that enter the area or start their turn in it take d6 and are Slowed until the end of their turn"
-      },
-      {
         "kind": "condition",
         "who": "self",
         "tiers": {
@@ -71,7 +49,7 @@
         "note": ""
       }
     ],
-    "automation": "partial",
+    "automation": "auto",
     "area": {
       "shape": "burst",
       "size": 15,

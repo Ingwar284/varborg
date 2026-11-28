@@ -607,7 +607,10 @@ export const STAT_TARGETS = [
   // Step 99 B2: a Success on a defence against an area takes no damage
   // instead of half (Evasion); one attack more before the multiple-attack
   // Bane while the character has Adrenaline (Press the Advantage).
-  "evasion", "pressTheAdvantage"
+  "evasion", "pressTheAdvantage",
+  // Step 99 B4: the die allies the character heals with a power or spell
+  // recover on top (Healing hands: 4, a d4).
+  "healingDie"
 ];
 
 /**
