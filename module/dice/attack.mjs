@@ -349,7 +349,7 @@ export async function settleAttackCard(actor, data) {
   state.tier = tier;
   // A power uses its own outcomes (rules 3.10).
   const power = inputs.power ?? null;
-  const outcome = power ? powerCardOutcome(tier) : attackOutcome(tier);
+  const outcome = power ? powerCardOutcome(tier, inputs.damageTimes) : attackOutcome(tier);
 
   // Damage, on a hit. Fortune can make it the most the dice can show.
   // A power without damage dice deals none.
@@ -366,9 +366,11 @@ export async function settleAttackCard(actor, data) {
     damage = {
       formula: inputs.damageFormula,
       rolled: state.damage,
-      total: power ? powerDamage(state.damage, tier) : attackDamage(state.damage, tier),
+      total: power ? powerDamage(state.damage, tier, inputs.damageTimes) : attackDamage(state.damage, tier),
       doubled: outcome.multiplier === 2,
       halved: outcome.multiplier === 0.5,
+      // A power's own multiplier, such as Dead Man's Gamble's triple damage.
+      times: [0, 0.5, 1, 2].includes(outcome.multiplier) ? null : outcome.multiplier,
       maximized: state.maximized || Boolean(inputs.maximumDamage)
     };
     // Holy smite: an extra die on a Triumph, after doubling (step 51a).
@@ -401,7 +403,7 @@ export async function settleAttackCard(actor, data) {
       }
     }
     inputs.perTarget.forEach((entry, i) => {
-      if (entry.formula) perTarget[entry.uuid] = powerDamage(state.perTarget[i] ?? 0, tier);
+      if (entry.formula) perTarget[entry.uuid] = powerDamage(state.perTarget[i] ?? 0, tier, inputs.damageTimes);
     });
     damage = {
       formula: i18n.localize("VARBORG.Cards.PerTarget"),
@@ -456,6 +458,9 @@ export async function settleAttackCard(actor, data) {
   // Inflict damage on a foe. A Triumph's hit is soaked by the armour die
   // the foe had before the Triumph lowered it (GAPS 69).
   let inflict = null;
+  // Damage that ignores armour (Sacred flame), unless armour counts on
+  // this result (Assassinate's Failure, GAPS 356).
+  const ignoresArmour = Boolean(inputs.ignoresArmour) && !(inputs.armourOnFailure && tier === "failure");
   // An area power or spell: one button per target, one damage (GAPS 141, 218).
   let area = null;
   if (damage && !damage.invalid && !damage.healing && inputs.area) {
@@ -465,7 +470,7 @@ export async function settleAttackCard(actor, data) {
         key: target.uuid,
         damage: perTarget[target.uuid] ?? damage.total,
         foeUuid: target.uuid,
-        armour: inputs.ignoresArmour ? "" : target.armour,
+        armour: ignoresArmour ? "" : target.armour,
         attack: inputs.attackName,
         // For the foe's immunities and resistances (step 52a).
         damageType: inputs.areaDamageType ?? "",
@@ -489,8 +494,7 @@ export async function settleAttackCard(actor, data) {
     inflict = {
       damage: damage.total,
       foeUuid: inputs.foe?.uuid ?? "",
-      // Damage that ignores armour (Sacred flame, step 51e).
-      armour: inputs.ignoresArmour ? "" : from ?? "",
+      armour: ignoresArmour ? "" : from ?? "",
       attack: inputs.attackName,
       // For the foe's immunities and resistances (step 52a): the weapon's,
       // power's or spell's damage type.

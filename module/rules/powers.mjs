@@ -95,9 +95,20 @@ export function powerAbility(power, keyAbility) {
  * What each result does (rules 3.10).
  * damage: whether damage is dealt; multiplier: 2, 1, 0.5 or 0;
  * effect: whether the power does what it describes (anything besides damage).
+ * A power can set its own damage multiplier for a result (Dead Man's
+ * Gamble: triple on a Triumph, double on a Success): `times` holds one
+ * number per tier, and a missing or null one keeps the usual multiplier.
  * @param {string} tier  "triumph", "success", "failure" or "ruin".
+ * @param {object|null} [times]  {triumph, success, failure, ruin}.
  */
-export function powerOutcome(tier) {
+export function powerOutcome(tier, times = null) {
+  const usual = usualPowerOutcome(tier);
+  const own = times?.[tier];
+  if (typeof own !== "number" || !Number.isFinite(own) || own < 0) return usual;
+  return { ...usual, damage: own > 0, multiplier: own };
+}
+
+function usualPowerOutcome(tier) {
   switch (tier) {
     case "triumph": return { damage: true, multiplier: 2, effect: true };
     case "success": return { damage: true, multiplier: 1, effect: true };
@@ -109,13 +120,14 @@ export function powerOutcome(tier) {
 
 /**
  * The damage dealt: doubled on a Triumph, halved (rounded down) on a
- * Failure, none on a Ruin.
+ * Failure, none on a Ruin, unless the power sets its own multiplier.
  * @param {number} rolled
  * @param {string} tier
+ * @param {object|null} [times]  As powerOutcome.
  */
-export function powerDamage(rolled, tier) {
+export function powerDamage(rolled, tier, times = null) {
   assertWhole("Damage", rolled);
-  return Math.floor(rolled * powerOutcome(tier).multiplier);
+  return Math.floor(rolled * powerOutcome(tier, times).multiplier);
 }
 
 /**

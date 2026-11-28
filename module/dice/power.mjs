@@ -486,6 +486,8 @@ async function rollPowerTest(actor, power) {
       .map(other => ({ uuid: other.uuid, name: other.name, type: other.type, armour: other.system?.armour })), actor.uuid),
     areaDamageType: power.system.damageType ?? "",
     ignoresArmour: Boolean(power.system.ignoresArmour),
+    armourOnFailure: Boolean(power.system.armourOnFailure),
+    damageTimes: ownDamageTimes(power.system.damageTimes),
     // What each result gives the targets and user (step 51c), with the chosen options.
     outcomes: withChosen(withCardEntries(outcomeInputs(actor, power), cardResult?.outcomeEntries), [options.option, options.option2]),
     inflicts: target?.type !== "character",
@@ -615,14 +617,21 @@ export async function resetEmberAbilities(actors, { announce = false } = {}) {
   return count;
 }
 
+/** A power's own damage multipliers by result, or null when it uses the usual ones. */
+export function ownDamageTimes(times) {
+  if (!times) return null;
+  const own = Object.fromEntries(Object.entries(times).filter(([, value]) => typeof value === "number"));
+  return Object.keys(own).length ? own : null;
+}
+
 /** Does the power name its own test ability? */
 function namesAbility(system) {
   return Boolean(system.ability) && system.ability !== "usual";
 }
 
 /** The outcome as the attack card uses it: hit, multiplier, no armour lowered, no Ruin. */
-export function powerCardOutcome(tier) {
-  const outcome = powerOutcome(tier);
+export function powerCardOutcome(tier, times = null) {
+  const outcome = powerOutcome(tier, times);
   return { hit: outcome.damage, multiplier: outcome.multiplier, lowerArmour: false, ruin: false };
 }
 

@@ -15,7 +15,7 @@ import SpellData from "../data/spell.mjs";
 import { AREA_SHAPE_LABELS, AREA_AFFECTS_LABELS } from "../data/area.mjs";
 import { POINT_SHAPES } from "../rules/areas.mjs";
 import { LASTING_ACTIONS, lastingContext, listenToLasting, optionAreasContext, listenToOptionAreas } from "./lasting-part.mjs";
-import { powerDr } from "../rules/powers.mjs";
+import { powerDr, powerOutcome } from "../rules/powers.mjs";
 import { gloomTest } from "../rules/gloom.mjs";
 import { castingDr } from "../rules/spells.mjs";
 import { ClassData, AncestryData } from "../data/origins.mjs";
@@ -301,6 +301,13 @@ export class PowerSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.isGloom = system.resource === "gloom";
     if (context.isGloom) return this.#gloomContext(context, system);
     context.testAbilities = PowerData.TEST_ABILITIES;
+    // Its own damage multiplier by result; the usual one shows as a placeholder.
+    context.damageTimes = ["triumph", "success", "failure", "ruin"].map(tier => ({
+      tier,
+      label: `VARBORG.Tier.${tier}`,
+      value: system.damageTimes?.[tier] ?? "",
+      usual: powerOutcome(tier).multiplier
+    }));
     const named = system.ability !== "usual";
     context.drHint = game.i18n.format(named ? "VARBORG.Power.DrHintNamed" : "VARBORG.Power.DrHint", {
       dr: powerDr(system.cost),

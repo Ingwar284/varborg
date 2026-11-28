@@ -2151,3 +2151,26 @@ item names its GAPS ruling where there is one.
        CLASS_POWER_OUTCOMES_REVIEW.md, with outcome entries for what the
        system can apply; the rules document lists them under each power.
        World copies take them (data version 23).
+99. **Class automation pass** (in progress, from 28 November 2026). All 23
+    classes, as far as the engine can go; what cannot be automated gets a
+    Use button and card. Phase A builds the engine pieces that keep
+    coming up; Phase B fills in the classes about three at a time,
+    weakest first (Gravecaller, Scholar, Skullrider; Rogue, Brinkwalker,
+    Charioteer; Cavalier, Witch Hunter, Card Slinger; Priest, Dancer,
+    Ranger; Bard, Sword Saint, Paladin, Druid; Wizard, Hedge Mage,
+    Fleshwright, Cartomancer; Warrior, Barbarian, Sorcerer and the class
+    items); Phase C fixes play-flow friction found while testing. World
+    copies of every item changed take its automation from the compendium
+    again: AUTOMATION_REFRESH in module/migrate.mjs lists them by data
+    version (24 on).
+    a. Damage by result (built, to be tested): a power can set its own
+       damage multiplier for each result ("Damage × by result" on the
+       power sheet; empty keeps the usual double, full, half, none). The
+       card shows "rolled × 3 =". Dead Man's Gamble adds the weapon's
+       damage and deals triple on a Triumph, double on a Success, half on
+       a Failure. Assassinate (GAPS 356) adds the weapon's damage and
+       deals triple on a Triumph or Success, ignoring armour, and the
+       usual damage on a Failure, when armour counts (a new outcome
+       setting, armourOnFailure). Only these two set damage by result;
+       Killing shot's 3d10/4d10 depend on the target, not the result
+       (step 99e).

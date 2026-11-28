@@ -111,7 +111,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 23;
+export const DATA_VERSION = 24;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -163,6 +163,8 @@ export async function migrateWorld() {
     console.warn("VÅR BORG | The powers compendium has no class power outcomes yet; version 23 waits for it.");
     return;
   }
+  // Version 24 on: the class automation pass (PLAN step 99).
+  await refreshAutomation(version);
   await game.settings.set(SYSTEM, SETTING, DATA_VERSION);
   console.log(`VÅR BORG | World data brought up to version ${DATA_VERSION}`);
 }
@@ -194,6 +196,52 @@ async function updateItems(types, change) {
     const updates = updatesFor(actor.items);
     if (updates.length) await actor.updateEmbeddedDocuments("Item", updates);
   }
+}
+
+/**
+ * The class automation pass (PLAN step 99): for each data version, the
+ * class powers, feats and features ("Class|Name") whose automation
+ * changed. World copies take those settings from the compendium again;
+ * their name, description and uses so far are kept.
+ */
+const AUTOMATION_REFRESH = Object.freeze({
+  24: ["Brinkwalker|Dead Man's Gamble", "Rogue|Assassinate"]
+});
+
+/** The settings copied: what the item does in play, not its text. */
+const AUTOMATION_FIELDS = Object.freeze([
+  "effects", "outcomeEffects", "buffEffects", "automation", "frequency",
+  "damage", "damageType", "damageTimes", "addsWeaponDamage", "weaponAttack",
+  "attackBoon", "maximumDamage", "ignoresArmour", "armourOnFailure", "area"
+]);
+
+/**
+ * Copy the automation of every item listed after the world's version.
+ * @param {number} fromVersion  The world's data version before this update.
+ */
+async function refreshAutomation(fromVersion) {
+  const keys = new Set(Object.entries(AUTOMATION_REFRESH)
+    .filter(([version]) => Number(version) > fromVersion)
+    .flatMap(([, names]) => names));
+  if (!keys.size) return;
+  const stored = new Map();
+  for (const name of ["var-borg.powers", "var-borg.feats"]) {
+    const pack = game.packs.get(name);
+    if (!pack) continue;
+    for (const doc of await pack.getDocuments()) {
+      const key = `${doc.system.belongsTo}|${doc.name}`;
+      if (keys.has(key)) stored.set(`${doc.type}|${key}`, doc.toObject().system);
+    }
+  }
+  await updateItems(["power", "feat"], item => {
+    const source = stored.get(`${item.type}|${item.system.belongsTo}|${item.name}`);
+    if (!source) return null;
+    const changes = {};
+    for (const field of AUTOMATION_FIELDS) {
+      if (field in source && field in item.system) changes[`system.${field}`] = foundry.utils.deepClone(source[field]);
+    }
+    return changes;
+  });
 }
 
 /** Version 11: Songs of power takes the compendium's outcome entries and area. */

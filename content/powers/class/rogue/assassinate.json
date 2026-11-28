@@ -12,7 +12,7 @@
     "actions": 2,
     "ability": "usual",
     "damage": "",
-    "addsWeaponDamage": false,
+    "addsWeaponDamage": true,
     "sustained": false,
     "reaction": false,
     "outcomes": {
@@ -45,10 +45,17 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "against a foe that is surprised, unaware, Restrained or Blinded: triple your weapon's damage, ignoring armour; a Weak or lower foe dies at once"
+        "note": "only against a foe that is surprised, unaware, Restrained or Blinded; a Weak or lower foe dies at once"
       }
     ],
     "ignoresArmour": true,
-    "automation": "partial"
+    "automation": "partial",
+    "damageTimes": {
+      "triumph": 3,
+      "success": 3,
+      "failure": 1,
+      "ruin": null
+    },
+    "armourOnFailure": true
   }
 }

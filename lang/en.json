@@ -2148,6 +2148,8 @@
       "AbilityHint": "Leave on Usual for the class's boosted ability. Pick an ability only when the power names its own test (“Test Agility (DR18)”).",
       "UsualAbility": "Usual",
       "DrHintNamed": "Tests {ability}, as the power names, against DR{dr}.",
+      "DamageTimes": "Damage × by result",
+      "DamageTimesHint": "What the damage is multiplied by on each result, when the power says so (Dead Man's Gamble: 3 on a Triumph, 2 on a Success). Leave a box empty for the usual: double on a Triumph, full on a Success, half on a Failure, none on a Ruin.",
       "AddsWeapon": "Adds weapon damage",
       "AddsWeaponHint": "Tick for powers such as Power strike (“an additional d6”): the damage is a chosen weapon's damage dice plus the power's own, or unarmed (d2) or an improvised weapon (d4) without one. Only the dice: the weapon's traits do not apply, and it is not an attack.",
       "Weapon": "Weapon",

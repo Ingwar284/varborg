@@ -20,6 +20,9 @@ import { CARD_POWERS } from "../rules/cards.mjs";
 
 const { NumberField, StringField, BooleanField, SchemaField } = foundry.data.fields;
 
+/** A damage multiplier for one result, or null for the usual one. */
+const times = () => new NumberField({ required: true, nullable: true, initial: null, min: 0 });
+
 /** Turn a list of keys into { key: "VARBORG.<prefix>.<key>" } for selects. */
 function labels(keys, prefix) {
   return Object.fromEntries(keys.map(key => [key, `VARBORG.${prefix}.${key}`]));
@@ -76,6 +79,15 @@ export default class PowerData extends foundry.abstract.TypeDataModel {
       }),
       // Also rolls a chosen weapon's damage dice, such as Power strike's
       // "additional d6" (GAPS 121). Only the dice: no traits, not an attack.
+      // Its own damage multiplier for a result (Dead Man's Gamble: triple
+      // on a Triumph, double on a Success). Empty keeps the usual one
+      // (rules 3.10: double, full, half, none).
+      damageTimes: new SchemaField({
+        triumph: times(),
+        success: times(),
+        failure: times(),
+        ruin: times()
+      }),
       addsWeaponDamage: new BooleanField({ initial: false }),
       // Using it is a melee weapon attack (Colossal smash, GAPS 331): no
       // power test; the chosen melee weapon attacks as usual, with Boon

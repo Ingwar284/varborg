@@ -47,6 +47,22 @@ test("damage: doubled on a Triumph, halved and rounded down on a Failure, none o
   assert.throws(() => powerDamage(-1, "success"), RangeError);
 });
 
+test("a power's own damage multipliers by result (Dead Man's Gamble)", () => {
+  const gamble = { triumph: 3, success: 2, failure: null };
+  assert.deepEqual(powerOutcome("triumph", gamble), { damage: true, multiplier: 3, effect: true });
+  assert.deepEqual(powerOutcome("success", gamble), { damage: true, multiplier: 2, effect: true });
+  // A missing or empty one keeps the usual multiplier.
+  assert.deepEqual(powerOutcome("failure", gamble), { damage: true, multiplier: 0.5, effect: false });
+  assert.deepEqual(powerOutcome("ruin", gamble), { damage: false, multiplier: 0, effect: false });
+  assert.equal(powerDamage(7, "triumph", gamble), 21);
+  assert.equal(powerDamage(7, "success", gamble), 14);
+  assert.equal(powerDamage(7, "failure", gamble), 3);
+  // 0 deals no damage; a nonsense value is ignored.
+  assert.deepEqual(powerOutcome("failure", { failure: 0 }), { damage: false, multiplier: 0, effect: false });
+  assert.equal(powerDamage(7, "success", { success: -1 }), 7);
+  assert.equal(powerDamage(7, "success", { success: Number.NaN }), 7);
+});
+
 test("a Sustained power starts only when it takes effect", () => {
   assert.equal(startsSustaining(true, "triumph"), true);
   assert.equal(startsSustaining(true, "success"), true);

@@ -76,6 +76,18 @@
   align-items: center;
 }
 
+/* A power's own damage multiplier by result: four small boxes on one row. */
+.var-borg-item-details .field-grid .damage-times {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.5rem 0.5rem;
+  border: 1px solid var(--vb-line-soft);
+  border-radius: 3px;
+}
+
 .var-borg-item-details .trait-flags {
   display: flex;
   flex-wrap: wrap;
