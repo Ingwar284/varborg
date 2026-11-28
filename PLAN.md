@@ -2174,3 +2174,16 @@ item names its GAPS ruling where there is one.
        setting, armourOnFailure). Only these two set damage by result;
        Killing shot's 3d10/4d10 depend on the target, not the result
        (step 99e).
+    b. Lock-outs (built, to be tested): two outcome kinds for the user,
+       given in combat only as a small timed item ("Cut the deck: no
+       reactions", "Songs of power: locked"), counted down and removed
+       like a buff, and taken back if Fortune changes the result.
+       noReactions takes the reaction left this turn, and a lock that
+       lasts past the start of the next turn leaves that turn without
+       one; using a reaction power is refused and spending a reaction
+       pip warns. lockPower refuses that power until the timer ends.
+       Rules in module/rules/lockouts.mjs with its test. Cut the deck,
+       Cards on the wound, Read the room, Lecture on tactics and Point
+       out the flaw lock reactions; a Ruin of Songs of power locks it
+       until the end of the next turn (data version 25). Morphic Surge's
+       Ruin locks every Morph power and stays a reminder for now.

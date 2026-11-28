@@ -42,6 +42,7 @@ import { runItemHooks, initiativeKeep, endAdrenaline, DAMAGED_BY_FLAG } from "./
 import { runAuras } from "./aura.mjs";
 import { restoreLoweredArmour } from "./outcomes.mjs";
 import { heldWhileInside } from "./lasting.mjs";
+import { reactionsLocked } from "./rules/lockouts.mjs";
 import { recordStudied } from "./field-journal.mjs";
 import { shuffleDecksAfterCombat } from "./cards.mjs";
 import { thirteenthAtEndOfTurn } from "./reading.mjs";
@@ -110,6 +111,8 @@ export class VarBorgCombat extends foundry.documents.Combat {
     const base = minion ?? { actions: ACTIONS_PER_TURN, reactions: REACTIONS_PER_TURN };
     let { actions, reactions, ended: worked } = turnAllowance(conditions, base.actions, base.reactions);
     if (minion && !minion.commanded) actions = reactions = 0;
+    // A power's "you cannot use reactions until the end of your next turn" (step 99b).
+    if (actor && reactionsLocked([...actor.items], { atTurnStart: true })) reactions = 0;
     // Only the conditions the actor really has are taken off, and not those
     // it holds while inside a lasting area (Songs of power).
     const ended = worked.filter(id => own.has(id) && !heldWhileInside(actor, id));
@@ -300,7 +303,12 @@ export class VarBorgCombatant extends foundry.documents.Combatant {
    * @param {number} [options.moveLeft]  The action pays for movement: the
    *   feet left over afterwards.
    */
-  async adjustPips(kind, delta, { moveLeft } = {}) {
+  async adjustPips(kind, delta, { moveLeft, lockout = false } = {}) {
+    // Spending a reaction while a power forbids it (step 99b): warn, as
+    // the pips warn when none are left.
+    if (kind === "reactions" && delta < 0 && !lockout && reactionsLocked([...(this.actor?.items ?? [])])) {
+      ui.notifications.warn(game.i18n.localize("VARBORG.Lockout.NoReactionsWarn"));
+    }
     const max = kind === "actions" ? this.maxActions : this.maxReactions;
     const left = kind === "actions" ? this.actionsLeft : this.reactionsLeft;
     const changes = { [kind]: adjustLeft(left, delta, max) };

@@ -48,17 +48,17 @@
         "note": "your subject: attacks against it ignore its armour"
       },
       {
-        "kind": "reminder",
+        "kind": "noReactions",
         "who": "self",
         "tiers": {
           "triumph": true,
           "success": true,
-          "failure": false,
+          "failure": true,
           "ruin": false
         },
         "condition": "",
         "duration": {
-          "kind": "",
+          "kind": "rounds",
           "rounds": "1"
         },
         "amount": "",
@@ -67,7 +67,7 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "you cannot use reactions until the end of your next turn"
+        "note": ""
       }
     ],
     "buffEffects": [

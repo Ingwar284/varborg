@@ -25,6 +25,7 @@ import { stepDownArmourDie } from "./rules/attack.mjs";
 import { removeSustainedAreas } from "./areas.mjs";
 import { withStudied, withoutStudied } from "./rules/item-effects.mjs";
 import { fightsAsFoe } from "./rules/foe.mjs";
+import { LOCKOUT_DEFAULT_DURATION, lockoutFlags } from "./rules/lockouts.mjs";
 
 const SYSTEM = "var-borg";
 const QUERY = "var-borg.outcome";
@@ -405,6 +406,9 @@ async function runOp51d(actor, op) {
       }
       return { wounded: true, line: noted(i18n.format(entry.test ? "VARBORG.Outcome.WoundTest" : "VARBORG.Outcome.Wound", { name: actor.name, wounds: before + 1, max: wounds.max }), entry.note) };
     }
+    case "noReactions":
+    case "lockPower":
+      return giveLockout(actor, op);
     case "partner": {
       const user = op.user ? await fromUuid(op.user) : null;
       if (!user || user === actor) return { line: "" };
@@ -414,6 +418,38 @@ async function runOp51d(actor, op) {
     default:
       return null;
   }
+}
+
+/**
+ * A lock-out on the user (step 99b): a temporary item with a timer, in
+ * combat only. "No reactions" also takes the reaction left this turn.
+ */
+async function giveLockout(actor, op) {
+  const i18n = game.i18n;
+  const entry = op.entry;
+  const reactions = entry.kind === "noReactions";
+  if (!game.combat?.started) return { line: noted(i18n.format("VARBORG.Lockout.NoCombat", { name: actor.name }), entry.note) };
+  const powerId = String(op.source ?? "").split("|")[1] ?? "";
+  const { timer } = await rollTimer(actor, entry.duration?.kind ? entry.duration : LOCKOUT_DEFAULT_DURATION);
+  const [item] = await actor.createEmbeddedDocuments("Item", [{
+    name: i18n.format(reactions ? "VARBORG.Lockout.ReactionsName" : "VARBORG.Lockout.PowerName", { power: op.name }),
+    type: "feat",
+    img: "icons/svg/padlock.svg",
+    system: { description: entry.note || "", source: "general", effects: [], automation: "auto" },
+    flags: { [SYSTEM]: { lockout: lockoutFlags(entry.kind, powerId), ...(timer ? { timer } : {}) } }
+  }]);
+  let reactionsTaken = 0;
+  let combatantId = null;
+  if (reactions) {
+    const combatant = game.combat.combatants.find(other => other.actor?.uuid === actor.uuid);
+    reactionsTaken = combatant?.reactionsLeft ?? 0;
+    if (reactionsTaken > 0) {
+      combatantId = combatant.id;
+      await combatant.adjustPips("reactions", -reactionsTaken, { lockout: true });
+    }
+  }
+  const key = reactions ? "VARBORG.Lockout.ReactionsLine" : "VARBORG.Lockout.PowerLine";
+  return { itemId: item?.id ?? null, reactionsTaken, combatantId, line: noted(i18n.format(key, { name: actor.name, power: op.name }), entry.note) };
 }
 
 /** "Ghoul is Prone. (it is knocked back 10')" */
@@ -436,6 +472,11 @@ async function undoOutcome(done) {
     await actor.update({ "system.hp.value": Math.max(0, actor.system.hp.value - done.healed) });
   }
   if (done.kind === "buff" && done.itemId) await actor.items.get(done.itemId)?.delete();
+  // A lock-out (step 99b): the item goes, and a reaction it took comes back.
+  if (["noReactions", "lockPower"].includes(done.kind)) {
+    if (done.itemId) await actor.items.get(done.itemId)?.delete();
+    if (done.reactionsTaken && done.combatantId) await game.combat?.combatants.get(done.combatantId)?.adjustPips("reactions", done.reactionsTaken);
+  }
   // Step 51d.
   if (done.kind === "persistent" && done.effectId) await actor.effects.get(done.effectId)?.delete();
   if (done.kind === "damage" && done.dealt) await actor.update({ "system.hp.value": Math.min(actor.system.hp.max ?? Infinity, actor.system.hp.value + done.dealt) });

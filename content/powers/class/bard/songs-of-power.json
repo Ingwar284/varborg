@@ -90,6 +90,28 @@
         "soaked": false,
         "nextOnly": false,
         "note": "Defying Hymn: allies in the area defend with -2 DR while inside"
+      },
+      {
+        "kind": "lockPower",
+        "who": "self",
+        "tiers": {
+          "triumph": false,
+          "success": false,
+          "failure": false,
+          "ruin": true
+        },
+        "condition": "",
+        "duration": {
+          "kind": "rounds",
+          "rounds": "1"
+        },
+        "amount": "",
+        "option": "",
+        "when": "result",
+        "damageType": "",
+        "soaked": false,
+        "nextOnly": false,
+        "note": ""
       }
     ],
     "buffEffects": [

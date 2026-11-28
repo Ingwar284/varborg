@@ -43,7 +43,10 @@ export const OUTCOME_KINDS = ["condition", "heal", "buff", "reminder", "persiste
   "quarry", "subject", "ember",
   // Step 51e2: the creature gains a wound, with the Toughness test when
   // `test` is ticked (Overcharge) or without it (Crimson bargain, GAPS 232).
-  "wound"];
+  "wound",
+  // Step 99b: the user cannot use reactions, or this power, for a while
+  // (module/rules/lockouts.mjs).
+  "noReactions", "lockPower"];
 
 /** Is it a Morph power ("Morph. One arm calcifies…")? Its buff replaces the last Morph's (GAPS 226). */
 export function isMorphPower(description) {
@@ -148,6 +151,7 @@ export function outcomeProblems(entry) {
   if (entry?.kind === "persistent" && !OUTCOME_PERSISTENT.includes(entry.damageType)) problems.push(`damageType: ${entry.damageType}`);
   if (entry?.when && !OUTCOME_WHEN.includes(entry.when)) problems.push(`when: ${entry.when}`);
   if (entry?.when === "end" && entry.who !== "self") problems.push("when the power ends: only the user");
+  if (["noReactions", "lockPower"].includes(entry?.kind) && entry.who !== "self") problems.push(`${entry.kind}: only the user`);
   const duration = entry?.duration ?? {};
   if (duration.kind && !TIMER_KINDS.includes(duration.kind)) problems.push(`duration: ${duration.kind}`);
   if (duration.kind === "rounds" && !isRoundsFormula(duration.rounds)) problems.push(`rounds: ${duration.rounds}`);

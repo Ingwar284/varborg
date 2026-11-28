@@ -42,6 +42,7 @@ import { areaTargets } from "../rules/powers.mjs";
 import { outcomeInputs } from "../outcomes.mjs";
 import { outcomeOptions, thrallDamage } from "../rules/outcomes.mjs";
 import { ownedThralls, deleteThralls } from "../minions.mjs";
+import { powerLocked, reactionsLocked } from "../rules/lockouts.mjs";
 
 /** The outcome inputs with the conditions the thrown cards give added (step 69b3c). */
 function withCardEntries(inputs, entries) {
@@ -129,6 +130,12 @@ async function usePowerAsAttack(actor, power) {
  */
 export function checkPowerUse(actor, power, turn, { free = false } = {}) {
   const i18n = game.i18n;
+  // A lock-out (step 99b): this power, or reactions, cannot be used for now.
+  const locked = lockoutReason(actor, power, Boolean(power.system.reaction) && Boolean(turn.combatant));
+  if (locked) {
+    ui.notifications.warn(i18n.format(locked, { name: power.name }));
+    return null;
+  }
   const use = powerUse({
     inCombat: Boolean(turn.combatant), onOwnTurn: turn.onOwnTurn,
     cost: power.system.cost, actions: power.system.actions, usedOutside: power.system.usedOutside,
@@ -172,6 +179,8 @@ export async function payPowerEmber(actor, use, paid) {
  */
 export async function payReactionPower(actor, power) {
   const turn = turnState(actor);
+  const locked = lockoutReason(actor, power, Boolean(turn.combatant));
+  if (locked) return locked;
   const use = powerUse({
     inCombat: Boolean(turn.combatant), onOwnTurn: turn.onOwnTurn,
     cost: power.system.cost, actions: power.system.actions, usedOutside: power.system.usedOutside, reaction: true
@@ -615,6 +624,17 @@ export async function resetEmberAbilities(actors, { announce = false } = {}) {
     });
   }
   return count;
+}
+
+/**
+ * Why a lock-out stops this power (step 99b), as a language key, or null.
+ * @param {boolean} usesReaction  It would use a reaction now.
+ */
+function lockoutReason(actor, power, usesReaction) {
+  const items = [...(actor?.items ?? [])];
+  if (powerLocked(items, power.id)) return "VARBORG.Lockout.PowerLocked";
+  if (usesReaction && reactionsLocked(items)) return "VARBORG.Lockout.NoReactionsWarn";
+  return null;
 }
 
 /** A power's own damage multipliers by result, or null when it uses the usual ones. */

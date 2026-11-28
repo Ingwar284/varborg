@@ -5172,6 +5172,15 @@
       "SuccessSize": "Size on a Success (feet)",
       "SuccessSizeHint": "The area's size on a Success or Ruin, such as a grenade's 5' burst. 0 for the same size on every result."
     },
+    "Lockout": {
+      "ReactionsName": "{power}: no reactions",
+      "PowerName": "{power}: locked",
+      "ReactionsLine": "{name} cannot use reactions for now.",
+      "PowerLine": "{name} cannot use {power} for now.",
+      "NoCombat": "{name}: outside combat this lasts no time.",
+      "PowerLocked": "{name} cannot be used yet: it is locked for now.",
+      "NoReactionsWarn": "A power stops you using reactions for now."
+    },
     "Outcome": {
       "Title": "What it gives",
       "TitleHint": "What each result gives the targeted creatures or the user, given by itself when the card is posted and changed if Fortune changes the result.",
@@ -5196,7 +5205,9 @@
         "quarry": "Becomes the quarry",
         "subject": "Becomes the subject",
         "ember": "The Ember pool gains (amount; −1 loses 1)",
-        "wound": "A wound"
+        "wound": "A wound",
+        "noReactions": "No reactions for the user (for the time below)",
+        "lockPower": "This power locked for the user (for the time below)"
       },
       "Who": {
         "target": "Each target",

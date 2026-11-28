@@ -38,7 +38,7 @@ export function outcomesContext(document) {
         isBuff: entry.kind === "buff",
         isWound: entry.kind === "wound",
         canSustain: entry.kind === "condition" && entry.who !== "self",
-        hasDuration: ["condition", "buff"].includes(entry.kind),
+        hasDuration: ["condition", "buff", "noReactions", "lockPower"].includes(entry.kind),
         isRounds: ["rounds", "escapeStart", "escapeEnd"].includes(entry.duration?.kind)
       }))
     }

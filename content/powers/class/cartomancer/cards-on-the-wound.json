@@ -51,7 +51,7 @@
         "note": "and end one of Frightened, Stupefied or a Persistent Damage by hand"
       },
       {
-        "kind": "reminder",
+        "kind": "noReactions",
         "who": "self",
         "tiers": {
           "triumph": true,
@@ -61,7 +61,7 @@
         },
         "condition": "",
         "duration": {
-          "kind": "",
+          "kind": "startOfTurn",
           "rounds": "1"
         },
         "amount": "",
@@ -72,7 +72,7 @@
         "nextOnly": false,
         "test": false,
         "whileSustained": false,
-        "note": "you cannot use reactions until the start of your next turn"
+        "note": ""
       },
       {
         "kind": "heal",

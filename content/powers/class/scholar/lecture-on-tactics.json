@@ -48,17 +48,17 @@
         "note": "up to three allies; the extra action only to Strike your subject or move toward it"
       },
       {
-        "kind": "reminder",
+        "kind": "noReactions",
         "who": "self",
         "tiers": {
           "triumph": true,
           "success": true,
-          "failure": false,
-          "ruin": false
+          "failure": true,
+          "ruin": true
         },
         "condition": "",
         "duration": {
-          "kind": "",
+          "kind": "startOfTurn",
           "rounds": "1"
         },
         "amount": "",
@@ -67,7 +67,7 @@
         "damageType": "",
         "soaked": false,
         "nextOnly": false,
-        "note": "you cannot use reactions until your next turn"
+        "note": ""
       }
     ],
     "automation": "partial"
