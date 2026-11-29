@@ -124,7 +124,7 @@ have tooltips.
 
 ### Too many words
 
-**S11. Power card prints every outcome and the full description.** *Open · M*
+**S11. Power card prints every outcome and the full description.** *Declined 29 Nov: the designer prefers power cards to show all results*
 - **Where:** `dice/power.mjs` `rollPowerTest`, `powerOutcomeLines`.
 - **What happens:** Deal the table, with a Failure, printed the outcomes for
   Triumph, Success, Failure and Ruin, plus the whole description. About 150 words.
