@@ -150,7 +150,7 @@ have tooltips.
 - Travel card: "Omen (ongoing)" printed twice.
 - **Proposal:** cut each to one line. Explanations move to tooltips.
 
-**S14. Tooltips and hints.** *Open · M*
+**S14. Tooltips and hints.** *Drafted 29 Nov: 83 shorter versions in TOOLTIPS_REVIEW.md (3,607 → 2,495 words), waiting for the designer's approval · M*
 - **What happens:** 595 tooltip and hint strings with 11,768 words between them.
   83 are over 30 words and 13 are over 50. The longest are settings hints (up to
   94 words: Raised ground, Uses frequency, Lasting areas). Some tooltips cite

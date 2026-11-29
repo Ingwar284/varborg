@@ -34,6 +34,8 @@ language. Work in small steps and tell me how to test each one in Foundry.
   (GAPS 355, approved and built 28 November 2026).
 - STREAMLINE_REVIEW.md: chat-card noise, wordiness, buttons and flow
   (29 November 2026); findings S1–S21, built only once approved.
+- TOOLTIPS_REVIEW.md: shorter drafts of 83 tooltips and hints (S14),
+  T1–T83; applied to lang/en.json only once the designer approves.
 - REVIEW.md, DAMAGE_TYPES_REVIEW.md: one-off reviews (14 and 15 November
   2026); check their status before acting on them.
 - styles/DESIGN.md: the visual spec (light and dark mood, tokens, which
