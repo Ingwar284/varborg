@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { STARTING_WEAPONS, missingStartingWeapons, startingWeaponUuid } from "../module/rules/starting-weapons.mjs";
+import { STARTING_WEAPONS, missingStartingWeapons, startingWeaponUuid, isStartingWeapon } from "../module/rules/starting-weapons.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -44,4 +44,12 @@ test("only weapons count: gear named Grave insult does not", () => {
 test("a character with all three is missing none", () => {
   const items = STARTING_WEAPONS.map(w => ({ type: "weapon", name: w.name, source: startingWeaponUuid(w.id) }));
   assert.deepEqual(missingStartingWeapons(items), []);
+});
+
+test("a starting weapon is known by its source or its name (S22)", () => {
+  assert.equal(isStartingWeapon({ type: "weapon", name: "Unarmed" }), true);
+  assert.equal(isStartingWeapon({ type: "weapon", name: "grave insult" }), true);
+  assert.equal(isStartingWeapon({ type: "weapon", name: "Fists", source: startingWeaponUuid("vbWeap0010000000") }), true);
+  assert.equal(isStartingWeapon({ type: "weapon", name: "Shortsword" }), false);
+  assert.equal(isStartingWeapon({ type: "gear", name: "Unarmed" }), false);
 });

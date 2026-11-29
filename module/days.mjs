@@ -94,16 +94,33 @@ export async function setDayCounter(day) {
  * @param {object} [options]
  * @param {boolean} [options.awake]  The party travelled through the night:
  *   Slept starts unticked for everyone (GAPS 361).
+ * @param {object} [options.answers]  Already asked (askNewDay): no dialog.
  * @returns {Promise<boolean>}  Whether a new day began (false if the dialog was closed).
  */
-export async function newDay({ awake = false } = {}) {
+export async function newDay({ awake = false, answers = null } = {}) {
   // False when a new day is already being set up (REVIEW.md S2, L39), as when the dialog is closed.
-  return (await oneAtATime("newDay", () => newDayNow({ awake }))) ?? false;
+  return (await oneAtATime("newDay", () => newDayNow({ awake, answers }))) ?? false;
 }
 
 /** The body of newDay, run inside the guard. */
-async function newDayNow({ awake = false } = {}) {
+async function newDayNow({ awake = false, answers = null } = {}) {
   if (!game.user.isGM) return false;
+  const who = answers ?? await askNewDay({ awake });
+  if (!who) return false;
+  await startDays(who.characters, who);
+  return true;
+}
+
+/**
+ * The New day dialog alone: who ate and drank, and who slept. Travel asks
+ * it before posting the night's card, then starts the day with the answers
+ * (streamlining review S29).
+ * @param {object} [options]
+ * @param {boolean} [options.awake]  Slept starts unticked (GAPS 361).
+ * @returns {Promise<{characters: Actor[], ate: Set<string>, slept: Set<string>}|null>}  null if closed.
+ */
+export async function askNewDay({ awake = false } = {}) {
+  if (!game.user.isGM) return null;
   const i18n = game.i18n;
   const characters = livingCharacters();
   const day = nextDay(currentDay());
@@ -130,12 +147,11 @@ async function newDayNow({ awake = false } = {}) {
     ok: { label: "VARBORG.Day.Begin", icon: "fa-solid fa-sun" },
     rejectClose: false
   });
-  if (!data) return false;
+  if (!data) return null;
 
   const ate = new Set(characters.filter(actor => data[`ate-${actor.id}`]).map(actor => actor.id));
   const slept = new Set(characters.filter(actor => data[`slept-${actor.id}`]).map(actor => actor.id));
-  await startDays(characters, { ate, slept });
-  return true;
+  return { characters, ate, slept };
 }
 
 /**

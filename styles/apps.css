@@ -2237,6 +2237,13 @@
 }
 
 /* ---- Merchant shop (step 95d, GAPS 345; module/merchant.mjs) ---- */
+/* An item the customer has in hand or is wearing, in the shop's sell list (streamlining review S32). */
+.application.var-borg.merchant-shop .shop-in-use {
+  font-size: 0.85em;
+  font-style: italic;
+  color: var(--vb-text-soft);
+}
+
 /* The window keeps its size; the stock list scrolls inside it. */
 .application.var-borg.merchant-shop .window-content {
   display: flex;

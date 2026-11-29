@@ -47,6 +47,7 @@ export async function addOrigin(actor, data, collect = null) {
   if (old.length) await actor.deleteEmbeddedDocuments("Item", old.map(item => item.id));
 
   const lines = [];
+  const cardRolls = [];
   if (old.length) lines.push(i18n.format("VARBORG.Origin.Replaced", { name: old.map(item => item.name).join(", ") }));
 
   if (data.type === "class") {
@@ -88,11 +89,9 @@ export async function addOrigin(actor, data, collect = null) {
     if (formula) {
       const roll = await new Roll(formula).evaluate();
       await actor.update({ "system.silver": actor.system.silver + roll.total });
+      // On the background card, not a card of its own (streamlining review S27).
       if (collect) collect.rolls?.push(roll);
-      else await roll.toMessage({
-        speaker: ChatMessage.getSpeaker({ actor }),
-        flavor: i18n.format("VARBORG.Origin.WealthFlavour", { name: data.name, wealth: data.system.wealth })
-      });
+      else cardRolls.push(roll);
       lines.push(i18n.format("VARBORG.Origin.Wealth", { silver: roll.total, total: actor.system.silver }));
     } else {
       lines.push(i18n.localize("VARBORG.Origin.NoWealth"));
@@ -105,6 +104,9 @@ export async function addOrigin(actor, data, collect = null) {
   }
   const title = i18n.format(`VARBORG.Origin.Title.${data.type}`, { actor: actor.name, name: data.name });
   const content = await renderTemplate(CARD_TEMPLATE, { title, lines });
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flavor: title, content });
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }), flavor: title, content,
+    rolls: cardRolls, sound: cardRolls.length ? CONFIG.sounds.dice : null
+  });
   return item ?? null;
 }

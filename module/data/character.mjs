@@ -16,7 +16,7 @@ import { currentAbilities, followHp } from "../rules/origins.mjs";
 import { atZeroHp, strikesZero } from "../rules/agony.mjs";
 import { postWoundCard, WOUND_OPTION, AGONY_TYPE_OPTION } from "../agony.mjs";
 import { missingTokenDefaults } from "../rules/tokens.mjs";
-import { rollStartingFortune, postStartingFortune } from "../fortune.mjs";
+import { rollStartingFortune } from "../fortune.mjs";
 import { wakesFromHealing } from "../rules/deaths-door.mjs";
 import { atDeathsDoor, isDead, healedAtDeathsDoor } from "../deaths-door.mjs";
 import { collectEffects, statBonuses, withStat, withAbilityBonuses } from "../rules/item-effects.mjs";
@@ -167,13 +167,13 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
   }
 
   /**
-   * The client that created the character posts its starting Fortune and
-   * gives it the starting weapons it lacks (GAPS 333).
+   * The client that created the character gives it the starting weapons it
+   * lacks (GAPS 333). Its starting Fortune posts no card (streamlining
+   * review S23): the sheet shows it, and a random character's card lists it.
    */
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
     if (userId !== game.user.id) return;
-    if (options[STARTING_FORTUNE_OPTION]) postStartingFortune(this.parent, options[STARTING_FORTUNE_OPTION]);
     giveStartingWeapons(this.parent).catch(error => console.error("VÅR BORG | Could not give the starting weapons", error));
   }
 

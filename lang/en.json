@@ -4059,7 +4059,10 @@
         },
         "failure": "Usual prices.",
         "ruin": "Word has got around: pays a quarter more until the next Downtime."
-      }
+      },
+      "InHand": "in hand",
+      "Worn": "worn",
+      "SellInUse": "{name} has {item} {use}. Sell it?"
     },
     "Merchant": {
       "Toggle": "Merchant",
@@ -4991,7 +4994,7 @@
           "category": "Choose a Bestiary category.",
           "damageType": "Choose a damage type.",
           "text": "Write down your choice.",
-          "spellList": "Choose a spell list. Spells from other lists are cast with Bane."
+          "spellList": "Choose a spell list."
         },
         "None": {
           "weapon": "{name} has no weapon to choose for {item}. Add one, then press Choose in the item's Effects.",

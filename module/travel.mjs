@@ -41,6 +41,7 @@ import {
 } from "./rules/travel.mjs";
 import { phaseAt } from "./rules/calendar.mjs";
 import { nextPhase } from "./calendar.mjs";
+import { askNewDay } from "./days.mjs";
 import { shiftWeather, currentWeather } from "./weather.mjs";
 import { miseryContext, omenForTravel } from "./misery.mjs";
 import { travelFactorFor, travelSpeed } from "./rules/weather-effects.mjs";
@@ -200,8 +201,12 @@ export async function travel() {
   const { hazard } = currentWeather();
 
   // Spend the phase. At dawn the New day dialog opens; closing it cancels.
-  // On the road all night, nobody slept unless the Dark Master ticks them (GAPS 361).
-  if (!(await nextPhase({ awake: phase === "night" }))) {
+  // A night on the road ends at dawn: its questions come first, then the
+  // night's card, then the new day, so the chat reads in order (S29). On the
+  // road all night, nobody slept unless the Dark Master ticks them (GAPS 361).
+  const night = phase === "night";
+  const answers = night ? await askNewDay({ awake: true }) : null;
+  if (night ? !answers : !(await nextPhase())) {
     ui.notifications.info("VARBORG.Travel.Cancelled", { localize: true });
     return false;
   }
@@ -248,6 +253,8 @@ export async function travel() {
 
   await postTravelCard({ method, region, phase, roll, key, hardship, scenery, rolls, hazard, rerolled, omen });
   if (key === "weather") await shiftWeather();
+  // The night is over: the new day begins with the answers given (S29).
+  if (night) await nextPhase({ awake: true, answers });
   return true;
 }
 

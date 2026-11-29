@@ -18,7 +18,7 @@
 import { userTokens, tokensNextTo } from "./chests.mjs";
 import { lootOf } from "./foe-loot.mjs";
 import {
-  buyItem, sellItem, haggle, canHaggle, haggleLine, buyPriceOf, sellPriceOf, sellableItems, stackOf
+  buyItem, sellItem, haggle, canHaggle, haggleLine, buyPriceOf, sellPriceOf, sellableItems, stackOf, inUseLabel
 } from "./trade.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
@@ -161,6 +161,7 @@ export class MerchantShop extends HandlebarsApplicationMixin(ApplicationV2) {
           item,
           quantity: item.system.quantity > 1 ? item.system.quantity : 0,
           price: each === null ? game.i18n.localize("VARBORG.Trade.TrinketPrice") : silverLabel(each),
+          inUse: inUseLabel(item),
           soldOut: stackOf(item) < 1
         };
       }) : [],

@@ -230,10 +230,29 @@ export async function buyItem(merchant, customer, item) {
   await request({ action: "shopBuy", merchantUuid: merchant.uuid, customerUuid: customer.uuid, itemId: item.id, quantity });
 }
 
+/**
+ * "In hand" or "Worn" for an item the customer is using, else "" (streamlining
+ * review S32): the shop marks it, and selling it asks first.
+ */
+export function inUseLabel(item) {
+  if (!item?.system?.equipped) return "";
+  return ["left", "right", "both"].includes(item.system.place) ? "VARBORG.Trade.InHand" : "VARBORG.Trade.Worn";
+}
+
 /** The customer sells to the merchant. Trinkets are offered first: a d10 each. */
 export async function sellItem(merchant, customer, item) {
   const i18n = game.i18n;
   if (!readyToTrade(customer)) return;
+  // Something in hand or worn: ask before it goes (S32).
+  if (inUseLabel(item)) {
+    const sure = await DialogV2.confirm({
+      classes: VB_DIALOG_CLASSES,
+      window: { title: i18n.format("VARBORG.Trade.SellTitle", { item: item.name }) },
+      content: `<p>${esc(i18n.format("VARBORG.Trade.SellInUse", { name: customer.name, item: item.name, use: i18n.localize(inUseLabel(item)).toLowerCase() }))}</p>`,
+      rejectClose: false
+    });
+    if (!sure) return;
+  }
   const trinket = priceFacts(item).kind === "trinket";
   const each = trinket ? null : sellPriceOf(item, 1, customer);
   const quantity = await askQuantity(item, {

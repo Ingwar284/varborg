@@ -23,6 +23,7 @@
  * every Item compendium, like the Creation Helper's lists.
  */
 
+import { isStartingWeapon } from "./rules/starting-weapons.mjs";
 import { ROLL_SUM_FORMULA, scoresFromSums, learnableSpells } from "./rules/creation.mjs";
 import { ABILITIES } from "./rules/abilities.mjs";
 import { belongsTo } from "./rules/feats.mjs";
@@ -53,7 +54,9 @@ const BACKGROUND_TABLE = "Compendium.var-borg.tables.RollTable.vbTableBackgrnd0"
 
 /** Whether anything is on the sheet yet: items, effects, minions or filled-in numbers and text. */
 function hasAnything(actor) {
-  if (actor.items.size || actor.effects.size || ownedMinions(actor).length) return true;
+  // The three starting weapons every character gets do not count (S22).
+  const items = actor.items.filter(item => !isStartingWeapon({ type: item.type, name: item.name, source: item._stats?.compendiumSource ?? "" }));
+  if (items.length || actor.effects.size || ownedMinions(actor).length) return true;
   const blank = actor.system.schema.getInitialValue();
   const now = actor.system.toObject();
   delete now.fortune;
@@ -171,15 +174,19 @@ export async function chosenRandomCharacter(actor) {
     return `<div class="form-group"><label>${esc(i18n.localize(`TYPES.Item.${type}`))}</label>`
       + `<select name="${name}"><option value="">${esc(i18n.localize("VARBORG.Random.AtRandom"))}</option>${options}</select></div>`;
   };
+  // The wipe warning sits in this dialog, not a second one (S24).
+  const warning = hasAnything(actor)
+    ? `<p class="hint warning">${i18n.format("VARBORG.Random.Replace", { name: esc(actor.name) })}</p>`
+    : "";
   const picked = await foundry.applications.api.DialogV2.input({
     classes: VB_DIALOG_CLASSES,
     window: { title: i18n.localize("VARBORG.Random.ChooseTitle") },
-    content: `<p>${esc(i18n.localize("VARBORG.Random.ChooseHint"))}</p>${select("ancestry", "ancestryUuid")}${select("class", "classUuid")}`,
+    content: `<p>${esc(i18n.localize("VARBORG.Random.ChooseHint"))}</p>${select("ancestry", "ancestryUuid")}${select("class", "classUuid")}${warning}`,
     ok: { label: i18n.localize("VARBORG.Random.ChooseRoll") },
     rejectClose: false
   });
   if (!picked) return false;
-  return randomCharacter(actor, { ancestryUuid: picked.ancestryUuid || null, classUuid: picked.classUuid || null });
+  return randomCharacter(actor, { ancestryUuid: picked.ancestryUuid || null, classUuid: picked.classUuid || null, confirmed: true });
 }
 
 /**
@@ -188,9 +195,9 @@ export async function chosenRandomCharacter(actor) {
  * @param {object} [chosen]  The ancestry and class the player chose (uuids); the rest is rolled.
  * @returns {Promise<boolean>} Whether a character was rolled.
  */
-export async function randomCharacter(actor, { ancestryUuid = null, classUuid = null } = {}) {
+export async function randomCharacter(actor, { ancestryUuid = null, classUuid = null, confirmed = false } = {}) {
   if (actor?.type !== "character" || !actor.isOwner) return false;
-  if (!(await confirmReplace(actor))) return false;
+  if (!confirmed && !(await confirmReplace(actor))) return false;
   const i18n = game.i18n;
   const sources = await gatherSources();
   const rolls = [];

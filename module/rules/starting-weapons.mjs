@@ -20,6 +20,19 @@ export function startingWeaponUuid(id) {
 }
 
 /**
+ * Is this item one of the starting weapons? By its compendium source, or a
+ * weapon with its name, whatever the case. A sheet with only these is
+ * blank (streamlining review S22).
+ * @param {{type: string, name: string, source?: string}} item
+ * @returns {boolean}
+ */
+export function isStartingWeapon(item) {
+  if (item?.type !== "weapon") return false;
+  const name = String(item.name ?? "").trim().toLowerCase();
+  return STARTING_WEAPONS.some(weapon => item.source === startingWeaponUuid(weapon.id) || weapon.name.toLowerCase() === name);
+}
+
+/**
  * The starting weapons a character does not have yet. A weapon counts as
  * had when one of the character's weapons came from it (its compendium
  * source) or has its name, whatever the case.

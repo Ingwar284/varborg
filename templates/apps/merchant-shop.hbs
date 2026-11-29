@@ -51,7 +51,7 @@
         {{#each wares}}
         <li class="item-row" data-item-id="{{item.id}}">
           <img class="shop-icon" src="{{item.img}}" alt="">
-          <span class="item-name">{{item.name}}{{#if quantity}} <span class="shop-quantity">×{{quantity}}</span>{{/if}}</span>
+          <span class="item-name">{{item.name}}{{#if quantity}} <span class="shop-quantity">×{{quantity}}</span>{{/if}}{{#if inUse}} <span class="shop-in-use">{{localize inUse}}</span>{{/if}}</span>
           <span class="shop-price">{{price}}</span>
           <button type="button" class="shop-trade" data-action="sell" {{#if soldOut}}disabled{{/if}}>{{localize "VARBORG.Trade.Sell"}}</button>
         </li>

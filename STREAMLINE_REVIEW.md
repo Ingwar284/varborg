@@ -243,7 +243,7 @@ each phase; the shop is short and shows every price.
 
 ### Character creation
 
-**S22. "Wipe everything?" on a blank sheet.** *Open · S*
+**S22. "Wipe everything?" on a blank sheet.** *Built 29 Nov: the three starting weapons no longer count as something to wipe · S*
 - **Where:** `random-character.mjs`, the Random character and Choose
   ancestry and class header buttons.
 - **What happens:** a brand-new character still asks "Roll a fully new
@@ -252,7 +252,7 @@ each phase; the shop is short and shows every price.
 - **Proposal:** skip the question when the sheet is untouched (abilities 0,
   only the three default attacks).
 
-**S23. A stale Fortune card for every new character.** *Open · S*
+**S23. A stale Fortune card for every new character.** *Built 29 Nov: still rolled, no card · S*
 - **Where:** `fortune.mjs` `postStartingFortune` (GAPS 110).
 - **What happens:** making a character posts "X starts with 1 Fortune (d3)".
   A random character then rolls Fortune again and says so on its own card,
@@ -260,13 +260,13 @@ each phase; the shop is short and shows every price.
 - **Proposal:** keep the roll, drop the card; the sheet shows the Fortune,
   and the random character's card already lists it.
 
-**S24. Two dialogs for "Choose ancestry and class".** *Open · S*
+**S24. Two dialogs for "Choose ancestry and class".** *Built 29 Nov: the wipe warning is in the one dialog · S*
 - **What happens:** pick ancestry and class, press Roll the rest, then a
   second dialog warns that the sheet is wiped.
 - **Proposal:** put the warning in the first dialog (when the sheet is not
   blank, S22), so it is one dialog.
 
-**S25. A sentence twice in the Autodidactism choice.** *Open · S*
+**S25. A sentence twice in the Autodidactism choice.** *Built 29 Nov · S*
 - **What happens:** "Spells from other lists are cast with Bane." appears
   twice: once from lang/en.json (Choices.spellList), once from the Hedge
   Mage feature's own note.
@@ -279,7 +279,7 @@ each phase; the shop is short and shows every price.
 - **Proposal:** build the character with the sheet's redraws held back, and
   redraw once at the end.
 
-**S27. The Creation Helper posts six cards, one of them bare.** *Open · S*
+**S27. The Creation Helper posts six cards, one of them bare.** *Built 29 Nov: the wealth roll is on the background card (five cards) · S*
 - **What happens:** abilities, ancestry, a wealth roll that reads only "70"
   (its title is in the roll's flavour), background (which says "Wealth: …"
   again), class, and class power and spell.
@@ -295,7 +295,7 @@ each phase; the shop is short and shows every price.
 - **Proposal:** a button on the card that opens the encounter builder set to
   that difficulty (Dark Master only).
 
-**S29. The dawn card comes before the night's travel card.** *Open · S*
+**S29. The dawn card comes before the night's travel card.** *Built 29 Nov: the New day questions come first, then the night's card, then the dawn card · S*
 - **What happens:** travelling the Night phase ends at dawn: the New day
   dialog and the dawn card come first, then "The Night phase is spent on the
   road", so the chat reads backwards.
@@ -316,7 +316,7 @@ each phase; the shop is short and shows every price.
 - **Proposal:** one receipt card per visit that grows with each trade
   (bought, sold, silver now), updated while the shop stays open.
 
-**S32. The sell list hides what is held or worn.** *Open · S*
+**S32. The sell list hides what is held or worn.** *Built 29 Nov: marked "in hand" or "worn", and selling one asks first · S*
 - **What happens:** Scabble's two Heavy shields show as two identical rows;
   one is in his left hand. Selling the wrong one is one click, with no
   question.

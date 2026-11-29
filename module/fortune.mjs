@@ -596,10 +596,3 @@ export async function rollStartingFortune(data) {
   return roll.total;
 }
 
-/** The chat line for a new character's Fortune. */
-export async function postStartingFortune(actor, fortune) {
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="var-borg-card"><p>${game.i18n.format("VARBORG.Fortune.Starting", { name: actor.name, fortune })}</p></div>`
-  });
-}
