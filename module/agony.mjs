@@ -26,12 +26,11 @@ import {
   WOUND_ABILITY, WOUND_DR, AGONY_DICE, AGONY_TYPES, AGONY_RESULTS,
   rollsOnAgony, agonyResult
 } from "./rules/agony.mjs";
-import { rollAbilityTest } from "./dice/ability-test.mjs";
+import { rollAbilityTest, registerTestFollowUp } from "./dice/ability-test.mjs";
 import { addPersistentDamage } from "./persistent.mjs";
 import { enterDeathsDoor, killCharacter } from "./deaths-door.mjs";
 import { runItemHooks, agonyDeathsDoorInstead } from "./effects.mjs";
 import { VB_DIALOG_CLASSES } from "./dialog.mjs";
-import { postSmallCard } from "./chat-card.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
@@ -58,6 +57,7 @@ export function agonyName(id) {
 /** Watch for wound and Table of Agony buttons on chat cards. */
 export function registerAgony() {
   Hooks.on("renderChatMessageHTML", addAgonyCardListeners);
+  registerTestFollowUp("wound", woundFollowUp);
 }
 
 /**
@@ -165,24 +165,31 @@ export async function postDoomedWoundCard(actor, doom) {
  * @returns {Promise<boolean|null>}  Whether it rolls on the table, or null if the dialog was closed.
  */
 async function woundTest(actor, agonyType) {
-  const i18n = game.i18n;
   const result = await rollAbilityTest(actor, WOUND_ABILITY, {
     dr: WOUND_DR,
-    purpose: i18n.localize("VARBORG.Agony.Purpose")
+    purpose: game.i18n.localize("VARBORG.Agony.Purpose"),
+    followUp: { kind: "wound", agonyType: agonyType ?? "" }
   });
   if (!result) return null;
-  const rolls = rollsOnAgony(result.tier);
+  return rollsOnAgony(result.tier);
+}
+
+/**
+ * The wound test's follow-up (GAPS 359): shrugged off, or the body cracks
+ * with the Table of Agony button. Nothing is done until the Dark Master
+ * rolls on the table, so Fortune can change it until then.
+ */
+async function woundFollowUp(actor, { agonyType }, { to }) {
+  const i18n = game.i18n;
+  const rolls = rollsOnAgony(to);
   const text = i18n.format(rolls ? "VARBORG.Agony.Cracks" : "VARBORG.Agony.ShrugsOff", { name: actor.name });
   // The hint sits in the button's row, so both go once the table is rolled (S16).
   const button = rolls
-    ? `<div class="card-buttons"><button type="button" data-action="rollAgony" data-actor-uuid="${actor.uuid}" data-agony-type="${agonyType}">`
+    ? `<div class="card-buttons"><button type="button" data-action="rollAgony" data-actor-uuid="${actor.uuid}" data-agony-type="${foundry.utils.escapeHTML(agonyType)}">`
       + `<i class="fa-solid fa-bone"></i> ${i18n.localize("VARBORG.Agony.RollButton")}</button>`
       + `<p class="modifier">${i18n.localize("VARBORG.Agony.GmRolls")}</p></div>`
     : "";
-  const part = `<div class="agony-part"><p class="sum">${foundry.utils.escapeHTML(text)}</p>${button}</div>`;
-  if (result.message?.isOwner) await addToCard(result.message, part);
-  else await postSmallCard(actor, text, { extraHtml: button });
-  return rolls;
+  return `<div class="agony-part"><p class="sum">${foundry.utils.escapeHTML(text)}</p>${button}</div>`;
 }
 
 /** Add HTML at the end of a card, inside its .var-borg-card box. */

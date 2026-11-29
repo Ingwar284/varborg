@@ -674,7 +674,7 @@ function addTestListeners(message, html) {
         return;
       }
       const { rollAbilityTest } = await import("./dice/ability-test.mjs");
-      await rollAbilityTest(actor, button.dataset.ability, { dr: Number(button.dataset.dr), purpose: button.dataset.item });
+      await rollAbilityTest(actor, button.dataset.ability, { dr: Number(button.dataset.dr), purpose: button.dataset.item, fortune: true });
     });
   }
 }

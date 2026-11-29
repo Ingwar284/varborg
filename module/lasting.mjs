@@ -23,8 +23,8 @@
 import { lastingReaches, oncePerTurn, triggersFor, LASTING_PERSISTENT_TYPES } from "./rules/lasting.mjs";
 import { addTimedCondition } from "./timers.mjs";
 import { inflictDamage } from "./dice/morale.mjs";
-import { addPersistentDamage } from "./persistent.mjs";
-import { rollAbilityTest } from "./dice/ability-test.mjs";
+import { addPersistentDamage, persistentEffects } from "./persistent.mjs";
+import { rollAbilityTest, registerTestFollowUp } from "./dice/ability-test.mjs";
 import { isClaimed, claimOnce } from "./card-once.mjs";
 import { fightsAsFoe } from "./rules/foe.mjs";
 
@@ -55,6 +55,7 @@ function turnKey() {
 
 /** Register the behaviour type and the hooks that end timed areas. Called once at init. */
 export function registerLasting() {
+  registerTestFollowUp("lastingDefend", lastingDefendFollowUp);
   const { fields } = foundry.data;
   class LastingAreaBehavior extends foundry.data.regionBehaviors.RegionBehaviorType {
     static LOCALIZATION_PREFIXES = ["VARBORG.Area.Lasting.Behavior"];
@@ -111,24 +112,42 @@ function addPersistentDefendListeners(message, html) {
       return;
     }
     const { formula, type, name } = button.dataset;
-    const i18n = game.i18n;
     const result = await rollAbilityTest(target, "agility", {
       dr: PERSISTENT_DEFEND_DR, kind: "defence",
-      purpose: i18n.format("VARBORG.Area.Lasting.DefendPurpose", { area: name })
+      purpose: game.i18n.format("VARBORG.Area.Lasting.DefendPurpose", { area: name }),
+      followUp: { kind: "lastingDefend", formula, type, area: name, before: null }
     });
     // The dialog closed: the button can be pressed again.
     if (!result) {
       await claim.release();
       button.disabled = false;
-      return;
-    }
-    const typeLabel = i18n.localize(`VARBORG.DamageType.${type}`).toLowerCase();
-    if (["failure", "ruin"].includes(result.tier) && await addPersistentDamage(target, type, formula)) {
-      await postLine(target, i18n.format("VARBORG.Area.Lasting.Persistent", { name: target.name, area: name, formula, type: typeLabel }));
-    } else {
-      await postLine(target, i18n.format("VARBORG.Area.Lasting.PersistentAvoided", { name: target.name, area: name, type: typeLabel }));
     }
   });
+}
+
+/**
+ * The follow-up of the Agility test against a lasting area's persistent
+ * damage (GAPS 359): a Failure or Ruin adds it. If Fortune turns that into
+ * a Success, the creature's persistent damage goes back to what it was
+ * (adding one can remove a weaker one, so all of them are kept).
+ */
+async function lastingDefendFollowUp(actor, followUp, { to }) {
+  const i18n = game.i18n;
+  const hit = ["failure", "ruin"].includes(to);
+  if (hit && !followUp.before) {
+    const before = persistentEffects(actor).map(({ effect }) => effect.toObject());
+    if (await addPersistentDamage(actor, followUp.type, followUp.formula)) followUp.before = before;
+  } else if (!hit && followUp.before) {
+    const now = persistentEffects(actor).map(({ effect }) => effect.id);
+    if (now.length) await actor.deleteEmbeddedDocuments("ActiveEffect", now);
+    if (followUp.before.length) await actor.createEmbeddedDocuments("ActiveEffect", followUp.before, { keepId: true });
+    followUp.before = null;
+  }
+  const typeLabel = i18n.localize(`VARBORG.DamageType.${followUp.type}`).toLowerCase();
+  const line = i18n.format(followUp.before ? "VARBORG.Area.Lasting.Persistent" : "VARBORG.Area.Lasting.PersistentAvoided", {
+    name: actor.name, area: followUp.area, formula: followUp.formula, type: typeLabel
+  });
+  return `<p class="sum">${foundry.utils.escapeHTML(line)}</p>`;
 }
 
 /* -------------------------------------------- */

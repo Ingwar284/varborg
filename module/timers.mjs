@@ -183,10 +183,36 @@ export function addEscapeListeners(message, html) {
     if (!actor?.isOwner) return;
     button.disabled = true;
     const { rollAbilityTest } = await import("./dice/ability-test.mjs");
-    const result = await rollAbilityTest(actor, "strength", { dr: Number(button.dataset.dr), purpose: game.i18n.localize("VARBORG.Timer.EscapePurpose") });
-    if (result && ["success", "triumph"].includes(result.tier)) await actor.effects.get(button.dataset.effectId)?.delete();
-    else if (!result) button.disabled = false;
+    const effect = actor.effects.get(button.dataset.effectId);
+    const condition = [...(effect?.statuses ?? [])].map(id => game.i18n.localize(`VARBORG.Condition.${id}`)).join(", ");
+    const result = await rollAbilityTest(actor, "strength", {
+      dr: Number(button.dataset.dr),
+      purpose: game.i18n.localize("VARBORG.Timer.EscapePurpose"),
+      followUp: { kind: "escape", effectId: button.dataset.effectId, condition, saved: null }
+    });
+    if (!result) button.disabled = false;
   });
+}
+
+/**
+ * The follow-up of the Strength test to break free (GAPS 234, 359): a
+ * Success ends the condition; if Fortune turns it into a Failure the
+ * condition comes back as it was. Registered in var-borg.mjs.
+ */
+export async function escapeFollowUp(actor, followUp, { to }) {
+  const free = ["success", "triumph"].includes(to);
+  if (free && !followUp.saved) {
+    const effect = actor.effects.get(followUp.effectId);
+    if (effect) {
+      followUp.saved = effect.toObject();
+      await effect.delete();
+    }
+  } else if (!free && followUp.saved) {
+    await actor.createEmbeddedDocuments("ActiveEffect", [followUp.saved], { keepId: true });
+    followUp.saved = null;
+  }
+  const line = game.i18n.format(free ? "VARBORG.Timer.Escaped" : "VARBORG.Timer.StillHeld", { name: actor.name, condition: followUp.condition });
+  return `<p class="sum">${foundry.utils.escapeHTML(line)}</p>`;
 }
 
 /** End of the creature's turn: rounds count down (GAPS 129); escape rolls at the end (GAPS 234). */

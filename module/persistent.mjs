@@ -24,7 +24,7 @@ import {
 } from "./rules/persistent.mjs";
 import { hpAfterDamage } from "./rules/health.mjs";
 import { killedByDamage } from "./deaths-door.mjs";
-import { rollAbilityTest } from "./dice/ability-test.mjs";
+import { rollAbilityTest, registerTestFollowUp } from "./dice/ability-test.mjs";
 import { markDefeated } from "./dice/morale.mjs";
 import { agonyTypeForPersistent } from "./rules/agony.mjs";
 import { AGONY_TYPE_OPTION } from "./agony.mjs";
@@ -73,6 +73,7 @@ export function registerPersistentDamage() {
   CONFIG.statusEffects.push({ id: PERSISTENT_STATUS, name: "VARBORG.Condition.persistentDamage", img: PERSISTENT_ICONS.fire, type: "persistent" });
   Hooks.on("createActiveEffect", onPersistentAdded);
   Hooks.on("renderChatMessageHTML", addPersistentCardListeners);
+  registerTestFollowUp("persistentEnd", persistentEndFollowUp);
 }
 
 /** "Persistent fire damage (d4)". */
@@ -243,14 +244,32 @@ async function testToEnd(effect) {
   const actor = effect.parent;
   const result = await rollAbilityTest(actor, "toughness", {
     dr: PERSISTENT_DR,
-    purpose: game.i18n.format("VARBORG.Persistent.Purpose", { name: effect.name })
+    purpose: game.i18n.format("VARBORG.Persistent.Purpose", { name: effect.name }),
+    followUp: { kind: "persistentEnd", effectId: effect.id, name: effect.name, saved: null }
   });
   if (!result) return null;
-  const ends = testEndsPersistent(result.tier);
-  const name = effect.name;
-  if (ends) await effect.delete();
-  await postSmallCard(actor, game.i18n.format(ends ? "VARBORG.Persistent.Ends" : "VARBORG.Persistent.GoesOn", { name }));
-  return ends;
+  return testEndsPersistent(result.tier);
+}
+
+/**
+ * The follow-up of the test to end persistent damage (GAPS 359): a Success
+ * ends it; if Fortune turns that into a Failure it comes back as it was.
+ * The line goes on the test card.
+ */
+async function persistentEndFollowUp(actor, followUp, { to }) {
+  const ends = testEndsPersistent(to);
+  if (ends && !followUp.saved) {
+    const effect = actor.effects.get(followUp.effectId);
+    if (effect) {
+      followUp.saved = effect.toObject();
+      await effect.delete();
+    }
+  } else if (!ends && followUp.saved) {
+    await actor.createEmbeddedDocuments("ActiveEffect", [followUp.saved], { keepId: true });
+    followUp.saved = null;
+  }
+  const line = game.i18n.format(ends ? "VARBORG.Persistent.Ends" : "VARBORG.Persistent.GoesOn", { name: followUp.name });
+  return `<p class="sum">${foundry.utils.escapeHTML(line)}</p>`;
 }
 
 /**

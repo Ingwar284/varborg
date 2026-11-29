@@ -8,10 +8,14 @@
  * other conditions is shown as a reminder (GAPS 75). The Panic results
  * Adrenaline Rush and Rattled give Boon or Bane and are then used up
  * (GAPS 80). Injuries from the Table of Agony count too (GAPS 88).
- * Fortune (rule 3.9): the dialog can buy a Boon or Bane, and a test from
- * the sheet gets Fortune buttons on its card (module/fortune.mjs). Tests
- * that other features start (Panic, wounds...) do not, because what they
- * did with the result cannot be taken back yet (GAPS 107).
+ * Fortune (rule 3.9): the dialog can buy a Boon or Bane, and the card gets
+ * Fortune buttons (module/fortune.mjs). A test another feature starts (a
+ * wound, Panic, persistent damage...) passes a follow-up: what the result
+ * leads to, worked out by a handler that feature registers. The handler runs
+ * when the test is rolled and again whenever Fortune changes the result; it
+ * undoes what no longer applies and does what now applies, or offers a
+ * button for what cannot be undone, and returns the lines for the card
+ * (GAPS 359).
  * All the maths lives in the rules files; this file only asks, rolls and shows.
  */
 
@@ -48,9 +52,12 @@ const CARD_TEMPLATE = "systems/var-borg/templates/chat/test-card.hbs";
  * @param {boolean} [options.boon]    Start with the Boon box ticked (such as a driving Triumph's Boon).
  * @param {boolean} [options.bane]    Start with the Bane box ticked (such as an Encumbered vehicle's driving test).
  * @param {string} [options.kind]     The feature's own kind of roll for item effects, such as "panic" or "driving" (PLAN step 49c).
- * @returns {Promise<object|null>}    The rules result (with its tier), or null if closed.
+ * @param {object} [options.followUp] What the result leads to: {kind, ...} with kind a registered
+ *   follow-up (registerTestFollowUp). Plain data only: it is kept on the card. Turns Fortune on.
+ * @returns {Promise<object|null>}    The rules result (with its tier and the card), or null if closed.
  */
-export async function rollAbilityTest(actor, ability, { dr: startDr = DR_DEFAULT, purpose = null, fortune = false, boon = false, bane = false, kind = null } = {}) {
+export async function rollAbilityTest(actor, ability, { dr: startDr = DR_DEFAULT, purpose = null, fortune = false, boon = false, bane = false, kind = null, followUp = null } = {}) {
+  if (followUp) fortune = true;
   const abilityLabel = game.i18n.localize(`VARBORG.Ability.${ability}`);
   const automatic = actorTestModifiers(actor, ability);
   const { conditions, fatigue } = conditionsOf(actor);
@@ -87,6 +94,7 @@ export async function rollAbilityTest(actor, ability, { dr: startDr = DR_DEFAULT
     mode, abilityScore, aid, dr,
     // The ability, for feats that work on one (Savage Strength, step 50b2).
     ability,
+    followUp,
     context: {
       title,
       purpose,
@@ -104,6 +112,7 @@ export async function rollAbilityTest(actor, ability, { dr: startDr = DR_DEFAULT
 
   const roll = await new Roll(inputs.formula, inputs.rollData).evaluate();
   const data = newFortuneData(CARD.TEST, actor, inputs, { dice: diceOf(roll) });
+  await workOutFollowUp(actor, data);
   const { content, result } = await renderTestCard(data, fortune);
 
   const message = await roll.toMessage({
@@ -159,15 +168,64 @@ export async function rollQuietTest(actor, ability, { dr: baseDr = DR_DEFAULT, k
  * nothing else. Registered with module/fortune.mjs.
  * @returns {Promise<{content: string, rolls: Roll[]}>}
  */
-export async function settleTestCard(actor, data) {
+export async function settleTestCard(actor, data, message = null) {
   const rolls = [];
   if (!data.state.dice) {
     const roll = await new Roll(data.inputs.formula, data.inputs.rollData).evaluate();
     rolls.push(roll);
     data.state.dice = diceOf(roll);
   }
+  await workOutFollowUp(actor, data, message);
   const { content } = await renderTestCard(data, true);
   return { content, rolls };
+}
+
+/* -------------------------------------------- */
+/*  Follow-ups (GAPS 359)                        */
+/* -------------------------------------------- */
+
+/** kind → async (actor, followUp, {from, to, message}) => trusted HTML for the card. */
+const FOLLOW_UPS = {};
+
+/**
+ * Register what a feature's test leads to. Called from the feature's
+ * register function at init.
+ *
+ * The handler gets the test's tier before (`from`, null when first rolled)
+ * and now (`to`). It undoes what `from` did that `to` does not, does what
+ * `to` does, and returns the HTML for the card (escape any text it puts in).
+ * What cannot be undone it offers as a button instead; pressing it should
+ * set the card's "followUpDone" flag, which ends Fortune on the card.
+ * It may keep what it needs to undo in `followUp` (plain data): the card
+ * saves it. It runs on the client that rolls, or that works the card out
+ * again after a Fortune spend (the Dark Master's when the spender may not
+ * change the card).
+ * @param {string} kind
+ * @param {Function} handler
+ */
+export function registerTestFollowUp(kind, handler) {
+  FOLLOW_UPS[kind] = handler;
+}
+
+/** Run the card's follow-up when its tier is new. */
+async function workOutFollowUp(actor, data, message = null) {
+  const handler = FOLLOW_UPS[data.inputs.followUp?.kind];
+  if (!handler) return;
+  const { tier } = finalResult(data);
+  if (tier === data.state.followTier) return;
+  data.state.followHtml = await handler(actor, data.inputs.followUp, { from: data.state.followTier ?? null, to: tier, message });
+  data.state.followTier = tier;
+}
+
+/** The rules result with Fortune's softening and Human Ingenuity applied. */
+function finalResult({ inputs, state }) {
+  const rules = resolveTest({
+    dice: state.dice.map(die => die.value), mode: inputs.mode, ability: inputs.abilityScore, dr: inputs.dr, aid: inputs.aid,
+    flipped: Boolean(state.flipped)
+  });
+  // Human Ingenuity turns a failed test into a Success (GAPS 198).
+  const softened = fortuneTier(rules.tier, state.softened);
+  return { ...rules, tier: state.succeeded && ["failure", "ruin"].includes(softened) ? "success" : softened, rules };
 }
 
 /**
@@ -176,13 +234,7 @@ export async function settleTestCard(actor, data) {
  */
 async function renderTestCard(data, withFortune) {
   const { inputs, state } = data;
-  const rules = resolveTest({
-    dice: state.dice.map(die => die.value), mode: inputs.mode, ability: inputs.abilityScore, dr: inputs.dr, aid: inputs.aid,
-    flipped: Boolean(state.flipped)
-  });
-  // Human Ingenuity turns a failed test into a Success (GAPS 198).
-  const softened = fortuneTier(rules.tier, state.softened);
-  const result = { ...rules, tier: state.succeeded && ["failure", "ruin"].includes(softened) ? "success" : softened };
+  const { rules, ...result } = finalResult(data);
   state.tier = result.tier;
   const content = await renderTemplate(CARD_TEMPLATE, {
     ...inputs.context,
@@ -193,6 +245,7 @@ async function renderTestCard(data, withFortune) {
     tier: result.tier,
     tierLabel: game.i18n.localize(`VARBORG.Tier.${result.tier}`),
     naturalNote: naturalNote(rules),
+    followUp: state.followHtml ?? "",
     fortune: withFortune ? await fortuneSection(data, { tier: result.tier, natural: rules.natural }) : null
   });
   return { content, result };

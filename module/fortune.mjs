@@ -87,7 +87,8 @@ const BUTTONS_TEMPLATE = "systems/var-borg/templates/chat/fortune-buttons.hbs";
 const FIELDS_TEMPLATE = "systems/var-borg/templates/dice/fortune-fields.hbs";
 
 /** The message flags that settle a card: its damage was taken or inflicted (GAPS 108). */
-const SETTLED_FLAGS = ["damageTaken", "damageInflicted"];
+// A test's follow-up that cannot be undone was done (GAPS 359): the Table of Agony, a "followUpDone" button.
+const SETTLED_FLAGS = ["damageTaken", "damageInflicted", "agonyRolled", "followUpDone"];
 
 /** Icons for the buttons. */
 const ICONS = {

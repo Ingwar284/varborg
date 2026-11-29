@@ -2380,7 +2380,9 @@
       "EscapeButton": "Strength test (DR{dr}) to break free",
       "EscapeFree": "{name} rolls {roll} (DR{dr}) and breaks free: no longer {condition}.",
       "EscapeHeld": "{name} rolls {roll} (DR{dr}) and stays {condition}.",
-      "EscapePurpose": "Breaking free"
+      "EscapePurpose": "Breaking free",
+      "Escaped": "{name} breaks free: no longer {condition}.",
+      "StillHeld": "{name} stays {condition}."
     },
     "Shadowblight": {
       "Button": "Roll on the Shadowblight table",
