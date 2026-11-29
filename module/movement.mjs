@@ -205,7 +205,9 @@ function moveCharge(actor, movement, moveLeft) {
 
 /**
  * After a move went through (on every client; only the mover pays): spend
- * the Move actions, keep the feet left over, and say so in chat.
+ * the Move actions, keep the feet left over, and tell the mover in a
+ * notification, not in chat (streamlining review S10): the tracker's pips
+ * show everyone the actions spent.
  */
 async function spendForMove(token, movement, operation, user) {
   if (user?.id !== game.user.id) return;
@@ -216,16 +218,11 @@ async function spendForMove(token, movement, operation, user) {
   if (!combatant) return;
   await combatant.adjustPips("actions", -charge.actions, { moveLeft: charge.left });
   const i18n = game.i18n;
-  const esc = foundry.utils.escapeHTML;
   const parts = [charge.actions > 0 ? "◈".repeat(charge.actions) : i18n.localize("VARBORG.Movement.NoNewAction")];
   if (charge.left > 0) parts.push(i18n.format("VARBORG.Movement.FeetLeft", { feet: charge.left }));
-  const line = i18n.format("VARBORG.Movement.Moved", {
-    name: esc(token.name), feet: Math.round(charge.feet), cost: parts.join(", ")
-  });
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ token }),
-    content: `<div class="var-borg-card"><p>${line}</p></div>`
-  });
+  ui.notifications.info(i18n.format("VARBORG.Movement.Moved", {
+    name: token.name, feet: Math.round(charge.feet), cost: parts.join(", ")
+  }));
 }
 
 /**

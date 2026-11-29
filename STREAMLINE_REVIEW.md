@@ -114,7 +114,7 @@ have tooltips.
 - **Proposal:** the wound card grows instead. The test result is written onto it,
   then the Agony button, then the injury.
 
-**S10. Small cards that could be quieter.** *Open · S each*
+**S10. Small cards that could be quieter.** *Built 29 Nov, in part: a move and a used-up "next roll only" buff are notifications for the player, not chat lines. Kept in chat: raising a shield, taking cover and shuffling a deck (each costs an action the table should see), Glow starting and adrenaline ending (rare) · S*
 - Moving that uses up an action posts a line each time (`movement.mjs:225`).
 - Others: "next roll used" (`outcomes.mjs:660`), adrenaline ends
   (`effects.mjs:798`), Glow starts (`glow.mjs:42`), deck shuffled

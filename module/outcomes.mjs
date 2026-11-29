@@ -657,10 +657,8 @@ export async function useUpNextRoll(actor, kinds) {
     && (item.system.effects ?? []).some(effect => effect.kind === "roll" && kinds.includes(effect.roll)));
   if (!used.length) return;
   await actor.deleteEmbeddedDocuments("Item", used.map(item => item.id));
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="var-borg-card"><p>${foundry.utils.escapeHTML(game.i18n.format("VARBORG.Outcome.NextRollUsed", { name: actor.name, list: used.map(item => item.name).join(", ") }))}</p></div>`
-  });
+  // A notification for the one who rolled, not a chat line (streamlining review S10).
+  ui.notifications.info(game.i18n.format("VARBORG.Outcome.NextRollUsed", { name: actor.name, list: used.map(item => item.name).join(", ") }));
 }
 
 /**
