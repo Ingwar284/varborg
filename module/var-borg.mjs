@@ -52,7 +52,7 @@ import { VarBorgCombat, VarBorgCombatant, addTrackerPips } from "./combat.mjs";
 import { addAttackCardListeners, settleAttackCard } from "./dice/attack.mjs";
 import { addDefenceCardListeners, settleDefenceCard } from "./dice/defence.mjs";
 import { addGloomCardListeners, settleGloomCard } from "./dice/gloom.mjs";
-import { settleTestCard, registerTestFollowUp } from "./dice/ability-test.mjs";
+import { settleTestCard, registerTestFollowUp, registerTestFollowUpButtons } from "./dice/ability-test.mjs";
 import { registerFortune } from "./fortune.mjs";
 import { registerCardTidy } from "./chat-card.mjs";
 import { CARD } from "./rules/fortune.mjs";
@@ -73,6 +73,7 @@ import { registerEffectsRefresh, refreshWorldEffects, RefreshEffectsApp } from "
 import { registerEffectButtons } from "./effects.mjs";
 import { registerOutcomes } from "./outcomes.mjs";
 import { addEscapeListeners, escapeFollowUp } from "./timers.mjs";
+import { registerToss } from "./toss.mjs";
 import { registerPanicButtons } from "./panic.mjs";
 import { registerPanels } from "./panels.mjs";
 import { registerOngoingPanel } from "./ongoing-panel.mjs";
@@ -242,6 +243,9 @@ Hooks.once("init", () => {
   // Escape rolls' Strength test buttons (GAPS 234).
   Hooks.on("renderChatMessageHTML", addEscapeListeners);
   registerTestFollowUp("escape", escapeFollowUp);
+  // Buttons for what a test leads to that cannot be undone (GAPS 359).
+  registerTestFollowUpButtons();
+  registerToss();
   registerPanicButtons();
   // Minions: their owners' sheets follow them (step 42).
   registerMinions();

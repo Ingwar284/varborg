@@ -374,7 +374,8 @@
       "Natural1Down": "Natural 1: {from} drops to {to}.",
       "ArmourDialogNote": "{name}: {armour} DR on Agility tests, added for you.",
       "ArmourDRNote": "DR {dr}, {armour} for armour ({name})",
-      "EncumberedBane": "Encumbered: Bane."
+      "EncumberedBane": "Encumbered: Bane.",
+      "NotYourCard": "Only the player who rolled, or the Dark Master, can do this."
     },
     "Fortune": {
       "Button": "{use} ({cost} Fortune)",
@@ -1662,7 +1663,9 @@
           "text": "You die instantly."
         }
       },
-      "EndsByClock": "It ends by itself when that many hours have passed on the world clock."
+      "EndsByClock": "It ends by itself when that many hours have passed on the world clock.",
+      "Fails": "{name}'s nerve fails.",
+      "TableButton": "Roll on the Panic table ({dice})"
     },
     "Agony": {
       "Title": "Table of Agony",
@@ -2004,7 +2007,9 @@
       "WakeHint": "Wake the character now with the HP the table gave. Use this outside combat when the rounds have passed.",
       "VesselCount": "Dark Vessels since a Long Rest",
       "VesselHint": "A second Dark Vessel before a Long Rest kills. Until resting exists, the Dark Master sets this back to 0 after a Long Rest.",
-      "RemovePart": "Remove this lost body part"
+      "RemovePart": "Remove this lost body part",
+      "ActSleeps": "Fall unconscious",
+      "ActVessel": "Become a Dark Vessel"
     },
     "Class": {
       "BoostedAbility": "Boosted ability",
@@ -4164,7 +4169,8 @@
       "StepInTitle": "Step into a hazard?",
       "StepInAsk": "{name} would step into the {hazard}, which they can see. Step in anyway? It may go off.",
       "StepIn": "Step in",
-      "StayBack": "Stay back"
+      "StayBack": "Stay back",
+      "SetOffButton": "It goes off"
     },
     "Chest": {
       "Contents": "Contents",
@@ -5633,7 +5639,8 @@
       "AtFeet": "{name} drops the {item}: it goes off at their feet ({size} ft).",
       "Caught": "Caught: {names}.",
       "ByHand": "No token on this scene: target the creatures caught by hand.",
-      "Damage": "Damage ({formula}): {damage} {type}."
+      "Damage": "Damage ({formula}): {damage} {type}.",
+      "LandButton": "Where it lands"
     },
     "Arcana": {
       "Heading": "Your reading",

@@ -187,6 +187,9 @@ export async function settleTestCard(actor, data, message = null) {
 /** kind → async (actor, followUp, {from, to, message}) => trusted HTML for the card. */
 const FOLLOW_UPS = {};
 
+/** kind → async (actor, followUp, tier, {message, value}) => HTML to add to the card, or nothing. */
+const FOLLOW_UP_ACTS = {};
+
 /**
  * Register what a feature's test leads to. Called from the feature's
  * register function at init.
@@ -202,9 +205,64 @@ const FOLLOW_UPS = {};
  * change the card).
  * @param {string} kind
  * @param {Function} handler
+ * @param {Function} [act]  What a followUpButton on the card does: it gets the
+ *   final tier and the button's value, and may return HTML to add to the card.
  */
-export function registerTestFollowUp(kind, handler) {
+export function registerTestFollowUp(kind, handler, act = null) {
   FOLLOW_UPS[kind] = handler;
+  if (act) FOLLOW_UP_ACTS[kind] = act;
+}
+
+/**
+ * A button for what a test leads to that cannot be undone (GAPS 359). Its
+ * press runs the follow-up's act and ends Fortune on the card.
+ * @param {string} label  Plain text.
+ * @param {object} [options]
+ * @param {string} [options.icon]
+ * @param {string} [options.value]  Passed to the act, such as "buy" or "sell".
+ * @returns {string}  HTML.
+ */
+export function followUpButton(label, { icon = "fa-solid fa-forward", value = "" } = {}) {
+  const esc = foundry.utils.escapeHTML;
+  return `<button type="button" data-action="testFollowUp" data-value="${esc(value)}"><i class="${icon}"></i> ${esc(label)}</button>`;
+}
+
+/** Watch the follow-up buttons on test cards. Called once at init. */
+export function registerTestFollowUpButtons() {
+  Hooks.on("renderChatMessageHTML", addFollowUpListeners);
+}
+
+function addFollowUpListeners(message, html) {
+  const buttons = [...html.querySelectorAll("button[data-action='testFollowUp']")];
+  if (!buttons.length) return;
+  if (message.getFlag("var-borg", "followUpDone")) {
+    for (const button of buttons) button.disabled = true;
+    return;
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", async () => {
+      const data = message.getFlag("var-borg", "fortune");
+      const act = FOLLOW_UP_ACTS[data?.inputs?.followUp?.kind];
+      const actor = data ? await fromUuid(data.actorUuid) : null;
+      if (!act || !actor) return;
+      if (!actor.isOwner) {
+        ui.notifications.warn(game.i18n.format("VARBORG.Defence.NotYours", { name: actor.name }));
+        return;
+      }
+      // The card's author (who rolled) or the Dark Master records it.
+      if (!message.isOwner) {
+        ui.notifications.warn(game.i18n.localize("VARBORG.Test.NotYourCard"));
+        return;
+      }
+      for (const other of buttons) other.disabled = true;
+      await message.setFlag("var-borg", "followUpDone", true);
+      const added = await act(actor, data.inputs.followUp, data.state.tier, { message, value: button.dataset.value });
+      if (added) {
+        const content = message.content.replace(/<\/div>\s*$/, `${added}</div>`);
+        await message.update({ content: content === message.content ? message.content + added : content });
+      }
+    });
+  }
 }
 
 /** Run the card's follow-up when its tier is new. */

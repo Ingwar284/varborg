@@ -34,7 +34,7 @@ import {
   becomeDarkVessel, bodyPart, killingBlow
 } from "./rules/deaths-door.mjs";
 import { countDown } from "./rules/panic.mjs";
-import { rollAbilityTest } from "./dice/ability-test.mjs";
+import { rollAbilityTest, registerTestFollowUp, followUpButton } from "./dice/ability-test.mjs";
 import { markDefeated } from "./dice/morale.mjs";
 import { rollTwiceFor, escapeDeath } from "./effects.mjs";
 import { turnState } from "./combat.mjs";
@@ -51,6 +51,7 @@ const BODY_PART_ICON = "icons/svg/bones.svg";
 
 /** Watch the Death's Door condition, and the buttons on its cards. */
 export function registerDeathsDoor() {
+  registerTestFollowUp("darkPull", darkPullFollowUp, darkPullAct);
   Hooks.on("createActiveEffect", onDeathsDoorAdded);
   Hooks.on("deleteActiveEffect", onDeathsDoorRemoved);
   Hooks.on("renderChatMessageHTML", addDeathsDoorCardListeners);
@@ -306,13 +307,31 @@ async function darkPullTest(actor) {
   const { dr } = stateOf(actor);
   const result = await rollAbilityTest(actor, DARK_PULL_ABILITY, {
     dr,
-    purpose: i18n.localize("VARBORG.DeathsDoor.TestPurpose")
+    purpose: i18n.localize("VARBORG.DeathsDoor.TestPurpose"),
+    followUp: { kind: "darkPull" }
   });
   if (!result) return false;
+  return true;
+}
+
+/**
+ * The Dark pull's follow-up (GAPS 359): what the result means, carried out
+ * by a button, so Fortune can be spent first.
+ */
+async function darkPullFollowUp(actor, followUp, { to }) {
+  const outcome = darkPullOutcome(to);
+  const label = game.i18n.localize(outcome === "sleeps" ? "VARBORG.DeathsDoor.ActSleeps" : "VARBORG.DeathsDoor.ActVessel");
+  return `<p class="sum">${foundry.utils.escapeHTML(game.i18n.localize(`VARBORG.DeathsDoor.Outcome.${outcome}`))}</p>`
+    + `<div class="card-buttons">${followUpButton(label, { icon: "fa-solid fa-skull" })}</div>`;
+}
+
+/** The Dark pull's button: unconscious, or a Dark Vessel (or death), with its card. */
+async function darkPullAct(actor, followUp, tier) {
+  const i18n = game.i18n;
 
   const lines = [];
   const rolls = [];
-  const outcome = darkPullOutcome(result.tier);
+  const outcome = darkPullOutcome(tier);
   if (outcome === "sleeps") {
     const { line, roll } = await fallUnconscious(actor, DEATHS_DOOR_RESULTS.darkPull.unconscious, DEATHS_DOOR_RESULTS.darkPull.wakeHp);
     rolls.push(roll);
@@ -343,7 +362,6 @@ async function darkPullTest(actor) {
     result: i18n.localize(outcome === "sleeps" ? "VARBORG.DeathsDoor.Outcome.sleeps" : "VARBORG.DeathsDoor.Outcome.darkVessel"),
     lines
   }, rolls);
-  return true;
 }
 
 /**

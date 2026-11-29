@@ -24,7 +24,7 @@ import { asLoot, isLoot } from "./foe-loot.mjs";
 import { movedItemData } from "./vehicles.mjs";
 import { inOrder } from "./busy.mjs";
 import { VB_DIALOG_CLASSES } from "./dialog.mjs";
-import { rollAbilityTest } from "./dice/ability-test.mjs";
+import { rollAbilityTest, registerTestFollowUp, followUpButton } from "./dice/ability-test.mjs";
 
 const SOCKET = "system.var-borg";
 const SYSTEM = "var-borg";
@@ -40,6 +40,7 @@ const esc = foundry.utils.escapeHTML;
 
 /** Listen for trades (on the Dark Master's Foundry) and refusals (on the player's). */
 export function registerTrade() {
+  registerTestFollowUp("haggle", haggleFollowUp, haggleAct);
   Hooks.once("ready", () => game.socket.on(SOCKET, onSocketMessage));
 }
 
@@ -91,30 +92,38 @@ export async function haggle(actor) {
   if (!canHaggle(actor)) return;
   const i18n = game.i18n;
   const feat = hagglerOf(actor);
-  const result = await rollAbilityTest(actor, "presence", { dr: HAGGLE_DR, purpose: feat.name });
-  if (!result) return;
-  const tier = result.tier;
-  let choice = "";
-  if (tier === "success") {
-    choice = await DialogV2.wait({
-      classes: VB_DIALOG_CLASSES,
-      window: { title: feat.name, icon: "fa-solid fa-scale-balanced" },
-      content: `<p>${esc(i18n.localize("VARBORG.Trade.ChooseDeal"))}</p>`,
-      buttons: [
-        { action: "buy", label: "VARBORG.Trade.ChooseBuy", icon: "fa-solid fa-cart-shopping", default: true },
-        { action: "sell", label: "VARBORG.Trade.ChooseSell", icon: "fa-solid fa-coins" }
-      ],
-      rejectClose: false
-    }) ?? "buy";
-  }
-  const update = { [`flags.${SYSTEM}.${HAGGLE_FLAG}`]: { tier, choice } };
-  if (tier === "ruin") update[`flags.${SYSTEM}.${RUIN_FLAG}`] = true;
-  await actor.update(update);
-  await feat.update({ "system.frequencyUsed": true });
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="var-borg-card"><p>${esc(i18n.format("VARBORG.Trade.HaggleCard", { name: actor.name, deal: haggleLine(actor) || i18n.localize("VARBORG.Trade.Deal.failure") }))}</p></div>`
+  const result = await rollAbilityTest(actor, "presence", {
+    dr: HAGGLE_DR, purpose: feat.name,
+    followUp: { kind: "haggle", ruinBefore: Boolean(actor.getFlag(SYSTEM, RUIN_FLAG)) }
   });
+  if (!result) return;
+  await feat.update({ "system.frequencyUsed": true });
+}
+
+/**
+ * The Haggler test's follow-up (GAPS 359): the deal is set from the result,
+ * and set again if Fortune changes it. A Success offers Buying or Selling
+ * as buttons on the card.
+ */
+async function haggleFollowUp(actor, followUp, { to }) {
+  const i18n = game.i18n;
+  await actor.update({
+    [`flags.${SYSTEM}.${HAGGLE_FLAG}`]: { tier: to, choice: "" },
+    [`flags.${SYSTEM}.${RUIN_FLAG}`]: to === "ruin" || followUp.ruinBefore
+  });
+  if (to === "success") {
+    return `<p class="sum">${esc(i18n.localize("VARBORG.Trade.ChooseDeal"))}</p><div class="card-buttons">`
+      + followUpButton(i18n.localize("VARBORG.Trade.ChooseBuy"), { icon: "fa-solid fa-cart-shopping", value: "buy" })
+      + followUpButton(i18n.localize("VARBORG.Trade.ChooseSell"), { icon: "fa-solid fa-coins", value: "sell" })
+      + `</div>`;
+  }
+  return `<p class="sum">${esc(i18n.format("VARBORG.Trade.HaggleCard", { name: actor.name, deal: haggleLine(actor) || i18n.localize("VARBORG.Trade.Deal.failure") }))}</p>`;
+}
+
+/** A Success's choice: buying or selling. */
+async function haggleAct(actor, followUp, tier, { value }) {
+  await actor.update({ [`flags.${SYSTEM}.${HAGGLE_FLAG}`]: { tier, choice: value === "sell" ? "sell" : "buy" } });
+  return `<p class="sum">${esc(game.i18n.format("VARBORG.Trade.HaggleCard", { name: actor.name, deal: haggleLine(actor) }))}</p>`;
 }
 
 /**

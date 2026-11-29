@@ -27,7 +27,7 @@ import {
   PANIC_ABILITY, PANIC_DR, PANIC_RESULTS, PANIC_EFFECTS, DURATION_DICE, COMPOUNDING_DICE,
   panicDice, restoresSanity, panicResult, loseSanity, restoreSanity, countDown
 } from "./rules/panic.mjs";
-import { rollAbilityTest, rollQuietTest } from "./dice/ability-test.mjs";
+import { rollAbilityTest, rollQuietTest, registerTestFollowUp, followUpButton } from "./dice/ability-test.mjs";
 import { turnState } from "./combat.mjs";
 import { AGONY_RESULTS } from "./rules/agony.mjs";
 import { endsAfterHours, hoursLeft, hasEnded } from "./rules/calendar.mjs";
@@ -83,41 +83,61 @@ export function panicEffects(actor) {
  * @param {Actor} actor  A character.
  */
 export async function rollPanicTest(actor) {
-  const i18n = game.i18n;
-  const result = await rollAbilityTest(actor, PANIC_ABILITY, {
+  await rollAbilityTest(actor, PANIC_ABILITY, {
     dr: PANIC_DR,
-    purpose: i18n.localize("VARBORG.Panic.Purpose"),
-    kind: "panic"
+    purpose: game.i18n.localize("VARBORG.Panic.Purpose"),
+    kind: "panic",
+    followUp: { kind: "panic", sanityLostBefore: null, restoredLine: "", hooksRan: false }
   });
-  if (!result) return;
-  // Item effects after a Panic test (step 49f).
-  await runItemHooks(actor, ["failure", "ruin"].includes(result.tier) ? "panicFailure" : "panicSuccess");
+}
 
+/**
+ * The Panic test's follow-up (GAPS 359). A Failure or Ruin offers the
+ * Panic table as a button, so Fortune can be spent first. A Success is calm
+ * at once; a Triumph restores lost Sanity, given back if Fortune changes it.
+ */
+async function panicFollowUp(actor, followUp, { to }) {
+  const i18n = game.i18n;
+  const esc = foundry.utils.escapeHTML;
+  if (followUp.sanityLostBefore !== null && !restoresSanity(to)) {
+    await actor.update({ "system.sanityLost": followUp.sanityLostBefore });
+    followUp.sanityLostBefore = null;
+    followUp.restoredLine = "";
+  }
+  if (["failure", "ruin"].includes(to)) {
+    return `<p class="sum">${esc(i18n.format("VARBORG.Panic.Fails", { name: actor.name }))}</p>`
+      + `<div class="card-buttons">${followUpButton(i18n.format("VARBORG.Panic.TableButton", { dice: panicDice(to) }), { icon: "fa-solid fa-dice" })}</div>`;
+  }
+  if (restoresSanity(to) && followUp.sanityLostBefore === null && actor.system.sanityLost > 0) {
+    // Only the lost Sanity is stored; the score in use follows it.
+    const from = actor.system.abilities.sanity;
+    followUp.sanityLostBefore = actor.system.sanityLost;
+    await actor.update({ "system.sanityLost": restoreSanity(from, followUp.sanityLostBefore).lost });
+    followUp.restoredLine = i18n.format("VARBORG.Panic.Restored", { from, to: actor.system.abilities.sanity });
+  }
+  // Item effects after a passed Panic test (step 49f), once.
+  if (!followUp.hooksRan) {
+    followUp.hooksRan = true;
+    await runItemHooks(actor, "panicSuccess");
+  }
+  return [i18n.format(to === "triumph" ? "VARBORG.Panic.Unfazed" : "VARBORG.Panic.Calm", { name: actor.name }), followUp.restoredLine]
+    .filter(Boolean).map(line => `<p class="sum">${esc(line)}</p>`).join("");
+}
+
+/** The Panic table button: item effects, Dwarven Doughtiness, Steady nerves, then the table. */
+async function panicAct(actor, followUp, tier) {
+  // Item effects after a failed Panic test (step 49f).
+  await runItemHooks(actor, "panicFailure");
   // Dwarven Doughtiness: a Ruin counts as a Failure (step 50b2).
-  const doughty = result.tier === "ruin" ? itemHooks(actor, "panicFailure").find(hook => hook.action === "ruinAsFailure") : null;
+  const doughty = tier === "ruin" ? itemHooks(actor, "panicFailure").find(hook => hook.action === "ruinAsFailure") : null;
   if (doughty) {
     await postSmallCard(actor, game.i18n.format("VARBORG.Panic.RuinAsFailure", { item: doughty.item, name: actor.name }));
   }
-  const dice = panicDice(doughty ? "failure" : result.tier);
+  const dice = panicDice(doughty ? "failure" : tier);
   // Steady nerves, while unspent: the player chooses first (GAPS 197).
   const nerves = dice ? itemHooks(actor, "panicFailure").find(hook => hook.action === "steadyNerves") : null;
-  if (nerves) {
-    await postNervesChoice(actor, nerves, dice);
-    return;
-  }
-  if (dice) {
-    await rollPanicTable(actor, dice);
-    return;
-  }
-  const lines = [i18n.format(result.tier === "triumph" ? "VARBORG.Panic.Unfazed" : "VARBORG.Panic.Calm", { name: actor.name })];
-  const lost = actor.system.sanityLost;
-  if (restoresSanity(result.tier) && lost > 0) {
-    // Only the lost Sanity is stored; the score in use follows it.
-    const from = actor.system.abilities.sanity;
-    await actor.update({ "system.sanityLost": restoreSanity(from, lost).lost });
-    lines.push(i18n.format("VARBORG.Panic.Restored", { from, to: actor.system.abilities.sanity }));
-  }
-  await postSmallCard(actor, lines);
+  if (nerves) await postNervesChoice(actor, nerves, dice);
+  else if (dice) await rollPanicTable(actor, dice);
 }
 
 /**
@@ -281,6 +301,7 @@ function activateGroupPanicButtons(message, html) {
 
 /** Watch the buttons on Steady nerves cards (step 50a3), (the group Panic test is in the Dark Master tools, module/dark-master-tools.mjs). */
 export function registerPanicButtons() {
+  registerTestFollowUp("panic", panicFollowUp, panicAct);
   Hooks.on("renderChatMessageHTML", activateGroupPanicButtons);
   Hooks.on("renderChatMessageHTML", (message, html) => {
     if (!message.getFlag(SYSTEM, "panicChoice")) return;

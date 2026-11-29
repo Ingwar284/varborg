@@ -47,7 +47,7 @@ import { inflictDamage } from "./dice/morale.mjs";
 import { addTimedCondition } from "./timers.mjs";
 import { currentDay } from "./days.mjs";
 import { addPersistentDamage } from "./persistent.mjs";
-import { rollAbilityTest } from "./dice/ability-test.mjs";
+import { rollAbilityTest, registerTestFollowUp, followUpButton } from "./dice/ability-test.mjs";
 import { postSmallCard } from "./chat-card.mjs";
 import { userTokens, tokensNextTo } from "./chests.mjs";
 import { oneAtATime } from "./busy.mjs";
@@ -78,6 +78,7 @@ const lastHit = new Map();
 
 /** Called once at init. */
 export function registerHazards() {
+  registerTestFollowUp("hazardDisable", hazardDisableFollowUp, hazardDisableAct);
   class HazardBehavior extends foundry.data.regionBehaviors.RegionBehaviorType {
     static LOCALIZATION_PREFIXES = ["VARBORG.Hazard.Behavior"];
 
@@ -397,19 +398,44 @@ async function tryDisableNow(hazardToken) {
   }
   const actor = token.actor;
   const { ability, dr, method } = hazard.system.disable;
-  const result = await rollAbilityTest(actor, ability, {
-    dr, purpose: i18n.format("VARBORG.Hazard.DisablePurpose", { name, method: method || "" }).trim(), kind: "disable"
+  await rollAbilityTest(actor, ability, {
+    dr, purpose: i18n.format("VARBORG.Hazard.DisablePurpose", { name, method: method || "" }).trim(), kind: "disable",
+    followUp: { kind: "hazardDisable", hazardUuid: hazardToken.uuid, moverUuid: token.uuid, name, disabled: false }
   });
-  if (!result) return;
-  const outcome = disableOutcome(result.tier);
+}
+
+/**
+ * The disable test's follow-up (GAPS 359): a Success disables the hazard,
+ * switched back on if Fortune changes it; a Ruin sets it off on the one
+ * trying, by a button, so Fortune can be spent first.
+ */
+async function hazardDisableFollowUp(actor, followUp, { to }) {
+  const outcome = disableOutcome(to);
+  if (outcome === "disabled" && !followUp.disabled) {
+    await sendDisable(followUp, "disabled");
+    followUp.disabled = true;
+  } else if (outcome !== "disabled" && followUp.disabled) {
+    await sendDisable(followUp, "enabled");
+    followUp.disabled = false;
+  }
   const line = {
     disabled: "VARBORG.Hazard.DisableDone",
     nothing: "VARBORG.Hazard.DisableFailed",
     setOff: "VARBORG.Hazard.DisableRuin"
   }[outcome];
-  await postSmallCard(actor, [i18n.format(line, { name: actor.name, hazard: name })], { heading: name });
-  if (outcome === "nothing") return;
-  const message = { action: "hazardDisable", outcome, hazardUuid: hazardToken.uuid, moverUuid: token.uuid, userId: game.user.id };
+  const text = game.i18n.format(line, { name: actor.name, hazard: followUp.name });
+  return `<p class="sum">${foundry.utils.escapeHTML(text)}</p>`
+    + (outcome === "setOff" ? `<div class="card-buttons">${followUpButton(game.i18n.localize("VARBORG.Hazard.SetOffButton"), { icon: "fa-solid fa-burst" })}</div>` : "");
+}
+
+/** The Ruin's button: the hazard goes off on the one trying. */
+async function hazardDisableAct(actor, followUp) {
+  await sendDisable(followUp, "setOff");
+}
+
+/** Disable, switch back on or set off the hazard, on the Dark Master's client. */
+async function sendDisable({ hazardUuid, moverUuid }, outcome) {
+  const message = { action: "hazardDisable", outcome, hazardUuid, moverUuid, userId: game.user.id };
   if (game.user.isGM) await disableOrSetOff(message);
   else game.socket.emit(SOCKET, message);
 }
@@ -420,6 +446,8 @@ async function disableOrSetOff({ outcome, hazardUuid, moverUuid }) {
   const mover = await fromUuid(moverUuid);
   if (!isHazard(hazardToken) || !mover?.actor) return;
   if (outcome === "disabled") await hazardToken.actor.update({ "system.disabled": true });
+  // Fortune changed a Success that had disabled it (GAPS 359).
+  else if (outcome === "enabled") await hazardToken.actor.update({ "system.disabled": false });
   else if (outcome === "setOff") await setOff(hazardToken, mover);
 }
 

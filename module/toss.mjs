@@ -20,7 +20,7 @@
 
 import { TOSS_ABILITY, TOSS_DR, TOSS_ACTIONS, isTossed, isPlaced, tossRange, tossLanding, canToss, tossSpent } from "./rules/toss.mjs";
 import { aimArea, aimedPoint, landArea, keepArea } from "./areas.mjs";
-import { rollAbilityTest } from "./dice/ability-test.mjs";
+import { rollAbilityTest, registerTestFollowUp, followUpButton } from "./dice/ability-test.mjs";
 import { turnState } from "./combat.mjs";
 import { postSmallCard } from "./chat-card.mjs";
 import { oneAtATime } from "./busy.mjs";
@@ -53,6 +53,11 @@ export function placesItem(actor, item) {
  * @param {Actor} actor
  * @param {Item} item
  */
+/** The toss test's follow-up. Called once at init. */
+export function registerToss() {
+  registerTestFollowUp("toss", tossFollowUp, tossAct);
+}
+
 export function tossItem(actor, item) {
   return oneAtATime(`toss:${item.uuid}`, () => tossItemNow(actor, item));
 }
@@ -78,8 +83,10 @@ async function tossItemNow(actor, item) {
   const point = aimedPoint(aimed.region);
 
   // 2. The Agility DR12 test.
+  // Where it lands waits for the card's button, so Fortune can be spent first (GAPS 359).
   const result = await rollAbilityTest(actor, TOSS_ABILITY, {
-    dr: TOSS_DR, purpose: i18n.format("VARBORG.Toss.Purpose", { item: item.name }), kind: "toss"
+    dr: TOSS_DR, purpose: i18n.format("VARBORG.Toss.Purpose", { item: item.name }), kind: "toss",
+    followUp: { kind: "toss", itemUuid: item.uuid, area: foundry.utils.deepClone(area), point }
   });
   if (!result) {
     canvas.tokens.setTargets([], { mode: "replace" });
@@ -93,8 +100,20 @@ async function tossItemNow(actor, item) {
     await turn.combatant.adjustPips("actions", -TOSS_ACTIONS);
   }
 
+}
+
+/** The toss test's follow-up (GAPS 359): the button that throws it. */
+async function tossFollowUp() {
+  return `<div class="card-buttons">${followUpButton(game.i18n.localize("VARBORG.Toss.LandButton"), { icon: "fa-solid fa-bomb" })}</div>`;
+}
+
+/** The toss card's button: where it lands, then its damage or lasting area. */
+async function tossAct(actor, { itemUuid, area, point }, tier) {
+  const i18n = game.i18n;
+  const item = await fromUuid(itemUuid);
+  if (!item) return;
   // 4. Where it lands. With no token on the scene, the player targets by hand.
-  const landing = tossLanding(result.tier, item.system.area);
+  const landing = tossLanding(tier, item.system.area);
   if (!landing.lands) {
     canvas.tokens.setTargets([], { mode: "replace" });
     await postSmallCard(actor, [i18n.format("VARBORG.Toss.Missed", { name: actor.name, item: item.name })], { heading: item.name });

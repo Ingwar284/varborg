@@ -23,7 +23,7 @@ import {
 } from "./rules/medicine.mjs";
 import { canRollExpendable, actionSymbols } from "./rules/expendable.mjs";
 import { rollExpendable } from "./dice/expendable.mjs";
-import { rollAbilityTest } from "./dice/ability-test.mjs";
+import { rollAbilityTest, registerTestFollowUp } from "./dice/ability-test.mjs";
 import { persistentEffects } from "./persistent.mjs";
 import { turnState } from "./combat.mjs";
 import { isDead } from "./deaths-door.mjs";
@@ -36,6 +36,7 @@ const SYSTEM = "var-borg";
 
 /** Watch for the Toughness button on medicine box cards. */
 export function registerMedicine() {
+  registerTestFollowUp("medicine", medicineFollowUp);
   Hooks.on("renderChatMessageHTML", addMedicineCardListeners);
 }
 
@@ -185,40 +186,62 @@ async function testAndTreat(patient, use) {
   const useLabel = i18n.localize(`VARBORG.Medicine.Use.${use}`);
   const result = await rollAbilityTest(patient, MEDICINE_ABILITY, {
     dr: MEDICINE_DR,
-    purpose: i18n.format("VARBORG.Medicine.Purpose", { use: useLabel })
+    purpose: i18n.format("VARBORG.Medicine.Purpose", { use: useLabel }),
+    followUp: { kind: "medicine", use, applied: null }
   });
   if (!result) return null;
+  return treatmentWorks(result.tier);
+}
 
-  const name = foundry.utils.escapeHTML(patient.name);
-  const lines = [];
-  const rolls = [];
-  const works = treatmentWorks(result.tier);
-  if (!works) {
-    lines.push(i18n.format("VARBORG.Medicine.Failed", { name }));
-  } else if (use === "heal") {
+/**
+ * The medicine test's follow-up (GAPS 359): a Success or Triumph treats the
+ * patient; if Fortune turns it into a Failure the treatment is undone (HP
+ * healed taken off, Infected or bleeding back as they were).
+ */
+async function medicineFollowUp(patient, followUp, { to }) {
+  const i18n = game.i18n;
+  const works = treatmentWorks(to);
+  if (works && !followUp.applied) followUp.applied = await treat(patient, followUp.use);
+  else if (!works && followUp.applied) {
+    await untreat(patient, followUp.applied);
+    followUp.applied = null;
+  }
+  const lines = works ? followUp.applied.lines : [i18n.format("VARBORG.Medicine.Failed", { name: patient.name })];
+  return lines.map(line => `<p class="sum">${foundry.utils.escapeHTML(line)}</p>`).join("");
+}
+
+/** Treat the patient. @returns {Promise<{lines: string[], healed: number, saved: object[]}>} What to undo with. */
+async function treat(patient, use) {
+  const i18n = game.i18n;
+  const name = patient.name;
+  if (use === "heal") {
     const roll = await new Roll(MEDICINE_HEAL).evaluate();
-    rolls.push(roll);
+    await game.dice3d?.showForRoll(roll, game.user, true);
     const { value: from, max } = patient.system.hp;
     const to = hpAfterHealing(from, max, roll.total);
     await patient.update({ "system.hp.value": to });
-    lines.push(i18n.format("VARBORG.Medicine.Healed", { name, amount: roll.total }));
-    lines.push(i18n.format("VARBORG.Day.Hp", { from, to, max }));
-  } else if (use === "infected") {
-    if (patient.statuses.has("infected")) await patient.toggleStatusEffect("infected", { active: false });
-    lines.push(i18n.format("VARBORG.Medicine.Cured", { name }));
-  } else if (use === "bleeding") {
-    const bleeding = bleedingEffects(patient);
-    if (bleeding.length) await patient.deleteEmbeddedDocuments("ActiveEffect", bleeding.map(({ id }) => id));
-    lines.push(i18n.format("VARBORG.Medicine.BleedingEnds", { name }));
+    return {
+      lines: [i18n.format("VARBORG.Medicine.Healed", { name, amount: roll.total }), i18n.format("VARBORG.Day.Hp", { from, to, max })],
+      healed: to - from,
+      saved: []
+    };
   }
+  if (use === "infected") {
+    const saved = patient.effects.filter(effect => effect.statuses.has("infected")).map(effect => effect.toObject());
+    if (patient.statuses.has("infected")) await patient.toggleStatusEffect("infected", { active: false });
+    return { lines: [i18n.format("VARBORG.Medicine.Cured", { name })], healed: 0, saved };
+  }
+  const bleeding = bleedingEffects(patient);
+  const saved = bleeding.map(({ id }) => patient.effects.get(id)?.toObject()).filter(Boolean);
+  if (bleeding.length) await patient.deleteEmbeddedDocuments("ActiveEffect", bleeding.map(({ id }) => id));
+  return { lines: [i18n.format("VARBORG.Medicine.BleedingEnds", { name })], healed: 0, saved };
+}
 
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor: patient }),
-    rolls,
-    content: `<div class="var-borg-card medicine-card"><h3>${i18n.format("VARBORG.Medicine.ResultTitle", { use: useLabel })}</h3>`
-      + lines.map(line => `<p class="sum">${line}</p>`).join("") + `</div>`
-  });
-  return works;
+/** Take a treatment back. */
+async function untreat(patient, { healed, saved }) {
+  if (healed) await patient.update({ "system.hp.value": Math.max(0, patient.system.hp.value - healed) });
+  const missing = saved.filter(effect => !patient.effects.has(effect._id));
+  if (missing.length) await patient.createEmbeddedDocuments("ActiveEffect", missing, { keepId: true });
 }
 
 /** The Toughness button on a medicine box card. Only the patient's owner can press it. */
