@@ -129,9 +129,10 @@ function placeLabel(item) {
 
 /**
  * One short line about an item, such as "d4 · Melee · Agile, Thrown (20')".
- * `stored` counts the items kept in each container.
+ * `stored` counts the items kept in each container. Also the stats line of
+ * the item's chat card (module/item-chat.mjs, streamlining review S15).
  */
-function itemSummary(item, stored) {
+export function itemSummary(item, stored = new Map()) {
   const i18n = game.i18n;
   const system = item.system;
   switch (item.type) {

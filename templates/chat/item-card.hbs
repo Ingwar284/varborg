@@ -6,9 +6,17 @@
       {{#if type}}<span class="item-card-type">{{type}}</span>{{/if}}
     </div>
   </header>
+  {{#if stats}}<p class="item-card-stats">{{stats}}</p>{{/if}}
   {{#if description}}
-  <div class="item-card-description">{{description}}</div>
+  {{#if fold}}
+  <details class="item-card-fold">
+    <summary>{{localize "VARBORG.Sheet.ShowDescription"}}</summary>
+    <div class="item-card-description">{{description}}</div>
+  </details>
   {{else}}
+  <div class="item-card-description">{{description}}</div>
+  {{/if}}
+  {{else unless stats}}
   <p class="hint">{{localize "VARBORG.Sheet.NoDescription"}}</p>
   {{/if}}
   {{#if outcomes.length}}

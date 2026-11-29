@@ -628,6 +628,17 @@ body[data-vb-mood="dark"] .var-borg-card .action-symbols {
 }
 
 /* Descriptions are plain text: keep their line breaks. */
+/* The item card's stats line and folded description (streamlining review S15). */
+.var-borg-card .item-card-stats {
+  margin: 0.2rem 0;
+  font-weight: bold;
+}
+
+.var-borg-card .item-card-fold > summary {
+  cursor: pointer;
+  color: var(--vb-text-soft);
+}
+
 .var-borg-card .item-card-description {
   white-space: pre-line;
 }

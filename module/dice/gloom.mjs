@@ -97,8 +97,13 @@ export async function useGloomAbility(foe, power) {
     pipNote = i18n.format("VARBORG.Power.UsedActions", { count: use.actions });
   }
 
-  // Characters and their minions take the test (GAPS 169).
-  const targets = [...game.user.targets].map(token => token.actor).filter(actor => DEFENDERS.includes(actor?.type));
+  // Characters and their minions take the test (GAPS 169): one button for
+  // each, named as its token is, even when several of its tokens are
+  // targeted (streamlining review S18).
+  const seen = new Set();
+  const targets = [...game.user.targets]
+    .filter(token => DEFENDERS.includes(token.actor?.type) && !seen.has(token.actor.uuid) && seen.add(token.actor.uuid))
+    .map(token => ({ actor: token.actor, name: token.name || token.actor.name }));
   const test = gloomTest(system);
   // Two or more targets share one damage roll for each damage formula (GAPS 141).
   const shared = {};
@@ -122,7 +127,7 @@ export async function useGloomAbility(foe, power) {
     test: testLabel(test),
     description: system.description,
     powerUuid: power.uuid,
-    targets: targets.map(actor => ({ uuid: actor.uuid, label: i18n.format("VARBORG.Gloom.TestAs", { name: actor.name }) })),
+    targets: targets.map(({ actor, name }) => ({ uuid: actor.uuid, label: i18n.format("VARBORG.Gloom.TestAs", { name }) })),
     hint: i18n.localize(targets.length ? "VARBORG.Gloom.TestHint" : "VARBORG.Defence.NoTargetHint"),
     notes: [
       use.gloom ? i18n.format("VARBORG.Gloom.Paid", { cost: use.gloom }) : null,

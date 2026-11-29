@@ -158,7 +158,7 @@ have tooltips.
 - **Proposal:** a trim pass. Aim for tooltips under 20 words and settings hints
   under 40, and drop rule citations from tooltips.
 
-**S15. Item cards are missing what players want.** *Open · S*
+**S15. Item cards are missing what players want.** *Built 29 Nov: equipment leads with the sheet's stats line; a description over 80 words folds under Description · S*
 - **What happens:** posting a weapon shows "No description." without its damage,
   range or properties. A class card posts 219 words of flavour text.
 - **Proposal:** weapon, armour and shield cards lead with a stats line. Long
@@ -187,7 +187,7 @@ have tooltips.
   which opens the same menu as right-click. Build it on the defence card first
   and compare at the table.
 
-**S18. Gloom area buttons repeat names.** *Open · S*
+**S18. Gloom area buttons repeat names.** *Built 29 Nov: one button per character, named as its token · S*
 - **Where:** `dice/gloom.mjs:101`.
 - **What happens:** when several tokens on the map belong to one character, the
   card shows "Test as Clementine" three times.
