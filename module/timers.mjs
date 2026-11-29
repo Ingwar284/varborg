@@ -113,16 +113,21 @@ export async function addTimedCondition(actor, id, spec) {
   return parts.join(" ");
 }
 
-/** Remove a condition or a buff whose time is up, with a chat line. */
-async function endCondition(actor, effect) {
-  if (effect.documentName === "Item") {
-    await effect.delete();
-    await postSmallCard(actor, game.i18n.format("VARBORG.Outcome.BuffEnded", { name: actor.name, buff: effect.name }));
-    return;
-  }
-  const names = [...effect.statuses].map(id => game.i18n.localize(`VARBORG.Condition.${id}`)).join(", ");
+/**
+ * Remove a condition or a buff whose time is up, with a chat line, or
+ * without one when announce is false (the dawn card lists them instead).
+ * @returns {Promise<string>}  The line, plain text.
+ */
+async function endCondition(actor, effect, { announce = true } = {}) {
+  const line = effect.documentName === "Item"
+    ? game.i18n.format("VARBORG.Outcome.BuffEnded", { name: actor.name, buff: effect.name })
+    : game.i18n.format("VARBORG.Timer.Ended", {
+      name: actor.name,
+      condition: [...effect.statuses].map(id => game.i18n.localize(`VARBORG.Condition.${id}`)).join(", ")
+    });
   await effect.delete();
-  await postSmallCard(actor, game.i18n.format("VARBORG.Timer.Ended", { name: actor.name, condition: names }));
+  if (announce) await postSmallCard(actor, line);
+  return line;
 }
 
 /**
@@ -208,13 +213,22 @@ export async function endCombatTimers(actors) {
   }
 }
 
-/** A new day begins: "until the next day begins" ends (rules 3.16, GAPS 161). */
+/**
+ * A new day begins: "until the next day begins" ends (rules 3.16, GAPS 161).
+ * No chat lines: they go on the dawn card (streamlining review S1). Foes'
+ * and other actors no player owns end quietly, as their uses do.
+ * @returns {Promise<string[]>}  A line for each condition or buff of a player's actor that ended.
+ */
 export async function endNewDayTimers(actors) {
+  const lines = [];
   for (const actor of new Set(actors)) {
     for (const effect of timedEffects(actor)) {
-      if (timerEndsWithNewDay(timerOf(effect))) await endCondition(actor, effect);
+      if (!timerEndsWithNewDay(timerOf(effect))) continue;
+      const line = await endCondition(actor, effect, { announce: false });
+      if (actor.hasPlayerOwner) lines.push(line);
     }
   }
+  return lines;
 }
 
 /**

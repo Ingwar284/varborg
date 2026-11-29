@@ -138,11 +138,13 @@ export function weatherContext() {
 
 /**
  * Dark Master only: roll 2d6, move the weather one hex, roll a hazard's
- * d10 if it lands on one, save and post the weather card.
- * Called by module/days.mjs for each new day.
+ * d10 if it lands on one, and save it. Called by module/days.mjs for each
+ * new day, which puts the result on its dawn card (streamlining review S1).
+ * @returns {Promise<{heading: string, body: string, rolls: Roll[]}|undefined>}
+ *   The dawn card's weather part; undefined when the weather is off.
  */
 export async function weatherForNewDay() {
-  return rollWeatherMove();
+  return rollWeatherMove("", { post: false });
 }
 
 /**
@@ -153,8 +155,11 @@ export async function shiftWeather() {
   return rollWeatherMove(game.i18n.localize("VARBORG.Weather.Shifts"));
 }
 
-/** Roll 2d6, move the weather, roll a hazard's d10, save and post the card. */
-async function rollWeatherMove(intro = "") {
+/**
+ * Roll 2d6, move the weather, roll a hazard's d10, save, and post the card
+ * (or, with post: false, return it as a part of another card).
+ */
+async function rollWeatherMove(intro = "", { post = true } = {}) {
   if (!game.user.isGM || !weatherOn()) return;
   const i18n = game.i18n;
   const today = currentWeather();
@@ -188,7 +193,9 @@ async function rollWeatherMove(intro = "") {
   }
 
   await saveWeather(next.hex, hazard);
-  await postWeatherCard({ hex: next.hex, hazard, lines, hazardLine, rolls });
+  const card = { hex: next.hex, hazard, lines, hazardLine, rolls };
+  if (!post) return weatherPart(card);
+  await postWeatherCard(card);
 }
 
 /* -------------------------------------------- */
@@ -261,11 +268,21 @@ export async function setWeatherByHand() {
 /*  The card                                     */
 /* -------------------------------------------- */
 
-async function postWeatherCard({ hex, hazard, lines, hazardLine, rolls }) {
+async function postWeatherCard(card) {
+  const { heading, body, rolls } = weatherPart(card);
+  await ChatMessage.create({ content: `<div class="var-borg-card weather-card"><h3>${heading}</h3>${body}</div>`, rolls });
+}
+
+/**
+ * The weather card's heading and body as HTML (both escaped), for its own
+ * card or the dawn card.
+ * @returns {{heading: string, body: string, rolls: Roll[]}}
+ */
+function weatherPart({ hex, hazard, lines, hazardLine, rolls }) {
   const i18n = game.i18n;
   const escape = foundry.utils.escapeHTML;
-  let html = `<div class="var-borg-card weather-card"><h3>${i18n.localize("VARBORG.Weather.CardTitle")}: ${escape(hexName(hex))}</h3>`
-    + lines.map(line => `<p>${escape(line)}</p>`).join("");
+  const heading = `${i18n.localize("VARBORG.Weather.CardTitle")}: ${escape(hexName(hex))}`;
+  let html = lines.map(line => `<p>${escape(line)}</p>`).join("");
   if (hazard) {
     html += `<div class="weather-hazard">`
       + (hazardLine ? `<p class="hazard-table">${escape(hazardLine)}</p>` : "")
@@ -278,6 +295,5 @@ async function postWeatherCard({ hex, hazard, lines, hazardLine, rolls }) {
         : "")
       + `<p class="hint">${i18n.localize("VARBORG.Weather.UntilNextDay")}</p></div>`;
   }
-  html += `</div>`;
-  await ChatMessage.create({ content: html, rolls });
+  return { heading, body: html, rolls };
 }

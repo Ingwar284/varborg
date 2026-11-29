@@ -1011,6 +1011,8 @@
       "NoCharacters": "There are no living characters. Only the day number changes.",
       "Begin": "Begin the day",
       "Begins": "Day {day} begins.",
+      "DaysPass": "Days {first} to {last} pass.",
+      "DayNumber": "Day {day}",
       "DoomedTitle": "{name} is Doomed",
       "DoomedWound": "Gains a wound at the start of the day (wounds {wounds}/{max}).",
       "DoomedHp": "HP does not change.",

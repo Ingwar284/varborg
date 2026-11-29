@@ -137,28 +137,36 @@ async function newDayNow() {
 /**
  * Start one or more new days (a Long Rest, Downtime or the New day button).
  * Dark Master only. A character who dies on one day is left out of the next.
+ *
+ * One dawn card says what the days bring (streamlining review S1, S4): for
+ * each day its date, weather and Misery; then whose uses came back, which
+ * conditions ended, and who did not sleep. None of that depends on food or
+ * sleep, so it is all worked out first. Cards with a roll or a button follow
+ * it: a Doomed character's wound test, starvation damage, item effects.
  * @param {Actor[]} characters  The characters the days reach.
  * @param {{ate: Set<string>, slept: Set<string>}} who  Actor ids that ate and drank, and that slept.
  * @param {number} [count]  How many days.
  */
 export async function startDays(characters, { ate, slept }, count = 1) {
   if (!game.user.isGM) return;
-  const i18n = game.i18n;
+  const first = nextDay(currentDay());
+  const days = [];
   for (let i = 0; i < count; i++) {
     const day = nextDay(currentDay());
     await game.settings.set(SYSTEM, SETTING, day);
     // The clock moves on to this day's dawn (step 37), never back.
     const dawn = dawnOf(day);
     if (game.time.worldTime < dawn) await game.time.set(dawn);
-    await ChatMessage.create({
-      content: `<div class="var-borg-card day-card"><h3>${i18n.format("VARBORG.Day.Begins", { day })}</h3>`
-        + `<p>${i18n.format("VARBORG.Calendar.DawnOf", { weekday: weekdayName(day), date: formatDate(day) })}</p></div>`
-    });
-    // The weather moves one hex on the flower (step 38).
-    await weatherForNewDay();
-    // The light die and the sunrise die of the Miseries (step 39).
-    await miseryForNewDay();
-    await dawnForEveryone();
+    // The weather moves one hex on the flower (step 38), then the light die
+    // and the sunrise die of the Miseries (step 39).
+    days.push({ day, weather: await weatherForNewDay(), misery: await miseryForNewDay() });
+  }
+  const lines = [...await dawnForEveryone(), ...sleeplessLines(characters, slept, count)];
+  await postDawnCard(first, days, lines);
+
+  for (let i = 0; i < count; i++) {
+    // Uses an item effect spent on an earlier day come back again (no line).
+    if (i > 0) await dawnForEveryone();
     for (const actor of characters) {
       if (isDead(actor)) continue;
       await startDayFor(actor, ate.has(actor.id), slept.has(actor.id));
@@ -167,26 +175,67 @@ export async function startDays(characters, { ate, slept }, count = 1) {
 }
 
 /**
- * For every actor, characters and foes: once-per-day uses come back (with a
- * line saying which), and conditions lasting "until the next day begins"
- * end (rules 3.16, GAPS 161).
+ * For every actor, characters and foes: once-per-day uses come back, and
+ * conditions lasting "until the next day begins" end (rules 3.16, GAPS 161).
+ * @returns {Promise<string[]>}  Lines for the dawn card, for actors a player
+ *   owns only: a foe's would show players what it can do (S5).
  */
 async function dawnForEveryone() {
   const actors = actorsForNewDay().filter(actor => !isDead(actor));
   const back = await resetLimitedUses(actors, "newDay");
-  for (const [actor, names] of back) {
-    // Foes and other actors no player owns get theirs back quietly: the line
-    // would show players what a foe can do (streamlining review S5).
-    if (!actor.hasPlayerOwner) continue;
-    await postLine(actor, game.i18n.format("VARBORG.Uses.BackToday", {
-      name: actor.name,
-      items: names.join(", ")
-    }));
-  }
-  await endNewDayTimers(actors);
+  const lines = [...back]
+    .filter(([actor]) => actor.hasPlayerOwner)
+    .map(([actor, names]) => game.i18n.format("VARBORG.Uses.BackToday", { name: actor.name, items: names.join(", ") }));
+  return [...lines, ...await endNewDayTimers(actors)];
 }
 
-/** Everything the start of a day does to one character. */
+/**
+ * "Ada did not sleep: Fatigued 1." for each character who did not sleep,
+ * with the level they reach after the last night.
+ */
+function sleeplessLines(characters, slept, count) {
+  return characters
+    .filter(actor => !isDead(actor) && !slept.has(actor.id))
+    .map(actor => {
+      let level = actor.system.fatigue;
+      for (let i = 0; i < count; i++) level = fatigueAfterNight(level, false);
+      return game.i18n.format("VARBORG.Day.NoSleep", { name: actor.name, level });
+    });
+}
+
+/**
+ * The dawn card: a section for each day (its date, weather and Misery),
+ * then the lines for everyone. All the days' dice go on the one card.
+ * @param {number} first  The first new day.
+ * @param {{day: number, weather?: object, misery?: object}[]} days
+ * @param {string[]} lines  Plain text.
+ */
+async function postDawnCard(first, days, lines) {
+  const i18n = game.i18n;
+  const escape = foundry.utils.escapeHTML;
+  const last = days.at(-1)?.day ?? first;
+  const several = days.length > 1;
+  const heading = several
+    ? i18n.format("VARBORG.Day.DaysPass", { first, last })
+    : i18n.format("VARBORG.Day.Begins", { day: first });
+  const part = (kind, piece) => piece
+    ? `<div class="dawn-part ${kind}${piece.end ? " end" : ""}"><h4>${piece.heading}</h4>${piece.body}</div>`
+    : "";
+  const sections = days.map(({ day, weather, misery }) => `<section class="dawn-day">`
+    + (several ? `<h4 class="dawn-date">${escape(i18n.format("VARBORG.Day.DayNumber", { day }))}</h4>` : "")
+    + `<p>${escape(i18n.format("VARBORG.Calendar.DawnOf", { weekday: weekdayName(day), date: formatDate(day) }))}</p>`
+    + part("weather-part", weather) + part("misery-part", misery)
+    + `</section>`).join("");
+  const list = lines.length ? `<ul class="dawn-lines">${lines.map(line => `<li>${escape(line)}</li>`).join("")}</ul>` : "";
+  const rolls = days.flatMap(({ weather, misery }) => [...(weather?.rolls ?? []), ...(misery?.rolls ?? [])]);
+  await ChatMessage.create({
+    content: `<div class="var-borg-card day-card dawn-card"><h3>${escape(heading)}</h3>${sections}${list}</div>`,
+    rolls,
+    sound: rolls.length ? CONFIG.sounds.dice : null
+  });
+}
+
+/** Everything the start of a day does to one character, after the dawn card. */
 async function startDayFor(actor, ate, slept) {
   const system = actor.system;
   const outcome = newDayFor({
@@ -198,11 +247,11 @@ async function startDayFor(actor, ate, slept) {
   });
 
   const changes = { "system.daysWithoutFood": outcome.daysWithoutFood };
+  // The dawn card already says who did not sleep.
   const fatigue = fatigueAfterNight(system.fatigue, slept);
   if (fatigue !== system.fatigue) changes["system.fatigue"] = fatigue;
   if (outcome.doom?.added) changes["system.wounds.value"] = outcome.doom.wounds;
   await actor.update(changes);
-  if (fatigue !== system.fatigue) await postLine(actor, game.i18n.format("VARBORG.Day.NoSleep", { name: actor.name, level: fatigue }));
   // Already at maximum wounds, nothing changes: no card (streamlining review S2).
   if (outcome.doom?.added) await postDoomedWoundCard(actor, outcome.doom);
   if (outcome.starving) await starve(actor, outcome.daysWithoutFood);
@@ -232,9 +281,4 @@ async function starve(actor, days) {
   if (await killedByDamage(actor, damage)) return;
   // At 0 HP the character data adds a wound and posts its card.
   await actor.update({ "system.hp.value": to });
-}
-
-/** A one-line card. The text is plain: the card escapes it (REVIEW.md S4). */
-async function postLine(actor, text) {
-  await postSmallCard(actor, text, { classes: "day-card" });
 }

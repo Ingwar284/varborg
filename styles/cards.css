@@ -410,20 +410,48 @@ body[data-vb-mood="dark"] .var-borg-card .action-symbols {
   border-bottom-color: var(--vb-band-accent);
 }
 
-.var-borg-card.weather-card .weather-hazard {
+.var-borg-card:is(.weather-card, .dawn-card) .weather-hazard {
   margin-top: 0.3rem;
   padding-top: 0.3rem;
   border-top: 1px solid var(--vb-line-soft);
 }
 
-.var-borg-card.weather-card .hazard-table {
+.var-borg-card:is(.weather-card, .dawn-card) .hazard-table {
   font-style: italic;
   margin-bottom: 0;
 }
 
-.var-borg-card.weather-card .hazard-name {
+.var-borg-card:is(.weather-card, .dawn-card) .hazard-name {
   color: var(--vb-alert);
   margin: 0.1rem 0;
+}
+
+/* ---------- The dawn card (streamlining review S1, S4) ----------
+   One card for a new day, or several: a section per day with its weather
+   and Misery parts, then a list of what came back and what ended. */
+.var-borg-card.dawn-card .dawn-day + .dawn-day {
+  margin-top: 0.4rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--vb-line);
+}
+
+.var-borg-card.dawn-card .dawn-part {
+  margin-top: 0.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--vb-line-soft);
+}
+
+/* Sub-headings stay well below the headline band in size. */
+.var-borg-card.dawn-card :is(.dawn-date, .dawn-part > h4) {
+  margin: 0 0 0.1rem;
+  font-size: 1.05rem;
+  border: none;
+}
+
+.var-borg-card.dawn-card .dawn-lines {
+  margin: 0.4rem 0 0;
+  padding: 0.3rem 0 0 1.1rem;
+  border-top: 1px solid var(--vb-line);
 }
 
 /* ---------- Overland travel (step 40) ---------- */
@@ -453,14 +481,14 @@ body[data-vb-mood="dark"] .var-borg-card .action-symbols {
   margin: 0.1rem 0;
 }
 
-.var-borg-card:is(.misery-card, .travel-card) .misery-omen {
+.var-borg-card:is(.misery-card, .travel-card, .dawn-card) .misery-omen {
   margin: 0.3rem 0;
   padding-top: 0.3rem;
   border-top: 1px solid var(--vb-line-soft);
 }
 
 /* The prophecy of a new omen, set as an epigraph (GAPS 349). */
-.var-borg-card:is(.misery-card, .travel-card) .misery-prophecy {
+.var-borg-card:is(.misery-card, .travel-card, .dawn-card) .misery-prophecy {
   margin: 0.25rem 0;
   padding-left: 0.55rem;
   border-left: 2px solid var(--vb-accent);
@@ -468,15 +496,15 @@ body[data-vb-mood="dark"] .var-borg-card .action-symbols {
   color: var(--vb-text-soft);
 }
 
-.var-borg-card:is(.misery-card, .travel-card) .misery-prophecy::before { content: "“"; }
-.var-borg-card:is(.misery-card, .travel-card) .misery-prophecy::after { content: "”"; }
+.var-borg-card:is(.misery-card, .travel-card, .dawn-card) .misery-prophecy::before { content: "“"; }
+.var-borg-card:is(.misery-card, .travel-card, .dawn-card) .misery-prophecy::after { content: "”"; }
 
-.var-borg-card.misery-card .misery-sun.sunless {
+.var-borg-card:is(.misery-card, .dawn-card) .misery-sun.sunless {
   color: var(--vb-alert);
   font-weight: bold;
 }
 
-.var-borg-card:is(.misery-card, .travel-card) .misery-end {
+.var-borg-card:is(.misery-card, .travel-card, .dawn-card) .misery-end {
   margin-top: 0.3rem;
   padding: 0.3rem;
   background: var(--vb-misery-end-bg);

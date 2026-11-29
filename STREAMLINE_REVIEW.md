@@ -30,7 +30,7 @@ Status: **Open** (not yet decided), **Approved**, **Built**, **Declined**.
 |---|---|---|---|---|
 | New day, quiet (6 characters) | 6 | 22 | 1 | 1 |
 | New day after a day of play | 6 + 1 per actor with a daily use + 1 per condition that ends | 22 | 1 | 1 |
-| **Downtime, 3 days, 6 characters** | **22** | 48 | 1 | 1 (98 words) |
+| **Downtime, 3 days, 6 characters** | **22** (13 after S1, S4) | 48 | 1 | 1 (98 words) |
 | Ability test (from the sheet) | 1 | 14–28 | 0–2 | 1 (81 words, 7 fields) |
 | Initiative, 4 combatants | 4 | 7 | 0 | 0 |
 | Foe attacks, character defends and fails | 2 | 50 | 4 | 1 (95 words) |
@@ -52,7 +52,7 @@ have tooltips.
 
 ### Too many cards
 
-**S1. One dawn card for a new day.** *Open · L*
+**S1. One dawn card for a new day.** *Built 29 Nov: a new day with a starving, a Doomed and a sleepless character went from 7 cards to 3 · L*
 - **Where:** `days.mjs` `startDays`; `weather.mjs:282`, `misery.mjs:572`,
   `uses.mjs` `resetLimitedUses`, `timers.mjs:120/125` `endCondition`.
 - **What happens:** a new day posts separate cards for dawn, weather and Misery,
@@ -76,7 +76,7 @@ have tooltips.
 - **Proposal:** one rest card with a row per character: what they healed, what
   came back, and their item effects.
 
-**S4. Downtime repeats a whole day's cards for each day.** *Open · M (after S1)*
+**S4. Downtime repeats a whole day's cards for each day.** *Built 29 Nov: one card for all the days; a 3-day Downtime went from 22 cards to 13 (the rest are S3) · M*
 - **Where:** `startDays(…, count)`.
 - **What happens:** 22 cards for 3 days with 6 characters.
 - **Proposal:** one dawn card covering all the days ("Days 68–70"), with one line

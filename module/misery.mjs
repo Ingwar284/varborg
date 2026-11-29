@@ -229,8 +229,10 @@ async function rollDie(formula) {
 
 /**
  * Dark Master only: roll the light die, the omen if a Misery comes, and
- * the sunrise die; save and post the card. Called by module/days.mjs for
- * each new day.
+ * the sunrise die, and save them. Called by module/days.mjs for each new
+ * day, which puts the result on its dawn card (streamlining review S1).
+ * @returns {Promise<{heading: string, body: string, rolls: Roll[], end: boolean}|undefined>}
+ *   The dawn card's Misery part; undefined when nothing is rolled.
  */
 export async function miseryForNewDay() {
   if (!game.user.isGM) return;
@@ -272,7 +274,7 @@ export async function miseryForNewDay() {
   }
 
   await saveMisery({ level: step.level, omen, light: before.light, sunless });
-  await postMiseryCard({
+  return miseryPart({
     level: step.level,
     omen: step.comes ? omen : null,
     lines,
@@ -294,7 +296,7 @@ async function omensForNewDay() {
   const sunRoll = await rollDie(sunDie);
   const sunless = isOne(sunRoll.total);
   await saveTrack(track, sunless);
-  await postMiseryCard({
+  return miseryPart({
     level,
     omen: null,
     lines: [],
@@ -553,12 +555,24 @@ async function setOmensByHand() {
 /*  The card                                     */
 /* -------------------------------------------- */
 
-async function postMiseryCard({ level, omen, lines, sunLine, sunless, rolls }) {
+async function postMiseryCard(card) {
+  const { heading, body, rolls, end } = miseryPart(card);
+  await ChatMessage.create({
+    content: `<div class="var-borg-card misery-card${end ? " end" : ""}"><h3>${heading}</h3>${body}</div>`,
+    rolls
+  });
+}
+
+/**
+ * The Misery card's heading and body as HTML (both escaped), for its own
+ * card or the dawn card (streamlining review S1).
+ * @returns {{heading: string, body: string, rolls: Roll[], end: boolean}}
+ */
+function miseryPart({ level, omen, lines, sunLine, sunless, rolls }) {
   const i18n = game.i18n;
   const escape = foundry.utils.escapeHTML;
-  let html = `<div class="var-borg-card misery-card${isEnd(level) ? " end" : ""}">`
-    + `<h3>${i18n.localize("VARBORG.Misery.CardTitle")}: ${escape(miseryName(level))}</h3>`
-    + lines.map(line => `<p>${escape(line)}</p>`).join("");
+  const heading = `${i18n.localize("VARBORG.Misery.CardTitle")}: ${escape(miseryName(level))}`;
+  let html = lines.map(line => `<p>${escape(line)}</p>`).join("");
   if (omen && level >= 1 && level <= 6) {
     html += `<p class="misery-omen"><strong>${escape(omenText(level, omen))}</strong></p>`
       + `<p class="misery-prophecy">${escape(prophecy(level, omen))}</p>`;
@@ -568,6 +582,5 @@ async function postMiseryCard({ level, omen, lines, sunLine, sunless, rolls }) {
     html += `<div class="misery-end"><p><strong>${i18n.localize("VARBORG.Misery.EndTitle")}</strong></p>`
       + `<p>${i18n.localize("VARBORG.Misery.EndText")}</p></div>`;
   }
-  html += `</div>`;
-  await ChatMessage.create({ content: html, rolls });
+  return { heading, body: html, rolls, end: isEnd(level) };
 }
