@@ -196,7 +196,7 @@ have tooltips.
 
 ### Flow
 
-**S19. Every test opens a dialog.** *Open · M*
+**S19. Every test opens a dialog.** *Already done by step 99 C1 (28 Nov), kept as is: a roll dialog with nothing to pick is skipped and Shift-click forces it open; ability tests always open for the DR. The finding was wrong: the dialogs measured had something to pick*
 - **What happens:** the test dialog has 81 words and 7 fields, the attack dialog
   108 words. It opens even when the default DR and no Boon or Bane is what you
   want.
