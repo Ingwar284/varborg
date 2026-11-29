@@ -218,12 +218,15 @@ async function rollAgony(actor, type) {
   await roll.evaluate();
   const { id, severity } = agonyResult(type, roll.total);
   const lines = await applyAgonyResult(actor, id);
+  // The result's name, unless its text already starts with it ("Skull fracture, bane on all tests").
+  const name = agonyName(id);
+  const text = i18n.localize(`VARBORG.Agony.Result.${id}.text`);
   const content = await renderTemplate(AGONY_TEMPLATE, {
     title: i18n.format("VARBORG.Agony.CardTitle", { name: actor.name }),
     rolled: i18n.format("VARBORG.Agony.Rolled", { type: i18n.localize(`VARBORG.Agony.Column.${type}`), roll: roll.total }),
     severity: i18n.localize(`VARBORG.Agony.Severity.${severity}`),
-    result: agonyName(id),
-    text: i18n.localize(`VARBORG.Agony.Result.${id}.text`),
+    result: text.toLowerCase().startsWith(name.toLowerCase()) ? null : name,
+    text,
     lines
   });
   await ChatMessage.create({

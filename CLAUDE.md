@@ -32,6 +32,8 @@ language. Work in small steps and tell me how to test each one in Foundry.
   17 November 2026); the designer checks the judgement calls.
 - CLASS_POWER_OUTCOMES_REVIEW.md: own outcomes for 103 class powers
   (GAPS 355, approved and built 28 November 2026).
+- STREAMLINE_REVIEW.md: chat-card noise, wordiness, buttons and flow
+  (29 November 2026); findings S1–S21, built only once approved.
 - REVIEW.md, DAMAGE_TYPES_REVIEW.md: one-off reviews (14 and 15 November
   2026); check their status before acting on them.
 - styles/DESIGN.md: the visual spec (light and dark mood, tokens, which

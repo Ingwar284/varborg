@@ -175,6 +175,9 @@ async function dawnForEveryone() {
   const actors = actorsForNewDay().filter(actor => !isDead(actor));
   const back = await resetLimitedUses(actors, "newDay");
   for (const [actor, names] of back) {
+    // Foes and other actors no player owns get theirs back quietly: the line
+    // would show players what a foe can do (streamlining review S5).
+    if (!actor.hasPlayerOwner) continue;
     await postLine(actor, game.i18n.format("VARBORG.Uses.BackToday", {
       name: actor.name,
       items: names.join(", ")
@@ -200,7 +203,8 @@ async function startDayFor(actor, ate, slept) {
   if (outcome.doom?.added) changes["system.wounds.value"] = outcome.doom.wounds;
   await actor.update(changes);
   if (fatigue !== system.fatigue) await postLine(actor, game.i18n.format("VARBORG.Day.NoSleep", { name: actor.name, level: fatigue }));
-  if (outcome.doom) await postDoomedWoundCard(actor, outcome.doom);
+  // Already at maximum wounds, nothing changes: no card (streamlining review S2).
+  if (outcome.doom?.added) await postDoomedWoundCard(actor, outcome.doom);
   if (outcome.starving) await starve(actor, outcome.daysWithoutFood);
   // Item effects at the start of the day (step 49f).
   await runItemHooks(actor, "newDay");

@@ -54,6 +54,7 @@ import { addDefenceCardListeners, settleDefenceCard } from "./dice/defence.mjs";
 import { addGloomCardListeners, settleGloomCard } from "./dice/gloom.mjs";
 import { settleTestCard } from "./dice/ability-test.mjs";
 import { registerFortune } from "./fortune.mjs";
+import { registerCardTidy } from "./chat-card.mjs";
 import { CARD } from "./rules/fortune.mjs";
 import { addMoraleCardListeners } from "./dice/morale.mjs";
 import { registerPoisons } from "./poison.mjs";
@@ -372,6 +373,10 @@ Hooks.once("init", () => {
 // Tiles, drawings, journal pins, light and sound icons, templates and Regions drawn on the ground under them in
 // the tactics view. At setup, so it wraps the classes set at init (module/canvas/tactics-placeables.mjs).
 Hooks.once("setup", () => registerTacticsPlaceables());
+
+// Last of the card hooks (all others are hooked at init): hides used buttons
+// and lines for the Dark Master only (S16, S20).
+Hooks.once("setup", () => registerCardTidy());
 
 Hooks.once("ready", async () => {
   console.log("VÅR BORG | Ready");

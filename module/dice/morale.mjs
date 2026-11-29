@@ -21,7 +21,7 @@
 
 import { armourAfterIgnored, statBonuses, collectEffects, auraReaches } from "../rules/item-effects.mjs";
 import { stepDownArmourDie } from "../rules/attack.mjs";
-import { hpAfterDamage } from "../rules/health.mjs";
+import { hpAfterDamage, healthStage } from "../rules/health.mjs";
 import {
   MORALE_DICE, DEMORALISED_DIE, canRollMorale, moraleTriggers, moraleResult, moraleDice
 } from "../rules/morale.mjs";
@@ -117,7 +117,9 @@ export async function inflictDamage(foe, damage, armour, attack, damageType = ""
     soak,
     taken,
     minimum,
+    // Numbers for the Dark Master, a stage for players (GAPS 360).
     hp: i18n.format("VARBORG.FoeDamage.Hp", { from, to, max }),
+    stage: i18n.localize(`VARBORG.Health.${healthStage(to, max)}`),
     fallenNote: fallen ? i18n.format("VARBORG.FoeDamage.Fallen", { name: foe.name }) : null,
     moraleNotes: moraleFoes.length ? moraleNotes : [],
     moraleFoes

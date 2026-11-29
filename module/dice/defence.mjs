@@ -101,7 +101,8 @@ export async function foeAttack(foe, item) {
       uuid: actor.uuid,
       label: i18n.format("VARBORG.Defence.DefendAs", { name: actor.name })
     })),
-    hint: i18n.localize(targets.length ? "VARBORG.Defence.DefendHint" : "VARBORG.Defence.NoTargetHint"),
+    // The Defend buttons say it all when someone is targeted (streamlining review S13).
+    hint: targets.length ? null : i18n.localize("VARBORG.Defence.NoTargetHint"),
     pipNote
   });
 
@@ -198,7 +199,7 @@ export async function rollDefence(actor, attack) {
     cover: automatic.cover,
     context: {
       title,
-      against: foe ? i18n.format("VARBORG.Defence.Against", { name: foe.name, attack: attack.name }) : null,
+      against: foe ? i18n.format("VARBORG.Defence.Against", { name: foe.name, attack: attack.name }) : attack.name,
       modeLabel: modeLabel(diceRule, boonCount, baneCount),
       ability: signed(abilityScore),
       abilityLabel,

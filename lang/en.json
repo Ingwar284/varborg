@@ -374,7 +374,7 @@
       "Natural1Down": "Natural 1: {from} drops to {to}.",
       "ArmourDialogNote": "{name}: {armour} DR on Agility tests, added for you.",
       "ArmourDRNote": "DR {dr}, {armour} for armour ({name})",
-      "EncumberedBane": "Encumbered: Bane on Strength and Agility tests."
+      "EncumberedBane": "Encumbered: Bane."
     },
     "Fortune": {
       "Button": "{use} ({cost} Fortune)",
@@ -979,7 +979,6 @@
       "Ember": "Ember",
       "Gloom": "Gloom",
       "Round": "Round {round}: both pools filled to {fill}. Unspent charges are lost at the end of the round.",
-      "WeatherBonus": "{hazard}: the {pool} pool gains an extra {symbol}{amount} this round.",
       "WeatherBonusPanel": "{hazard}: the {pool} pool gains an extra {symbol}{amount} each round.",
       "OutsideCombat": "Outside combat there is no pool.",
       "Spend": "Spend",
@@ -1013,9 +1012,9 @@
       "Begin": "Begin the day",
       "Begins": "Day {day} begins.",
       "DoomedTitle": "{name} is Doomed",
-      "DoomedWound": "Doomed: gains a wound at the start of the day (wounds {wounds}/{max}).",
+      "DoomedWound": "Gains a wound at the start of the day (wounds {wounds}/{max}).",
       "DoomedHp": "HP does not change.",
-      "DoomedAtMax": "Doomed: already at maximum wounds, so no wound is added.",
+      "DoomedAtMax": "Already at maximum wounds: no wound is added.",
       "NextZeroDeathsDoor": "{name} is at maximum wounds: the next 0 HP is Death's Door.",
       "StarvingTitle": "{name} is starving",
       "Starving": "{days} days without food: takes {damage} damage.",
@@ -1097,7 +1096,7 @@
       "How": "{mode}, {ability}",
       "Outcome": {
         "triumph": "Double damage, and the foe’s armour is reduced by one tier.",
-        "success": "You hit. Deal damage.",
+        "success": "You hit.",
         "failure": "You miss.",
         "ruin": "Your weapon jams or your grip falters: Bane on attacks until you spend an action to recover."
       },
@@ -1133,10 +1132,9 @@
       "FoeAttackTitle": "{name} attacks: {attack}",
       "DefendAs": "Defend: {name}",
       "Defend": "Defend",
-      "DefendHint": "Foes do not roll. The target tests Agility to defend.",
       "NoTargetHint": "No character targeted. Whoever presses Defend defends with their own character.",
       "DialogTitle": "{name} defends",
-      "CardTitle": "Defence against {name}",
+      "CardTitle": "Defence",
       "Against": "against {name}’s {attack}",
       "Roll": "Defend",
       "AutomaticHint": "Defence is Agility DR12. Heavy and special armour (+2 DR), a raised shield, Encumbered and conditions are added for you.",
@@ -1146,7 +1144,7 @@
       "Outcome": {
         "triumph": "You dodge, and can react with an Attack.",
         "success": "You dodge.",
-        "failure": "You are hit. Take damage.",
+        "failure": "You are hit.",
         "ruin": "You are hit: double damage, and your armour is reduced by one tier."
       },
       "Soak": "Armour soaks",
@@ -1177,6 +1175,13 @@
       "CounterNoWeapon": "{name} has no weapon to counter-attack with.",
       "CounterNoToken": "The attacker is not on this scene.",
       "NoCharacter": "No character or minion to defend. Target one, select its token, or have a character assigned to you."
+    },
+    "Health": {
+      "healthy": "Healthy",
+      "bruised": "Bruised",
+      "bloodied": "Bloodied",
+      "wounded": "Wounded",
+      "dead": "Dead"
     },
     "FoeDamage": {
       "CardTitle": "Damage to {name}",
@@ -1696,7 +1701,7 @@
       "Persistent": "Persistent {type} damage ({formula}) added. It deals damage at the end of your turn.",
       "Fortune": "Fortune {from} → {to}.",
       "NextTest": "It counts for your next ability test, contest, attack or defence, and then ends.",
-      "Lasting": "A lasting injury, shown in Conditions. The Dark Master removes it when it heals or ends.",
+      "Lasting": "Lasting injury: see Conditions.",
       "ReminderOnly": "The system cannot judge which tests this covers: the test dialogue reminds you to tick Bane.",
       "Dies": "The character dies.",
       "DeathsDoorInstead": "{item}: {name} does not die, but goes to Death's Door instead.",
@@ -2868,7 +2873,7 @@
         "Step": "Stage {step} of 6",
         "Track": "stage {step}/6",
         "Comes": "{name} comes.",
-        "Random": "Omen (ongoing): d{die} among the live omens: {result}.",
+        "Random": "d{die} among the live omens: {result}.",
         "Due": "{name} is due: the next Omen (new) brings it.",
         "EndDue": "VII is due: the next Omen (new) brings the end.",
         "NoneYet": "No Misery yet. The first omen on the road brings Misery I.",

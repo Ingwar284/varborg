@@ -59,6 +59,36 @@ export function smallCardHtml(lines, { heading = "", classes = "", extraHtml = "
 }
 
 /**
+ * Tidy every card as it is drawn (streamlining review S16, S20):
+ * - `.vb-gm-only` is taken out for players, `.vb-players-only` for the Dark
+ *   Master, so a foe's HP can be numbers for one and a stage for the other.
+ * - A button that is already switched off when the card is drawn has been
+ *   used, or can no longer be used: it is hidden, and a row of buttons left
+ *   empty goes too. A button switched off while a click is worked out stays
+ *   until the card is drawn again.
+ * Registered on "ready", after every other card hook, so it sees the buttons
+ * those hooks switched off.
+ */
+export function registerCardTidy() {
+  Hooks.on("renderChatMessageHTML", (message, html) => tidyCard(html, game.user.isGM));
+}
+
+/**
+ * The work of registerCardTidy, on one card's HTML.
+ * @param {HTMLElement} html
+ * @param {boolean} isGM
+ */
+export function tidyCard(html, isGM) {
+  for (const element of html.querySelectorAll(isGM ? ".vb-players-only" : ".vb-gm-only")) element.remove();
+  const card = html.querySelector(".var-borg-card");
+  if (!card) return;
+  for (const button of card.querySelectorAll("button:disabled")) button.remove();
+  for (const row of card.querySelectorAll(".card-buttons, .fortune-buttons")) {
+    if (!row.querySelector("button")) row.remove();
+  }
+}
+
+/**
  * Post a small card as the actor. Speaker, flavor, rolls, sound and flags are
  * passed to ChatMessage.create only when given, so a card posts exactly what
  * the hand-built one did.

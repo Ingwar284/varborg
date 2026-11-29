@@ -1,7 +1,7 @@
 <div class="var-borg-card foe-attack-card">
   <h3>{{title}}</h3>
   {{#if how}}<p class="modifier">{{how}}</p>{{/if}}
-  <p class="hint">{{hint}}</p>
+  {{#if hint}}<p class="hint">{{hint}}</p>{{/if}}
   <div class="card-buttons">
     {{#each targets}}
     <button type="button" data-action="defend" data-attack-uuid="{{@root.attackUuid}}" data-actor-uuid="{{uuid}}">

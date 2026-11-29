@@ -19,6 +19,28 @@ export function capHp(value, max) {
   return Math.min(value, max);
 }
 
+/** The stages a foe's health is shown in to players (GAPS 360), healthiest first. */
+export const HEALTH_STAGES = ["healthy", "bruised", "bloodied", "wounded", "dead"];
+
+/**
+ * How hurt a creature looks, for players who may not see its HP (GAPS 360):
+ * Healthy above 75% of max HP, Bruised above 50%, Bloodied above 25%,
+ * Wounded above 0, Dead at 0. A share exactly on a boundary takes the lower
+ * stage (75% is Bruised).
+ * @param {number} value  Current HP.
+ * @param {number} max    Max HP.
+ * @returns {string}      One of HEALTH_STAGES.
+ */
+export function healthStage(value, max) {
+  if (!(value > 0)) return "dead";
+  if (!(max > 0)) return "healthy";
+  const quarters = (value * 4) / max;
+  if (quarters > 3) return "healthy";
+  if (quarters > 2) return "bruised";
+  if (quarters > 1) return "bloodied";
+  return "wounded";
+}
+
 /**
  * HP after taking damage. HP never drops below 0; what happens at 0 HP
  * (wounds, the Table of Agony) comes in a later step.

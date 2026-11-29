@@ -88,7 +88,7 @@ export async function useGloomAbility(foe, power) {
       ui.notifications.warn(i18n.format("VARBORG.Gloom.NotEnough", { name: power.name, cost: use.gloom, left }));
       return;
     }
-    if (!(await spendFromPool(POOL.GLOOM, use.gloom, foe))) return;
+    if (!(await spendFromPool(POOL.GLOOM, use.gloom, foe, { quiet: true }))) return;
   }
   let pipNote = null;
   if (use.actions) {

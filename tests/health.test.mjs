@@ -4,7 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { capHp, hpAfterDamage } from "../module/rules/health.mjs";
+import { capHp, hpAfterDamage, healthStage } from "../module/rules/health.mjs";
 
 test("HP at or below max HP is kept as it is", () => {
   assert.equal(capHp(0, 13), 0);
@@ -35,4 +35,16 @@ test("damage that is not a whole number of 0 or more is refused", () => {
   for (const [value, damage] of [[10, -1], [10, 1.5], [10, "3"], [NaN, 2]]) {
     assert.throws(() => hpAfterDamage(value, damage), RangeError, `should refuse ${value} − ${damage}`);
   }
+});
+
+test("health stages by share of max HP (GAPS 360)", () => {
+  assert.equal(healthStage(15, 15), "healthy");
+  assert.equal(healthStage(12, 15), "healthy");   // 80%
+  assert.equal(healthStage(3, 4), "bruised");     // exactly 75%: the lower stage
+  assert.equal(healthStage(8, 15), "bruised");    // 53%
+  assert.equal(healthStage(2, 4), "bloodied");    // exactly 50%
+  assert.equal(healthStage(4, 15), "bloodied");   // 26.7%
+  assert.equal(healthStage(1, 4), "wounded");     // exactly 25%
+  assert.equal(healthStage(1, 15), "wounded");
+  assert.equal(healthStage(0, 15), "dead");
 });

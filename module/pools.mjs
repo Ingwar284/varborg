@@ -54,31 +54,13 @@ export function runningCombat() {
 
 /**
  * Start of a round: fill both pools to round × 5. On a Day of ember or a
- * Day of gloom, that pool gains an extra 5, and a chat line says so
- * (step 41).
+ * Day of gloom, that pool gains an extra 5 (step 41). No chat line: the
+ * Ember and Gloom panel shows the extra charges (streamlining review S7).
  */
 export async function fillPools(round) {
   if (!game.user.isActiveGM) return;
   const { hazard } = currentWeather();
-  const bonus = poolBonusFor(hazard);
-  await game.settings.set(SYSTEM, SETTING, poolsForRound(round, bonus));
-  for (const pool of [POOL.EMBER, POOL.GLOOM]) {
-    if (bonus[pool]) await postWeatherBonus(pool, bonus[pool], hazard);
-  }
-}
-
-/** "Day of ember: the Ember pool gains an extra 🟒5 this round." */
-async function postWeatherBonus(pool, amount, hazard) {
-  const text = game.i18n.format("VARBORG.Pools.WeatherBonus", {
-    hazard: game.i18n.localize(`VARBORG.Weather.Hazard.${hazard}.Name`),
-    pool: poolLabel(pool),
-    symbol: poolSymbol(pool),
-    amount
-  });
-  await postSmallCard(null, text, {
-    speaker: { alias: game.i18n.localize("VARBORG.Weather.CardTitle") },
-    classes: `pool-card ${pool}`
-  });
+  await game.settings.set(SYSTEM, SETTING, poolsForRound(round, poolBonusFor(hazard)));
 }
 
 /** Today's extra charges for each pool, for the Ember and Gloom panel. */
@@ -103,10 +85,13 @@ export async function drainPools() {
  * @param {number} cost
  * @param {Actor} [actor]  Who spends it (the caster, the foe), named on the
  *   chat line. Without one (the Ember and Gloom panel) the line names the user.
+ * @param {object} [options]
+ * @param {boolean} [options.quiet]  No chat line: the card that spends it
+ *   already says "Paid" (power, spell and gloom cards; streamlining review S6).
  * @returns {Promise<boolean>} Whether the charges were spent.
  */
-export async function spendFromPool(pool, cost, actor = null) {
-  return sendChange({ pool, kind: "spend", amount: cost, actorUuid: actor?.uuid ?? null });
+export async function spendFromPool(pool, cost, actor = null, { quiet = false } = {}) {
+  return sendChange({ pool, kind: "spend", amount: cost, actorUuid: actor?.uuid ?? null, quiet });
 }
 
 /**
@@ -185,7 +170,7 @@ function changePool(request, user) {
   return run;
 }
 
-async function applyChange({ pool, kind, amount, actorUuid, source = "" }, user) {
+async function applyChange({ pool, kind, amount, actorUuid, source = "", quiet = false }, user) {
   if (!Object.values(POOL).includes(pool) || !Number.isInteger(amount)) return { error: "VARBORG.Pools.Bad" };
   if (!runningCombat()) return { error: "VARBORG.Pools.NoCombat" };
   const pools = getPools();
@@ -222,7 +207,7 @@ async function applyChange({ pool, kind, amount, actorUuid, source = "" }, user)
   if (!canPay(left, amount)) return { error: "VARBORG.Pools.NotEnough" };
   pools[pool] = pay(left, amount);
   await game.settings.set(SYSTEM, SETTING, pools);
-  await postSpend(pool, amount, pools[pool], user, spenderOf(actorUuid, user));
+  if (!quiet) await postSpend(pool, amount, pools[pool], user, spenderOf(actorUuid, user));
   return { ok: true, left: pools[pool] };
 }
 
