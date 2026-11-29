@@ -301,7 +301,7 @@ each phase; the shop is short and shows every price.
   road", so the chat reads backwards.
 - **Proposal:** post the travel card, then start the new day.
 
-**S30. Question: travelling all night, but "slept" is ticked.** *Open · Question*
+**S30. Question: travelling all night, but "slept" is ticked.** *Built 29 Nov (GAPS 361): after a Night phase on the road, Slept starts unticked, with a line saying why · S*
 - **What happens:** after a Night phase spent on the road, the New day
   dialog ticks Slept for everyone, so nobody becomes Fatigued unless the
   Dark Master unticks them.

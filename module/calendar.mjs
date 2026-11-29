@@ -176,8 +176,14 @@ export function otherMonth(view, step) {
 /* -------------------------------------------- */
 
 /** Next phase: on to the next noon, dusk or dawn. */
-export function nextPhase() {
-  return moveClockTo(nextPhaseStart(game.time.worldTime));
+/**
+ * On to the start of the next phase.
+ * @param {object} [options]
+ * @param {boolean} [options.awake]  The party spent the phase awake (travelling
+ *   the Night phase): a New day dialog on the way starts with Slept unticked (GAPS 361).
+ */
+export function nextPhase({ awake = false } = {}) {
+  return moveClockTo(nextPhaseStart(game.time.worldTime), { awake });
 }
 
 /** +1 day: on to the next dawn. */
@@ -298,12 +304,12 @@ export async function setDate() {
  * @param {number} target  World time in seconds.
  * @returns {Promise<boolean>}  Whether the clock got there.
  */
-async function moveClockTo(target) {
+async function moveClockTo(target, { awake = false } = {}) {
   if (!game.user.isGM || busy) return false;
   busy = true;
   try {
     while (newDaysBefore(currentDay(), target) > 0) {
-      if (!(await newDay())) return false;
+      if (!(await newDay({ awake }))) return false;
     }
     const time = clampToDay(target, currentDay());
     if (time !== game.time.worldTime) await game.time.set(time);

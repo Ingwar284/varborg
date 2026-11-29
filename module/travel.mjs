@@ -200,7 +200,8 @@ export async function travel() {
   const { hazard } = currentWeather();
 
   // Spend the phase. At dawn the New day dialog opens; closing it cancels.
-  if (!(await nextPhase())) {
+  // On the road all night, nobody slept unless the Dark Master ticks them (GAPS 361).
+  if (!(await nextPhase({ awake: phase === "night" }))) {
     ui.notifications.info("VARBORG.Travel.Cancelled", { localize: true });
     return false;
   }

@@ -91,15 +91,18 @@ export async function setDayCounter(day) {
 
 /**
  * Dark Master only: ask who ate and who slept, then start the next day.
+ * @param {object} [options]
+ * @param {boolean} [options.awake]  The party travelled through the night:
+ *   Slept starts unticked for everyone (GAPS 361).
  * @returns {Promise<boolean>}  Whether a new day began (false if the dialog was closed).
  */
-export async function newDay() {
+export async function newDay({ awake = false } = {}) {
   // False when a new day is already being set up (REVIEW.md S2, L39), as when the dialog is closed.
-  return (await oneAtATime("newDay", newDayNow)) ?? false;
+  return (await oneAtATime("newDay", () => newDayNow({ awake }))) ?? false;
 }
 
 /** The body of newDay, run inside the guard. */
-async function newDayNow() {
+async function newDayNow({ awake = false } = {}) {
   if (!game.user.isGM) return false;
   const i18n = game.i18n;
   const characters = livingCharacters();
@@ -110,7 +113,7 @@ async function newDayNow() {
     const hint = days ? ` <span class="hint">${i18n.format("VARBORG.Day.SoFar", { days })}</span>` : "";
     return `<tr><td>${foundry.utils.escapeHTML(actor.name)}${hint}</td>`
       + `<td><input type="checkbox" name="ate-${actor.id}" checked></td>`
-      + `<td><input type="checkbox" name="slept-${actor.id}" checked></td></tr>`;
+      + `<td><input type="checkbox" name="slept-${actor.id}"${awake ? "" : " checked"}></td></tr>`;
   }).join("");
   const content = characters.length
     ? `<table class="var-borg-tick-table"><thead><tr><th></th>`
@@ -118,6 +121,7 @@ async function newDayNow() {
       + `<tbody>${rows}</tbody></table>`
       + `<p class="hint">${i18n.localize("VARBORG.Day.AteHint")}</p>`
       + `<p class="hint">${i18n.localize("VARBORG.Day.SleptHint")}</p>`
+      + (awake ? `<p class="hint">${i18n.localize("VARBORG.Day.TravelledAllNight")}</p>` : "")
     : `<p>${i18n.localize("VARBORG.Day.NoCharacters")}</p>`;
   const data = await DialogV2.input({
     classes: VB_DIALOG_CLASSES,

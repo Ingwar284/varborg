@@ -1019,6 +1019,7 @@
       "Slept": "Slept",
       "AteHint": "Ate and drank (yesterday) unticked: one more day without food. More than 2 days without food: d6 damage at the start of each day.",
       "SleptHint": "Slept unticked: one more level of Fatigued. A Long Rest takes one away.",
+      "TravelledAllNight": "The party travelled through the night, so Slept starts unticked. Tick anyone who slept on the way.",
       "NoSleep": "{name} did not sleep: Fatigued {level}.",
       "SoFar": "({days} days without food so far)",
       "NoCharacters": "There are no living characters. Only the day number changes.",
