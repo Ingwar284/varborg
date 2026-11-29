@@ -221,6 +221,108 @@ have tooltips.
   do what the new result gives, as for other cards (GAPS 103, 219), so each
   caller needs that work, not just `fortune: true`.
 
+## Pass 6: character creation, travel and merchants (29 November 2026)
+
+Played through in the test world as a player and the Dark Master would, then
+put back as it was (three throwaway actors removed, Scabble's silver and items,
+the day, the clock and the chat restored).
+
+| Moment | Windows and dialogs | Clicks | Cards | Notes |
+|---|---|---|---|---|
+| New blank character | the sheet (101 buttons) | 1 | 1 | "starts with 1 Fortune" |
+| Random character (header dice icon) | 2 dialogs | 3 | 2 | sheet redrawn 24 times |
+| Choose ancestry and class, roll the rest | 2 dialogs | 3 | 1 | sheet redrawn 23 times |
+| Creation Helper, abilities to class | 1 window (889 words) | about 9 | 6 | the setting is off by default |
+| Travel, one phase | the Overland panel (82 words) | 1 | 1 (about 30 words) | clear plan line |
+| Travel through a night | + New day dialog | 2 | 2 | |
+| Merchant: open, buy, buy from a stack, sell | the shop (57 words) + 1 quantity dialog | 4 | 3 | one card per trade |
+
+What works well: random characters are quick; the Creation Helper narrows the
+ancestry feats to the chosen ancestry (97 → 9); the Overland panel previews
+each phase; the shop is short and shows every price.
+
+### Character creation
+
+**S22. "Wipe everything?" on a blank sheet.** *Open · S*
+- **Where:** `random-character.mjs`, the Random character and Choose
+  ancestry and class header buttons.
+- **What happens:** a brand-new character still asks "Roll a fully new
+  character? Everything on the sheet is wiped: every item, feat…", with
+  nothing to wipe.
+- **Proposal:** skip the question when the sheet is untouched (abilities 0,
+  only the three default attacks).
+
+**S23. A stale Fortune card for every new character.** *Open · S*
+- **Where:** `fortune.mjs` `postStartingFortune` (GAPS 110).
+- **What happens:** making a character posts "X starts with 1 Fortune (d3)".
+  A random character then rolls Fortune again and says so on its own card,
+  so the first card is wrong a moment later.
+- **Proposal:** keep the roll, drop the card; the sheet shows the Fortune,
+  and the random character's card already lists it.
+
+**S24. Two dialogs for "Choose ancestry and class".** *Open · S*
+- **What happens:** pick ancestry and class, press Roll the rest, then a
+  second dialog warns that the sheet is wiped.
+- **Proposal:** put the warning in the first dialog (when the sheet is not
+  blank, S22), so it is one dialog.
+
+**S25. A sentence twice in the Autodidactism choice.** *Open · S*
+- **What happens:** "Spells from other lists are cast with Bane." appears
+  twice: once from lang/en.json (Choices.spellList), once from the Hedge
+  Mage feature's own note.
+- **Proposal:** drop it from the lang text; the feature's note keeps it.
+
+**S26. The sheet redraws 24 times while a character is built.** *Open · M*
+- **What happens:** each step of a random character (abilities, ancestry,
+  feats, background, class, equipment) redraws the open sheet; on a slow
+  computer it flickers and stalls.
+- **Proposal:** build the character with the sheet's redraws held back, and
+  redraw once at the end.
+
+**S27. The Creation Helper posts six cards, one of them bare.** *Open · S*
+- **What happens:** abilities, ancestry, a wealth roll that reads only "70"
+  (its title is in the roll's flavour), background (which says "Wealth: …"
+  again), class, and class power and spell.
+- **Proposal:** the wealth roll goes onto the background card. Six cards for
+  six steps is otherwise fair; one summary card at the end is an option.
+
+### Travel
+
+**S28. An encounter on the road is a dead end.** *Open · M*
+- **What happens:** the travel card says "Standard encounter (5 points).
+  Roll the encounter type and the type of creature on the Combat Tables."
+  The system's encounter builder does exactly that, but nothing links to it.
+- **Proposal:** a button on the card that opens the encounter builder set to
+  that difficulty (Dark Master only).
+
+**S29. The dawn card comes before the night's travel card.** *Open · S*
+- **What happens:** travelling the Night phase ends at dawn: the New day
+  dialog and the dawn card come first, then "The Night phase is spent on the
+  road", so the chat reads backwards.
+- **Proposal:** post the travel card, then start the new day.
+
+**S30. Question: travelling all night, but "slept" is ticked.** *Open · Question*
+- **What happens:** after a Night phase spent on the road, the New day
+  dialog ticks Slept for everyone, so nobody becomes Fatigued unless the
+  Dark Master unticks them.
+- **Question:** should travelling through the night untick Slept by
+  default? It decides Fatigue (rules 3.16), so it needs a ruling (GAPS).
+
+### Merchants
+
+**S31. One card per purchase or sale.** *Open · M*
+- **What happens:** every Buy and Sell posts "X buys Y from Z for N s".
+  A shopping trip of ten items is ten cards.
+- **Proposal:** one receipt card per visit that grows with each trade
+  (bought, sold, silver now), updated while the shop stays open.
+
+**S32. The sell list hides what is held or worn.** *Open · S*
+- **What happens:** Scabble's two Heavy shields show as two identical rows;
+  one is in his left hand. Selling the wrong one is one click, with no
+  question.
+- **Proposal:** mark held and worn items in the sell list ("in hand",
+  "worn"), and ask before selling one.
+
 ## Pass 2: every chat post, sorted
 
 138 calls in total. The ones not listed here are **Needed**: rolls, results
