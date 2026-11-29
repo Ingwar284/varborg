@@ -39,7 +39,7 @@ Status: **Open** (not yet decided), **Approved**, **Built**, **Declined**.
 | Foe's Gloom ability on an area | 2 | 91 | 1 per target | 0 |
 | Turn passes, round starts | 0 | — | — | — |
 | Combat ends (no ammunition used) | 0 | — | — | — |
-| **One wound (0 HP, test failed)** | **4** | 30 | 1 per card | 2 |
+| **One wound (0 HP, test failed)** | **4** (2 after S9) | 30 | 1 per card | 2 |
 | Item posted to chat | 1 | 5 (weapon) to 219 (class) | 0 | 0 |
 | Travel, one phase | 1 | 74 | 0 | 0 |
 | Treasure / search a foe | 1 / 1 | 27 / 8 | 1 / 0 | 1 / 0 |
@@ -107,7 +107,7 @@ have tooltips.
 - **What happens:** 4 cards for 4 combatants.
 - **Proposal:** one "Initiative" card listing the order.
 
-**S9. The wound chain posts 4 cards.** *Open · M*
+**S9. The wound chain posts 4 cards.** *Built 29 Nov, differently: the outcome, the Table of Agony button and its result go onto the wound test's own card (the player who rolled posted it, and the Dark Master may change any card), so 2 cards; the test card keeps its dice for Fortune (S21) · M*
 - **Where:** `agony.mjs:99`, `:178`, `:229`; `ability-test.mjs`.
 - **What happens:** the wound card, then the Toughness test card, then a "roll on
   the Table of Agony" card, then the result. That's 4 cards, 2 dialogs and 2 clicks.

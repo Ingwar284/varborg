@@ -106,7 +106,7 @@ export async function rollAbilityTest(actor, ability, { dr: startDr = DR_DEFAULT
   const data = newFortuneData(CARD.TEST, actor, inputs, { dice: diceOf(roll) });
   const { content, result } = await renderTestCard(data, fortune);
 
-  await roll.toMessage({
+  const message = await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor }),
     flavor: title,
     content,
@@ -115,7 +115,8 @@ export async function rollAbilityTest(actor, ability, { dr: startDr = DR_DEFAULT
   await useUpNextTest(actor);
   // "Next roll only" buffs are used up (GAPS 235).
   await useUpNextRollBuffs(actor, ["test"]);
-  return result;
+  // The card too, for features that add to it (the wound test, streamlining review S9).
+  return { ...result, message };
 }
 
 /**

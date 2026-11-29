@@ -351,7 +351,21 @@ body[data-vb-mood="dark"] .var-borg-card .action-symbols {
 
 /* Panic and Table of Agony cards: the rules text of the result. */
 .var-borg-card.panic-card .panic-text,
-.var-borg-card.agony-card .agony-text {
+/* The wound test's outcome and the Table of Agony, on the test card (streamlining review S9). */
+.var-borg-card .agony-part {
+  margin-top: 0.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--vb-line-soft);
+}
+
+.var-borg-card .agony-part > h4 {
+  margin: 0 0 0.1rem;
+  font-size: 1.05rem;
+  border: none;
+}
+
+.var-borg-card.agony-card .agony-text,
+.var-borg-card .agony-part .agony-text {
   font-style: italic;
   margin: 0.2rem 0;
 }

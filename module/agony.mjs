@@ -158,7 +158,10 @@ export async function postDoomedWoundCard(actor, doom) {
 
 /**
  * The wound test: Toughness, starting at DR12 (the Dark Master may change
- * it). On a Failure or Ruin, a card with the Table of Agony button.
+ * it). What it means is added to the test's own card (streamlining review
+ * S9): shrugged off, or the body cracks, with the Table of Agony button,
+ * whose result is written onto the same card. The player who rolled posted
+ * that card, so they may change it, and the Dark Master may change any card.
  * @returns {Promise<boolean|null>}  Whether it rolls on the table, or null if the dialog was closed.
  */
 async function woundTest(actor, agonyType) {
@@ -170,21 +173,33 @@ async function woundTest(actor, agonyType) {
   if (!result) return null;
   const rolls = rollsOnAgony(result.tier);
   const text = i18n.format(rolls ? "VARBORG.Agony.Cracks" : "VARBORG.Agony.ShrugsOff", { name: actor.name });
+  // The hint sits in the button's row, so both go once the table is rolled (S16).
   const button = rolls
-    ? `<button type="button" data-action="rollAgony" data-actor-uuid="${actor.uuid}" data-agony-type="${agonyType}">`
+    ? `<div class="card-buttons"><button type="button" data-action="rollAgony" data-actor-uuid="${actor.uuid}" data-agony-type="${agonyType}">`
       + `<i class="fa-solid fa-bone"></i> ${i18n.localize("VARBORG.Agony.RollButton")}</button>`
-      + `<p class="modifier">${i18n.localize("VARBORG.Agony.GmRolls")}</p>`
+      + `<p class="modifier">${i18n.localize("VARBORG.Agony.GmRolls")}</p></div>`
     : "";
-  await postSmallCard(actor, text, { extraHtml: button });
+  const part = `<div class="agony-part"><p class="sum">${foundry.utils.escapeHTML(text)}</p>${button}</div>`;
+  if (result.message?.isOwner) await addToCard(result.message, part);
+  else await postSmallCard(actor, text, { extraHtml: button });
   return rolls;
+}
+
+/** Add HTML at the end of a card, inside its .var-borg-card box. */
+async function addToCard(message, html) {
+  const content = message.content.replace(/<\/div>\s*$/, `${html}</div>`);
+  await message.update({ content: content === message.content ? message.content + html : content });
 }
 
 /**
  * The Table of Agony button: the Dark Master picks the column (the
  * suggestion is selected) and rolls d10.
+ * @param {Actor} actor
+ * @param {string|null} type  The suggested column.
+ * @param {ChatMessage} message  The card with the button; the result is written onto it.
  * @returns {Promise<boolean>}  Whether it was rolled.
  */
-async function askAndRollAgony(actor, type) {
+async function askAndRollAgony(actor, type, message) {
   const i18n = game.i18n;
   // Damage types without a column suggest none (GAPS 289).
   const suggested = AGONY_TYPES.includes(type) ? type : null;
@@ -203,16 +218,18 @@ async function askAndRollAgony(actor, type) {
     rejectClose: false
   });
   if (!data || !AGONY_TYPES.includes(data.type)) return false;
-  await rollAgony(actor, data.type);
+  await rollAgony(actor, data.type, message);
   return true;
 }
 
 /**
- * Roll d10 on one column of the table, apply the result and post its card.
+ * Roll d10 on one column of the table, apply the result and write it onto
+ * the card whose button was pressed (streamlining review S9).
  * @param {Actor} actor
  * @param {string} type  One of AGONY_TYPES.
+ * @param {ChatMessage} message
  */
-async function rollAgony(actor, type) {
+async function rollAgony(actor, type, message) {
   const i18n = game.i18n;
   const roll = new Roll(AGONY_DICE);
   await roll.evaluate();
@@ -222,20 +239,17 @@ async function rollAgony(actor, type) {
   const name = agonyName(id);
   const text = i18n.localize(`VARBORG.Agony.Result.${id}.text`);
   const content = await renderTemplate(AGONY_TEMPLATE, {
-    title: i18n.format("VARBORG.Agony.CardTitle", { name: actor.name }),
+    title: i18n.localize("VARBORG.Agony.Title"),
     rolled: i18n.format("VARBORG.Agony.Rolled", { type: i18n.localize(`VARBORG.Agony.Column.${type}`), roll: roll.total }),
     severity: i18n.localize(`VARBORG.Agony.Severity.${severity}`),
     result: text.toLowerCase().startsWith(name.toLowerCase()) ? null : name,
     text,
     lines
   });
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    flavor: i18n.localize("VARBORG.Agony.Title"),
-    content,
-    rolls: [roll],
-    sound: CONFIG.sounds.dice
-  });
+  // The d10 is shown on the card, not as a roll of its own; Dice So Nice still throws it.
+  await game.dice3d?.showForRoll(roll, game.user, true);
+  foundry.audio.AudioHelper.play({ src: CONFIG.sounds.dice }, true);
+  await addToCard(message, content);
 }
 
 /**
@@ -331,6 +345,11 @@ function addAgonyCardListeners(message, html) {
         ui.notifications.warn(game.i18n.format("VARBORG.Defence.NotYours", { name: current?.name ?? "" }));
         return;
       }
+      // Tested from another window since this card was drawn.
+      if (woundTestedOn(current).includes(message.id)) {
+        test.disabled = true;
+        return;
+      }
       test.disabled = true;
       const before = woundTestedOn(current);
       await current.setFlag(SYSTEM, "woundTestedOn", [...before, message.id].slice(-WOUND_CARDS_REMEMBERED));
@@ -339,6 +358,8 @@ function addAgonyCardListeners(message, html) {
         await current.setFlag(SYSTEM, "woundTestedOn", before);
         test.disabled = false;
       }
+      // Draw the wound card again here, so its spent button goes (S16).
+      else ui.chat?.updateMessage?.(message);
     });
   }
 
@@ -356,7 +377,7 @@ function addAgonyCardListeners(message, html) {
     const actor = await fromUuid(agony.dataset.actorUuid);
     if (!actor) return;
     agony.disabled = true;
-    if (await askAndRollAgony(actor, agony.dataset.agonyType || null)) await message.setFlag(SYSTEM, "agonyRolled", true);
+    if (await askAndRollAgony(actor, agony.dataset.agonyType || null, message)) await message.setFlag(SYSTEM, "agonyRolled", true);
     else agony.disabled = false;
   });
 }

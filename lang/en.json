@@ -1670,7 +1670,7 @@
       "GainsWound": "0 HP: gains a wound (wounds {wounds}/{max}).",
       "HpReturns": "HP returns to its maximum ({hp}). Any leftover damage is negated.",
       "TestButton": "Test Toughness DR{dr}",
-      "Purpose": "Wound test: on a failure, roll on the Table of Agony. The Dark Master may change the DR.",
+      "Purpose": "Wound test.",
       "ShrugsOff": "{name} takes the wound without further harm.",
       "Cracks": "{name}'s body cracks: roll on the Table of Agony.",
       "RollButton": "Table of Agony",
