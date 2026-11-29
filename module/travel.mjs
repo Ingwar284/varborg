@@ -338,6 +338,12 @@ async function postTravelCard({
     + (omen
       ? omen.lines.map(line => `<p${line.cls ? ` class="${line.cls}"` : ""}>${escape(line.text)}</p>`).join("")
       : resultLines(key, hardship).map(line => `<p>${escape(line)}</p>`).join(""));
+  // An encounter: the Dark Master's button to the encounter builder at this
+  // difficulty (streamlining review S28). Players do not see it.
+  if (Object.hasOwn(ENCOUNTER_POINTS, key)) {
+    html += `<div class="card-buttons vb-gm-only"><button type="button" data-action="openEncounterBuilder" data-difficulty="${key}">`
+      + `<i class="fa-solid fa-skull-crossbones"></i> ${escape(i18n.localize("VARBORG.Travel.OpenBuilder"))}</button></div>`;
+  }
   if (scenery) html += sceneryHtml(region, scenery);
   if (omen?.end) {
     html += `<div class="misery-end"><p><strong>${i18n.localize("VARBORG.Misery.EndTitle")}</strong></p>`

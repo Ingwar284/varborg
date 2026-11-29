@@ -198,6 +198,35 @@ export async function chosenRandomCharacter(actor) {
 export async function randomCharacter(actor, { ancestryUuid = null, classUuid = null, confirmed = false } = {}) {
   if (actor?.type !== "character" || !actor.isOwner) return false;
   if (!confirmed && !(await confirmReplace(actor))) return false;
+  return withoutRedraws(actor, () => rollCharacter(actor, { ancestryUuid, classUuid }));
+}
+
+/**
+ * Run a long build with the actor's open sheet drawn once at the end, not
+ * after every change (streamlining review S26: a random character redrew
+ * it about 24 times). Only this screen's sheet; Foundry still saves each
+ * change as it comes.
+ * @param {Actor} actor
+ * @param {Function} build  async () => result
+ */
+async function withoutRedraws(actor, build) {
+  const sheet = actor.sheet;
+  if (!sheet) return build();
+  let wanted = false;
+  sheet.render = function () {
+    wanted = true;
+    return this;
+  };
+  try {
+    return await build();
+  } finally {
+    delete sheet.render;
+    if (wanted && sheet.rendered) sheet.render();
+  }
+}
+
+/** The body of randomCharacter: wipe, then roll everything, then one card. */
+async function rollCharacter(actor, { ancestryUuid = null, classUuid = null } = {}) {
   const i18n = game.i18n;
   const sources = await gatherSources();
   const rolls = [];

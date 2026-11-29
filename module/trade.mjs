@@ -17,6 +17,7 @@
  *   a chat line.
  */
 
+import { smallCardHtml } from "./chat-card.mjs";
 import { saleKind, buyPrice, sellPrice, hasSaleValue, TRINKET_DIE } from "./rules/trade.mjs";
 import { castingDr } from "./rules/spells.mjs";
 import { canHold } from "./rules/chests.mjs";
@@ -365,13 +366,34 @@ async function trade(message) {
   await customer.update({ "system.silver": customerSilver });
   await merchant.update({ "system.silver": purse });
 
-  const i18n = game.i18n;
   const what = quantity > 1 ? `${item.name} ×${quantity}` : item.name;
-  const line = i18n.format(buying ? "VARBORG.Trade.BoughtCard" : "VARBORG.Trade.SoldCard", {
-    customer: customer.name, merchant: merchant.name, item: what, silver: price
+  await addToReceipt(merchant, customer, game.i18n.format(buying ? "VARBORG.Trade.ReceiptBought" : "VARBORG.Trade.ReceiptSold", { item: what, silver: price }));
+}
+
+/** A receipt grows while it is among this many of the latest chat messages. */
+const RECEIPT_RECENT = 10;
+
+/**
+ * One receipt card per visit (streamlining review S31): each trade adds a
+ * line to the customer's receipt with this merchant, and the silver they
+ * have now. A visit's receipt grows while it is recent (among the last
+ * RECEIPT_RECENT messages, the same day); otherwise a new one starts, so
+ * the newest trade is always in view. Runs on the Dark Master's client.
+ */
+async function addToReceipt(merchant, customer, line) {
+  const i18n = game.i18n;
+  const day = game.settings.get(SYSTEM, "day");
+  const recent = game.messages.contents.slice(-RECEIPT_RECENT).reverse();
+  const old = recent.find(message => {
+    const receipt = message.getFlag(SYSTEM, "receipt");
+    return receipt && receipt.merchantUuid === merchant.uuid && receipt.customerUuid === customer.uuid && receipt.day === day;
   });
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor: merchant }),
-    content: `<div class="var-borg-card"><p>${esc(line)}</p></div>`
+  const lines = [...(old?.getFlag(SYSTEM, "receipt").lines ?? []), line];
+  const content = smallCardHtml([...lines, { text: i18n.format("VARBORG.Trade.ReceiptSilver", { name: customer.name, silver: customer.system.silver }), className: "sum" }], {
+    heading: i18n.format("VARBORG.Trade.ReceiptTitle", { customer: customer.name, merchant: merchant.name }),
+    classes: "receipt-card"
   });
+  const flags = { [SYSTEM]: { receipt: { merchantUuid: merchant.uuid, customerUuid: customer.uuid, day, lines } } };
+  if (old) await old.update({ content, flags });
+  else await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: merchant }), content, flags });
 }

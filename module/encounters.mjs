@@ -53,6 +53,21 @@ export function registerEncounters() {
 }
 
 /** Open the encounter builder, or close it if it is open (from the Dark Master tools). */
+/**
+ * Open the encounter builder at a difficulty, such as from a travel card's
+ * encounter (streamlining review S28). An open builder switches to it.
+ * @param {string} difficulty  "easy", "standard" or "hard".
+ */
+export function openEncounterBuilder(difficulty) {
+  last.difficulty = cleanDifficulty(difficulty);
+  const app = foundry.applications.instances.get(EncounterBuilder.DEFAULT_OPTIONS.id);
+  if (app) {
+    app.difficulty = last.difficulty;
+    app.render({ force: true });
+    app.bringToFront?.();
+  } else new EncounterBuilder().render({ force: true });
+}
+
 export function toggleEncounterBuilder() {
   const app = foundry.applications.instances.get(EncounterBuilder.DEFAULT_OPTIONS.id);
   if (app) app.close();
@@ -330,6 +345,12 @@ async function postEncounter(result) {
 
 /** Foe links and the Place tokens button on an encounter card. */
 function addEncounterCardListeners(message, html) {
+  // A travel card's encounter: open the builder at its difficulty (S28).
+  for (const button of html.querySelectorAll("button[data-action='openEncounterBuilder']")) {
+    button.addEventListener("click", () => {
+      if (game.user.isGM) openEncounterBuilder(button.dataset.difficulty);
+    });
+  }
   const data = message.getFlag(SYSTEM, "encounter");
   if (!data) return;
   for (const link of html.querySelectorAll("[data-foe-uuid]")) {

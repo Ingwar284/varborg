@@ -3326,6 +3326,7 @@
       }
     },
     "Travel": {
+      "OpenBuilder": "Build the encounter",
       "Button": "Travel",
       "Tooltip": "Travel overland: spend the rest of this phase on the road with the region and method above, then roll the encounter table.",
       "MethodLabel": "Method",
@@ -4062,7 +4063,11 @@
       },
       "InHand": "in hand",
       "Worn": "worn",
-      "SellInUse": "{name} has {item} {use}. Sell it?"
+      "SellInUse": "{name} has {item} {use}. Sell it?",
+      "ReceiptTitle": "{customer} at {merchant}",
+      "ReceiptBought": "Bought {item} for {silver} s.",
+      "ReceiptSold": "Sold {item} for {silver} s.",
+      "ReceiptSilver": "{name} now has {silver} s."
     },
     "Merchant": {
       "Toggle": "Merchant",

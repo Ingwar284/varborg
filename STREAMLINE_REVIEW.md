@@ -272,7 +272,7 @@ each phase; the shop is short and shows every price.
   Mage feature's own note.
 - **Proposal:** drop it from the lang text; the feature's note keeps it.
 
-**S26. The sheet redraws 24 times while a character is built.** *Open · M*
+**S26. The sheet redraws 24 times while a character is built.** *Built 29 Nov: a random character draws the open sheet once at the end (24 → 2 redraws) · M*
 - **What happens:** each step of a random character (abilities, ancestry,
   feats, background, class, equipment) redraws the open sheet; on a slow
   computer it flickers and stalls.
@@ -288,7 +288,7 @@ each phase; the shop is short and shows every price.
 
 ### Travel
 
-**S28. An encounter on the road is a dead end.** *Open · M*
+**S28. An encounter on the road is a dead end.** *Built 29 Nov: a Build the encounter button (Dark Master only) opens the encounter builder at that difficulty · M*
 - **What happens:** the travel card says "Standard encounter (5 points).
   Roll the encounter type and the type of creature on the Combat Tables."
   The system's encounter builder does exactly that, but nothing links to it.
@@ -310,7 +310,7 @@ each phase; the shop is short and shows every price.
 
 ### Merchants
 
-**S31. One card per purchase or sale.** *Open · M*
+**S31. One card per purchase or sale.** *Built 29 Nov: one receipt card per customer, merchant and day, growing while it is among the last 10 messages; not yet seen live (the trade runs on the active Dark Master's window) · M*
 - **What happens:** every Buy and Sell posts "X buys Y from Z for N s".
   A shopping trip of ten items is ten cards.
 - **Proposal:** one receipt card per visit that grows with each trade
