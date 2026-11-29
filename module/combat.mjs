@@ -28,7 +28,7 @@ import { tickPersistentDamage } from "./persistent.mjs";
 import { countDownPanic } from "./panic.mjs";
 import { countDownWaking } from "./deaths-door.mjs";
 import { statusName } from "./conditions.mjs";
-import { postSmallCard } from "./chat-card.mjs";
+import { postSmallCard, smallCardHtml } from "./chat-card.mjs";
 import { ammunitionAfterCombat } from "./ammunition.mjs";
 import { fillPools, drainPools } from "./pools.mjs";
 import { endOfTurnSustain, resetEmberAbilities } from "./dice/power.mjs";
@@ -143,9 +143,14 @@ export class VarBorgCombat extends foundry.documents.Combat {
   /**
    * Roll initiative, then the item effects that act when it is rolled
    * (Barbaric Rage switches on, step 51a). Run on the client that rolled.
+   * Several at once (Roll All, Roll NPCs) post one card with the order
+   * instead of a card each (streamlining review S8).
    */
   async rollInitiative(ids, options = {}) {
-    const result = await super.rollInitiative(ids, options);
+    const list = typeof ids === "string" ? [ids] : ids;
+    const result = list.length > 1 && !options.formula
+      ? await this.#rollInitiativeTogether(list, options)
+      : await super.rollInitiative(ids, options);
     const done = new Set();
     for (const id of typeof ids === "string" ? [ids] : ids) {
       const actor = this.combatants.get(id)?.actor;
@@ -154,6 +159,44 @@ export class VarBorgCombat extends foundry.documents.Combat {
       await runItemHooks(actor, "initiative");
     }
     return result;
+  }
+
+  /**
+   * Foundry's rollInitiative for several combatants, with one card: the
+   * order, highest first, each with its roll. Hidden combatants go on a
+   * second card for the Dark Master only, as Foundry keeps their rolls
+   * private.
+   */
+  async #rollInitiativeTogether(ids, { updateTurn = true } = {}) {
+    const rolled = [];
+    for (const id of ids) {
+      const combatant = this.combatants.get(id);
+      if (!combatant?.isOwner) continue;
+      const roll = combatant.getInitiativeRoll();
+      await roll.evaluate();
+      rolled.push({ combatant, roll });
+    }
+    if (!rolled.length) return this;
+    const updateOptions = { turnEvents: false };
+    if (!updateTurn) updateOptions.combatTurn = this.turn;
+    await this.updateEmbeddedDocuments("Combatant", rolled.map(({ combatant, roll }) => ({ _id: combatant.id, initiative: roll.total })), updateOptions);
+
+    const card = group => ({
+      content: smallCardHtml(group
+        .sort((x, y) => y.roll.total - x.roll.total)
+        .map(({ combatant, roll }) => game.i18n.format("VARBORG.Initiative.Line", { name: combatant.name, total: roll.total, formula: roll.formula.replace(/ \+ 0$/, "") })),
+      { heading: game.i18n.localize("VARBORG.Initiative.CardTitle"), classes: "initiative-card" }),
+      rolls: group.map(({ roll }) => roll),
+      flags: { "core.initiativeRoll": true },
+      sound: CONFIG.sounds.dice
+    });
+    const open = rolled.filter(({ combatant }) => !combatant.hidden);
+    const hidden = rolled.filter(({ combatant }) => combatant.hidden);
+    const messages = [];
+    if (open.length) messages.push(card(open));
+    if (hidden.length) messages.push({ ...card(hidden), whisper: ChatMessage.getWhisperRecipients("GM").map(user => user.id), sound: null });
+    await ChatMessage.create(messages);
+    return this;
   }
 
   /**

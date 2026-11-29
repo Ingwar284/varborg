@@ -32,7 +32,7 @@ Status: **Open** (not yet decided), **Approved**, **Built**, **Declined**.
 | New day after a day of play | 6 + 1 per actor with a daily use + 1 per condition that ends | 22 | 1 | 1 |
 | **Downtime, 3 days, 6 characters** | **22** (2 after S1, S3, S4) | 48 | 1 | 1 (98 words) |
 | Ability test (from the sheet) | 1 | 14–28 | 0–2 | 1 (81 words, 7 fields) |
-| Initiative, 4 combatants | 4 | 7 | 0 | 0 |
+| Initiative, 4 combatants | 4 (1 after S8) | 7 | 0 | 0 |
 | Foe attacks, character defends and fails | 2 | 50 | 4 | 1 (95 words) |
 | Character attack hits, damage dealt | 2 | 60 | 5 | 1 (108 words) |
 | **Power with Ember (Deal the table)** | 2 | **~150** | 4 | 1 (90 words) |
@@ -102,7 +102,7 @@ have tooltips.
   pools panel shows the extra charges.
 - **Proposal:** no card.
 
-**S8. Initiative: one card per combatant.** *Open · M*
+**S8. Initiative: one card per combatant.** *Built 29 Nov: rolling several at once posts one card with the order (hidden combatants on a Dark Master card); a single roll keeps Foundry's card · M*
 - **Where:** Foundry's own `rollAll`.
 - **What happens:** 4 cards for 4 combatants.
 - **Proposal:** one "Initiative" card listing the order.
