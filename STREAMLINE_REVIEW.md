@@ -310,7 +310,7 @@ each phase; the shop is short and shows every price.
 
 ### Merchants
 
-**S31. One card per purchase or sale.** *Built 29 Nov: one receipt card per customer, merchant and day, growing while it is among the last 10 messages; not yet seen live (the trade runs on the active Dark Master's window) · M*
+**S31. One card per purchase or sale.** *Built 29 Nov: one receipt card per customer, merchant and day, growing while it is among the last 10 messages; seen live 29 Nov: a sale and two purchases made one receipt with the right silver · M*
 - **What happens:** every Buy and Sell posts "X buys Y from Z for N s".
   A shopping trip of ten items is ten cards.
 - **Proposal:** one receipt card per visit that grows with each trade
