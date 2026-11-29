@@ -1046,8 +1046,7 @@
       "Cancelled": "The rest was cancelled. Nothing has changed.",
       "NoCharacters": "No character can rest: they are dead or at Death's Door.",
       "NobodyRests": "Tick at least one character who rests.",
-      "Who": "Resting: {names}.",
-      "CardTitle": "{name} rests",
+      "UsesBack": "Can use these again: {items}.",
       "NoBenefit": "No benefit from this rest: {reasons}.",
       "Reason": {
         "infected": "Infected",

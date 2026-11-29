@@ -589,8 +589,12 @@ export async function doEffectAction(actor, effect, context = {}) {
  * Called by the client that runs the event.
  * @param {Actor} actor
  * @param {string} event  One of HOOK_EVENTS.
+ * @param {object} [context]
+ * @param {object} [options]
+ * @param {Array} [options.collect]  Instead of posting, push {item, lines, rolls}
+ *   here, when the card would have no buttons.
  */
-export async function runItemHooks(actor, event, context = {}) {
+export async function runItemHooks(actor, event, context = {}, { collect = null } = {}) {
   // Characters, and foes' passives (step 52b). A foe at 0 HP only acts at that moment.
   if (actor?.type === "character") {
     if (isDead(actor)) return;
@@ -619,7 +623,14 @@ export async function runItemHooks(actor, event, context = {}) {
       lines.push(i18n.format("VARBORG.Effects.HookUsed", { item: hook.item }));
     }
   }
-  const title = i18n.format("VARBORG.Effects.HookTitle", { name: actor.name, item: [...new Set(hooks.map(hook => hook.item))].join(", ") });
+  const items = [...new Set(hooks.map(hook => hook.item))].join(", ");
+  // Gathered into another card (the rest card, streamlining review S3)
+  // when there is nothing to press.
+  if (collect && !buttons.length && !testButtons.length && !stayButtons.length) {
+    collect.push({ item: items, lines, rolls });
+    return;
+  }
+  const title = i18n.format("VARBORG.Effects.HookTitle", { name: actor.name, item: items });
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     flavor: title,

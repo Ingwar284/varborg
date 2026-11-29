@@ -454,6 +454,25 @@ body[data-vb-mood="dark"] .var-borg-card .action-symbols {
   border-top: 1px solid var(--vb-line);
 }
 
+/* ---------- The rest card (streamlining review S3) ----------
+   One card for a rest: a row per character. */
+.var-borg-card.rest-card .rest-row + .rest-row {
+  margin-top: 0.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--vb-line-soft);
+}
+
+.var-borg-card.rest-card .rest-row > h4 {
+  margin: 0 0 0.1rem;
+  font-size: 1.05rem;
+  border: none;
+}
+
+.var-borg-card.rest-card .rest-hook {
+  margin: 0.1rem 0;
+  font-size: 0.9em;
+}
+
 /* ---------- Overland travel (step 40) ---------- */
 .var-borg-card.travel-card .travel-result {
   margin: 0.2rem 0 0;

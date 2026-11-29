@@ -30,7 +30,7 @@ Status: **Open** (not yet decided), **Approved**, **Built**, **Declined**.
 |---|---|---|---|---|
 | New day, quiet (6 characters) | 6 | 22 | 1 | 1 |
 | New day after a day of play | 6 + 1 per actor with a daily use + 1 per condition that ends | 22 | 1 | 1 |
-| **Downtime, 3 days, 6 characters** | **22** (13 after S1, S4) | 48 | 1 | 1 (98 words) |
+| **Downtime, 3 days, 6 characters** | **22** (2 after S1, S3, S4) | 48 | 1 | 1 (98 words) |
 | Ability test (from the sheet) | 1 | 14–28 | 0–2 | 1 (81 words, 7 fields) |
 | Initiative, 4 combatants | 4 | 7 | 0 | 0 |
 | Foe attacks, character defends and fails | 2 | 50 | 4 | 1 (95 words) |
@@ -69,7 +69,7 @@ have tooltips.
 - **Also:** the heading reads "Nub Cinder-Snout is Doomed **Doomed**:", with the
   word twice.
 
-**S3. Rest: one card per character.** *Open · M*
+**S3. Rest: one card per character.** *Built 29 Nov: one rest card with a row per character (healing, uses back, item effects); Infected damage keeps its own card, after it · M*
 - **Where:** `rest.mjs:87`, `:225`, `:266`; Cartomancer readings from item hooks.
 - **What happens:** a rest card, then a card for each character, then extra item
   cards (such as Readings and Second Breakfast).

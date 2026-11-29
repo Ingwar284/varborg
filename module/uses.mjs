@@ -313,10 +313,12 @@ export function actorsForNewDay() {
  * @param {Actor[]} actors
  * @param {string} event  One of RESET_EVENTS.
  */
-export async function resetAndAnnounce(actors, event) {
+export async function resetAndAnnounce(actors, event, { announce = true } = {}) {
   const back = await resetLimitedUses(actors, event);
   // Haggler deals end too: this visit's, or a Ruin at Downtime (step 95e).
   await endHaggles(actors, event);
+  // The rest card lists them itself (streamlining review S3).
+  if (!announce) return back;
   const esc = foundry.utils.escapeHTML;
   for (const [actor, names] of back) {
     await ChatMessage.create({

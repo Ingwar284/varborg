@@ -9,8 +9,10 @@
  * 1. each interrupted character tests Toughness DR12 (closing a test's
  *    dialog cancels the whole rest before anything changes);
  * 2. each character who rests heals, or gets no benefit (Infected, Doomed,
- *    no food, a failed interruption test), with a card that says why;
- *    Infected characters then take d6 damage;
+ *    no food, a failed interruption test); uses come back and item effects
+ *    act. One rest card lists it all, a row per character, with the reasons
+ *    (streamlining review S3). Infected characters then take d6 damage,
+ *    each with its own card (it rolls, and can bring a wound card);
  * 3. their ember abilities unlock (GAPS 22);
  * 4. a Long rest starts the next day, Downtime three (module/days.mjs).
  *    Those who rested slept; characters left out are treated as having
@@ -84,19 +86,18 @@ export async function rest() {
     tiers.set(actor.id, result.tier);
   }
 
-  await ChatMessage.create({
-    content: `<div class="var-borg-card rest-card"><h3>${i18n.localize(`VARBORG.Rest.Kind.${kind}`)}</h3>`
-      + `<p>${i18n.format("VARBORG.Rest.Who", { names: resting.map(actor => foundry.utils.escapeHTML(actor.name)).join(", ") })}</p>`
-      + guardLines(guards) + `</div>`
-  });
-  for (const actor of guards) await actor.unsetFlag(SYSTEM, REST_GUARD_FLAG);
-
-  // 2. Healing, or no benefit; Infected damage.
+  // 2. Healing, or no benefit; uses and item effects; one card; Infected damage.
   const ate = new Set();
+  const rows = [];
   for (const actor of resting) {
     const ateAndDrank = !isLongRest(kind) || !!data[`ate-${actor.id}`];
     if (ateAndDrank) ate.add(actor.id);
-    await restFor(actor, kind, ateAndDrank, tiers.get(actor.id) ?? null);
+    rows.push(await restFor(actor, kind, ateAndDrank, tiers.get(actor.id) ?? null));
+  }
+  await postRestCard(kind, rows, guards);
+  for (const actor of guards) await actor.unsetFlag(SYSTEM, REST_GUARD_FLAG);
+  for (const actor of resting) {
+    if (actor.statuses.has("infected")) await infectionDamage(actor);
   }
 
   // 3. Any rest unlocks ember abilities. A Long rest makes Gallop ready again (GAPS 309).
@@ -158,7 +159,45 @@ async function askRest(candidates, guards = []) {
   });
 }
 
-/** What the rest does to one character, with its card. */
+/**
+ * The rest card: the rest's name, any relic guarding it, then a row per
+ * character with what the rest did and what their items did.
+ * @param {string} kind
+ * @param {{actor: Actor, lines: string[], rolls: Roll[], hooks: {item: string, lines: string[], rolls: Roll[]}[]}[]} rows
+ * @param {Actor[]} guards
+ */
+async function postRestCard(kind, rows, guards) {
+  const i18n = game.i18n;
+  const escape = foundry.utils.escapeHTML;
+  const body = rows.map(({ actor, lines, hooks }) => `<div class="rest-row"><h4>${escape(actor.name)}</h4>`
+    + lines.map(line => `<p class="sum">${escape(line)}</p>`).join("")
+    + hooks.map(hookLine).join("")
+    + `</div>`).join("");
+  const rolls = rows.flatMap(row => [...row.rolls, ...row.hooks.flatMap(hook => hook.rolls)]);
+  await ChatMessage.create({
+    content: `<div class="var-borg-card rest-card"><h3>${escape(i18n.localize(`VARBORG.Rest.Kind.${kind}`))}</h3>`
+      + guardLines(guards) + body + `</div>`,
+    rolls,
+    sound: rolls.length ? CONFIG.sounds.dice : null
+  });
+}
+
+/**
+ * An item effect's line on the rest card: "The reading: …", without the
+ * item's name twice when its text already starts with it (a reminder).
+ */
+function hookLine({ item, lines }) {
+  const escape = foundry.utils.escapeHTML;
+  const text = lines.join(" ");
+  const named = text.toLowerCase().startsWith(`${item.toLowerCase()}:`);
+  return `<p class="rest-hook">${named ? "" : `<strong>${escape(item)}:</strong> `}${escape(text)}</p>`;
+}
+
+/**
+ * What the rest does to one character: healing (or why not), uses coming
+ * back and item effects. Nothing is posted: the lines go on the rest card.
+ * @returns {Promise<{actor: Actor, lines: string[], rolls: Roll[], hooks: object[]}>}
+ */
 async function restFor(actor, kind, ate, interruptionTier) {
   const i18n = game.i18n;
   const system = actor.system;
@@ -222,19 +261,18 @@ async function restFor(actor, kind, ate, interruptionTier) {
     if (removed.length) lines.push(i18n.format("VARBORG.Rest.Conditions", { names: removed.join(", ") }));
   }
 
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    rolls,
-    content: `<div class="var-borg-card rest-card"><h3>${i18n.format("VARBORG.Rest.CardTitle", { name: actor.name })}</h3>`
-      + lines.map(line => `<p class="sum">${line}</p>`).join("") + `</div>`
-  });
-
-  if (actor.statuses.has("infected")) await infectionDamage(actor);
   // Once-per-Long-Rest and once-per-Downtime uses come back (step 49g),
-  // then item effects after a rest (step 49f).
-  if (isLongRest(kind)) await resetAndAnnounce([actor], kind === REST.DOWNTIME ? "downtime" : "longRest");
-  await runItemHooks(actor, "rest");
-  if (isLongRest(kind)) await runItemHooks(actor, "longRest");
+  // then item effects after a rest (step 49f). Infected damage follows the
+  // rest card; no rest item effect touches HP, so the order changes nothing.
+  if (isLongRest(kind)) {
+    const back = await resetAndAnnounce([actor], kind === REST.DOWNTIME ? "downtime" : "longRest", { announce: false });
+    const names = back.get(actor);
+    if (names?.length) lines.push(i18n.format("VARBORG.Rest.UsesBack", { items: names.join(", ") }));
+  }
+  const hooks = [];
+  await runItemHooks(actor, "rest", {}, { collect: hooks });
+  if (isLongRest(kind)) await runItemHooks(actor, "longRest", {}, { collect: hooks });
+  return { actor, lines, rolls, hooks };
 }
 
 /**
