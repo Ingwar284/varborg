@@ -17,7 +17,7 @@ const GROUPS = [
     "miseryMode", "omensPerMisery", "useWeather", "cardDraw"
   ] },
   { label: "VARBORG.SettingsGroups.Screen", keys: [
-    "uiMood", "dialogueStage", "splashesForAll", "triumphSplash"
+    "uiMood", "dialogueStage", "splashesForAll", "triumphSplash", "fortuneMenu"
   ] },
   { label: "VARBORG.SettingsGroups.Tokens", keys: [
     "tokenArt", "tokenArtFolder", "movementAnimations", "actionAnimations", "stackFan"

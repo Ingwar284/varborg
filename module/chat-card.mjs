@@ -83,7 +83,7 @@ export function tidyCard(html, isGM) {
   const card = html.querySelector(".var-borg-card");
   if (!card) return;
   for (const button of card.querySelectorAll("button:disabled")) button.remove();
-  for (const row of card.querySelectorAll(".card-buttons, .fortune-buttons")) {
+  for (const row of card.querySelectorAll(".card-buttons, .fortune-buttons, details.fortune-menu")) {
     if (!row.querySelector("button")) row.remove();
   }
 }

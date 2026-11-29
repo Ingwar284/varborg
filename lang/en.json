@@ -406,7 +406,10 @@
       "ArmourBack": "{name}'s armour is back to {die}.",
       "ArmourTierBack": "{name} is back to tier {tier}.",
       "ShieldBack": "{name} is whole again and still raised.",
-      "Starting": "{name} starts with {fortune} Fortune (d3)."
+      "Starting": "{name} starts with {fortune} Fortune (d3).",
+      "MenuLabel": "Fortune ({count})",
+      "MenuTooltip": "Spend Fortune, or an item, on this card. Right-click the card to open it too.",
+      "MenuEntry": "Spend Fortune…"
     },
     "Contest": {
       "Button": "Contested test",
@@ -680,6 +683,10 @@
       "Other": "Other"
     },
     "Settings": {
+      "FortuneMenu": {
+        "Name": "Fortune behind an icon",
+        "Hint": "On chat cards, the Fortune and item buttons sit behind one small Fortune toggle (right-click the card opens it too), so the result and its main button stand out. Off: all the buttons show. Only on your own screen."
+      },
       "DialogueStage": {
         "Name": "In-character dialogue box",
         "Hint": "Show in-character chat and emotes at the bottom of the screen, visual novel style, with the speaker's art. Click the box to finish a line or dismiss it. Only on your own screen."

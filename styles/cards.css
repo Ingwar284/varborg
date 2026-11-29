@@ -388,6 +388,25 @@ body[data-vb-mood="dark"] .var-borg-card .action-symbols {
   gap: 0.25rem;
 }
 
+/* Fortune behind one icon (streamlining review S17): a small outlined toggle
+   that opens the Fortune and item buttons below it. */
+.var-borg-card .fortune-menu > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--vb-line);
+  border-radius: 3px;
+  font-size: 0.9em;
+  color: var(--vb-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.var-borg-card .fortune-menu > summary::-webkit-details-marker { display: none; }
+
+.var-borg-card .fortune-menu[open] > summary { margin-bottom: 0.25rem; }
+
 /* Fortune buttons: outlined, so they sit below the result instead of shouting over it. */
 .var-borg-card .fortune-buttons button {
   --vb-btn-bg: transparent;

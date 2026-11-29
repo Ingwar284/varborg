@@ -171,7 +171,7 @@ have tooltips.
 - **Proposal:** remove buttons once the card is settled. The Fortune log line
   stays as a record.
 
-**S17. Fortune in a right-click menu.** *Open · M, try first*
+**S17. Fortune in a right-click menu.** *Built 29 Nov as a player setting, Fortune behind an icon (on by default): a card's Fortune and item buttons sit behind one Fortune (n) toggle, and right-clicking the card offers Spend Fortune…; off shows all the buttons. Found while building it: Fortune's Lower damage by d6 rolled 0 since step 50d (its name clashed with the item effects'); fixed · M*
 - **What happens:** a failed defence shows 4 buttons, 3 of them Fortune. A hit
   shows 5.
 - **This is possible.** Foundry v14 builds each chat card's right-click menu with

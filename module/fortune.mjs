@@ -127,6 +127,50 @@ export function registerFortune(cards) {
   Object.assign(settlers, cards);
   CONFIG.queries[QUERY] = applyFortune;
   Hooks.on("renderChatMessageHTML", addFortuneCardListeners);
+  // Fortune behind one icon (streamlining review S17): each player's choice.
+  game.settings.register(SYSTEM, MENU_SETTING, {
+    name: "VARBORG.Settings.FortuneMenu.Name",
+    hint: "VARBORG.Settings.FortuneMenu.Hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () => ui.chat?.render()
+  });
+  Hooks.on("getChatMessageContextOptions", (app, options) => options.unshift({
+    label: "VARBORG.Fortune.MenuEntry",
+    icon: "fa-solid fa-clover",
+    visible: li => Boolean(li.querySelector("details.fortune-menu")),
+    onClick: (event, li) => {
+      const menu = li.querySelector("details.fortune-menu");
+      if (!menu) return;
+      menu.open = true;
+      menu.scrollIntoView({ block: "nearest" });
+    }
+  }));
+}
+
+/** The client setting: Fortune and item spends behind one icon on cards. */
+const MENU_SETTING = "fortuneMenu";
+
+/**
+ * Put a card's Fortune and item buttons behind one "Fortune (3)" toggle
+ * (streamlining review S17). Done as the card is drawn, on this screen
+ * only, so the card itself does not change. The buttons keep their
+ * listeners; the card's main buttons (Take damage, Inflict) stay in view.
+ */
+function foldFortuneButtons(html) {
+  const row = html.querySelector(".fortune-buttons");
+  if (!row || row.closest("details.fortune-menu")) return;
+  const count = row.querySelectorAll("button:not(:disabled)").length;
+  if (!count) return;
+  const menu = document.createElement("details");
+  menu.className = "fortune-menu";
+  const summary = document.createElement("summary");
+  summary.dataset.tooltip = game.i18n.localize("VARBORG.Fortune.MenuTooltip");
+  summary.innerHTML = `<i class="fa-solid fa-clover"></i> ${foundry.utils.escapeHTML(game.i18n.format("VARBORG.Fortune.MenuLabel", { count }))}`;
+  row.replaceWith(menu);
+  menu.append(summary, row);
 }
 
 /**
@@ -223,6 +267,7 @@ function addFortuneCardListeners(message, html) {
       if (!done) for (const other of buttons) other.disabled = false;
     });
   }
+  if (!settled && game.settings.get(SYSTEM, MENU_SETTING)) foldFortuneButtons(html);
 }
 
 /**
@@ -377,6 +422,15 @@ async function applyFortuneNow({ messageId, action, spenderUuid }) {
       state.succeeded = true;
       break;
     case LOWER: {
+      // LOWER and SPEND.LOWER_DAMAGE are the same word ("lowerDamage"), so
+      // Fortune's own −d6 lands here too: without an item it is that (GAPS 109).
+      if (!entry.item) {
+        const roll = await new Roll(LOWER_DAMAGE_FORMULA).evaluate();
+        extraRolls.push(roll);
+        state.lowered = [...(state.lowered ?? []), roll.total];
+        entry.value = `−${roll.total}`;
+        break;
+      }
       // A feat takes its roll off the damage taken; a hit still deals 1 (step 50d).
       const roll = await new Roll(failAgain?.amount || lowerEffect?.amount || "0").evaluate();
       extraRolls.push(roll);
@@ -466,13 +520,6 @@ async function applyFortuneNow({ messageId, action, spenderUuid }) {
       state.damage = null;
       state.noShared = true;
       break;
-    case SPEND.LOWER_DAMAGE: {
-      const roll = await new Roll(LOWER_DAMAGE_FORMULA).evaluate();
-      extraRolls.push(roll);
-      state.lowered = [...(state.lowered ?? []), roll.total];
-      entry.value = `−${roll.total}`;
-      break;
-    }
   }
   state.log.push(entry);
 
