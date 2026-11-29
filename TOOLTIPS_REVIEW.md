@@ -4,6 +4,8 @@ Streamlining review S14: the 83 tooltips and field hints over 30 words, each wit
 
 **Total: 3607 words now, 2495 drafted (31% shorter).**
 
+**Status: all 83 approved and applied to lang/en.json, 29 November 2026.**
+
 To approve: say "all", or "all except T12, T40" (and what to change). Approved drafts go into lang/en.json in one step. Left out: VARBORG.Travel.Scenery.hinterlands.96, which is read-aloud scenery, not a hint. Icon-only buttons without a tooltip: none found.
 
 ### T1. `Area.Lasting.Hint` (88 → 48 words)
