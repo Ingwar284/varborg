@@ -74,6 +74,7 @@ import { registerEffectButtons } from "./effects.mjs";
 import { registerOutcomes } from "./outcomes.mjs";
 import { addEscapeListeners, escapeFollowUp } from "./timers.mjs";
 import { registerToss } from "./toss.mjs";
+import { registerRest } from "./rest.mjs";
 import { registerPanicButtons } from "./panic.mjs";
 import { registerPanels } from "./panels.mjs";
 import { registerOngoingPanel } from "./ongoing-panel.mjs";
@@ -246,6 +247,7 @@ Hooks.once("init", () => {
   // Buttons for what a test leads to that cannot be undone (GAPS 359).
   registerTestFollowUpButtons();
   registerToss();
+  registerRest();
   registerPanicButtons();
   // Minions: their owners' sheets follow them (step 42).
   registerMinions();

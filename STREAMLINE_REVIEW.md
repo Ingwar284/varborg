@@ -209,7 +209,7 @@ have tooltips.
 - **Proposal:** show foe HP only to the Dark Master. Players see the damage dealt
   and words such as "bloodied".
 
-**S21. Fortune on tests the system asks for.** *Approved (GAPS 359: yes) · M, not built*
+**S21. Fortune on tests the system asks for.** *Built 29 Nov (GAPS 359): undo where it can, a button where it cannot, and a paused rest · L*
 - **Where:** `rollAbilityTest` callers in `agony.mjs`, `panic.mjs`,
   `persistent.mjs`, `hazards.mjs`, `rest.mjs`, `medicine.mjs` …
 - **What happens:** tests the system asks for (wound test, Panic, persistent

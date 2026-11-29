@@ -1065,7 +1065,9 @@
       "HpFixed": "First Long Rest: max HP is now fixed at {max}.",
       "Conditions": "Conditions removed: {names}.",
       "InfectedTitle": "{name} is Infected",
-      "InfectedDamage": "Takes {damage} damage at the end of the rest."
+      "InfectedDamage": "Takes {damage} damage at the end of the rest.",
+      "Continue": "Continue the rest",
+      "NotWaiting": "No rest is waiting for this card any more (the page was reloaded). Start the rest again."
     },
     "Attack": {
       "Tooltip": "Attack with this weapon",

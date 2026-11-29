@@ -7,7 +7,9 @@
  * whether they take part, whether they ate and drank (Long rest and
  * Downtime) and whether the rest was interrupted. Then:
  * 1. each interrupted character tests Toughness DR12 (closing a test's
- *    dialog cancels the whole rest before anything changes);
+ *    dialog cancels the whole rest before anything changes). The rest then
+ *    waits for the Continue the rest button on the last test card, so
+ *    Fortune can be spent on the tests first (GAPS 359);
  * 2. each character who rests heals, or gets no benefit (Infected, Doomed,
  *    no food, a failed interruption test); uses come back and item effects
  *    act. One rest card lists it all, a row per character, with the reasons
@@ -29,7 +31,7 @@ import {
   isLongRest, daysPassed, noBenefitReasons, restOutcome, downtimeRemoves
 } from "./rules/rest.mjs";
 import { hpAfterDamage } from "./rules/health.mjs";
-import { rollAbilityTest } from "./dice/ability-test.mjs";
+import { rollAbilityTest, registerTestFollowUp, followUpButton } from "./dice/ability-test.mjs";
 import { resetEmberAbilities } from "./dice/power.mjs";
 import { livingCharacters, startDays } from "./days.mjs";
 import { atDeathsDoor, killedByDamage } from "./deaths-door.mjs";
@@ -73,17 +75,10 @@ export async function rest() {
   }
 
   // 1. Interrupted rest tests, before anything changes; none when a relic guards the rest.
-  const tiers = new Map();
-  for (const actor of guards.length ? [] : resting.filter(actor => data[`interrupted-${actor.id}`])) {
-    const result = await rollAbilityTest(actor, INTERRUPTION_ABILITY, {
-      dr: INTERRUPTION_DR,
-      purpose: i18n.localize("VARBORG.Rest.InterruptedPurpose")
-    });
-    if (!result) {
-      ui.notifications.info("VARBORG.Rest.Cancelled", { localize: true });
-      return false;
-    }
-    tiers.set(actor.id, result.tier);
+  const tiers = await interruptionTests(guards.length ? [] : resting.filter(actor => data[`interrupted-${actor.id}`]));
+  if (!tiers) {
+    ui.notifications.info("VARBORG.Rest.Cancelled", { localize: true });
+    return false;
   }
 
   // 2. Healing, or no benefit; uses and item effects; one card; Infected damage.
@@ -113,6 +108,59 @@ export async function rest() {
     await startDays(everyone, { ate, slept: new Set(everyone.map(actor => actor.id)) }, days);
   }
   return true;
+}
+
+/** Rests waiting for their Continue the rest button: rest id → resolve. */
+const waitingRests = new Map();
+
+/** Register the interruption test's follow-up. Called once at init. */
+export function registerRest() {
+  registerTestFollowUp("restInterruption", restInterruptionFollowUp, restInterruptionAct);
+}
+
+/**
+ * The interruption tests (GAPS 359): each is rolled, then the rest waits for
+ * the Continue the rest button on the last card, so Fortune can change them
+ * first. Pressing it ends Fortune on all of them, and the final results count.
+ * @param {Actor[]} actors
+ * @returns {Promise<Map<string, string>|null>}  Actor id → final tier; null if a dialog was closed.
+ */
+async function interruptionTests(actors) {
+  const tiers = new Map();
+  if (!actors.length) return tiers;
+  const restId = foundry.utils.randomID();
+  const messages = [];
+  for (const [index, actor] of actors.entries()) {
+    const result = await rollAbilityTest(actor, INTERRUPTION_ABILITY, {
+      dr: INTERRUPTION_DR,
+      purpose: game.i18n.localize("VARBORG.Rest.InterruptedPurpose"),
+      followUp: { kind: "restInterruption", restId, last: index === actors.length - 1 }
+    });
+    if (!result) return null;
+    messages.push([actor, result.message]);
+  }
+  await new Promise(resolve => waitingRests.set(restId, resolve));
+  waitingRests.delete(restId);
+  for (const [actor, message] of messages) {
+    const current = game.messages.get(message.id) ?? message;
+    tiers.set(actor.id, current.getFlag(SYSTEM, "fortune")?.state?.tier ?? "success");
+    if (!current.getFlag(SYSTEM, "followUpDone")) await current.setFlag(SYSTEM, "followUpDone", true);
+  }
+  return tiers;
+}
+
+/** The last interruption card carries the Continue the rest button. */
+async function restInterruptionFollowUp(actor, { last }) {
+  if (!last) return "";
+  return `<div class="card-buttons">${followUpButton(game.i18n.localize("VARBORG.Rest.Continue"), { icon: "fa-solid fa-bed" })}</div>`;
+}
+
+/** The Continue the rest button: the waiting rest goes on. */
+async function restInterruptionAct(actor, { restId }) {
+  const resume = waitingRests.get(restId);
+  if (resume) resume();
+  // The rest was lost (the page was reloaded while it waited).
+  else ui.notifications.warn(game.i18n.localize("VARBORG.Rest.NotWaiting"));
 }
 
 /** "Hearth-tallow of Anashe (Mira): the rest cannot be interrupted.", one line per guard. */
