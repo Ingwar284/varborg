@@ -500,8 +500,8 @@ const flatNoMarks = flatRules.replace(/⚔ /g, "");
 /** Text made safe to put inside a regular expression. */
 const escapeRe = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-test("the rules' 149 foe stat blocks outside the adventures, the Gravecaller's Thrall, Carrion Hulk and Charnel Colossus, and 2 minion stat blocks are there", () => {
-  assert.equal(foeActors.length, 152);
+test("the rules' 157 foe stat blocks outside the adventures (8 of them Heartlands foes, 2 December 2026), the Gravecaller's Thrall, Carrion Hulk and Charnel Colossus, and 2 minion stat blocks are there", () => {
+  assert.equal(foeActors.length, 160);
   assert.deepEqual(minionActors.map(m => m.name).sort(), ["Destrier", "Raider-Beast"]);
 });
 

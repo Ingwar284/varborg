@@ -1,0 +1,127 @@
+{
+  "_id": "vbFo204000000000",
+  "name": "Well-Listener",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "weak",
+    "category": "monstrosity",
+    "description": "A pale, hairless thing that clings to the wet stones of a well-shaft, just below the water. When someone calls down, it answers, in the voice of whoever last dropped something into the well. It wants names, and it keeps them. It cannot climb, which is the only thing that has kept the village on the green alive.",
+    "hp": {
+      "value": 15,
+      "max": 15
+    },
+    "morale": 4,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo204It0000000",
+      "name": "Wet grip",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 10,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo204It0100000",
+      "name": "Say Your Name",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It answers in a voice the creature knows. One creature within 30' that can hear it tests Sanity DR12. Failure Stupefied until the end of its next turn, and it says its own name aloud. Ruin Stupefied for d4 rounds, and it leans over the well-head, within the Listener's reach.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "sanity",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "stupefied",
+          "ruin": "stupefied"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Stupefied until the end of its next turn, and it says its own name aloud.",
+          "ruin": "Stupefied for d4 rounds, and it leans over the well-head, within the Listener's reach."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo204It0200000",
+      "name": "Cannot Climb",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It never leaves the shaft. A creature outside the well and more than 10' from the well-head cannot be harmed by it.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}
