@@ -1,0 +1,251 @@
+{
+  "_id": "vbFo281000000000",
+  "name": "Hush-Maw",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "moderate",
+    "category": "monstrosity",
+    "description": "A slick, pale thing that lies in a sound-dead hollow and swallows every noise made there. Hours later it gives the words back in the voices of the dead it has eaten, and of those who spoke in the hollow. It wants more voices.",
+    "hp": {
+      "value": 20,
+      "max": 20
+    },
+    "morale": 5,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo281It0000000",
+      "name": "Slick maw",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d8",
+        "kind": "melee",
+        "damageType": "piercing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo281It0100000",
+      "name": "Smothering lash",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 10,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo281It0200000",
+      "name": "A Voice You Knew",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It speaks in the voice of someone one creature within 30' has lost. The creature tests Sanity DR12. Failure Charmed until the end of its next turn; it spends its Move actions walking towards the voice. Ruin Charmed for d4 rounds, and it answers aloud.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "sanity",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "charmed",
+          "ruin": "charmed"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Charmed until the end of its next turn; it spends its Move actions walking towards the voice.",
+          "ruin": "Charmed for d4 rounds, and it answers aloud."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo281It0300000",
+      "name": "Swallow the Sound",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "The hollow goes dead. Every creature within 30' tests Toughness DR13. Failure d6 damage (sonic) and Deafened until the end of its next turn. Ruin 2d6 damage (sonic), Deafened and Silenced for d4 rounds.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "toughness",
+        "dr": 13,
+        "cost": 5,
+        "actions": 2,
+        "damage": "d6",
+        "damageType": "sonic",
+        "ruinDamage": "2d6",
+        "conditions": {
+          "failure": "deafened",
+          "ruin": "deafened"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d6 damage (sonic) and Deafened until the end of its next turn.",
+          "ruin": "2d6 damage (sonic), Deafened and Silenced for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "outcomeEffects": [
+          {
+            "kind": "condition",
+            "who": "target",
+            "tiers": {
+              "triumph": false,
+              "success": false,
+              "failure": false,
+              "ruin": true
+            },
+            "condition": "silenced",
+            "duration": {
+              "kind": "rounds",
+              "rounds": "d4"
+            },
+            "amount": "",
+            "option": "",
+            "when": "result",
+            "damageType": "",
+            "soaked": false,
+            "nextOnly": false,
+            "test": false,
+            "whileSustained": false,
+            "note": ""
+          }
+        ],
+        "area": {
+          "shape": "emanation",
+          "size": 30,
+          "range": 0,
+          "width": 5,
+          "affects": "all",
+          "includesUser": false
+        }
+      }
+    },
+    {
+      "_id": "vbFo281It0400000",
+      "name": "Swallows Words",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It repeats, hours later, anything said in its hollow, in the speaker's own voice. A Silenced creature is not heard by it.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    },
+    {
+      "_id": "vbFo281It0500000",
+      "name": "Bound to the Hollow",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It cannot leave its hollow or the ledge it lives on.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

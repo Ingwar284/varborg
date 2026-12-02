@@ -1,0 +1,251 @@
+{
+  "_id": "vbFo314000000000",
+  "name": "Facing Statue",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "moderate",
+    "category": "construct",
+    "description": "A stone traveller with a worn face, kneeling, standing or leaning on a crook, that turns to follow anyone who watches it. When no one watches, it does not move at all. It is found on terraces, ridges and in the barrack-yards of the dead.",
+    "hp": {
+      "value": 25,
+      "max": 25
+    },
+    "morale": null,
+    "armour": "d6",
+    "armourName": "Worn stone",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo314It0000000",
+      "name": "Stone fist",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d8",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo314It0100000",
+      "name": "Hurled rubble",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 20,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "shoot",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo314It0200000",
+      "name": "Held in Its Gaze",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It turns its worn face on one creature within 30' that is watching it. The creature tests Presence DR12. Failure Slowed until the end of its next turn: it cannot look away. Ruin Slowed and Frightened for d4 rounds.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "presence",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "slowed",
+          "ruin": "slowed"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Slowed until the end of its next turn: it cannot look away.",
+          "ruin": "Slowed and Frightened for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "outcomeEffects": [
+          {
+            "kind": "condition",
+            "who": "target",
+            "tiers": {
+              "triumph": false,
+              "success": false,
+              "failure": false,
+              "ruin": true
+            },
+            "condition": "frightened",
+            "duration": {
+              "kind": "rounds",
+              "rounds": "d4"
+            },
+            "amount": "",
+            "option": "",
+            "when": "result",
+            "damageType": "",
+            "soaked": false,
+            "nextOnly": false,
+            "test": false,
+            "whileSustained": false,
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
+      "_id": "vbFo314It0300000",
+      "name": "Heavy Step",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It lurches forward in a 15' cone. Creatures in the cone test Strength DR13. Failure d6 damage and Prone. Ruin 2d4 damage and Prone.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "strength",
+        "dr": 13,
+        "cost": 5,
+        "actions": 2,
+        "damage": "d6",
+        "damageType": "bludgeoning",
+        "ruinDamage": "2d4",
+        "conditions": {
+          "failure": "prone",
+          "ruin": "prone"
+        },
+        "durations": {
+          "failure": {
+            "kind": "",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "",
+            "rounds": "1"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d6 damage and Prone.",
+          "ruin": "2d4 damage and Prone."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "area": {
+          "shape": "cone",
+          "size": 15,
+          "range": 0,
+          "width": 5,
+          "affects": "all",
+          "includesUser": false
+        }
+      }
+    },
+    {
+      "_id": "vbFo314It0400000",
+      "name": "Moves Only When Watched",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It cannot move or attack on a turn when no creature can see it. It turns to face any creature that watches it.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    },
+    {
+      "_id": "vbFo314It0500000",
+      "name": "Rings Like a Bell",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It takes double damage from sonic.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

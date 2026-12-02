@@ -1,0 +1,305 @@
+{
+  "_id": "vbFo285000000000",
+  "name": "Reckoner",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "strong",
+    "category": "construct",
+    "description": "A tall figure of milestone-grey stone with numerals running down its chest and arms, which stands in the middle of the Eleven Stones when no one is looking and is never there when they look. It takes offerings and returns the nearest measure of them, never the thing itself. It wants the world to agree.",
+    "hp": {
+      "value": 30,
+      "max": 30
+    },
+    "morale": null,
+    "armour": "d6",
+    "armourName": "Milestone stone",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo285It0000000",
+      "name": "Numeral fist",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 10,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "2d6",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo285It0100000",
+      "name": "Measured blow",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d10",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo285It0200000",
+      "name": "Nearest Measure",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It takes something from one creature within 30' and gives back its nearest measure. The creature tests Sanity DR13. Failure Stupefied until the end of its next turn: the numbers will not add up. Ruin Stupefied for d4 rounds, and one thing it carries becomes a stone of the same weight.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "sanity",
+        "dr": 13,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "stupefied",
+          "ruin": "stupefied"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Stupefied until the end of its next turn: the numbers will not add up.",
+          "ruin": "Stupefied for d4 rounds, and one thing it carries becomes a stone of the same weight."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo285It0300000",
+      "name": "Weighed and Found",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It sets its hands on the ground and the stones lean in. Every creature within 15' tests Strength DR13. Failure 2d6 damage and Prone. Ruin 3d6 damage and Prone.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "strength",
+        "dr": 13,
+        "cost": 5,
+        "actions": 2,
+        "damage": "2d6",
+        "damageType": "bludgeoning",
+        "ruinDamage": "3d6",
+        "conditions": {
+          "failure": "prone",
+          "ruin": "prone"
+        },
+        "durations": {
+          "failure": {
+            "kind": "",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "",
+            "rounds": "1"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "2d6 damage and Prone.",
+          "ruin": "3d6 damage and Prone."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "area": {
+          "shape": "emanation",
+          "size": 15,
+          "range": 0,
+          "width": 5,
+          "affects": "all",
+          "includesUser": false
+        }
+      }
+    },
+    {
+      "_id": "vbFo285It0400000",
+      "name": "The World Agrees",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "Every numeral on it glows and every creature within 30' hears the same figure. Each tests Sanity DR14. Failure d6 damage (mental) and Stupefied until the end of its next turn. Ruin 2d6 damage (mental), and Stupefied and Slowed for d4 rounds.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "sanity",
+        "dr": 14,
+        "cost": 7,
+        "actions": 2,
+        "damage": "d6",
+        "damageType": "mental",
+        "ruinDamage": "2d6",
+        "conditions": {
+          "failure": "stupefied",
+          "ruin": "stupefied"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d6 damage (mental) and Stupefied until the end of its next turn.",
+          "ruin": "2d6 damage (mental), and Stupefied and Slowed for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "outcomeEffects": [
+          {
+            "kind": "condition",
+            "who": "target",
+            "tiers": {
+              "triumph": false,
+              "success": false,
+              "failure": false,
+              "ruin": true
+            },
+            "condition": "slowed",
+            "duration": {
+              "kind": "rounds",
+              "rounds": "d4"
+            },
+            "amount": "",
+            "option": "",
+            "when": "result",
+            "damageType": "",
+            "soaked": false,
+            "nextOnly": false,
+            "test": false,
+            "whileSustained": false,
+            "note": ""
+          }
+        ],
+        "area": {
+          "shape": "emanation",
+          "size": 30,
+          "range": 0,
+          "width": 5,
+          "affects": "all",
+          "includesUser": false
+        }
+      }
+    },
+    {
+      "_id": "vbFo285It0500000",
+      "name": "Stands in the Ring",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It never leaves the Eleven Stones, and while any creature is looking at it directly it cannot move.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    },
+    {
+      "_id": "vbFo285It0600000",
+      "name": "Takes Offerings",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It stops attacking a creature that lays an offering at its feet and takes what the Reckoner gives back.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

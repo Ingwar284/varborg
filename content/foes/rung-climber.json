@@ -1,0 +1,81 @@
+{
+  "_id": "vbFo236000000000",
+  "name": "Rung-Climber",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "pitiful",
+    "category": "fey",
+    "description": "A lank, soot-grey figure, child-high but long in the finger, that climbs the mast at night bolting on new rungs and climbing them towards nothing. It wants the mast to reach the horizon. It does not attack unless it is watched.",
+    "hp": {
+      "value": 8,
+      "max": 8
+    },
+    "morale": 3,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo236It0000000",
+      "name": "Long fingers",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "slashing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo236It0100000",
+      "name": "Only When Watched",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It does not attack unless a creature is looking at it. Then it drops, silent, to the nearest lamp and attacks whoever carries it.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

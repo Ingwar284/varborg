@@ -1,0 +1,127 @@
+{
+  "_id": "vbFo309000000000",
+  "name": "Blank Walker",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "weak",
+    "category": "humanoid",
+    "description": "A traveller who has walked the Forgetting Road until nothing of their name is left, and who goes on, loop after loop, without looking up. Its face is smooth and tired. It steps in the footprints of the living, and whoever treads in its steps forgets one thing.",
+    "hp": {
+      "value": 15,
+      "max": 15
+    },
+    "morale": null,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo309It0000000",
+      "name": "Tired hands",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo309It0100000",
+      "name": "Tread in Its Steps",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It steps into a footprint of one creature within 15'. The creature tests Sanity DR12. Failure Stupefied until the end of its next turn: it forgets what it was about to do. Ruin Stupefied for d4 rounds, and it forgets one thing of the Dark Master's choosing until dawn.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "sanity",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "stupefied",
+          "ruin": "stupefied"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Stupefied until the end of its next turn: it forgets what it was about to do.",
+          "ruin": "Stupefied for d4 rounds, and it forgets one thing of the Dark Master's choosing until dawn."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo309It0200000",
+      "name": "Keeps What It Takes",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It walks the Road in loops and does not look up, and attacks only a creature that stands in its way. The Walker remembers whatever it has taken, and gives it back to a creature that speaks that thing aloud to it.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

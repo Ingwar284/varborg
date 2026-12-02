@@ -1,0 +1,225 @@
+{
+  "_id": "vbFo248000000000",
+  "name": "Slag-Stoker",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "moderate",
+    "category": "elemental",
+    "description": "A man-shape of cooled slag with a seam of red down its chest, once a Bastion stoker, now a feeder of furnaces. It shovels fuel into the fire and will not be drawn into daylight. It burns what it grips.",
+    "hp": {
+      "value": 25,
+      "max": 25
+    },
+    "morale": null,
+    "armour": "d4",
+    "armourName": "Cooled slag",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo248It0000000",
+      "name": "Slag fist",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d8",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo248It0100000",
+      "name": "Red-hot shovel",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "fire",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo248It0200000",
+      "name": "Burning Grip",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It takes hold of one creature within reach. The creature tests Agility DR13. Failure Restrained and d6 damage (fire). Ruin 2d6 damage (fire) and Restrained; d4 persistent fire damage. A Restrained creature can spend an action (◈) to test Strength DR14 to break free.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "agility",
+        "dr": 13,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "fire",
+        "ruinDamage": "2d6",
+        "conditions": {
+          "failure": "restrained",
+          "ruin": "restrained"
+        },
+        "durations": {
+          "failure": {
+            "kind": "",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "",
+            "rounds": "1"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Restrained and d6 damage (fire).",
+          "ruin": "2d6 damage (fire) and Restrained; d4 persistent fire damage."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo248It0300000",
+      "name": "Fuel the Furnace",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It throws a shovelful of glowing slag in a 15' cone. Creatures in the cone test Agility DR13. Failure d6 damage (fire) and Blinded until the end of its next turn. Ruin 2d4 damage (fire) and Blinded for d4 rounds.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "agility",
+        "dr": 13,
+        "cost": 5,
+        "actions": 2,
+        "damage": "d6",
+        "damageType": "fire",
+        "ruinDamage": "2d4",
+        "conditions": {
+          "failure": "blinded",
+          "ruin": "blinded"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d6 damage (fire) and Blinded until the end of its next turn.",
+          "ruin": "2d4 damage (fire) and Blinded for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "area": {
+          "shape": "cone",
+          "size": 15,
+          "range": 0,
+          "width": 5,
+          "affects": "all",
+          "includesUser": false
+        }
+      }
+    },
+    {
+      "_id": "vbFo248It0400000",
+      "name": "Kept Below Ground",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It will not leave the works for daylight, and it rises only if the furnace goes unfed.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    },
+    {
+      "_id": "vbFo248It0500000",
+      "name": "Cooled Slag",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It takes double damage from cold, and it is not harmed by fire.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

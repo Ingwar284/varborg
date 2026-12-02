@@ -1,0 +1,217 @@
+{
+  "_id": "vbFo272000000000",
+  "name": "Borrowed Face",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "moderate",
+    "category": "humanoid",
+    "description": "A returned pilgrim of the Lantern Company, grey and silent, wearing a face that is not its own. It takes up the manners of the dead whose face it wears, and it stands about the loft and the well. It wants its own face back.",
+    "hp": {
+      "value": 20,
+      "max": 20
+    },
+    "morale": null,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo272It0000000",
+      "name": "Grey fist",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d8",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo272It0100000",
+      "name": "Ash-cold touch",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "cold",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo272It0200000",
+      "name": "Your Own Face",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It turns its stolen face to one creature within 30' that can see it. The creature tests Presence DR12. Failure Frightened until the end of its next turn; it sees the face on its own reflection. Ruin Frightened for d4 rounds, and it answers to a name that is not its own until it sleeps.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "presence",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "frightened",
+          "ruin": "frightened"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Frightened until the end of its next turn; it sees the face on its own reflection.",
+          "ruin": "Frightened for d4 rounds, and it answers to a name that is not its own until it sleeps."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo272It0300000",
+      "name": "The Dead One's Manners",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It speaks in the voice of the dead whose face it wears. One creature within 30' that can hear it tests Sanity DR13. Failure d6 damage (mental) and Charmed until the end of its next turn; it takes the Face for the one it lost. Ruin 2d6 damage (mental) and Charmed for d4 rounds.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "sanity",
+        "dr": 13,
+        "cost": 5,
+        "actions": 2,
+        "damage": "d6",
+        "damageType": "mental",
+        "ruinDamage": "2d6",
+        "conditions": {
+          "failure": "charmed",
+          "ruin": "charmed"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d6 damage (mental) and Charmed until the end of its next turn; it takes the Face for the one it lost.",
+          "ruin": "2d6 damage (mental) and Charmed for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo272It0400000",
+      "name": "Wears a Dead Face",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It wears the face of one dead person and answers to no other name. A creature that speaks that name to it in the dead person's own manner can spend an action (◈) and test Presence DR13. On a success it stands still until the end of its next turn.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    },
+    {
+      "_id": "vbFo272It0500000",
+      "name": "Returned from the Edge",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It is grey to the elbow and feels no cold. It takes no cold damage.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

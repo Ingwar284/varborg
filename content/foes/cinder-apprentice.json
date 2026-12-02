@@ -1,0 +1,127 @@
+{
+  "_id": "vbFo252000000000",
+  "name": "Cinder-Apprentice",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "weak",
+    "category": "duskborn",
+    "description": "A smith's apprentice who froze to death after being turned out of the Bastion, soot-black, with a hammer fused to his hand. He wants to be back at the forge, and he strikes anything that rings like an anvil.",
+    "hp": {
+      "value": 15,
+      "max": 15
+    },
+    "morale": null,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo252It0000000",
+      "name": "Fused hammer",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo252It0100000",
+      "name": "Ring the Anvil",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "The hammer rings on iron. One creature within 30' that can hear it tests Toughness DR12. Failure Deafened until the end of its next turn. Ruin d6 damage (sonic) and Deafened for d4 rounds.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "toughness",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "sonic",
+        "ruinDamage": "d6",
+        "conditions": {
+          "failure": "deafened",
+          "ruin": "deafened"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Deafened until the end of its next turn.",
+          "ruin": "d6 damage (sonic) and Deafened for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo252It0200000",
+      "name": "Back to the Forge",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It attacks any creature that strikes an anvil, or anything that rings like one. A creature can end the fight by leading it to a lit forge and giving it iron to strike; it then works until dawn.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

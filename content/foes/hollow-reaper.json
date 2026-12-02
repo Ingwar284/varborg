@@ -1,0 +1,279 @@
+{
+  "_id": "vbFo233000000000",
+  "name": "Hollow Reaper",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "strong",
+    "category": "duskborn",
+    "description": "A worn, faceless reaper in a ragged hood, the shape the chapel frieze is making. It stands in the chancel of a roofless chapel at dusk until the dead have gone out, then rises and walks after them towards the Glass Palace.",
+    "hp": {
+      "value": 30,
+      "max": 30
+    },
+    "morale": null,
+    "armour": "d2",
+    "armourName": "Ragged hood",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo233It0000000",
+      "name": "Worn sickle",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 10,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "2d6",
+        "kind": "melee",
+        "damageType": "slashing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo233It0100000",
+      "name": "Faceless touch",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d10",
+        "kind": "melee",
+        "damageType": "dark",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo233It0200000",
+      "name": "No Face",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It lifts its hood. One creature within 30' that can see it tests Sanity DR13. Failure Frightened until the end of its next turn. Ruin Frightened for d4 rounds, and it cannot remember its own name until dawn.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "sanity",
+        "dr": 13,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "frightened",
+          "ruin": "frightened"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Frightened until the end of its next turn.",
+          "ruin": "Frightened for d4 rounds, and it cannot remember its own name until dawn."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo233It0300000",
+      "name": "The Reaping",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It sweeps its sickle through a 15' cone. Creatures in the cone test Agility DR13. Failure 2d6 damage and Prone. Ruin 3d6 damage and Prone.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "agility",
+        "dr": 13,
+        "cost": 5,
+        "actions": 2,
+        "damage": "2d6",
+        "damageType": "slashing",
+        "ruinDamage": "3d6",
+        "conditions": {
+          "failure": "prone",
+          "ruin": "prone"
+        },
+        "durations": {
+          "failure": {
+            "kind": "",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "",
+            "rounds": "1"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "2d6 damage and Prone.",
+          "ruin": "3d6 damage and Prone."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "area": {
+          "shape": "cone",
+          "size": 15,
+          "range": 0,
+          "width": 5,
+          "affects": "all",
+          "includesUser": false
+        }
+      }
+    },
+    {
+      "_id": "vbFo233It0400000",
+      "name": "Walk Straight",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It turns towards the Glass Palace. Every creature within 60' that can see it tests Presence DR14. Failure d6 damage (dark) and Charmed until the end of its next turn; it walks north beside the Reaper. Ruin 2d6 damage (dark) and Charmed for d4 rounds.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "presence",
+        "dr": 14,
+        "cost": 7,
+        "actions": 2,
+        "damage": "d6",
+        "damageType": "dark",
+        "ruinDamage": "2d6",
+        "conditions": {
+          "failure": "charmed",
+          "ruin": "charmed"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d6 damage (dark) and Charmed until the end of its next turn; it walks north beside the Reaper.",
+          "ruin": "2d6 damage (dark) and Charmed for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "area": {
+          "shape": "emanation",
+          "size": 60,
+          "range": 0,
+          "width": 5,
+          "affects": "all",
+          "includesUser": false
+        }
+      }
+    },
+    {
+      "_id": "vbFo233It0500000",
+      "name": "Made by the Frieze",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "While any face is left on the chapel frieze, it rises again in the chancel at the next dusk when it is destroyed.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    },
+    {
+      "_id": "vbFo233It0600000",
+      "name": "Faceless",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It cannot be Blinded, Charmed or Frightened.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

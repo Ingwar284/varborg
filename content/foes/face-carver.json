@@ -1,0 +1,271 @@
+{
+  "_id": "vbFo263000000000",
+  "name": "Face-Carver",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "strong",
+    "category": "monstrosity",
+    "description": "A tall grey figure in a mason's apron with a smooth white blank for a face, who comes at dusk with mallet and chisel and cuts a face on a standing stone until a living person meets its eye. It wants a face to finish, and it takes the face of whoever does.",
+    "hp": {
+      "value": 30,
+      "max": 30
+    },
+    "morale": null,
+    "armour": "d4",
+    "armourName": "Chalk-grey skin",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo263It0000000",
+      "name": "Mason's mallet",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "2d6",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo263It0100000",
+      "name": "Cold chisel",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 10,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d10",
+        "kind": "melee",
+        "damageType": "piercing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo263It0200000",
+      "name": "Meet My Eye",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It turns its blank face. One creature within 30' that can see it tests Presence DR13. Failure Stupefied until the end of its next turn; it cannot look away. Ruin Stupefied for d4 rounds, and it cannot find its own face in a mirror until dawn.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "presence",
+        "dr": 13,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "stupefied",
+          "ruin": "stupefied"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Stupefied until the end of its next turn; it cannot look away.",
+          "ruin": "Stupefied for d4 rounds, and it cannot find its own face in a mirror until dawn."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo263It0300000",
+      "name": "Cut the Face",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It sets the chisel to one creature within reach. The creature tests Sanity DR13. Failure 2d6 damage and Stupefied until the end of its next turn; it forgets its own name until the next dusk. Ruin 3d6 damage and Stupefied for d4 rounds; its face begins to show on the stone.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "sanity",
+        "dr": 13,
+        "cost": 5,
+        "actions": 2,
+        "damage": "2d6",
+        "damageType": "piercing",
+        "ruinDamage": "3d6",
+        "conditions": {
+          "failure": "stupefied",
+          "ruin": "stupefied"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "2d6 damage and Stupefied until the end of its next turn; it forgets its own name until the next dusk.",
+          "ruin": "3d6 damage and Stupefied for d4 rounds; its face begins to show on the stone."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo263It0400000",
+      "name": "The Blank Turns",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "Every face in the circle seems to turn with it. Every creature within 30' that can see it tests Sanity DR14. Failure d6 damage (mental) and Frightened until the end of its next turn. Ruin 2d6 damage (mental) and Frightened for d4 rounds.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "sanity",
+        "dr": 14,
+        "cost": 7,
+        "actions": 2,
+        "damage": "d6",
+        "damageType": "mental",
+        "ruinDamage": "2d6",
+        "conditions": {
+          "failure": "frightened",
+          "ruin": "frightened"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d6 damage (mental) and Frightened until the end of its next turn.",
+          "ruin": "2d6 damage (mental) and Frightened for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "area": {
+          "shape": "emanation",
+          "size": 30,
+          "range": 0,
+          "width": 5,
+          "affects": "all",
+          "includesUser": false
+        }
+      }
+    },
+    {
+      "_id": "vbFo263It0500000",
+      "name": "Comes at Dusk",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It comes at dusk and is gone at dawn. It cannot be Blinded, Charmed or Frightened.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    },
+    {
+      "_id": "vbFo263It0600000",
+      "name": "Takes the Face",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "A creature whose face begins to show on the stone gets it back if the Face-Carver is destroyed or the stone is broken. If neither happens by dawn, the creature cannot be recognised by anyone who knew it.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

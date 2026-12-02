@@ -1,0 +1,153 @@
+{
+  "_id": "vbFo213000000000",
+  "name": "Grey Picker",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "weak",
+    "category": "humanoid",
+    "description": "A person drained of every colour by sleeping beneath the Mother Tree: white-haired, white-eyed and clean of every stain. Grey Pickers pick fruit all night without tiring or speaking, and lie down at dawn. They are not dead. They want one more to lie down beside them, and they carry anyone they find awake and tired to the Bench.",
+    "hp": {
+      "value": 12,
+      "max": 12
+    },
+    "morale": null,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo213It0000000",
+      "name": "Basket-hook",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "piercing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo213It0100000",
+      "name": "Lie Down Beside Us",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It hums the orchard's lullaby to one creature within 30'. The creature tests Toughness DR12, with Bane if it is Fatigued. Failure One level of Fatigued. Ruin One level of Fatigued, and Slowed for d4 rounds as its eyes close.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "toughness",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "",
+          "ruin": "slowed"
+        },
+        "durations": {
+          "failure": {
+            "kind": "",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "One level of Fatigued.",
+          "ruin": "One level of Fatigued, and Slowed for d4 rounds as its eyes close."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "outcomeEffects": [
+          {
+            "kind": "fatigue",
+            "who": "target",
+            "tiers": {
+              "triumph": false,
+              "success": false,
+              "failure": true,
+              "ruin": true
+            },
+            "condition": "",
+            "duration": {
+              "kind": "",
+              "rounds": "1"
+            },
+            "amount": "",
+            "option": "",
+            "when": "result",
+            "damageType": "",
+            "soaked": false,
+            "nextOnly": false,
+            "test": false,
+            "whileSustained": false,
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
+      "_id": "vbFo213It0200000",
+      "name": "A Name Close to the Ear",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "A creature next to it can spend an action (◈) to say a name it loved close to its ear and test Presence DR12. On a success it wakes, weeping, and fights no more.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

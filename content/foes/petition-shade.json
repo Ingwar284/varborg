@@ -1,0 +1,127 @@
+{
+  "_id": "vbFo267000000000",
+  "name": "Petition-Shade",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "weak",
+    "category": "duskborn",
+    "description": "A faded, outline-thin figure from the queue before the king's table, a scroll in its hand. It steps forward when the king calls and cannot be turned out of line. It wants an answer.",
+    "hp": {
+      "value": 12,
+      "max": 12
+    },
+    "morale": null,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo267It0000000",
+      "name": "Rolled scroll",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo267It0100000",
+      "name": "Answer Me",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It holds out its scroll, which is written with the creature's own name, to one creature within 30' that can see it. The creature tests Presence DR12. Failure Stupefied until the end of its next turn: it can think of nothing but answering. Ruin Stupefied for d4 rounds, and it begins to answer aloud.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "presence",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "stupefied",
+          "ruin": "stupefied"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Stupefied until the end of its next turn: it can think of nothing but answering.",
+          "ruin": "Stupefied for d4 rounds, and it begins to answer aloud."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo267It0200000",
+      "name": "Cannot Be Turned from the Line",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It cannot be pushed, pulled or moved from its place. A creature can spend an action (◈) to give it an answer it can accept and test Presence DR12. On a success it takes its place in the queue and fades, and the fight ends.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

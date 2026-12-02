@@ -1,0 +1,271 @@
+{
+  "_id": "vbFo323000000000",
+  "name": "Nave-Usher",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "strong",
+    "category": "duskborn",
+    "description": "A stooped, cloaked figure with a taper and no face, who stands at the chapel's inner threshold and bows the visitor in. It is courteous, and its hand is cold. It takes a hand, a ring or a name as a token of entry, and it wants the chapel filled for a service that has not begun.",
+    "hp": {
+      "value": 30,
+      "max": 30
+    },
+    "morale": null,
+    "armour": "d2",
+    "armourName": "Black cloak",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo323It0000000",
+      "name": "Cold hand",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d10",
+        "kind": "melee",
+        "damageType": "cold",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo323It0100000",
+      "name": "Taper-thrust",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 10,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "2d6",
+        "kind": "melee",
+        "damageType": "piercing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo323It0200000",
+      "name": "Token of Entry",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It takes the hand of one creature within reach. The creature tests Strength DR13. Failure Restrained by the cold hand. Ruin d6 damage (cold) and Restrained; the hand will return later, and it will not be the creature's own. A Restrained creature can spend an action (◈) to test Strength DR14 to break free.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "strength",
+        "dr": 13,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "cold",
+        "ruinDamage": "d6",
+        "conditions": {
+          "failure": "restrained",
+          "ruin": "restrained"
+        },
+        "durations": {
+          "failure": {
+            "kind": "",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "",
+            "rounds": "1"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Restrained by the cold hand.",
+          "ruin": "d6 damage (cold) and Restrained; the hand will return later, and it will not be the creature's own."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo323It0300000",
+      "name": "Your Name, if You Please",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It bows and asks for a name. One creature within 30' tests Presence DR13. Failure d6 damage (mental) and Stupefied until the end of its next turn. Ruin 2d6 damage (mental) and Stupefied for d4 rounds; it forgets its own name until the Usher is gone.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "presence",
+        "dr": 13,
+        "cost": 5,
+        "actions": 2,
+        "damage": "d6",
+        "damageType": "mental",
+        "ruinDamage": "2d6",
+        "conditions": {
+          "failure": "stupefied",
+          "ruin": "stupefied"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d6 damage (mental) and Stupefied until the end of its next turn.",
+          "ruin": "2d6 damage (mental) and Stupefied for d4 rounds; it forgets its own name until the Usher is gone."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo323It0400000",
+      "name": "The Service Begins",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "The taper flares, and every pew seems to wait. Every creature within 30' tests Sanity DR14. Failure d6 damage (mental) and Charmed until the end of its next turn; it walks to a pew and sits. Ruin 2d6 damage (mental) and Charmed for d4 rounds.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "sanity",
+        "dr": 14,
+        "cost": 7,
+        "actions": 2,
+        "damage": "d6",
+        "damageType": "mental",
+        "ruinDamage": "2d6",
+        "conditions": {
+          "failure": "charmed",
+          "ruin": "charmed"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d6 damage (mental) and Charmed until the end of its next turn; it walks to a pew and sits.",
+          "ruin": "2d6 damage (mental) and Charmed for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "area": {
+          "shape": "emanation",
+          "size": 30,
+          "range": 0,
+          "width": 5,
+          "affects": "all",
+          "includesUser": false
+        }
+      }
+    },
+    {
+      "_id": "vbFo323It0500000",
+      "name": "Bound to the Threshold",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It stands inside the chapel and will not leave it. It bows to every creature that enters and attacks only a creature that refuses its bow.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    },
+    {
+      "_id": "vbFo323It0600000",
+      "name": "Takes One Thing",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "A creature that gives it a hand, a ring or a name freely passes unharmed. The hand returns, and is not the creature's own.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

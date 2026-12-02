@@ -1,0 +1,153 @@
+{
+  "_id": "vbFo307000000000",
+  "name": "Roped Sleeper",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "weak",
+    "category": "humanoid",
+    "description": "A cultist lowered into the Listener's Pit too long and hauled up hollow, the sling still round its chest, its eyes open and one verse of the song on its lips. It walks to the nearest winch-frame and climbs into the sling, and wants to be lowered. It does not fight, but it will not let go of anyone who tries to take the sling.",
+    "hp": {
+      "value": 15,
+      "max": 15
+    },
+    "morale": null,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo307It0000000",
+      "name": "Sling-hook",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "piercing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo307It0100000",
+      "name": "Will Not Let Go",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It clamps its arms round one creature within reach that is pulling at the sling. The creature tests Strength DR12. Failure Restrained in its arms. Ruin d6 damage and Restrained; it sings its verse in the creature's ear, and the creature is Stupefied for d4 rounds. A Restrained creature can spend an action (◈) to test Strength DR12 to break free.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "strength",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "bludgeoning",
+        "ruinDamage": "d6",
+        "conditions": {
+          "failure": "restrained",
+          "ruin": "restrained"
+        },
+        "durations": {
+          "failure": {
+            "kind": "",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "",
+            "rounds": "1"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Restrained in its arms.",
+          "ruin": "d6 damage and Restrained; it sings its verse in the creature's ear, and the creature is Stupefied for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "outcomeEffects": [
+          {
+            "kind": "condition",
+            "who": "target",
+            "tiers": {
+              "triumph": false,
+              "success": false,
+              "failure": false,
+              "ruin": true
+            },
+            "condition": "stupefied",
+            "duration": {
+              "kind": "rounds",
+              "rounds": "d4"
+            },
+            "amount": "",
+            "option": "",
+            "when": "result",
+            "damageType": "",
+            "soaked": false,
+            "nextOnly": false,
+            "test": false,
+            "whileSustained": false,
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
+      "_id": "vbFo307It0200000",
+      "name": "Wants Lowering",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It walks to the nearest winch-frame and climbs into the sling, and attacks only a creature that tries to take the sling off it. It falls still and harmless if it is lowered into the pit.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

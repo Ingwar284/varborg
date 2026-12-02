@@ -1,0 +1,81 @@
+{
+  "_id": "vbFo266000000000",
+  "name": "Gibbet-Jackdaw",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "pitiful",
+    "category": "beast",
+    "description": "A hen-sized black jackdaw that nests in gibbet chains and carries off the jawbones of the hanged. It repeats the sentences read over them in a dry little voice. It wants the chain full, and it drops bones at the feet of anyone who sits beneath a gibbet too long.",
+    "hp": {
+      "value": 5,
+      "max": 5
+    },
+    "morale": 4,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo266It0000000",
+      "name": "Hooked beak",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d4",
+        "kind": "melee",
+        "damageType": "piercing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo266It0100000",
+      "name": "Repeats the Sentence",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It repeats any sentence of judgement it has heard, in the voice of the one who read it. It attacks only a creature that has sat or slept beneath a gibbet, and it flees if a jawbone is hung back in the chain.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

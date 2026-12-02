@@ -1,0 +1,127 @@
+{
+  "_id": "vbFo279000000000",
+  "name": "Oath-Wight",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "weak",
+    "category": "duskborn",
+    "description": "A grey, thin shape of a man who broke an oath on the Judge's Stump. It stands among the stumps repeating the last words of its promise, and drifts towards anyone who lies aloud. It wants the oath kept.",
+    "hp": {
+      "value": 18,
+      "max": 18
+    },
+    "morale": null,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo279It0000000",
+      "name": "Grey hand",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "spirit",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo279It0100000",
+      "name": "The Last Words",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It speaks the last words of its promise in the voice of one creature within 30' that has lied aloud. The creature tests Presence DR12. Failure Silenced until the end of its next turn: the promise is in its mouth. Ruin Silenced for d4 rounds, and it cannot lie aloud until dawn.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "presence",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "silenced",
+          "ruin": "silenced"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Silenced until the end of its next turn: the promise is in its mouth.",
+          "ruin": "Silenced for d4 rounds, and it cannot lie aloud until dawn."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo279It0200000",
+      "name": "Wants the Oath Kept",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It attacks only a creature that has lied aloud within its hearing. A creature can swear to keep the promise for it and test Presence DR12; on a success it fades among the stumps.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

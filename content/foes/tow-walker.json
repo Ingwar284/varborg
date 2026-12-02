@@ -1,0 +1,153 @@
+{
+  "_id": "vbFo212000000000",
+  "name": "Tow-Walker",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "weak",
+    "category": "duskborn",
+    "description": "A gaunt, damp bargeman with a hempen rope over one shoulder, hauling an unseen barge along a towpath at night. Tow-Walkers are the drowned crew of the *Patient Margaret*, and they walk in a line. They want to finish the climb, and they pull any stranger in the way into the tow.",
+    "hp": {
+      "value": 15,
+      "max": 15
+    },
+    "morale": null,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo212It0000000",
+      "name": "Tow-rope",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 10,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo212It0100000",
+      "name": "Into the Tow",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It loops the rope around one creature within 30'. The creature tests Strength DR12. Failure Prone, and pulled 10' along the towpath behind the Tow-Walker. Ruin d6 damage and Restrained in the tow; it is dragged along wherever the Tow-Walker goes. A Restrained creature can spend an action (◈) to test Strength DR12 to break free.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "strength",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "bludgeoning",
+        "ruinDamage": "d6",
+        "conditions": {
+          "failure": "",
+          "ruin": "restrained"
+        },
+        "durations": {
+          "failure": {
+            "kind": "",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "",
+            "rounds": "1"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Prone, and pulled 10' along the towpath behind the Tow-Walker.",
+          "ruin": "d6 damage and Restrained in the tow; it is dragged along wherever the Tow-Walker goes."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "outcomeEffects": [
+          {
+            "kind": "condition",
+            "who": "target",
+            "tiers": {
+              "triumph": false,
+              "success": false,
+              "failure": true,
+              "ruin": false
+            },
+            "condition": "prone",
+            "duration": {
+              "kind": "",
+              "rounds": "1"
+            },
+            "amount": "",
+            "option": "",
+            "when": "result",
+            "damageType": "",
+            "soaked": false,
+            "nextOnly": false,
+            "test": false,
+            "whileSustained": false,
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
+      "_id": "vbFo212It0200000",
+      "name": "Always Hauling",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "At the end of each of its turns it moves 10' up the towpath, whatever else it did. A creature in its tow moves with it.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

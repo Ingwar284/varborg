@@ -1,0 +1,217 @@
+{
+  "_id": "vbFo284000000000",
+  "name": "Thorn-Steward",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "moderate",
+    "category": "fey",
+    "description": "A tall, courteous servant of the Gleam-Sluagh, grown of blackthorn and pale skin, in a coat of cobweb. It leads guests to a seat, counts the share and keeps the order of the table. It never raises its voice and takes offence at nothing until a debt is called; then it does not stop.",
+    "hp": {
+      "value": 20,
+      "max": 20
+    },
+    "morale": 9,
+    "armour": "d2",
+    "armourName": "Blackthorn bark",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo284It0000000",
+      "name": "Thorn-cane",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 10,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d8",
+        "kind": "melee",
+        "damageType": "piercing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo284It0100000",
+      "name": "Thorn fingers",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "slashing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo284It0200000",
+      "name": "Leads You to a Seat",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It bows and offers an arm to one creature within 30'. The creature tests Presence DR12. Failure Charmed until the end of its next turn; it spends its Move actions walking to the seat it is shown. Ruin Charmed for d4 rounds, and it sits down at the table.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "presence",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "",
+        "damageType": "",
+        "ruinDamage": "",
+        "conditions": {
+          "failure": "charmed",
+          "ruin": "charmed"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "Charmed until the end of its next turn; it spends its Move actions walking to the seat it is shown.",
+          "ruin": "Charmed for d4 rounds, and it sits down at the table."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo284It0300000",
+      "name": "The Debt Is Called",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "Thorns grow through the floor around one creature within 30'. The creature tests Strength DR13. Failure d6 damage and Restrained in the thorns. Ruin 2d6 damage and Restrained in the thorns; while held, it takes d4 damage at the start of each of its turns. A Restrained creature can spend an action (◈) to test Strength DR13 to break free.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "strength",
+        "dr": 13,
+        "cost": 5,
+        "actions": 2,
+        "damage": "d6",
+        "damageType": "piercing",
+        "ruinDamage": "2d6",
+        "conditions": {
+          "failure": "restrained",
+          "ruin": "restrained"
+        },
+        "durations": {
+          "failure": {
+            "kind": "",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "",
+            "rounds": "1"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d6 damage and Restrained in the thorns.",
+          "ruin": "2d6 damage and Restrained in the thorns; while held, it takes d4 damage at the start of each of its turns."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial"
+      }
+    },
+    {
+      "_id": "vbFo284It0400000",
+      "name": "Takes No Offence",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It does not attack until a debt is called or a guest breaks the law of hospitality. It is never rude and never raises its voice.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    },
+    {
+      "_id": "vbFo284It0500000",
+      "name": "Never Leaves a Guest",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It stays within 10' of the guest it is attending, and does not leave that guest unattended.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

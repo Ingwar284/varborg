@@ -1,0 +1,81 @@
+{
+  "_id": "vbFo209000000000",
+  "name": "Hollow Lark",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "pitiful",
+    "category": "fey",
+    "description": "A small grey bird made of wheat-husk and dust, one of a row that sits along the tops of the stooks. Its song is the voice of whichever farmhand last stopped to listen to it. When it is watched the whole row lifts into a flock, and when it is not, the row settles again. It wants a listener who will sing back, and it follows anyone who does.",
+    "hp": {
+      "value": 5,
+      "max": 5
+    },
+    "morale": 2,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo209It0000000",
+      "name": "Husk beak",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d4",
+        "kind": "melee",
+        "damageType": "piercing",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo209It0100000",
+      "name": "Sing Back",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "A creature that sings or whistles back to it is followed by it, and by its flock, until dawn. While they follow, the creature cannot hide from anyone who can hear the larks.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "_id": "vbFo270000000000",
+  "name": "Clapper-Man",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "weak",
+    "category": "construct",
+    "description": "An iron figure shaped like a bell's clapper, hung on a hook in the dark. It swings out to ring itself against anything hollow. It wants a bell, and it wakes when one is struck.",
+    "hp": {
+      "value": 18,
+      "max": 18
+    },
+    "morale": null,
+    "armour": "d4",
+    "armourName": "Black iron",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo270It0000000",
+      "name": "Iron swing",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d8",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo270It0100000",
+      "name": "Rings Itself",
+      "type": "power",
+      "img": "icons/svg/terror.svg",
+      "system": {
+        "description": "It swings out and rings against anything hollow nearby: a helm, a shield, a skull. Every creature within 15' tests Toughness DR12. Failure d4 damage (sonic) and Deafened until the end of its next turn. Ruin d6 damage (sonic) and Deafened for d4 rounds.",
+        "source": "class",
+        "belongsTo": "",
+        "resource": "gloom",
+        "ability": "toughness",
+        "dr": 12,
+        "cost": 3,
+        "actions": 2,
+        "damage": "d4",
+        "damageType": "sonic",
+        "ruinDamage": "d6",
+        "conditions": {
+          "failure": "deafened",
+          "ruin": "deafened"
+        },
+        "durations": {
+          "failure": {
+            "kind": "rounds",
+            "rounds": "1"
+          },
+          "ruin": {
+            "kind": "rounds",
+            "rounds": "d4"
+          }
+        },
+        "addsWeaponDamage": false,
+        "sustained": false,
+        "reaction": false,
+        "outcomes": {
+          "triumph": "",
+          "success": "",
+          "failure": "d4 damage (sonic) and Deafened until the end of its next turn.",
+          "ruin": "d6 damage (sonic) and Deafened for d4 rounds."
+        },
+        "sustaining": false,
+        "kept": false,
+        "usedOutside": false,
+        "automation": "partial",
+        "area": {
+          "shape": "emanation",
+          "size": 15,
+          "range": 0,
+          "width": 5,
+          "affects": "all",
+          "includesUser": false
+        }
+      }
+    },
+    {
+      "_id": "vbFo270It0200000",
+      "name": "Wakes When a Bell Is Struck",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It hangs still in the dark until a bell, or anything hollow, is struck within 60'. A creature that gives it a bell to ring against makes it hang still again until the next time a bell is struck.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}

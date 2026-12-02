@@ -1,0 +1,81 @@
+{
+  "_id": "vbFo264000000000",
+  "name": "Loose Hand",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "pitiful",
+    "category": "monstrosity",
+    "description": "A gloved severed hand that crawls on its fingers through the glove-stalls of the Vale. It steals rings from sleepers and strangles those it cannot rob. It wants a wrist to wear it.",
+    "hp": {
+      "value": 5,
+      "max": 5
+    },
+    "morale": null,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo264It0000000",
+      "name": "Strangling fingers",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d6",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo264It0100000",
+      "name": "Wants a Wrist",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "It takes a ring from a sleeping creature rather than attack it. It attacks a creature that is awake or wears no ring, and a creature it hits is Restrained until it spends an action (◈) to tear the fingers off. It stops at once if a creature lets it wear its wrist or holds out an empty glove for it to crawl into.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}
