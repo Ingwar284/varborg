@@ -94,6 +94,10 @@
  * Version 20 (player feedback, GAPS 332): Prayer of the faithful casts a
  * Divine spell or demands the impossible. Copies in the world take the
  * compendium's new setting, and lose the reminders that stood in for it.
+ *
+ * Version 36 (GAPS 362): Hit 'em where it hurts no longer counts Boon,
+ * counts Prone and Stupefied, and adds its d6 to Backstab. World copies
+ * take the compendium's effects and text.
  */
 
 import { rolledAbilities } from "./rules/origins.mjs";
@@ -111,7 +115,7 @@ const SYSTEM = "var-borg";
 const SETTING = "dataVersion";
 
 /** The data version this code expects. */
-export const DATA_VERSION = 35;
+export const DATA_VERSION = 36;
 
 /** The old flag on a class item: how much it had added to its ability. */
 const OLD_BOOST_FLAG = "classBoost";
@@ -165,6 +169,8 @@ export async function migrateWorld() {
   }
   // Version 24 on: the class automation pass (PLAN step 99).
   await refreshAutomation(version);
+  // GAPS 362: the rewritten rules text of Hit 'em where it hurts and Backstab.
+  if (version < 36) await refreshDescriptions(["Rogue|Hit 'em where it hurts", "Rogue|Backstab"]);
   await game.settings.set(SYSTEM, SETTING, DATA_VERSION);
   console.log(`VÅR BORG | World data brought up to version ${DATA_VERSION}`);
 }
@@ -265,7 +271,9 @@ const AUTOMATION_REFRESH = Object.freeze({
   35: [
     "Warrior|Battle cry", "Warrior|Shield bash", "Warrior|Shield wall", "Barbarian|Beast Unleashed",
     "Sorcerer|Ancestral wrath", "Sorcerer|Overcharge"
-  ]
+  ],
+  // GAPS 362: Hit 'em where it hurts adds its d6 to Backstab, with Prone and Stupefied.
+  36: ["Rogue|Hit 'em where it hurts", "Rogue|Backstab"]
 });
 
 /** The settings copied: what the item does in play, not its text. */
@@ -301,6 +309,28 @@ async function refreshAutomation(fromVersion) {
       if (field in source && field in item.system) changes[`system.${field}`] = foundry.utils.deepClone(source[field]);
     }
     return changes;
+  });
+}
+
+/**
+ * World copies of the listed class items ("Class|Name") take the
+ * compendium's description, for a ruling that changed their rules text.
+ * @param {string[]} names
+ */
+async function refreshDescriptions(names) {
+  const keys = new Set(names);
+  const stored = new Map();
+  for (const name of ["var-borg.powers", "var-borg.feats"]) {
+    const pack = game.packs.get(name);
+    if (!pack) continue;
+    for (const doc of await pack.getDocuments()) {
+      const key = `${doc.type}|${doc.system.belongsTo ?? ""}|${doc.name}`;
+      if (keys.has(key.slice(key.indexOf("|") + 1))) stored.set(key, doc.system.description);
+    }
+  }
+  await updateItems(["power", "feat"], item => {
+    const description = stored.get(`${item.type}|${item.system.belongsTo ?? ""}|${item.name}`);
+    return description === undefined ? null : { "system.description": description };
   });
 }
 

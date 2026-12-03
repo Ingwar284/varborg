@@ -553,9 +553,19 @@ test("Hit 'em where it hurts: automatic against a hindered target, otherwise a t
   const slowed = rollEffects([auto, tick], { roll: "attack", targetStatuses: ["slowed"] });
   assert.equal(slowed.auto.length, 1);
   assert.equal(slowed.optional.length, 0);
-  const plain = rollEffects([auto, tick], { roll: "attack", targetStatuses: ["prone"] });
+  const plain = rollEffects([auto, tick], { roll: "attack", targetStatuses: ["frightened"] });
   assert.equal(plain.auto.length, 0);
   assert.equal(plain.optional.length, 1);
+});
+
+test("Hit 'em where it hurts: Prone and Stupefied count, and it adds to Backstab (GAPS 362)", () => {
+  for (const status of ["prone", "stupefied"]) {
+    assert.equal(rollEffects([roll({ roll: "attack", damage: "d6", requires: "targetHindered" })], { roll: "attack", targetStatuses: [status] }).auto.length, 1);
+  }
+  const onBackstab = roll({ roll: "power", power: "Backstab", damage: "d6", requires: "targetHindered" });
+  const backstab = rollEffects([onBackstab], { roll: "power", powerName: "Backstab", targetStatuses: ["prone"] }).auto;
+  assert.equal(withExtraDamage("d6", backstab), "d6 + d6");
+  assert.equal(rollEffects([onBackstab], { roll: "power", powerName: "Power strike", targetStatuses: ["prone"] }).auto.length, 0);
 });
 
 test("Grace in Motion: only in t1 armour or none (step 51a)", () => {

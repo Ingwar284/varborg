@@ -4,7 +4,7 @@
   "type": "power",
   "img": "icons/weapons/daggers/dagger-curved-black.webp",
   "system": {
-    "description": "You attack with Boon. If the target is surprised, Restrained, Blinded or has one of your allies adjacent to it and you succeed on your attack, you score a Triumph instead.",
+    "description": "You attack with Boon. If the target is surprised, Restrained, Blinded or has one of your allies adjacent to it and you succeed on your attack, you score a Triumph instead. Hit 'em where it hurts adds its d6, doubled on a Triumph.",
     "source": "class",
     "belongsTo": "Rogue",
     "resource": "ember",

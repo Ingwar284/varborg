@@ -491,13 +491,14 @@ export const HOOK_REQUIRES = ["", "halfHp",
  * encounter ends (A good time, step 50c).
  * Step 51a: triumph, the extra damage only on an attack's Triumph (Holy
  * smite); targetHindered and targetNotHindered, while the targeted token
- * is, or is not, Blinded, Restrained or Slowed (Hit 'em where it hurts);
+ * is, or is not, Blinded, Prone, Restrained, Slowed or Stupefied (Hit 'em
+ * where it hurts, GAPS 362);
  * lightArmour, while the worn armour is t1 or none (Grace in Motion).
  */
 export const ROLL_REQUIRES = ["", "noCombat", "itemOn", "triumph", "targetHindered", "targetNotHindered", "lightArmour", "adrenaline", "mounted"];
 
 /** The conditions that make a target "hindered" (Hit 'em where it hurts). */
-export const HINDERED = ["blinded", "restrained", "slowed"];
+export const HINDERED = ["blinded", "prone", "restrained", "slowed", "stupefied"];
 
 /** Only while…, for stat effects: always, or while the item is switched on (Barbaric Rage). */
 export const STAT_REQUIRES = ["", "itemOn", "mounted"];

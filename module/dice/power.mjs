@@ -358,7 +358,9 @@ async function rollPowerTest(actor, power) {
   const effectContext = {
     roll: "power", ability, targetCategory: target?.system?.category ?? "", damageType: power.system.damageType ?? "",
     // For effects on one power against a noted kind (Field notes, GAPS 214).
-    powerName: power.name, targetName: target?.name ?? "", targetUuid: target?.uuid ?? ""
+    powerName: power.name, targetName: target?.name ?? "", targetUuid: target?.uuid ?? "",
+    // The target's conditions (Hit 'em where it hurts on Backstab, GAPS 362).
+    targetStatuses: [...(target?.statuses ?? [])]
   };
   const conditionMods = [...testConditions(conditions, fatigue, ability), ...itemRollMods(actor, effectContext)];
   let fromConditions = totalModifiers(conditionMods);
