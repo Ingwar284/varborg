@@ -1,0 +1,81 @@
+{
+  "_id": "vbFo327000000000",
+  "name": "Street Beggar",
+  "type": "foe",
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 30,
+    "displayBars": 30,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 0
+    }
+  },
+  "system": {
+    "tier": "pitiful",
+    "category": "humanoid",
+    "description": "A hollow-cheeked beggar on the temple steps, wrapped in three blankets and a bad cough. Beggars see everything and are seen by no one, and the Wickguard, the Sightless Syndicate and the Silent Fraternity all pay them for what they see. The coin you drop buys more than you think.",
+    "hp": {
+      "value": 5,
+      "max": 5
+    },
+    "morale": 2,
+    "armour": "",
+    "armourName": "",
+    "initiative": 0,
+    "mook": false
+  },
+  "items": [
+    {
+      "_id": "vbFo327It0000000",
+      "name": "Crutch",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "equipped": true,
+        "agile": false,
+        "finesse": false,
+        "heavy": false,
+        "twoHanded": false,
+        "versatile": false,
+        "reach": 0,
+        "thrown": 0,
+        "ranged": 0,
+        "reload": 0,
+        "expendable": "",
+        "price": 0,
+        "damage": "d4",
+        "kind": "melee",
+        "damageType": "bludgeoning",
+        "cumbersome": false,
+        "storedIn": "",
+        "loaded": true,
+        "usedUp": false,
+        "automation": "auto"
+      }
+    },
+    {
+      "_id": "vbFo327It0100000",
+      "name": "Eyes of the Street",
+      "type": "feat",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "description": "A creature that gives it a coin and asks about its street learns one true thing it has seen there. A creature that harms it is described, in detail, to whoever pays it next.",
+        "source": "passive",
+        "belongsTo": "",
+        "improving": false,
+        "frequency": "",
+        "frequencyUsed": false,
+        "automation": "text"
+      }
+    }
+  ]
+}
